@@ -1,0 +1,78 @@
+{
+  "bookings": {
+    "status": {
+      "DRAFT": "Esborrany",
+      "RESERVED": "Reservada",
+      "ONGOING": "En curs",
+      "OVERDUE": "Endarrerida",
+      "COMPLETE": "Completada",
+      "ARCHIVED": "Arxivada",
+      "CANCELLED": "Cancel·lada",
+      "EXPIRED": "Caducada",
+      "PENDING_APPROVAL": "Pendent d'aprovació",
+      "ALL": "Totes",
+      "pendingApprovalChip": "Pendent d'aprovació",
+      "subjectToReview": "{{label}} - subjecta a revisió",
+      "subjectToReviewTooltip": "La teva reserva està reservada, però un administrador o gestor pot decidir rebutjar-la o tancar-la en qualsevol moment si hi ha conflictes amb altres reserves.",
+      "pendingApprovalTooltip": "Aquesta sol·licitud de reserva espera l'aprovació d'un administrador o gestor. Els elements es retenen durant el període de la reserva, però no es poden lliurar fins que s'aprovi la sol·licitud."
+    },
+    "filters": {
+      "status": "Filtra per estat",
+      "custodian": "Custodi",
+      "filterByCustodian": "Filtra per custodi",
+      "searchTeamMembers": "Cerca membres de l'equip",
+      "tags": "Etiquetes",
+      "filterByTag": "Filtra per etiqueta",
+      "withoutTag": "Sense etiqueta"
+    },
+    "list": {
+      "title": "Reserves",
+      "notAllowedTitle": "No permès",
+      "personalWorkspace": "No pots fer servir reserves en un espai de treball personal. Crea un espai de treball d'equip per crear reserves.",
+      "searchTooltipTitle": "Cerca a les teves reserves",
+      "searchTooltipText": "\nCerca reserves a partir de diferents camps. Separa les paraules clau amb una coma (,) per cercar amb condició O. Els camps compatibles són: \n- Nom\n- Descripció\n- Etiquetes\n- Noms de custodi (nom o cognoms)\n- Noms d'actius\n- Codis de barres o codis QR d'actius\n",
+      "newBooking": "Nova reserva",
+      "newBookingAria": "nova reserva",
+      "emptyTitle": "Encara no hi ha reserves",
+      "emptyText": "Les reserves permeten a l'equip reservar actius per a dates concretes. Crea una reserva per programar lliuraments i retorns d'equip.",
+      "emptyButton": "Crea la teva primera reserva",
+      "columns": {
+        "assets": "Actius",
+        "description": "Descripció",
+        "from": "Des de",
+        "to": "Fins a",
+        "tags": "Etiquetes",
+        "custodian": "Custodi",
+        "createdBy": "Creada per",
+        "quickActions": "Accions ràpides"
+      },
+      "noTags": "Sense etiquetes",
+      "stockConflict": "Conflicte d'estoc",
+      "stockConflictAria": "Conflicte d'estoc: un o més actius amb quantitat estan sobrereservats per a aquestes dates. Obre la reserva per resoldre-ho.",
+      "stockConflictTooltip": "Un o més actius amb quantitat estan sobrereservats per a aquestes dates. Obre la reserva per resoldre-ho.",
+      "includesOutOfService": "Inclou actius fora de servei",
+      "includesOutOfServiceTitle": "La reserva inclou actius fora de servei",
+      "includesOutOfServiceText": "Alguns actius d'aquesta reserva estan fora de servei i encara han de sortir. No es pot reservar ni lliurar fins que se'n treguin o tornin a estar en servei.",
+      "includesUnavailable": "Inclou actius no disponibles",
+      "includesUnavailableTitle": "La reserva inclou actius no disponibles",
+      "includesUnavailableText": "Hi ha actius d'aquesta reserva que no estan disponibles per reservar perquè estan lliurats, tenen una custòdia assignada o estan marcats com a no reservables",
+      "unitsUnassigned_one": "{{count}} unitat sense assignar",
+      "unitsUnassigned_other": "{{count}} unitats sense assignar",
+      "unitsUnassignedAria": "{{label}}. Aquesta reserva reserva models d'actius que encara no s'han associat a actius físics. Escaneja'ls per assignar-los.",
+      "unitsUnassignedTooltip": "Models reservats que encara no s'han associat a actius físics. Escaneja'ls per assignar-los.",
+      "exportSelection": "Exporta la selecció {{suffix}}",
+      "exportAll": "(Tots)",
+      "exportMustSelect": "Has de seleccionar almenys 1 reserva per exportar"
+    },
+    "actions": {
+      "checkOut": "Lliura",
+      "checkOutRemaining": "Lliura el que falta",
+      "checkIn": "Retorna",
+      "updating": "Actualitzant la reserva..."
+    },
+    "create": {
+      "title": "Crea una reserva nova",
+      "text": "Tria un nom per a la reserva, selecciona l'hora d'inici i de final i tria el custodi. Segons la informació seleccionada, es determinarà la disponibilitat dels actius."
+    }
+  }
+}

@@ -15,6 +15,7 @@
  * @see {@link file://../../routes/_layout+/bookings._index.tsx}
  */
 import type { Prisma } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import { useBookingSettings } from "~/hooks/use-booking-settings";
 import type { ListContextLinkState } from "~/hooks/use-list-context";
 import { LIST_DETAIL_PATH } from "~/modules/list-navigation/list-context";
@@ -65,6 +66,7 @@ import { TeamMemberBadge } from "../user/team-member-badge";
  * across row re-renders.
  */
 function StockConflictPill() {
+  const { t } = useTranslation();
   return (
     <TooltipProvider delayDuration={100}>
       <Tooltip>
@@ -76,7 +78,7 @@ function StockConflictPill() {
               jsx-a11y/no-noninteractive-tabindex. */}
           <span
             role="img"
-            aria-label="Stock conflict: one or more quantity-tracked assets are over-reserved for these dates. Open the booking to resolve."
+            aria-label={t("bookings.list.stockConflictAria")}
             className="cursor-help"
           >
             <Badge
@@ -84,13 +86,12 @@ function StockConflictPill() {
               textColor={BADGE_COLORS.amber.text}
               withDot={false}
             >
-              Stock conflict
+              {t("bookings.list.stockConflict")}
             </Badge>
           </span>
         </TooltipTrigger>
         <TooltipContent side="top" align="center" className="max-w-xs">
-          One or more quantity-tracked assets are over-reserved for these dates.
-          Open the booking to resolve.
+          {t("bookings.list.stockConflictTooltip")}
         </TooltipContent>
       </Tooltip>
     </TooltipProvider>
@@ -187,6 +188,7 @@ export default function ListBookingsContent({
   item,
   extraProps,
 }: ListBookingsContentProps) {
+  const { t } = useTranslation();
   const requireBookingApproval = isBookingApprovalEnabled(useBookingSettings());
 
   return (
@@ -236,18 +238,16 @@ export default function ListBookingsContent({
           <AvailabilityBadge
             variant="error"
             className="mr-1"
-            badgeText="Includes out-of-service assets"
-            tooltipTitle="Booking includes out-of-service assets"
-            tooltipContent="Some assets in this booking are out of service and still to go out. It can't be reserved or checked out until they are removed from it or put back in service."
+            badgeText={t("bookings.list.includesOutOfService")}
+            tooltipTitle={t("bookings.list.includesOutOfServiceTitle")}
+            tooltipContent={t("bookings.list.includesOutOfServiceText")}
           />
         ) : null}
         {item.hasUnavailableAssets ? (
           <AvailabilityBadge
-            badgeText={"Includes unavailable assets"}
-            tooltipTitle={"Booking includes unavailable assets"}
-            tooltipContent={
-              "There are some assets within this booking that are unavailable for reservation because they are checked-out, have custody assigned or are marked as not allowed to book"
-            }
+            badgeText={t("bookings.list.includesUnavailable")}
+            tooltipTitle={t("bookings.list.includesUnavailableTitle")}
+            tooltipContent={t("bookings.list.includesUnavailableText")}
           />
         ) : null}
       </Td>
@@ -305,7 +305,11 @@ export default function ListBookingsContent({
           items={item.tags}
           idKey="id"
           labelKey="name"
-          emptyMessage={<div className="text-sm text-gray-500">No tags</div>}
+          emptyMessage={
+            <div className="text-sm text-gray-500">
+              {t("bookings.list.noTags")}
+            </div>
+          }
         />
       </Td>
 

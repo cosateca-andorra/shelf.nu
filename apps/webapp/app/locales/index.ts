@@ -9,16 +9,22 @@
  * @see {@link file://./../i18n.ts} where these resources are loaded
  */
 import caAuth from "./ca/auth.json";
+import caBookings from "./ca/bookings.json";
 import caCommon from "./ca/common.json";
 import caList from "./ca/list.json";
 import caNav from "./ca/nav.json";
 import enAuth from "./en/auth.json";
+import enBookings from "./en/bookings.json";
 import enCommon from "./en/common.json";
 import enList from "./en/list.json";
 import enNav from "./en/nav.json";
 
 /** All translations, keyed by language, in i18next's resource shape. */
 export const resources = {
-  en: { translation: { ...enCommon, ...enNav, ...enList, ...enAuth } },
-  ca: { translation: { ...caCommon, ...caNav, ...caList, ...caAuth } },
+  en: {
+    translation: { ...enCommon, ...enNav, ...enList, ...enAuth, ...enBookings },
+  },
+  ca: {
+    translation: { ...caCommon, ...caNav, ...caList, ...caAuth, ...caBookings },
+  },
 };

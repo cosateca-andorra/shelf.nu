@@ -1,0 +1,78 @@
+{
+  "bookings": {
+    "status": {
+      "DRAFT": "DRAFT",
+      "RESERVED": "RESERVED",
+      "ONGOING": "ONGOING",
+      "OVERDUE": "OVERDUE",
+      "COMPLETE": "COMPLETE",
+      "ARCHIVED": "ARCHIVED",
+      "CANCELLED": "CANCELLED",
+      "EXPIRED": "EXPIRED",
+      "PENDING_APPROVAL": "PENDING_APPROVAL",
+      "ALL": "ALL",
+      "pendingApprovalChip": "Pending approval",
+      "subjectToReview": "{{label}} - subject to review",
+      "subjectToReviewTooltip": "Your booking is currently reserved, however an administrator or manager can choose to reject or close it at any point of time, if there are conflicts with other bookings.",
+      "pendingApprovalTooltip": "This booking request is waiting for approval by an administrator or manager. The items are held for the booking period, but they cannot be checked out until the request is approved."
+    },
+    "filters": {
+      "status": "Filter by status",
+      "custodian": "Custodian",
+      "filterByCustodian": "Filter by custodian",
+      "searchTeamMembers": "Search team members",
+      "tags": "Tags",
+      "filterByTag": "Filter by tag",
+      "withoutTag": "Without tag"
+    },
+    "list": {
+      "title": "Bookings",
+      "notAllowedTitle": "Not allowed",
+      "personalWorkspace": "You cannot use bookings in a personal workspaces. Please create a Team workspace to create bookings.",
+      "searchTooltipTitle": "Search your bookings",
+      "searchTooltipText": "\nSearch bookings based on different fields. Separate your keywords by a comma(,) to search with OR condition. Supported fields are: \n- Name\n- Description\n- Tags\n- Custodian names (first or last name)\n- Asset names\n- Asset barcodes or qr code\n",
+      "newBooking": "New booking",
+      "newBookingAria": "new booking",
+      "emptyTitle": "No bookings yet",
+      "emptyText": "Bookings let your team reserve assets for specific dates. Create a booking to schedule equipment checkouts and returns.",
+      "emptyButton": "Create your first booking",
+      "columns": {
+        "assets": "Assets",
+        "description": "Description",
+        "from": "From",
+        "to": "To",
+        "tags": "Tags",
+        "custodian": "Custodian",
+        "createdBy": "Created by",
+        "quickActions": "Quick actions"
+      },
+      "noTags": "No tags",
+      "stockConflict": "Stock conflict",
+      "stockConflictAria": "Stock conflict: one or more quantity-tracked assets are over-reserved for these dates. Open the booking to resolve.",
+      "stockConflictTooltip": "One or more quantity-tracked assets are over-reserved for these dates. Open the booking to resolve.",
+      "includesOutOfService": "Includes out-of-service assets",
+      "includesOutOfServiceTitle": "Booking includes out-of-service assets",
+      "includesOutOfServiceText": "Some assets in this booking are out of service and still to go out. It can't be reserved or checked out until they are removed from it or put back in service.",
+      "includesUnavailable": "Includes unavailable assets",
+      "includesUnavailableTitle": "Booking includes unavailable assets",
+      "includesUnavailableText": "There are some assets within this booking that are unavailable for reservation because they are checked-out, have custody assigned or are marked as not allowed to book",
+      "unitsUnassigned_one": "{{count}} unit unassigned",
+      "unitsUnassigned_other": "{{count}} units unassigned",
+      "unitsUnassignedAria": "{{label}}. This booking reserves asset models that have not been matched to physical assets yet. Scan them in to assign them.",
+      "unitsUnassignedTooltip": "Reserved models that have not been matched to physical assets yet. Scan them in to assign them.",
+      "exportSelection": "Export selection {{suffix}}",
+      "exportAll": "(All)",
+      "exportMustSelect": "You must select at least 1 booking to export"
+    },
+    "actions": {
+      "checkOut": "Check out",
+      "checkOutRemaining": "Check out remaining",
+      "checkIn": "Check in",
+      "updating": "Updating this booking..."
+    },
+    "create": {
+      "title": "Create new booking",
+      "text": "Choose a name for your booking, select a start and end time and choose the custodian. Based on the selected information, asset availability will be determined."
+    }
+  }
+}

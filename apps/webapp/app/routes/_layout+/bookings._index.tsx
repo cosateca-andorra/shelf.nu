@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { TagUseFor } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import type {
   MetaFunction,
   LoaderFunctionArgs,
@@ -31,6 +32,7 @@ import { db } from "~/database/db.server";
 import { useListContextLinkState } from "~/hooks/use-list-context";
 import { hasGetAllValue } from "~/hooks/use-model-filters";
 import { useRoleAccess } from "~/hooks/use-role-access";
+import { getT } from "~/i18n.server";
 import { decorateBookingsForList } from "~/modules/booking/list-flags.server";
 import {
   getBookings,
@@ -75,6 +77,7 @@ export type BookingsIndexLoaderData = typeof loader;
 export async function loader({ context, request }: LoaderFunctionArgs) {
   const authSession = context.getSession();
   const { userId } = authSession;
+  const t = getT(request);
 
   try {
     const { organizationId, currentOrganization, access } =
@@ -88,9 +91,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     if (isPersonalOrg(currentOrganization)) {
       throw new ShelfError({
         cause: null,
-        title: "Not allowed",
-        message:
-          "You cannot use bookings in a personal workspaces. Please create a Team workspace to create bookings.",
+        title: t("bookings.list.notAllowedTitle"),
+        message: t("bookings.list.personalWorkspace"),
         label: "Booking",
         shouldBeCaptured: false,
       });
@@ -229,7 +231,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     });
 
     const header: HeaderData = {
-      title: "Bookings",
+      title: t("bookings.list.title"),
     };
     const modelName = {
       singular: "booking",
@@ -257,8 +259,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
         tags,
         totalTags: tags.length,
         searchFieldTooltip: {
-          title: "Search your bookings",
-          text: parseMarkdownToReact(bookingsSearchFieldTooltipText),
+          title: t("bookings.list.searchTooltipTitle"),
+          text: parseMarkdownToReact(t("bookings.list.searchTooltipText")),
         },
       }),
       {
@@ -281,8 +283,14 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 
 export const handle = {
   name: "bookings.index",
-  breadcrumb: () => <Link to="/bookings">Bookings</Link>,
+  breadcrumb: () => <BookingsBreadcrumb />,
 };
+
+/** The breadcrumb for the bookings list. */
+function BookingsBreadcrumb() {
+  const { t } = useTranslation();
+  return <Link to="/bookings">{t("bookings.list.title")}</Link>;
+}
 
 export const shouldRevalidate: ShouldRevalidateFunction = ({
   actionResult,
@@ -305,6 +313,7 @@ export default function BookingsIndexPage({
   className?: string;
   disableBulkActions?: boolean;
 }) {
+  const { t } = useTranslation();
   const matches = useMatches();
   const roleAccess = useRoleAccess();
 
@@ -367,11 +376,11 @@ export default function BookingsIndexPage({
             trigger={
               <Button
                 type="button"
-                aria-label="new booking"
+                aria-label={t("bookings.list.newBookingAria")}
                 data-test-id="createNewBooking"
                 prefetch="none"
               >
-                New booking
+                {t("bookings.list.newBooking")}
               </Button>
             }
           />
@@ -388,26 +397,28 @@ export default function BookingsIndexPage({
             )
           }
           customEmptyStateContent={{
-            title: "No bookings yet",
-            text: "Bookings let your team reserve assets for specific dates. Create a booking to schedule equipment checkouts and returns.",
+            title: t("bookings.list.emptyTitle"),
+            text: t("bookings.list.emptyText"),
             newButtonRoute: "/bookings/new",
-            newButtonContent: "Create your first booking",
+            newButtonContent: t("bookings.list.emptyButton"),
           }}
           ItemComponent={ListBookingsContent}
           extraItemComponentProps={listItemProps}
           headerChildren={
             <>
               <Th />
-              <Th>Assets</Th>
-              <Th>Description</Th>
+              <Th>{t("bookings.list.columns.assets")}</Th>
+              <Th>{t("bookings.list.columns.description")}</Th>
 
-              <Th>From</Th>
-              <Th>To</Th>
-              <Th>Tags</Th>
-              <Th>Custodian</Th>
-              <Th>Created by</Th>
+              <Th>{t("bookings.list.columns.from")}</Th>
+              <Th>{t("bookings.list.columns.to")}</Th>
+              <Th>{t("bookings.list.columns.tags")}</Th>
+              <Th>{t("bookings.list.columns.custodian")}</Th>
+              <Th>{t("bookings.list.columns.createdBy")}</Th>
               {/* Check-in/out icons and the ⋯ menu, see BookingQuickActions */}
-              <Th className="whitespace-nowrap text-right">Quick actions</Th>
+              <Th className="whitespace-nowrap text-right">
+                {t("bookings.list.columns.quickActions")}
+              </Th>
             </>
           }
           headerExtraContent={
