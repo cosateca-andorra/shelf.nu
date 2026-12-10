@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Prisma } from "@prisma/client";
 import { ChevronDownIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
@@ -30,6 +31,7 @@ import When from "~/components/when/when";
 import { config } from "~/config/shelf.config";
 import { sendEmail } from "~/emails/mail.server";
 import { onboardingEmailText } from "~/emails/onboarding-email";
+import { getT } from "~/i18n.server";
 import {
   getAuthUserById,
   signInWithEmail,
@@ -110,11 +112,9 @@ function createOnboardingSchema({
   const shouldCollectBusinessIntel = collectBusinessIntel && !createdWithInvite;
   return z
     .object({
-      username: z
-        .string()
-        .min(4, { message: "Must be at least 4 characters long" }),
-      firstName: z.string().min(1, { message: "First name is required" }),
-      lastName: z.string().min(1, { message: "Last name is required" }),
+      username: z.string().min(4, { message: "validation.usernameMin" }),
+      firstName: z.string().min(1, { message: "validation.firstNameRequired" }),
+      lastName: z.string().min(1, { message: "validation.lastNameRequired" }),
       // When the user already has a password (e.g. signed up via email/pass),
       // the field is optional and unconstrained — they are not setting one here.
       // Only the setter branch enforces the 8–72 char bounds.
@@ -141,7 +141,7 @@ function createOnboardingSchema({
         if (password !== confirmPassword) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            message: "Password and confirm password must match",
+            message: "validation.passwordsMatch",
             path: ["confirmPassword"],
           });
         }
@@ -276,9 +276,9 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       createdWithInvite,
     });
 
-    const title = "Set up your account";
-    const subHeading =
-      "You are almost ready to use Shelf. We just need some basic information to get you started.";
+    const t = getT(request);
+    const title = t("onboarding.title");
+    const subHeading = t("onboarding.subHeading");
 
     return data(
       payload({
@@ -543,6 +543,7 @@ export default function Onboarding() {
   });
 
   const zo = useZorm("NewQuestionWizardScreen", OnboardingFormSchema);
+  const { t } = useTranslation();
   const actionData = useActionData<typeof action>();
   const navigation = useNavigation();
   const disabled = isFormProcessing(navigation.state);
@@ -585,7 +586,7 @@ export default function Onboarding() {
 
         <div className="md:flex md:gap-6">
           <Input
-            label="First name"
+            label={t("onboarding.firstName")}
             autoComplete="given-name"
             required
             data-test-id="firstName"
@@ -596,7 +597,7 @@ export default function Onboarding() {
             className="mb-5 md:mb-0 md:flex-1"
           />
           <Input
-            label="Last name"
+            label={t("onboarding.lastName")}
             autoComplete="family-name"
             required
             data-test-id="lastName"
@@ -609,7 +610,7 @@ export default function Onboarding() {
         </div>
         <div>
           <Input
-            label="Username"
+            label={t("onboarding.username")}
             addOn="shelf.nu/"
             autoComplete="username"
             required
@@ -629,7 +630,7 @@ export default function Onboarding() {
           <>
             <PasswordInput
               required
-              label="Password"
+              label={t("auth.fields.password")}
               placeholder="********"
               data-test-id="password"
               name={zo.fields.password()}
@@ -645,7 +646,7 @@ export default function Onboarding() {
 
             <PasswordInput
               required
-              label="Confirm password"
+              label={t("onboarding.confirmPassword")}
               data-test-id="confirmPassword"
               placeholder="********"
               name={zo.fields.confirmPassword()}
@@ -784,7 +785,7 @@ export default function Onboarding() {
             width="full"
             disabled={disabled}
           >
-            Submit
+            {t("onboarding.submit")}
           </Button>
         </div>
       </Form>
