@@ -1,0 +1,49 @@
+{
+  "shared": {
+    "gate": {
+      "browserOutdated": {
+        "title": "Your browser is out of date",
+        "content": "Shelf needs a current browser. Please update your browser, or switch to the latest Chrome, Firefox, Edge or Safari."
+      },
+      "loadFailed": {
+        "title": "Shelf could not finish loading",
+        "content": "Part of the app did not download. This is usually a brief network problem, or a firewall or proxy blocking files from this site. Reloading normally fixes it."
+      },
+      "reload": "Reload",
+      "noJs": {
+        "title": "JavaScript is disabled",
+        "content": "This website requires JavaScript to be enabled to function properly. Please enable JavaScript or change browser and try again."
+      },
+      "noCookies": {
+        "title": "Cookies are disabled",
+        "content": "This website requires cookies to be enabled to function properly. Please enable cookies and try again."
+      },
+      "maintenance": {
+        "title": "Maintenance is being performed",
+        "content": "Apologies, we’re down for scheduled maintenance. Please try again later.",
+        "learnMore": "Learn more"
+      }
+    },
+    "errors": {
+      "defaultTitle": "Oops, something went wrong",
+      "defaultMessage": "There was an unexpected error. Please refresh to try again. If the issues persists, please contact support.",
+      "traceId": "(Trace id: {{id}})",
+      "errorId": "(Error ID: {{id}})",
+      "backHome": "Back to home",
+      "reload": "Reload page",
+      "report": "Report this issue",
+      "notFoundTitle": "Not found",
+      "notFoundMessage": "The page or item you're looking for doesn't exist.",
+      "rateLimitTitle": "Too many requests",
+      "rateLimitMessage": "You're doing that a bit too quickly. Please wait a moment, then refresh the page.",
+      "otherWorkspace": {
+        "title": "<cap>{{model}}</cap> belongs to another workspace.",
+        "body": "The {{model}} you are trying to view belongs to a different workspace you are part of. Would you like to switch to workspace <b>\"{{workspace}}\"</b> to view the {{model}}?",
+        "switch": "Switch workspace",
+        "memberTitle": "<cap>Team Member</cap> belongs to another workspace(s).",
+        "memberBody": "The team member you are trying to view belongs to one/some of your different workspace you are part of. Would you like to switch to workspace to view the team member?",
+        "selectPlaceholder": "Select workspace to switch"
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { useEffect, useMemo, useSyncExternalStore } from "react";
 import type { User } from "@prisma/client";
 import nProgressStyles from "nprogress/nprogress.css?url";
-import { I18nextProvider } from "react-i18next";
+import { I18nextProvider, useTranslation } from "react-i18next";
 import type {
   LinksFunction,
   LoaderFunctionArgs,
@@ -262,8 +262,8 @@ export function Layout({ children }: { children: ReactNode }) {
             inline check there flags the browser; hydration is skipped then. */}
         <div id={UNSUPPORTED_BROWSER_SCREEN_ID}>
           <BlockInteractions
-            title="Your browser is out of date"
-            content="Shelf needs a current browser. Please update your browser, or switch to the latest Chrome, Firefox, Edge or Safari."
+            title={i18n.t("shared.gate.browserOutdated.title")}
+            content={i18n.t("shared.gate.browserOutdated.content")}
             icon="x"
           />
         </div>
@@ -273,8 +273,8 @@ export function Layout({ children }: { children: ReactNode }) {
             the watchdog, not React, because React never attached here. */}
         <div id={HYDRATION_FAILED_SCREEN_ID}>
           <BlockInteractions
-            title="Shelf could not finish loading"
-            content="Part of the app did not download. This is usually a brief network problem, or a firewall or proxy blocking files from this site. Reloading normally fixes it."
+            title={i18n.t("shared.gate.loadFailed.title")}
+            content={i18n.t("shared.gate.loadFailed.content")}
             icon="x"
           >
             <Button
@@ -284,15 +284,15 @@ export function Layout({ children }: { children: ReactNode }) {
               className="mt-8"
               {...{ [HYDRATION_RELOAD_ATTRIBUTE]: "" }}
             >
-              Reload
+              {i18n.t("shared.gate.reload")}
             </Button>
           </BlockInteractions>
         </div>
 
         <noscript>
           <BlockInteractions
-            title="JavaScript is disabled"
-            content="This website requires JavaScript to be enabled to function properly. Please enable JavaScript or change browser and try again."
+            title={i18n.t("shared.gate.noJs.title")}
+            content={i18n.t("shared.gate.noJs.content")}
             icon="x"
           />
         </noscript>
@@ -308,8 +308,8 @@ export function Layout({ children }: { children: ReactNode }) {
           </I18nextProvider>
         ) : (
           <BlockInteractions
-            title="Cookies are disabled"
-            content="This website requires cookies to be enabled to function properly. Please enable cookies and try again."
+            title={i18n.t("shared.gate.noCookies.title")}
+            content={i18n.t("shared.gate.noCookies.content")}
             icon="x"
           />
         )}
@@ -332,16 +332,15 @@ export function Layout({ children }: { children: ReactNode }) {
 function App() {
   useNprogress();
   const { maintenanceMode } = useLoaderData<typeof loader>();
+  const { t } = useTranslation();
 
   return maintenanceMode ? (
     <BlockInteractions
-      title={"Maintenance is being performed"}
-      content={
-        "Apologies, we’re down for scheduled maintenance. Please try again later."
-      }
+      title={t("shared.gate.maintenance.title")}
+      content={t("shared.gate.maintenance.content")}
       cta={{
         to: "https://www.shelf.nu/blog-categories/updates-maintenance",
-        text: "Learn more",
+        text: t("shared.gate.maintenance.learnMore"),
       }}
       icon="tool"
     />

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Component, lazy, Suspense, useEffect, useState } from "react";
 import * as Sentry from "@sentry/react-router";
+import { useTranslation } from "react-i18next";
 import { isRouteErrorResponse, useLocation, useRouteError } from "react-router";
 
 import { useUserData } from "~/hooks/use-user-data";
@@ -65,10 +66,15 @@ function splitIntoStableLines(message: string) {
  * is available (e.g. a client-side crash that never reached the server).
  */
 function TraceIdLine({ traceId }: { traceId?: string }) {
+  const { t } = useTranslation();
   if (!traceId) {
     return null;
   }
-  return <p className="text-gray-400">(Trace id: {traceId})</p>;
+  return (
+    <p className="text-gray-400">
+      {t("shared.errors.traceId", { id: traceId })}
+    </p>
+  );
 }
 
 /**
@@ -77,9 +83,10 @@ function TraceIdLine({ traceId }: { traceId?: string }) {
  * instead of duplicating its props.
  */
 function BackHomeButton() {
+  const { t } = useTranslation();
   return (
     <Button to="/" variant="secondary" icon="home">
-      Back to home
+      {t("shared.errors.backHome")}
     </Button>
   );
 }
@@ -167,6 +174,7 @@ function ErrorScreenLayout({
  * captured).
  */
 export const ErrorContent = ({ className }: ErrorContentProps) => {
+  const { t } = useTranslation();
   const loc = useLocation();
   const response = useRouteError();
 
@@ -183,9 +191,8 @@ export const ErrorContent = ({ className }: ErrorContentProps) => {
   // fallback is applied — the not-found screen falls back to "Not found",
   // the generic screen falls back to "Oops, something went wrong".
   let rawTitle: string | undefined;
-  let title = "Oops, something went wrong";
-  let message =
-    "There was an unexpected error. Please refresh to try again. If the issues persists, please contact support.";
+  let title = t("shared.errors.defaultTitle");
+  let message = t("shared.errors.defaultMessage");
   let traceId: string | undefined;
   let errorLabel: string | undefined;
   let errorStatus: string | undefined;
@@ -199,7 +206,7 @@ export const ErrorContent = ({ className }: ErrorContentProps) => {
   if (isRouteError(response)) {
     message = response.data.error.message;
     rawTitle = response.data.error.title;
-    title = rawTitle || "Oops, something went wrong";
+    title = rawTitle || t("shared.errors.defaultTitle");
     traceId = response.data.error.traceId;
     errorLabel = response.data.error.label;
   }
@@ -287,7 +294,7 @@ export const ErrorContent = ({ className }: ErrorContentProps) => {
    */
   const notFoundMessage = isRouteError(response)
     ? message
-    : "The page or item you're looking for doesn't exist.";
+    : t("shared.errors.notFoundMessage");
 
   /**
    * Body copy for the rate-limit screen. Same fallback pattern as
@@ -299,7 +306,7 @@ export const ErrorContent = ({ className }: ErrorContentProps) => {
    */
   const rateLimitMessage = isRouteError(response)
     ? message
-    : "You're doing that a bit too quickly. Please wait a moment, then refresh the page.";
+    : t("shared.errors.rateLimitMessage");
 
   // Capture unhandled Error instances (client-side crashes) client-side,
   // and capturable 4xx route errors (see shouldCaptureRouteError above).
@@ -365,7 +372,7 @@ export const ErrorContent = ({ className }: ErrorContentProps) => {
     return (
       <ErrorScreenLayout
         className={className}
-        title={rawTitle || "Not found"}
+        title={rawTitle || t("shared.errors.notFoundTitle")}
         message={notFoundMessage}
         traceId={traceId}
         actions={<BackHomeButton />}
@@ -377,7 +384,7 @@ export const ErrorContent = ({ className }: ErrorContentProps) => {
     return (
       <ErrorScreenLayout
         className={className}
-        title={rawTitle || "Too many requests"}
+        title={rawTitle || t("shared.errors.rateLimitTitle")}
         message={rateLimitMessage}
         traceId={traceId}
         actions={<BackHomeButton />}
@@ -394,14 +401,16 @@ export const ErrorContent = ({ className }: ErrorContentProps) => {
         traceId={traceId}
         extra={
           sentryEventId ? (
-            <p className="text-gray-400">(Error ID: {sentryEventId})</p>
+            <p className="text-gray-400">
+              {t("shared.errors.errorId", { id: sentryEventId })}
+            </p>
           ) : null
         }
         actions={
           <>
             <BackHomeButton />
             <Button to={loc.pathname} reloadDocument>
-              Reload page
+              {t("shared.errors.reload")}
             </Button>
             {user && !reportBroken ? (
               <Button
@@ -409,7 +418,7 @@ export const ErrorContent = ({ className }: ErrorContentProps) => {
                 variant="secondary"
                 onClick={() => setReportOpen(true)}
               >
-                Report this issue
+                {t("shared.errors.report")}
               </Button>
             ) : null}
           </>

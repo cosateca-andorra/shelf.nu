@@ -1,0 +1,49 @@
+{
+  "shared": {
+    "gate": {
+      "browserOutdated": {
+        "title": "El teu navegador està desactualitzat",
+        "content": "Shelf necessita un navegador actual. Actualitza el navegador o canvia a l'última versió de Chrome, Firefox, Edge o Safari."
+      },
+      "loadFailed": {
+        "title": "Shelf no s'ha pogut acabar de carregar",
+        "content": "Una part de l'aplicació no s'ha descarregat. Sol ser un problema breu de xarxa, o un tallafoc o servidor intermediari que bloqueja fitxers d'aquest lloc. Normalment es resol recarregant."
+      },
+      "reload": "Recarrega",
+      "noJs": {
+        "title": "El JavaScript està desactivat",
+        "content": "Aquest lloc web necessita el JavaScript activat per funcionar correctament. Activa'l o canvia de navegador i torna-ho a provar."
+      },
+      "noCookies": {
+        "title": "Les galetes estan desactivades",
+        "content": "Aquest lloc web necessita les galetes activades per funcionar correctament. Activa-les i torna-ho a provar."
+      },
+      "maintenance": {
+        "title": "S'està fent manteniment",
+        "content": "Disculpa, estem aturats per un manteniment programat. Torna-ho a provar més tard.",
+        "learnMore": "Més informació"
+      }
+    },
+    "errors": {
+      "defaultTitle": "Ui, alguna cosa ha anat malament",
+      "defaultMessage": "S'ha produït un error inesperat. Actualitza la pàgina per tornar-ho a provar. Si el problema persisteix, contacta amb el suport.",
+      "traceId": "(Id de traça: {{id}})",
+      "errorId": "(Id d'error: {{id}})",
+      "backHome": "Torna a l'inici",
+      "reload": "Recarrega la pàgina",
+      "report": "Informa d'aquesta incidència",
+      "notFoundTitle": "No s'ha trobat",
+      "notFoundMessage": "La pàgina o l'element que cerques no existeix.",
+      "rateLimitTitle": "Massa sol·licituds",
+      "rateLimitMessage": "Ho estàs fent massa de pressa. Espera un moment i actualitza la pàgina.",
+      "otherWorkspace": {
+        "title": "Aquest element pertany a un altre espai de treball.",
+        "body": "L'element que intentes veure pertany a un altre espai de treball del qual formes part. Vols canviar a l'espai de treball <b>«{{workspace}}»</b> per veure'l?",
+        "switch": "Canvia d'espai de treball",
+        "memberTitle": "Aquest membre de l'equip pertany a un altre espai de treball.",
+        "memberBody": "El membre de l'equip que intentes veure pertany a un o diversos espais de treball dels quals formes part. Vols canviar d'espai de treball per veure'l?",
+        "selectPlaceholder": "Selecciona l'espai de treball al qual canviar"
+      }
+    }
+  }
+}

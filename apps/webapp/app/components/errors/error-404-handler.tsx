@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import type { CSSProperties } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { Form } from "react-router";
 import { CHANGE_CURRENT_ORGANIZATION_ACTION } from "~/modules/organization/constants";
 import { tw } from "~/utils/tw";
@@ -34,6 +35,7 @@ export default function Error404Handler({
    *
    * @see {@link file://./../layout/sidebar/organization-selector.tsx}
    */
+  const { t } = useTranslation();
   const [disabled, setDisabled] = useState(false);
 
   /**
@@ -60,16 +62,21 @@ export default function Error404Handler({
           <div className="flex flex-col items-center text-center">
             <div className="w-full md:max-w-screen-sm">
               <h2 className="mb-2">
-                <span className="capitalize">{modelLabel}</span> belongs to
-                another workspace.
+                <Trans
+                  i18nKey="shared.errors.otherWorkspace.title"
+                  values={{ model: modelLabel }}
+                  components={{ cap: <span className="capitalize" /> }}
+                />
               </h2>
               <p className="mb-4">
-                The {modelLabel} you are trying to view belongs to a different
-                workspace you are part of. Would you like to switch to workspace{" "}
-                <span className="font-bold">
-                  "{additionalData.organization.organization.name}"
-                </span>{" "}
-                to view the {modelLabel}?
+                <Trans
+                  i18nKey="shared.errors.otherWorkspace.body"
+                  values={{
+                    model: modelLabel,
+                    workspace: additionalData.organization.organization.name,
+                  }}
+                  components={{ b: <span className="font-bold" /> }}
+                />
               </p>
               <Form
                 action={CHANGE_CURRENT_ORGANIZATION_ACTION}
@@ -88,7 +95,7 @@ export default function Error404Handler({
                   value={additionalData.redirectTo}
                 />
                 <Button type="submit" disabled={disabled}>
-                  Switch workspace
+                  {t("shared.errors.otherWorkspace.switch")}
                 </Button>
               </Form>
             </div>
@@ -105,13 +112,13 @@ export default function Error404Handler({
           <div className="flex flex-col items-center text-center">
             <div className="w-full md:max-w-screen-sm">
               <h2 className="mb-2">
-                <span className="capitalize">Team Member</span> belongs to
-                another workspace(s).
+                <Trans
+                  i18nKey="shared.errors.otherWorkspace.memberTitle"
+                  components={{ cap: <span className="capitalize" /> }}
+                />
               </h2>
               <p className="mb-4">
-                The team member you are trying to view belongs to one/some of
-                your different workspace you are part of. Would you like to
-                switch to workspace to view the team member?
+                {t("shared.errors.otherWorkspace.memberBody")}
               </p>
               <Form
                 action={CHANGE_CURRENT_ORGANIZATION_ACTION}
@@ -127,7 +134,11 @@ export default function Error404Handler({
                   onValueChange={setSelectedOrganizationId}
                 >
                   <SelectTrigger className="mb-4 max-w-80 px-3.5 py-2 text-left text-gray-500">
-                    <SelectValue placeholder="Select workspace to switch" />
+                    <SelectValue
+                      placeholder={t(
+                        "shared.errors.otherWorkspace.selectPlaceholder"
+                      )}
+                    />
                   </SelectTrigger>
                   <SelectContent
                     position="popper"
@@ -154,7 +165,7 @@ export default function Error404Handler({
                   type="submit"
                   disabled={disabled || !selectedOrganizationId}
                 >
-                  Switch workspace
+                  {t("shared.errors.otherWorkspace.switch")}
                 </Button>
               </Form>
             </div>
@@ -166,7 +177,7 @@ export default function Error404Handler({
         return null;
       }
     }
-  }, [additionalData, disabled, selectedOrganizationId]);
+  }, [additionalData, disabled, selectedOrganizationId, t]);
 
   return (
     <div
