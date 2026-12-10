@@ -16,6 +16,7 @@ import {
   PopoverTrigger,
 } from "@radix-ui/react-popover";
 import get from "lodash/get";
+import { useTranslation } from "react-i18next";
 import { tw } from "~/utils/tw";
 import { GrayBadge } from "../shared/gray-badge";
 import {
@@ -64,10 +65,11 @@ export default function ItemsWithViewMore<T>({
   className,
   items,
   showCount = 2,
-  emptyMessage = "No items",
+  emptyMessage,
   interactive = false,
   ...restProps
 }: ItemsWithViewMoreProps<T>) {
+  const { t } = useTranslation();
   // Filter out any null/undefined items first
   const filteredItems = items.filter(Boolean);
 
@@ -88,7 +90,7 @@ export default function ItemsWithViewMore<T>({
   }
 
   if (filteredItems.length === 0) {
-    return <div>{emptyMessage}</div>;
+    return <div>{emptyMessage ?? t("list.noItems")}</div>;
   }
 
   return (

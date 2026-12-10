@@ -6,6 +6,7 @@ import {
   PopoverPortal,
   PopoverContent,
 } from "@radix-ui/react-popover";
+import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { useAssetIndexFreezeColumn } from "~/hooks/use-asset-index-freeze-column";
 import { useAssetIndexShowImage } from "~/hooks/use-asset-index-show-image";
@@ -111,6 +112,7 @@ export const ListHeader = ({
 };
 
 function AdvancedModeDropdown() {
+  const { t } = useTranslation();
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
   const freezeFetcher = useFetcher({
     key: "asset-index-settings-freeze-column",
@@ -129,7 +131,7 @@ function AdvancedModeDropdown() {
 
   return (
     <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
-      <PopoverTrigger aria-label="Adjust name column options">
+      <PopoverTrigger aria-label={t("list.columns.options")}>
         <ChevronRight className="rotate-90" />
       </PopoverTrigger>
       <PopoverPortal>
@@ -158,7 +160,9 @@ function AdvancedModeDropdown() {
               name="intent"
               value="changeFreeze"
             >
-              {freezeColumn ? "Unfreeze column" : "Freeze column"}
+              {freezeColumn
+                ? t("list.columns.unfreeze")
+                : t("list.columns.freeze")}
             </Button>
           </freezeFetcher.Form>
 
@@ -181,7 +185,9 @@ function AdvancedModeDropdown() {
               name="intent"
               value="changeShowImage"
             >
-              {showAssetImage ? "Hide asset image" : "Show asset image"}
+              {showAssetImage
+                ? t("list.columns.hideImage")
+                : t("list.columns.showImage")}
             </Button>
           </showImageFetcher.Form>
         </PopoverContent>

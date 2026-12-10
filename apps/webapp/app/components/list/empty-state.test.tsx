@@ -71,8 +71,8 @@ describe("EmptyState secondary link", () => {
     expect(
       screen.getByRole("link", { name: "Import a spreadsheet" })
     ).toHaveAttribute("href", "/assets/import");
-    // The main button is labelled "new asset" for assistive technology.
-    expect(screen.getByRole("link", { name: "new asset" })).toHaveAttribute(
+    // The main button is labelled "New asset" for assistive technology.
+    expect(screen.getByRole("link", { name: /new asset/i })).toHaveAttribute(
       "href",
       "/assets/new"
     );

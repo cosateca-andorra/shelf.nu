@@ -12,7 +12,7 @@
  * @see {@link file://./i18n.server.ts} picks the language for a request
  * @see {@link file://./locales/index.ts} the translation resources
  */
-import { createInstance } from "i18next";
+import { createInstance, type TFunction } from "i18next";
 import { initReactI18next } from "react-i18next";
 import { resources } from "./locales";
 
@@ -59,4 +59,18 @@ export function createI18n(language: Language) {
     interpolation: { escapeValue: false },
   });
   return i18n;
+}
+
+/**
+ * Translates the model name a list loader sends (`"assets"`, `"booking"`).
+ *
+ * Loaders name their model in English; the `models` keys mirror those names
+ * in lower case. A name without a key is shown as sent.
+ *
+ * @param t - The translation function from `useTranslation()`
+ * @param name - The English model name, singular or plural
+ * @returns The model name in the current language
+ */
+export function translateModelName(t: TFunction, name: string): string {
+  return t(`models.${name.toLowerCase()}`, { defaultValue: name });
 }

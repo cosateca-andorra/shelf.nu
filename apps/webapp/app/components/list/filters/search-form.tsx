@@ -1,11 +1,13 @@
 import type { ChangeEvent } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useLoaderData, useNavigation } from "react-router";
 
 import Input from "~/components/forms/input";
 import { Button } from "~/components/shared/button";
 import { useSearchParams } from "~/hooks/search-params";
 import { useAssetIndexViewState } from "~/hooks/use-asset-index-view-state";
+import { translateModelName } from "~/i18n";
 import type { SearchableIndexResponse } from "~/modules/types";
 import { isSearching } from "~/utils/form";
 import { tw } from "~/utils/tw";
@@ -40,6 +42,7 @@ export const SearchForm = ({ className }: { className?: string }) => {
   const { search, modelName, searchFieldLabel } =
     useLoaderData<SearchableIndexResponse>();
   const { singular } = modelName;
+  const { t } = useTranslation();
   const { modeIsAdvanced } = useAssetIndexViewState();
 
   const navigation = useNavigation();
@@ -75,7 +78,9 @@ export const SearchForm = ({ className }: { className?: string }) => {
     []
   );
 
-  const label = searchFieldLabel ? searchFieldLabel : `Search by ${singular}`;
+  const label = searchFieldLabel
+    ? searchFieldLabel
+    : t("list.search.by", { singular: translateModelName(t, singular) });
 
   /**
    * Clears the search parameter and page parameter from the URL
@@ -176,8 +181,8 @@ export const SearchForm = ({ className }: { className?: string }) => {
             // dev). Keep `title` for the visual tooltip, name it explicitly for
             // assistive tech. Static on purpose — the control is still "clear
             // search" while it spins.
-            aria-label="Clear search"
-            title="Clear search"
+            aria-label={t("list.search.clear")}
+            title={t("list.search.clear")}
             className="absolute right-3.5 top-1/2 !w-auto -translate-y-1/2 cursor-pointer border-0 p-0 text-gray-400 hover:text-gray-700"
             onClick={clearSearch}
           />

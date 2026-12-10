@@ -1,5 +1,7 @@
 import type { MouseEvent } from "react";
+import type { TFunction } from "i18next";
 import { useAtomValue, useSetAtom } from "jotai";
+import { useTranslation } from "react-i18next";
 import {
   bulkSelectionKey,
   clearSelectedBulkItemsAtom,
@@ -39,13 +41,13 @@ type BulkListItemCheckboxProps = {
 /**
  * The toast line shown when unticking a row turns "Select all" off.
  *
+ * @param t - The translation function from `useTranslation()`
  * @param count - Rows on the page that stay ticked
  * @returns What the selection holds now, in plain words
  */
-function describeFallbackSelection(count: number): string {
-  if (count === 0) return "Nothing is selected now.";
-  if (count === 1) return "Only the 1 ticked row on this page is selected now.";
-  return `Only the ${count} ticked rows on this page are selected now.`;
+function describeFallbackSelection(t: TFunction, count: number): string {
+  if (count === 0) return t("list.bulk.nothingSelected");
+  return t("list.bulk.onlyTicked", { count });
 }
 
 /**
@@ -71,6 +73,7 @@ export default function BulkListItemCheckbox({
   const removeSelectedBulkItems = useSetAtom(removeSelectedBulkItemsAtom);
   const clearSelectedBulkItems = useSetAtom(clearSelectedBulkItemsAtom);
   const showNotification = useSetAtom(showNotificationAtom);
+  const { t } = useTranslation();
   // On manage-* screens the selection is what gets saved: every attached item
   // left out of it is detached. There a row ticks only when listed, so no
   // click here can drop attached items that sit on other pages.
@@ -123,8 +126,8 @@ export default function BulkListItemCheckbox({
           )
       );
       showNotification({
-        title: "Select all is off",
-        message: describeFallbackSelection(ticked.length),
+        title: t("list.bulk.selectAllOff"),
+        message: describeFallbackSelection(t, ticked.length),
         icon: { name: "x", variant: "gray" },
         senderId: null,
       });

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useAtomValue, useSetAtom } from "jotai";
 import { X } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import {
   clearSelectedBulkItemsAtom,
@@ -8,12 +9,13 @@ import {
   selectedBulkItemsCountAtom,
   setSelectedBulkItemsAtom,
 } from "~/atoms/list";
+import { translateModelName } from "~/i18n";
 import { ALL_SELECTED_KEY, isSelectingAllItems } from "~/utils/list";
 import { tw } from "~/utils/tw";
 import type { IndexResponse } from ".";
+import type { LoaderData } from "./bulk-actions/bulk-list-header";
 import type { ListItemData } from "./list-item";
 import { Button } from "../shared/button";
-import type { LoaderData } from "./bulk-actions/bulk-list-header";
 
 type ListTitleProps = {
   title?: string;
@@ -105,6 +107,10 @@ export default function ListTitle({
     perPage,
     modelName: { singular, plural },
   } = loaderData as unknown as IndexResponse;
+  const { t } = useTranslation();
+  /** `count` picks the singular or plural model name for that number. */
+  const countText = (count: number) =>
+    `${count} ${translateModelName(t, count === 1 ? singular : plural)}`;
 
   /**
    * SELECTION list. When `itemsGetter` is supplied it flattens composite rows
@@ -153,7 +159,7 @@ export default function ListTitle({
           titleClassName
         )}
       >
-        {titleContent ?? (title || plural)}
+        {titleContent ?? (title || translateModelName(t, plural))}
       </div>
       <div className="h-7">
         {hasBulkActions && hasSelectedItems ? (
@@ -163,11 +169,13 @@ export default function ListTitle({
               onClick={clearSelectedItems}
               variant="secondary"
               className="p-[2px] text-[14px]"
-              aria-label="Clear selected items"
+              aria-label={t("list.title.clearSelected")}
             >
               <X size={12} strokeWidth={3} className="text-gray-600" />
             </Button>
-            {hasSelectedAllItems ? totalItems : selectedBulkItemsCount} selected
+            {t("list.title.selected", {
+              count: hasSelectedAllItems ? totalItems : selectedBulkItemsCount,
+            })}
             {!disableSelectAllItems &&
               !hasSelectedAllItems &&
               selectedBulkItemsCount < totalItems && (
@@ -176,7 +184,7 @@ export default function ListTitle({
                   onClick={handleSelectAllItems}
                   variant="block-link"
                 >
-                  Select all {totalItems} entries
+                  {t("list.title.selectAll", { total: totalItems })}
                 </Button>
               )}
           </div>
@@ -188,10 +196,10 @@ export default function ListTitle({
               <p>{countLabel()}</p>
             ) : perPage < totalItems ? (
               <p>
-                {countLabel
-                  ? countLabel()
-                  : `${rowCount} ${rowCount === 1 ? singular : plural}`}{" "}
-                <span className="text-gray-400">out of {totalItems}</span>
+                {countLabel ? countLabel() : countText(rowCount)}{" "}
+                <span className="text-gray-400">
+                  {t("list.title.outOf", { total: totalItems })}
+                </span>
               </p>
             ) : (
               <span>
@@ -202,9 +210,7 @@ export default function ListTitle({
                     about. Narrow in practice (the branch only runs when
                     `perPage >= totalItems`), but both branches should derive
                     the noun from the number beside it. */}
-                {countLabel
-                  ? countLabel()
-                  : `${totalItems} ${totalItems === 1 ? singular : plural}`}
+                {countLabel ? countLabel() : countText(totalItems)}
               </span>
             )}
           </div>
