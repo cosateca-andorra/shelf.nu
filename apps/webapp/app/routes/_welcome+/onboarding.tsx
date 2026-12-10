@@ -120,10 +120,10 @@ function createOnboardingSchema({
       // Only the setter branch enforces the 8–72 char bounds.
       password: userSignedUpWithPassword
         ? z.string().optional()
-        : passwordSchema("Password is too short. Minimum 8 characters."),
+        : passwordSchema("validation.passwordTooShort"),
       confirmPassword: userSignedUpWithPassword
         ? z.string().optional()
-        : passwordSchema("Password is too short. Minimum 8 characters."),
+        : passwordSchema("validation.passwordTooShort"),
       referralSource: shouldCollectBusinessIntel
         ? z.string().min(5, "Field is required.")
         : z.string().optional().nullable(),
@@ -137,10 +137,7 @@ function createOnboardingSchema({
       timeline: optionalTrimmedField,
     })
     .superRefine(
-      (
-        { password, confirmPassword, jobTitle, teamSize, companyName },
-        ctx
-      ) => {
+      ({ password, confirmPassword, jobTitle, teamSize, companyName }, ctx) => {
         if (password !== confirmPassword) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,

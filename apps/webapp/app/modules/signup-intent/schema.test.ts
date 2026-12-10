@@ -4,6 +4,7 @@
  * @see {@link file://./schema.ts}
  */
 import { describe, expect, it } from "vitest";
+import { createI18n } from "~/i18n";
 import {
   hasTeamPlanIntent,
   parsePlanIntentFromSearchParams,
@@ -121,30 +122,36 @@ describe("planIntentSearchParams", () => {
 });
 
 describe("signupIntentNotice", () => {
+  const { t } = createI18n("en");
+
   it("confirms a Team trial with its length", () => {
     expect(
       signupIntentNotice({
         intent: { plan: "team", trial: true },
         freeTrialDays: 7,
+        t,
       })
     ).toBe("You're starting a Team trial. 7 days, no credit card.");
   });
 
   it("confirms a Team plan without a trial", () => {
     expect(
-      signupIntentNotice({ intent: { plan: "team" }, freeTrialDays: 7 })
+      signupIntentNotice({ intent: { plan: "team" }, freeTrialDays: 7, t })
     ).toBe("You're signing up for the Team plan.");
   });
 
   it("says nothing without a Team plan", () => {
-    expect(signupIntentNotice({ intent: null, freeTrialDays: 7 })).toBeNull();
     expect(
-      signupIntentNotice({ intent: { plan: "plus" }, freeTrialDays: 7 })
+      signupIntentNotice({ intent: null, freeTrialDays: 7, t })
+    ).toBeNull();
+    expect(
+      signupIntentNotice({ intent: { plan: "plus" }, freeTrialDays: 7, t })
     ).toBeNull();
     expect(
       signupIntentNotice({
         intent: { utmSource: "website", trial: true },
         freeTrialDays: 7,
+        t,
       })
     ).toBeNull();
   });

@@ -1,8 +1,10 @@
+import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
 import Input from "~/components/forms/input";
 import { Button } from "~/components/shared/button";
+import { translateMessage } from "~/i18n";
 
 import type { action } from "~/routes/_auth+/send-otp";
 import { validEmail } from "~/utils/misc";
@@ -17,7 +19,7 @@ export const SendOtpSchema = z.object({
   email: z
     .string()
     .transform((email) => email.toLowerCase())
-    .refine(validEmail, { message: "Please enter a valid email" }),
+    .refine(validEmail, { message: "validation.email" }),
   mode: z.enum(["login", "signup", "confirm_signup"]).optional(),
 });
 
@@ -25,19 +27,18 @@ export function ContinueWithEmailForm({ mode }: { mode: "login" | "signup" }) {
   const sendOTP = useFetcher<typeof action>();
   const { data, state } = sendOTP;
   const zo = useZorm("NewQuestionWizardScreen", SendOtpSchema);
+  const { t } = useTranslation();
 
   const isLoading = state === "submitting" || state === "loading";
   const buttontext =
-    mode === "login" ? "Continue with OTP" : "Sign up with OTP";
-  const buttonLabel = isLoading
-    ? "Sending you a one time password..."
-    : buttontext;
+    mode === "login" ? t("auth.otp.continue") : t("auth.otp.signUp");
+  const buttonLabel = isLoading ? t("auth.otp.sending") : buttontext;
 
   return (
     <sendOTP.Form method="post" action="/send-otp" ref={zo.ref}>
       <input type="hidden" name="mode" value={mode} />
       <Input
-        label="Email"
+        label={t("auth.fields.emailShort")}
         hideLabel={true}
         type="email"
         name="email"
@@ -48,7 +49,9 @@ export function ContinueWithEmailForm({ mode }: { mode: "login" | "signup" }) {
         error={zo.errors.email()?.message || ""}
       />
       {data?.error.message ? (
-        <div className={tw(` text-red-600`)}>{data.error.message}</div>
+        <div className={tw(` text-red-600`)}>
+          {translateMessage(t, data.error.message)}
+        </div>
       ) : null}
       <Button
         type="submit"
@@ -57,7 +60,7 @@ export function ContinueWithEmailForm({ mode }: { mode: "login" | "signup" }) {
         variant="secondary"
         className="mt-3"
         data-test-id="continueWithOtpButton"
-        title="One Time Password (OTP) is the most secure way to login. We will send you a code to your email."
+        title={t("auth.otp.explanation")}
       >
         {buttonLabel}
       </Button>

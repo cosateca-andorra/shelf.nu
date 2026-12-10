@@ -1,6 +1,8 @@
 import type { ChangeEvent, RefObject, InputHTMLAttributes } from "react";
 import { forwardRef, useState } from "react";
 
+import { useTranslation } from "react-i18next";
+import { translateMessage } from "~/i18n";
 import { countCharacters } from "~/utils/count-characters";
 
 import { withNumberInputWheelGuard } from "~/utils/number-input-wheel-guard";
@@ -102,6 +104,7 @@ const Input = forwardRef(function Input(
   }: InputProps,
   ref
 ) {
+  const { t } = useTranslation();
   const [typedLength, setTypedLength] = useState(() =>
     countCharacters(String(rest.defaultValue ?? ""))
   );
@@ -230,7 +233,9 @@ const Input = forwardRef(function Input(
 
       {/* Error */}
       {!hideErrorText && error && (
-        <div className="text-sm text-error-500">{error}</div>
+        <div className="text-sm text-error-500">
+          {translateMessage(t, error)}
+        </div>
       )}
     </label>
   );

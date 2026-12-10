@@ -74,3 +74,18 @@ export function createI18n(language: Language) {
 export function translateModelName(t: TFunction, name: string): string {
   return t(`models.${name.toLowerCase()}`, { defaultValue: name });
 }
+
+/**
+ * Translates a message that may be a translation key.
+ *
+ * Validation and error messages are written as keys (`"validation.email"`)
+ * where they have been translated, and as English sentences where they have
+ * not. A key is translated; anything else is returned unchanged.
+ *
+ * @param t - The translation function from `useTranslation()`
+ * @param message - A translation key or a ready-to-show message
+ * @returns The message in the current language
+ */
+export function translateMessage(t: TFunction, message: string): string {
+  return t(message, { defaultValue: message });
+}

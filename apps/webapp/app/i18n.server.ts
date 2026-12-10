@@ -6,6 +6,7 @@
 import { parseAcceptLanguage } from "intl-parse-accept-language";
 import { getCookie } from "~/utils/cookies.server";
 import {
+  createI18n,
   DEFAULT_LANGUAGE,
   isLanguage,
   LANGUAGE_COOKIE,
@@ -31,4 +32,15 @@ export function getLocale(request: Request): Language {
     .find(isLanguage);
 
   return fromHeader ?? DEFAULT_LANGUAGE;
+}
+
+/**
+ * Returns a translation function for the request's language, for text a
+ * loader or action produces (page headings, messages returned to the page).
+ *
+ * @param request - The incoming request
+ * @returns i18next's `t`, bound to the request's language
+ */
+export function getT(request: Request) {
+  return createI18n(getLocale(request)).t;
 }

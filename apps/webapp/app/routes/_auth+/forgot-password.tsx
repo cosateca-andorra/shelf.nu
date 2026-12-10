@@ -49,10 +49,8 @@ const OtpSchema = z
   .object({
     otp: z.string().min(6, "OTP is required."),
     email: z.string().transform((email) => email.toLowerCase()),
-    password: passwordSchema("Password is too short. Minimum 8 characters."),
-    confirmPassword: passwordSchema(
-      "Password is too short. Minimum 8 characters."
-    ),
+    password: passwordSchema("validation.passwordTooShort"),
+    confirmPassword: passwordSchema("validation.passwordTooShort"),
   })
   .superRefine(({ password, confirmPassword }, ctx) => {
     if (password !== confirmPassword) {
