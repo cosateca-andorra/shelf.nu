@@ -1,0 +1,49 @@
+{
+  "nav": {
+    "adminDashboard": "Tauler d'administració",
+    "assetManagement": "Gestió d'actius",
+    "home": "Inici",
+    "assets": "Actius",
+    "kits": "Kits",
+    "categories": "Categories",
+    "tags": "Etiquetes",
+    "locations": "Ubicacions",
+    "audits": "Auditories",
+    "bookings": "Reserves",
+    "viewBookings": "Veure reserves",
+    "calendar": "Calendari",
+    "reminders": "Recordatoris",
+    "issues": "Incidències",
+    "reports": "Informes",
+    "organization": "Organització",
+    "team": "Equip",
+    "users": "Usuaris",
+    "pendingInvites": "Invitacions pendents",
+    "nrm": "Membres no registrats",
+    "workspaceSettings": "Configuració de l'espai de treball",
+    "general": "General",
+    "customFields": "Camps personalitzats",
+    "assetModels": "Models d'actius",
+    "assetLabels": "Etiquetes d'actius",
+    "qrScanner": "Escàner QR",
+    "updates": "Novetats",
+    "feedback": "Preguntes/Comentaris",
+    "toggleSidebar": "Mostra o amaga la barra lateral",
+    "bookingsDisabled": {
+      "title": "Desactivat",
+      "premium": "Les reserves són una funció prèmium disponible només per als espais de treball d'equip.",
+      "switchWorkspace": "Canvia al teu espai de treball d'equip per accedir a aquesta funció."
+    },
+    "inviteDisabled": "Convidar usuaris només està disponible als espais de treball d'equip",
+    "userMenu": {
+      "profile": "El meu perfil",
+      "accountSettings": "Configuració del compte",
+      "subscriptions": "Subscripcions",
+      "logOut": "Tanca la sessió"
+    },
+    "workspaceMenu": {
+      "manage": "Gestiona els espais de treball",
+      "invite": "Convida el teu equip"
+    }
+  }
+}
