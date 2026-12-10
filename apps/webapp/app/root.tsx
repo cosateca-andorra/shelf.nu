@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useSyncExternalStore } from "react";
 import type { User } from "@prisma/client";
 import nProgressStyles from "nprogress/nprogress.css?url";
+import { I18nextProvider } from "react-i18next";
 import type {
   LinksFunction,
   LoaderFunctionArgs,
@@ -30,6 +31,8 @@ import { TooltipProvider } from "./components/shared/tooltip";
 import { config } from "./config/shelf.config";
 import { db } from "./database/db.server";
 import { useNprogress } from "./hooks/use-nprogress";
+import { createI18n, DEFAULT_LANGUAGE } from "./i18n";
+import { getLocale } from "./i18n.server";
 import { detectAndPersistFormatPrefs } from "./modules/user/format-prefs.server";
 import fontsStylesheetUrl from "./styles/fonts.css?url";
 import globalStylesheetUrl from "./styles/global.css?url";
@@ -147,6 +150,7 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
 
   return payload({
     env: getBrowserEnv(),
+    locale: getLocale(request),
     maintenanceMode: MAINTENANCE_MODE && !admin,
     requestInfo: {
       hints,
@@ -198,6 +202,9 @@ export function Layout({ children }: { children: ReactNode }) {
     getCookieEnabledServerSnapshot
   );
 
+  const locale = data?.locale ?? DEFAULT_LANGUAGE;
+  const i18n = useMemo(() => createI18n(locale), [locale]);
+
   // Runs only once hydration has committed, which is what the watchdog in
   // <head> is waiting for.
   useEffect(() => {
@@ -205,7 +212,7 @@ export function Layout({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <html lang="en" className="overflow-hidden">
+    <html lang={locale} className="overflow-hidden">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -291,7 +298,9 @@ export function Layout({ children }: { children: ReactNode }) {
           // hoisting avoids spinning up a provider per-row for high-frequency
           // chips like AssetCodeBadge. delayDuration matches the previous
           // per-chip default so tooltip timing doesn't change.
-          <TooltipProvider delayDuration={100}>{children}</TooltipProvider>
+          <I18nextProvider i18n={i18n}>
+            <TooltipProvider delayDuration={100}>{children}</TooltipProvider>
+          </I18nextProvider>
         ) : (
           <BlockInteractions
             title="Cookies are disabled"

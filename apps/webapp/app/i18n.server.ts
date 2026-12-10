@@ -1,0 +1,34 @@
+/**
+ * Server-side language detection.
+ *
+ * @see {@link file://./i18n.ts} the shared i18n setup
+ */
+import { parseAcceptLanguage } from "intl-parse-accept-language";
+import { getCookie } from "~/utils/cookies.server";
+import {
+  DEFAULT_LANGUAGE,
+  isLanguage,
+  LANGUAGE_COOKIE,
+  type Language,
+} from "./i18n";
+
+/**
+ * Picks the language to render a request in.
+ *
+ * Order: the language cookie set by the switcher, then the first supported
+ * language in the browser's `Accept-Language` header, then English.
+ *
+ * @param request - The incoming request
+ * @returns A supported language
+ */
+export function getLocale(request: Request): Language {
+  const fromCookie = getCookie(LANGUAGE_COOKIE, request.headers);
+  if (isLanguage(fromCookie)) return fromCookie;
+
+  const fromHeader = parseAcceptLanguage(request.headers.get("accept-language"))
+    // "ca-ES" → "ca"
+    .map((tag) => tag.split("-")[0].toLowerCase())
+    .find(isLanguage);
+
+  return fromHeader ?? DEFAULT_LANGUAGE;
+}

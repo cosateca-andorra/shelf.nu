@@ -1,0 +1,18 @@
+/**
+ * Translation resources for every supported language.
+ *
+ * Each language is split into one JSON file per app area (`common`, `assets`,
+ * ...). They are merged here into a single `translation` namespace, so keys
+ * read as `t("assets.list.title")`. Add a new area by importing its file for
+ * every language below.
+ *
+ * @see {@link file://./../i18n.ts} where these resources are loaded
+ */
+import caCommon from "./ca/common.json";
+import enCommon from "./en/common.json";
+
+/** All translations, keyed by language, in i18next's resource shape. */
+export const resources = {
+  en: { translation: { ...enCommon } },
+  ca: { translation: { ...caCommon } },
+};
