@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
@@ -18,6 +19,8 @@ import { ShelfOTP } from "~/components/forms/otp-input";
 import { Button } from "~/components/shared/button";
 import { useSearchParams } from "~/hooks/search-params";
 import { useDisabled } from "~/hooks/use-disabled";
+import { translateMessage } from "~/i18n";
+import { getT } from "~/i18n.server";
 import {
   endSessionByRefreshToken,
   verifyOtpAndSignin,
@@ -55,7 +58,7 @@ import type { action as resendOtpAction } from "./resend-otp";
 export async function loader({ context, request }: LoaderFunctionArgs) {
   const { searchParams } = new URL(request.url);
   const mode = searchParams.get("mode") as OtpVerifyMode;
-  const title = getOtpPageData(mode).title;
+  const title = getT(request)(getOtpPageData(mode).title);
 
   if (context.isAuthenticated) {
     return redirect("/");
@@ -75,11 +78,11 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
 }
 
 const OtpSchema = z.object({
-  otp: z.string().min(2, "Please enter the code sent to your email"),
+  otp: z.string().min(2, "validation.codeRequired"),
   email: z
     .string()
     .transform((email) => email.toLowerCase())
-    .refine(validEmail, { message: "Please enter a valid email" }),
+    .refine(validEmail, { message: "validation.email" }),
 });
 
 export async function action({ context, request }: ActionFunctionArgs) {
@@ -221,6 +224,7 @@ export default function OtpPage() {
   const { ssoDomainHint } = useLoaderData<typeof loader>();
   const [searchParams] = useSearchParams();
   const fetcher = useFetcher<resendAction>();
+  const { t } = useTranslation();
 
   const formRef = useRef<HTMLFormElement>(null);
   const zo = useZorm("otpForm", OtpSchema);
@@ -250,7 +254,7 @@ export default function OtpPage() {
       });
     } catch {
       setMessage({
-        message: "Something went wrong. Please try again.",
+        message: t("auth.errors.tryAgain"),
         type: "error",
       });
     }
@@ -261,14 +265,14 @@ export default function OtpPage() {
     if (fetcher?.data) {
       if (fetcher.data.error) {
         setMessage({
-          message: fetcher.data.error.message,
+          message: translateMessage(t, fetcher.data.error.message),
           type: "error",
         });
       } else {
-        setMessage({ message: pageData.resentMessage, type: "success" });
+        setMessage({ message: t(pageData.resentMessage), type: "success" });
       }
     }
-  }, [fetcher, pageData.resentMessage]);
+  }, [fetcher, pageData.resentMessage, t]);
 
   return (
     <>
@@ -290,12 +294,11 @@ export default function OtpPage() {
 
             {ssoDomainHint ? (
               <p className="text-sm text-gray-600">
-                If your organization uses single sign-on, you may not receive a
-                code. Use{" "}
+                {t("auth.otpPage.ssoHint")}{" "}
                 <Button variant="link" to="/sso-login">
-                  Login with SSO
+                  {t("auth.login.withSso")}
                 </Button>{" "}
-                instead.
+                {t("auth.otpPage.instead")}
               </p>
             ) : null}
 
@@ -318,7 +321,7 @@ export default function OtpPage() {
               className="w-full "
               disabled={fetcherDisabled || disabled}
             >
-              {pageData.buttonTitle}
+              {t(pageData.buttonTitle)}
             </Button>
           </Form>
 
@@ -326,9 +329,11 @@ export default function OtpPage() {
             className="mt-6 w-full text-center text-sm font-semibold"
             onClick={handleResendOtp}
           >
-            Did not receive a code?{" "}
+            {t("auth.otpPage.noCode")}{" "}
             <span className="text-primary-500">
-              {fetcherDisabled ? "Sending code..." : "Send again"}
+              {fetcherDisabled
+                ? t("auth.otpPage.sending")
+                : t("auth.otpPage.sendAgain")}
             </span>
           </button>
         </div>

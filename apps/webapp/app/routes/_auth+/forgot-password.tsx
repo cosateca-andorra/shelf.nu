@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
@@ -13,6 +14,7 @@ import PasswordInput from "~/components/forms/password-input";
 import { Button } from "~/components/shared/button";
 import { useSearchParams } from "~/hooks/search-params";
 import { useDisabled } from "~/hooks/use-disabled";
+import { getT } from "~/i18n.server";
 import { getSupabaseAdmin } from "~/integrations/supabase/client";
 
 import {
@@ -42,12 +44,12 @@ const ForgotPasswordSchema = z.object({
   email: z
     .string()
     .transform((email) => email.toLowerCase())
-    .refine(validEmail, { message: "Please enter a valid email" }),
+    .refine(validEmail, { message: "validation.email" }),
 });
 
 const OtpSchema = z
   .object({
-    otp: z.string().min(6, "OTP is required."),
+    otp: z.string().min(6, "validation.otpRequired"),
     email: z.string().transform((email) => email.toLowerCase()),
     password: passwordSchema("validation.passwordTooShort"),
     confirmPassword: passwordSchema("validation.passwordTooShort"),
@@ -56,7 +58,7 @@ const OtpSchema = z
     if (password !== confirmPassword) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: "Password and confirm password must match",
+        message: "validation.passwordsMatch",
         path: ["confirmPassword"],
       });
     }
@@ -65,11 +67,12 @@ const OtpSchema = z
 export function loader({ context, request }: LoaderFunctionArgs) {
   const searchParams = getCurrentSearchParams(request);
 
-  const title = "Forgot password?";
+  const t = getT(request);
+  const title = t("auth.forgot.title");
   const subHeading =
     searchParams.has("email") && searchParams.get("email") !== ""
-      ? "Step 2 of 2: Enter OTP and your new password"
-      : "Step 1 of 2: Enter your email";
+      ? t("auth.forgot.step2")
+      : t("auth.forgot.step1");
 
   if (context.isAuthenticated) {
     return redirect("/");
@@ -84,8 +87,7 @@ export async function action({ request, context }: ActionFunctionArgs) {
       await readFormData(request.clone()),
       z.object({ intent: z.enum(["request-otp", "confirm-otp"]) }),
       {
-        message:
-          "Invalid request. Please try again. If the issue persists, contact support.",
+        message: getT(request)("auth.errors.invalidRequest"),
         shouldBeCaptured: false,
       }
     );
@@ -183,7 +185,7 @@ export async function action({ request, context }: ActionFunctionArgs) {
         if (verifyError || !otpData.user || !otpData.session) {
           throw new ShelfError({
             cause: verifyError,
-            message: "Invalid or expired verification code",
+            message: getT(request)("auth.errors.invalidCode"),
             // The OTP is deliberately NOT included. It is a live
             // account-takeover credential until it expires, and additionalData
             // is written straight to the log line.
@@ -250,6 +252,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 
 export default function ForgotPassword() {
   const zo = useZorm("ForgotPasswordForm", ForgotPasswordSchema);
+  const { t } = useTranslation();
   const actionData = useActionData<typeof action>();
   const [searchParams] = useSearchParams();
   const email = searchParams.get("email") || "";
@@ -274,15 +277,12 @@ export default function ForgotPassword() {
         !email ||
         email === "" ? (
           <div>
-            <p className="mb-4 text-center">
-              Enter your email address and we'll send you a one-time code to
-              reset your password.
-            </p>
+            <p className="mb-4 text-center">{t("auth.forgot.intro")}</p>
             <Form ref={zo.ref} method="post" className="space-y-2" replace>
               <input type="hidden" name="intent" value="request-otp" />
               <div>
                 <Input
-                  label="Email address"
+                  label={t("auth.fields.email")}
                   data-test-id="email"
                   name={zo.fields.email()}
                   type="email"
@@ -300,24 +300,23 @@ export default function ForgotPassword() {
                 type="submit"
                 disabled={disabled}
               >
-                {!disabled ? "Reset password" : "Sending code..."}
+                {!disabled ? t("auth.forgot.submit") : t("auth.forgot.sending")}
               </Button>
             </Form>
             <p className="mt-2 text-center text-gray-500">
-              Tip: Check your spam folder if you don't see the email within a
-              few minutes.
+              {t("auth.forgot.spamTip")}
             </p>
           </div>
         ) : (
           <>
             <p className="mb-2">
-              We've sent a 6-digit code to{" "}
+              {t("auth.forgot.codeSent")}{" "}
               <span className="font-semibold">{email}</span>.
             </p>
             <ol className="mb-4 list-inside list-decimal">
-              <li>Enter the code from your email</li>
-              <li>Enter your new password</li>
-              <li>Confirm your new password</li>
+              <li>{t("auth.forgot.stepCode")}</li>
+              <li>{t("auth.forgot.stepPassword")}</li>
+              <li>{t("auth.forgot.stepConfirm")}</li>
             </ol>
             <PasswordResetForm email={email} />
           </>
@@ -325,11 +324,11 @@ export default function ForgotPassword() {
         <div className="pt-4 text-center">
           {email ? (
             <Button variant="link" to={"/forgot-password"}>
-              Request new code
+              {t("auth.forgot.requestNew")}
             </Button>
           ) : (
             <Button variant="link" to={"/login"}>
-              Back to login
+              {t("auth.forgot.backToLogin")}
             </Button>
           )}
         </div>
@@ -340,6 +339,7 @@ export default function ForgotPassword() {
 
 function PasswordResetForm({ email }: { email: string }) {
   const zoReset = useZorm("ResetPasswordForm", OtpSchema);
+  const { t } = useTranslation();
   const disabled = useDisabled();
   const actionData = useActionData<typeof action>();
 
@@ -355,13 +355,13 @@ function PasswordResetForm({ email }: { email: string }) {
   // Keep the form mounted for validation errors so field-level messages render;
   // only a hard error (e.g. invalid OTP) falls back to the generic message.
   return !email || email === "" || (actionData?.error && !validationErrors) ? (
-    <div>Something went wrong. Please refresh the page and try again.</div>
+    <div>{t("auth.errors.generic")}</div>
   ) : (
     <Form method="post" ref={zoReset.ref} className="space-y-2">
       <ShelfOTP error={zoReset.errors.otp()?.message} />
 
       <PasswordInput
-        label="New password"
+        label={t("auth.fields.newPassword")}
         data-test-id="password"
         name={zoReset.fields.password()}
         type="password"
@@ -375,7 +375,7 @@ function PasswordResetForm({ email }: { email: string }) {
         required
       />
       <PasswordInput
-        label="Confirm new password"
+        label={t("auth.fields.confirmNewPassword")}
         data-test-id="confirmPassword"
         name={zoReset.fields.confirmPassword()}
         type="password"
@@ -398,7 +398,7 @@ function PasswordResetForm({ email }: { email: string }) {
         className="w-full "
         disabled={disabled}
       >
-        Confirm password reset
+        {t("auth.forgot.confirm")}
       </Button>
     </Form>
   );
