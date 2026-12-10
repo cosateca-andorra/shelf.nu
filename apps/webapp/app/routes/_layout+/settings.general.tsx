@@ -27,6 +27,7 @@ import {
 } from "~/components/workspace/managers-can-edit-assets-form";
 import { config } from "~/config/shelf.config";
 import { db } from "~/database/db.server";
+import { getT } from "~/i18n.server";
 import {
   getOrganizationAdmins,
   transferOwnership,
@@ -59,6 +60,7 @@ import { canHideShelfBranding } from "~/utils/subscription.server";
 import { resolveUserDisplayName } from "~/utils/user";
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -144,7 +146,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       ]);
 
     const header: HeaderData = {
-      title: "General",
+      title: t("settings.general.header"),
     };
 
     const canHideBranding = canHideShelfBranding(tierLimit);
@@ -181,11 +183,11 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       // ENABLE_SCIM is server-only and absent from `getBrowserEnv()`, so a
       // client-side `config.enableScim` would always be false.
       scimEnabled: config.enableScim,
-      scimTokens: scimTokens.map((t) => ({
-        id: t.id,
-        label: t.label,
-        createdAt: t.createdAt.toISOString(),
-        lastUsedAt: t.lastUsedAt?.toISOString() ?? null,
+      scimTokens: scimTokens.map((token) => ({
+        id: token.id,
+        label: token.label,
+        createdAt: token.createdAt.toISOString(),
+        lastUsedAt: token.lastUsedAt?.toISOString() ?? null,
       })),
     });
   } catch (cause) {
@@ -205,6 +207,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 export const ErrorBoundary = () => <ErrorContent />;
 
 export async function action({ context, request }: ActionFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -288,7 +291,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
         if (currentOrganization.id !== id) {
           throw new ShelfError({
             cause: null,
-            message: "You are not allowed to edit this organization.",
+            message: t("settings.general.cantEditOrg"),
             label: "Organization",
             status: 403,
             shouldBeCaptured: false,
@@ -313,9 +316,9 @@ export async function action({ context, request }: ActionFunctionArgs) {
           if (isMaxFileSizeError(parseError)) {
             const reason = new ShelfError({
               cause: parseError,
-              message: `Image size exceeds maximum allowed size of ${
-                DEFAULT_MAX_IMAGE_UPLOAD_SIZE / (1024 * 1024)
-              }MB`,
+              message: t("settings.general.imageTooBig", {
+                size: DEFAULT_MAX_IMAGE_UPLOAD_SIZE / (1024 * 1024),
+              }),
               status: 400,
               label: "Organization",
               additionalData: { organizationId, field: "image" },
@@ -345,8 +348,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Workspace updated",
-          message: "Your workspace  has been updated successfully",
+          title: t("settings.general.updatedTitle"),
+          message: t("settings.general.updatedMessage"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -372,7 +375,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
         if (currentOrganization.id !== id) {
           throw new ShelfError({
             cause: null,
-            message: "You are not allowed to edit this organization.",
+            message: t("settings.general.cantEditOrg"),
             label: "Organization",
             status: 403,
             shouldBeCaptured: false,
@@ -390,8 +393,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Workspace updated",
-          message: "Your workspace  has been updated successfully",
+          title: t("settings.general.updatedTitle"),
+          message: t("settings.general.updatedMessage"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -432,10 +435,10 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Workspace updated",
+          title: t("settings.general.updatedTitle"),
           message: managersCanEditAssets
-            ? "Managers can now add and edit assets and kits."
-            : "Managers can no longer add or edit assets and kits.",
+            ? t("settings.general.managersOn")
+            : t("settings.general.managersOff"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -446,8 +449,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         if (!access.ownsWorkspace) {
           throw new ShelfError({
             cause: null,
-            title: "Permission denied",
-            message: "You are not allowed to edit SSO settings.",
+            title: t("settings.general.permissionDenied"),
+            message: t("settings.general.cantEditSso"),
             label: "Settings",
             status: 403,
             shouldBeCaptured: false,
@@ -483,7 +486,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
         if (currentOrganization.id !== id) {
           throw new ShelfError({
             cause: null,
-            message: "You are not allowed to edit this organization.",
+            message: t("settings.general.cantEditOrg"),
             label: "Organization",
             status: 403,
             shouldBeCaptured: false,
@@ -502,8 +505,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Workspace updated",
-          message: "Your workspace has been updated successfully",
+          title: t("settings.general.updatedTitle"),
+          message: t("settings.general.updatedMessage"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -518,8 +521,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         if (!access.ownsWorkspace) {
           throw new ShelfError({
             cause: null,
-            title: "Permission denied",
-            message: "Only the workspace owner can transfer ownership.",
+            title: t("settings.general.permissionDenied"),
+            message: t("settings.general.onlyOwnerTransfer"),
             label: "Settings",
             status: 403,
             // why: a blocked privilege escalation attempt is a client error, not
@@ -540,10 +543,11 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Ownership transferred",
-          message: `You have successfully transferred ownership of ${
-            currentOrganization.name
-          } to ${resolveUserDisplayName(newOwner)}`,
+          title: t("settings.general.transferredTitle"),
+          message: t("settings.general.transferredMessage", {
+            workspace: currentOrganization.name,
+            newOwner: resolveUserDisplayName(newOwner),
+          }),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -566,8 +570,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         if (!access.ownsWorkspace) {
           throw new ShelfError({
             cause: null,
-            title: "Permission denied",
-            message: "You are not allowed to manage SCIM tokens.",
+            title: t("settings.general.permissionDenied"),
+            message: t("settings.general.cantManageScim"),
             label: "SCIM",
             status: 403,
             shouldBeCaptured: false,
@@ -586,7 +590,9 @@ export async function action({ context, request }: ActionFunctionArgs) {
 
         const { label: tokenLabel } = parseData(
           formData,
-          z.object({ label: z.string().min(1, "Label is required") }),
+          z.object({
+            label: z.string().min(1, t("settings.validation.labelRequired")),
+          }),
           { additionalData: { userId, organizationId } }
         );
 
@@ -618,8 +624,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         if (!access.ownsWorkspace) {
           throw new ShelfError({
             cause: null,
-            title: "Permission denied",
-            message: "You are not allowed to manage SCIM tokens.",
+            title: t("settings.general.permissionDenied"),
+            message: t("settings.general.cantManageScim"),
             label: "SCIM",
             status: 403,
             shouldBeCaptured: false,
@@ -640,8 +646,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "SCIM token deleted",
-          message: "The SCIM token has been deleted successfully",
+          title: t("settings.general.scimDeletedTitle"),
+          message: t("settings.general.scimDeletedMessage"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });

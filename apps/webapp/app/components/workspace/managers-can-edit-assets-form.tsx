@@ -15,6 +15,7 @@
  * @see {@link file://../../routes/_layout+/settings.general.tsx} - the action
  *   that persists it and refuses non-owners
  */
+import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { z } from "zod";
 import { useRevisionOnRefusedSave } from "~/hooks/use-revision-on-refused-save";
@@ -34,7 +35,6 @@ export const ManagersCanEditAssetsSchema = z.object({
 });
 
 const SWITCH_ID = "managersCanEditAssets";
-const LABEL = "Add and edit assets and kits";
 const DESCRIPTION_ID = `${SWITCH_ID}-description`;
 
 /**
@@ -48,6 +48,8 @@ export function ManagersCanEditAssetsForm({
 }: {
   defaultChecked: boolean;
 }) {
+  const { t } = useTranslation();
+  const LABEL = t("settings.permissions.managersSwitchLabel");
   const fetcher = useFetcher({ key: "managersCanEditAssets" });
   const { ownsWorkspace: isOwner } = useRoleAccess();
   // Keyed on the form: a refused save remounts the switch from its stored
@@ -66,18 +68,17 @@ export function ManagersCanEditAssetsForm({
         }
       }}
     >
-      <h4 className="mt-5 text-text-md">Managers</h4>
+      <h4 className="mt-5 text-text-md">
+        {t("settings.permissions.managersTitle")}
+      </h4>
       <p className="text-sm text-gray-600">
-        By default, Managers run bookings, custody and audits for everyone, but
-        cannot change the catalogue.
+        {t("settings.permissions.managersHelp")}
       </p>
       <FormRow
         rowLabel={LABEL}
         subHeading={
           <div id={DESCRIPTION_ID}>
-            Switch on to let Managers add and edit assets and kits, update
-            locations and link codes. They still cannot delete, archive, or
-            create categories, locations, tags, custom fields or asset models.
+            {t("settings.permissions.managersSwitchHelp")}
           </div>
         }
         className="border-b-0 pb-[10px]"
@@ -104,7 +105,7 @@ export function ManagersCanEditAssetsForm({
       </FormRow>
       {!isOwner && (
         <p className="pb-[10px] text-sm text-gray-500">
-          Only the workspace owner can change this setting.
+          {t("settings.permissions.ownerOnly")}
         </p>
       )}
       <input

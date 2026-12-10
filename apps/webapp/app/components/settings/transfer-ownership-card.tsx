@@ -1,10 +1,12 @@
 import { useState } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { Form, Link, useActionData } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
 import { useCanTransferOwnership } from "~/hooks/use-can-transfer-ownership";
 import { useCurrentOrganization } from "~/hooks/use-current-organization";
 import { useDisabled } from "~/hooks/use-disabled";
+import { translateMessage } from "~/i18n";
 import { getValidationErrors } from "~/utils/http";
 import type { DataOrErrorResponse } from "~/utils/http.server";
 import { GENERAL_SETTINGS_ANCHORS } from "~/utils/settings-card-anchors";
@@ -70,29 +72,26 @@ type TransferOwnershipCardProps = {
   isPersonalWorkspace?: boolean;
 };
 
-function LearnMoreLink() {
-  return (
+/** Link-component map for `<Trans>` strings containing `<learn>...</learn>`. */
+const LEARN_MORE_COMPONENTS = {
+  learn: (
     <Link
       to={TRANSFER_OWNERSHIP_KB_URL}
       target="_blank"
       rel="noopener noreferrer"
       className="underline"
-    >
-      Learn more
-    </Link>
-  );
-}
+    />
+  ),
+};
 
 export const TransferOwnershipSchema = z.object({
-  newOwner: z.string().min(1, "New owner is required"),
+  newOwner: z.string().min(1, "settings.transfer.newOwnerRequired"),
   agreeConditions: z
-    .string(
-      requiredError("You must agree to changing the owner of the workspace")
-    )
+    .string(requiredError("settings.transfer.mustAgree"))
     .transform((value) => value === "on")
     .pipe(
       z.boolean().refine((value) => value, {
-        message: "You must agree to changing the owner of the workspace",
+        message: "settings.transfer.mustAgree",
       })
     ),
   transferSubscription: z
@@ -112,6 +111,7 @@ export default function TransferOwnershipCard({
   premiumIsEnabled,
   isPersonalWorkspace = false,
 }: TransferOwnershipCardProps) {
+  const { t } = useTranslation();
   const canTransferOwnership = useCanTransferOwnership();
   const [confirmationInput, setConfirmationInput] = useState("");
   const [selectedOwner, setSelectedOwner] = useState<Admin | null>(null);
@@ -157,15 +157,16 @@ export default function TransferOwnershipCard({
         id={GENERAL_SETTINGS_ANCHORS.transferOwnership}
       >
         <CardTitle as="h4" className="mb-1">
-          Transfer workspace ownership
+          {t("settings.transfer.title")}
         </CardTitle>
         <p className="mb-2 text-sm text-gray-600">
-          Personal workspaces cannot be transferred. To hand over this account
-          to someone else, change the email address on your account instead.{" "}
-          <LearnMoreLink />
+          <Trans
+            i18nKey="settings.transfer.personal"
+            components={LEARN_MORE_COMPONENTS}
+          />
         </p>
         <Button to="/account-details/general" variant="secondary">
-          Go to account settings
+          {t("settings.transfer.goToAccount")}
         </Button>
       </Card>
     );
@@ -179,12 +180,14 @@ export default function TransferOwnershipCard({
         id={GENERAL_SETTINGS_ANCHORS.transferOwnership}
       >
         <CardTitle as="h4" className="mb-1">
-          Transfer workspace ownership
+          {t("settings.transfer.title")}
         </CardTitle>
         <p className="text-sm text-gray-600">
-          Only the workspace owner
-          {ownerEmail ? ` (${ownerEmail})` : ""} can transfer ownership of this
-          workspace. <LearnMoreLink />
+          <Trans
+            i18nKey="settings.transfer.nonOwner"
+            values={{ email: ownerEmail ? ` (${ownerEmail})` : "" }}
+            components={LEARN_MORE_COMPONENTS}
+          />
         </p>
       </Card>
     );
@@ -196,12 +199,13 @@ export default function TransferOwnershipCard({
       id={GENERAL_SETTINGS_ANCHORS.transferOwnership}
     >
       <CardTitle as="h4" className="mb-1">
-        Transfer workspace ownership
+        {t("settings.transfer.title")}
       </CardTitle>
       <p className="mb-2 text-sm text-gray-600">
-        Transfer workspace to another user. To transfer the workspace, the new
-        owner must already be part of the workspace as an admin.{" "}
-        <LearnMoreLink />
+        <Trans
+          i18nKey="settings.transfer.intro"
+          components={LEARN_MORE_COMPONENTS}
+        />
       </p>
 
       <When
@@ -210,27 +214,27 @@ export default function TransferOwnershipCard({
           <Button
             type="button"
             disabled={{
-              reason:
-                "No admins found in this workspace. Change a team member's role to Administrator first, then transfer ownership.",
+              reason: t("settings.transfer.noAdmins"),
             }}
           >
-            Transfer Ownership
+            {t("settings.transfer.button")}
           </Button>
         }
       >
         <AlertDialog>
           <AlertDialogTrigger asChild>
             <Button type="button" variant="secondary">
-              Transfer Ownership
+              {t("settings.transfer.button")}
             </Button>
           </AlertDialogTrigger>
 
           <AlertDialogContent aria-describedby="Transfer ownership">
             <AlertDialogHeader>
-              <AlertDialogTitle>Transfer Workspace Ownership</AlertDialogTitle>
+              <AlertDialogTitle>
+                {t("settings.transfer.dialogTitle")}
+              </AlertDialogTitle>
               <AlertDialogDescription>
-                Transfer workspace to another user. To transfer the workspace,
-                the new owner must already be part of the workspace as an admin.
+                {t("settings.transfer.dialogDescription")}
               </AlertDialogDescription>
             </AlertDialogHeader>
 
@@ -247,7 +251,7 @@ export default function TransferOwnershipCard({
                 <p className="mb-4 text-sm text-error-500">{serverError}</p>
               </When>
 
-              <InnerLabel>New owner</InnerLabel>
+              <InnerLabel>{t("settings.transfer.newOwner")}</InnerLabel>
               <Select
                 name={zo.fields.newOwner()}
                 onValueChange={(value) => {
@@ -258,7 +262,9 @@ export default function TransferOwnershipCard({
                 }}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Select new owner" />
+                  <SelectValue
+                    placeholder={t("settings.transfer.selectNewOwner")}
+                  />
                 </SelectTrigger>
 
                 <SelectContent>
@@ -279,8 +285,12 @@ export default function TransferOwnershipCard({
                 }
               >
                 <p className="text-sm text-error-500">
-                  {validationErrors?.newOwner?.message ||
-                    zo.errors?.newOwner()?.message}
+                  {translateMessage(
+                    t,
+                    validationErrors?.newOwner?.message ||
+                      zo.errors?.newOwner()?.message ||
+                      ""
+                  )}
                 </p>
               </When>
 
@@ -290,14 +300,12 @@ export default function TransferOwnershipCard({
                   <div className="mt-4 rounded-md border border-gray-200 bg-gray-50 p-4">
                     <div className="flex items-center gap-2 font-medium">
                       <Icon icon="coins" />
-                      <span>Subscription Information</span>
+                      <span>{t("settings.transfer.subscriptionInfo")}</span>
                     </div>
                     <p className="mt-2 text-sm text-gray-600">
-                      You have the following active{" "}
-                      {subscriptionCount === 1
-                        ? "subscription"
-                        : "subscriptions"}
-                      :
+                      {t("settings.transfer.haveActive", {
+                        count: subscriptionCount,
+                      })}
                     </p>
                     <ul className="mt-1 list-inside list-disc text-sm text-gray-600">
                       {ownerSubscriptionInfo.subscriptions.map((sub) => (
@@ -305,7 +313,9 @@ export default function TransferOwnershipCard({
                           <span className="font-semibold">
                             {sub.subscriptionName}
                           </span>
-                          {sub.type === "addon" ? " (add-on)" : ""}
+                          {sub.type === "addon"
+                            ? t("settings.transfer.addon")
+                            : ""}
                         </li>
                       ))}
                     </ul>
@@ -328,20 +338,17 @@ export default function TransferOwnershipCard({
                             htmlFor="transferSubscription"
                             className="font-medium"
                           >
-                            Transfer my{" "}
-                            {subscriptionCount === 1
-                              ? "subscription"
-                              : "subscriptions"}{" "}
-                            to the new owner
+                            {t("settings.transfer.transferSub", {
+                              count: subscriptionCount,
+                            })}
                           </label>
                           <p
                             id="transferSubscription-description"
                             className="mt-1 text-gray-500"
                           >
-                            The new owner will continue with the current billing{" "}
-                            {subscriptionCount === 1 ? "cycle" : "cycles"}. They
-                            will need to add their own payment method before the
-                            next billing date.
+                            {t("settings.transfer.billing", {
+                              count: subscriptionCount,
+                            })}
                           </p>
                         </div>
                       </div>
@@ -356,65 +363,61 @@ export default function TransferOwnershipCard({
                   >
                     <WarningBox className="mt-3">
                       <span className="font-semibold">
-                        Multiple workspaces affected
+                        {t("settings.transfer.multiTitle")}
                       </span>
                       <p className="mt-1 text-sm">
-                        You own {ownerOtherTeamWorkspacesCount} other team{" "}
-                        {ownerOtherTeamWorkspacesCount === 1
-                          ? "workspace"
-                          : "workspaces"}
-                        . If you transfer your subscription, those workspaces
-                        will lose premium features until you subscribe again.
+                        {t("settings.transfer.multiBody", {
+                          count: ownerOtherTeamWorkspacesCount,
+                        })}
                       </p>
                     </WarningBox>
                   </When>
                 </When>
 
                 <p className="mb-2 mt-4">
-                  You are about to transfer ownership of this workspace to
-                  <span className="ml-1 font-semibold">
-                    {resolveTeamMemberName(
-                      { name: "", user: selectedOwner },
-                      true
-                    )}
-                  </span>
-                  . This action cannot be undone.
-                </p>
-                <p>Warning - You will:</p>
-                <ul className="mb-2 list-inside list-disc">
-                  <li>Lose owner control of this workspace</li>
-                  <li>No longer be able to manage billing</li>
-                  <li>Become an admin member</li>
-                  <When truthy={transferSubscription}>
-                    <li>
-                      Transfer your{" "}
-                      {subscriptionCount === 1
-                        ? "subscription"
-                        : "subscriptions"}{" "}
-                      to{" "}
-                      {resolveTeamMemberName(
+                  <Trans
+                    i18nKey="settings.transfer.aboutTo"
+                    values={{
+                      name: resolveTeamMemberName(
                         { name: "", user: selectedOwner },
                         true
-                      )}
+                      ),
+                    }}
+                    components={{ name: <span className="font-semibold" /> }}
+                  />
+                </p>
+                <p>{t("settings.transfer.warning")}</p>
+                <ul className="mb-2 list-inside list-disc">
+                  <li>{t("settings.transfer.loseControl")}</li>
+                  <li>{t("settings.transfer.noBilling")}</li>
+                  <li>{t("settings.transfer.becomeAdmin")}</li>
+                  <When truthy={transferSubscription}>
+                    <li>
+                      {t("settings.transfer.transferSubItem", {
+                        count: subscriptionCount,
+                        name: resolveTeamMemberName(
+                          { name: "", user: selectedOwner },
+                          true
+                        ),
+                      })}
                     </li>
                   </When>
                 </ul>
 
                 <div className="mb-2">
-                  <p>
-                    To confirm this transfer, type the workspace name exactly as
-                    shown:
-                  </p>
+                  <p>{t("settings.transfer.confirmType")}</p>
                   <Input
                     label=""
-                    placeholder="Enter workspace name to confirm"
+                    placeholder={t("settings.transfer.confirmPlaceholder")}
                     value={confirmationInput}
                     onChange={(event) => {
                       setConfirmationInput(event.target.value);
                     }}
                   />
                   <p className="text-sm text-gray-500">
-                    Expected input: {confirmationOrgName}
+                    {t("settings.transfer.expected", {
+                      name: confirmationOrgName,
+                    })}
                   </p>
                 </div>
 
@@ -432,7 +435,7 @@ export default function TransferOwnershipCard({
                       className="rounded-sm checked:bg-primary focus-within:ring-primary checked:hover:bg-primary checked:focus:bg-primary"
                     />
 
-                    <span>I understand this action cannot be undone.</span>
+                    <span>{t("settings.transfer.understand")}</span>
                   </label>
                   <When
                     truthy={
@@ -443,8 +446,12 @@ export default function TransferOwnershipCard({
                     }
                   >
                     <p className="text-sm text-error-500">
-                      {validationErrors?.agreeConditions?.message ||
-                        zo.errors?.agreeConditions()?.message}
+                      {translateMessage(
+                        t,
+                        validationErrors?.agreeConditions?.message ||
+                          zo.errors?.agreeConditions()?.message ||
+                          ""
+                      )}
                     </p>
                   </When>
                 </div>
@@ -458,7 +465,7 @@ export default function TransferOwnershipCard({
                     variant="secondary"
                     type="button"
                   >
-                    Cancel
+                    {t("settings.common.cancel")}
                   </Button>
                 </AlertDialogCancel>
 
@@ -467,15 +474,15 @@ export default function TransferOwnershipCard({
                   className="flex-1"
                   disabled={
                     !selectedOwner
-                      ? { reason: "Please select a new owner." }
+                      ? { reason: t("settings.transfer.pleaseSelect") }
                       : confirmationInput !== confirmationOrgName
                       ? {
-                          reason: "Please type the workspace name to confirm.",
+                          reason: t("settings.transfer.pleaseType"),
                         }
                       : disabled
                   }
                 >
-                  Transfer ownership
+                  {t("settings.transfer.submit")}
                 </Button>
               </AlertDialogFooter>
             </Form>
