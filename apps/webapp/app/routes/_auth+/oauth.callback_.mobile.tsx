@@ -272,8 +272,12 @@ export default function MobileLoginCallback() {
     result && "ssoAccountLinked" in result && result.ssoAccountLinked
       ? result.message
       : null;
+  const serverError =
+    result && "error" in result ? result.error?.message : undefined;
+  // Only the server's own message may be a translation key. `providerError`
+  // comes from the URL, which anyone can craft, so it is shown as written.
   const errorMessage =
-    (result && "error" in result ? result.error?.message : undefined) ??
+    (serverError ? translateMessage(t, serverError) : undefined) ??
     providerError ??
     // Without a code this page was not reached from a sign-in the app started.
     (code ? undefined : t("auth.callback.startFromApp"));
@@ -284,9 +288,7 @@ export default function MobileLoginCallback() {
         <SsoAccountLinkedNotice variant="mobile" />
       ) : errorMessage ? (
         <div>
-          <div className="text-sm text-error-500">
-            {translateMessage(t, errorMessage)}
-          </div>
+          <div className="text-sm text-error-500">{errorMessage}</div>
           <Button to="/" className="mt-4">
             {t("auth.forgot.backToLogin")}
           </Button>

@@ -381,7 +381,11 @@ export default function LoginCallback() {
       : null;
   const confirmEmail =
     data && "confirmAccount" in data ? data.confirmAccount.email : null;
-  const errorMessage = data?.error?.message ?? providerError;
+  // Only the server's own message may be a translation key. `providerError`
+  // comes from the URL, which anyone can craft, so it is shown as written.
+  const errorMessage = data?.error?.message
+    ? translateMessage(t, data.error.message)
+    : providerError;
 
   if (linkedNotice) {
     return (
@@ -395,9 +399,7 @@ export default function LoginCallback() {
     return (
       <div className="flex justify-center text-center">
         <div>
-          <div className="text-sm text-error-500">
-            {translateMessage(t, errorMessage)}
-          </div>
+          <div className="text-sm text-error-500">{errorMessage}</div>
           <Button to="/" className="mt-4">
             {t("auth.forgot.backToLogin")}
           </Button>
