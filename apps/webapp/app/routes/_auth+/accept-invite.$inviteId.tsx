@@ -1,4 +1,5 @@
 import { InviteStatuses } from "@prisma/client";
+import { Trans, useTranslation } from "react-i18next";
 import type { LoaderFunctionArgs } from "react-router";
 import {
   data,
@@ -12,6 +13,7 @@ import { Button } from "~/components/shared/button";
 import { db } from "~/database/db.server";
 import { useSearchParams } from "~/hooks/search-params";
 import { useDisabled } from "~/hooks/use-disabled";
+import { getT } from "~/i18n.server";
 import { signInWithEmail } from "~/modules/auth/service.server";
 import {
   createSsoRequiredError,
@@ -42,7 +44,8 @@ import {
 import jwt from "~/utils/jsonwebtoken.server";
 import { resolveUserDisplayName } from "~/utils/user";
 
-export async function loader({ context, params }: LoaderFunctionArgs) {
+export async function loader({ context, params, request }: LoaderFunctionArgs) {
+  const t = getT(request);
   const { inviteId } = getParams(params, z.object({ inviteId: z.string() }), {
     additionalData: { inviteId: params.inviteId },
   });
@@ -72,9 +75,8 @@ export async function loader({ context, params }: LoaderFunctionArgs) {
       .catch((cause) => {
         throw new ShelfError({
           cause,
-          title: "Invite not found",
-          message:
-            "The invitation you are trying to accept is either not found or expired",
+          title: t("auth.invite.notFoundTitle"),
+          message: t("auth.invite.notFound"),
           label: "Invite",
         });
       });
@@ -96,7 +98,7 @@ export async function loader({ context, params }: LoaderFunctionArgs) {
   } catch (cause) {
     const reason = makeShelfError(cause);
     throw data(
-      error({ ...reason, title: reason.title || "Accept team invite" }),
+      error({ ...reason, title: reason.title || t("auth.invite.title") }),
       {
         status: reason.status,
       }
@@ -107,6 +109,7 @@ export async function loader({ context, params }: LoaderFunctionArgs) {
 export const meta = () => [{ title: appendToMetaTitle("Accept team invite") }];
 
 export async function action({ context, params, request }: LoaderFunctionArgs) {
+  const t = getT(request);
   try {
     const { inviteId } = getParams(params, z.object({ inviteId: z.string() }), {
       additionalData: { inviteId: params.inviteId },
@@ -116,8 +119,7 @@ export async function action({ context, params, request }: LoaderFunctionArgs) {
       await request.formData(),
       z.object({ token: z.string() }),
       {
-        message:
-          "The invitation link doesn't have a token provided. Please try clicking the link in your email again or request a new invite. If the issue persists, feel free to contact support",
+        message: t("auth.invite.noToken"),
       }
     );
 
@@ -141,11 +143,10 @@ export async function action({ context, params, request }: LoaderFunctionArgs) {
     if (decodedInvite.id !== inviteId) {
       throw new ShelfError({
         cause: null,
-        title: "Invalid invite token",
+        title: t("auth.invite.invalidTitle"),
         // Deliberately does not name the invite the token pointed at — the
         // value is attacker-chosen and echoing it confirms what was rejected.
-        message:
-          "This invitation link is invalid. Please click the link in your email again or request a new invite. If the issue persists, feel free to contact support",
+        message: t("auth.invite.invalid"),
         additionalData: { inviteId },
         label: "Invite",
         status: 400,
@@ -193,8 +194,7 @@ export async function action({ context, params, request }: LoaderFunctionArgs) {
     if (updatedInvite.status !== InviteStatuses.ACCEPTED) {
       throw new ShelfError({
         cause: null,
-        message:
-          "Something went wrong with updating your invite. Please try again",
+        message: t("auth.invite.updateFailed"),
         label: "Invite",
       });
     }
@@ -255,15 +255,14 @@ export async function action({ context, params, request }: LoaderFunctionArgs) {
     const reason = makeShelfError(cause);
     let titleOverride = null;
     if (cause instanceof Error && cause.name === "JsonWebTokenError") {
-      titleOverride = "Invalid invite token";
-      reason.message =
-        "The invitation link is invalid. Please try clicking the link in your email again or request a new invite. If the issue persists, feel free to contact support";
+      titleOverride = t("auth.invite.invalidTitle");
+      reason.message = t("auth.invite.invalid");
     }
 
     return data(
       error({
         ...reason,
-        title: titleOverride ?? (reason.title || "Accept team invite"),
+        title: titleOverride ?? (reason.title || t("auth.invite.title")),
       }),
       {
         status: reason.status,
@@ -292,6 +291,7 @@ export default function AcceptInvite() {
   const disabled = useDisabled();
   const actionData = useActionData<typeof action>();
   const error = actionData?.error;
+  const { t } = useTranslation();
   return (
     <>
       <div className=" flex flex-col items-center text-center">
@@ -312,15 +312,18 @@ export default function AcceptInvite() {
               ))}
             </p>
             <Button to="/" variant={"secondary"}>
-              Back to home
+              {t("auth.invite.backHome")}
             </Button>
           </div>
         ) : (
           <div>
-            <h2>Accept invite</h2>
+            <h2>{t("auth.invite.heading")}</h2>
             <p className="mt-2">
-              <strong>{inviter}</strong> invites you to join Shelf as a member
-              of <strong>{workspace}’s</strong> workspace.
+              <Trans
+                i18nKey="auth.invite.body"
+                values={{ inviter, workspace }}
+                components={{ b: <strong /> }}
+              />
             </p>
             <Form method="post" className="my-3">
               <input
@@ -330,7 +333,9 @@ export default function AcceptInvite() {
               />
 
               <Button type="submit" disabled={disabled || error}>
-                {disabled ? "Validating token..." : "Accept invite"}
+                {disabled
+                  ? t("auth.invite.validating")
+                  : t("auth.invite.accept")}
               </Button>
             </Form>
           </div>
@@ -338,8 +343,7 @@ export default function AcceptInvite() {
       </div>
       <div className=" mx-4 mt-20 flex flex-col items-center text-center text-gray-600 md:mx-[-200px]">
         <p>
-          If you have any questions or need assistance, please don't hesitate to
-          contact our support team at{" "}
+          {t("auth.invite.help")}{" "}
           <Button variant={"link-gray"} to={`mailto:${SUPPORT_EMAIL}`}>
             {SUPPORT_EMAIL}
           </Button>

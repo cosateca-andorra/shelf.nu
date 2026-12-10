@@ -7,6 +7,7 @@
  * @see {@link file://./../../../routes/_auth+/oauth.callback.tsx}
  * @see {@link file://./../../../routes/_auth+/oauth.callback_.mobile.tsx}
  */
+import { useTranslation } from "react-i18next";
 import { Button } from "~/components/shared/button";
 
 /** Where the notice is shown, which decides how the user signs in again. */
@@ -24,22 +25,23 @@ export function SsoAccountLinkedNotice({
 }: {
   variant: SsoAccountLinkedNoticeVariant;
 }) {
+  const { t } = useTranslation();
   return (
     <div
       role="status"
       className="w-full max-w-md rounded-lg border border-success-200 bg-success-25 p-5 text-left"
     >
       <p className="text-base font-semibold text-success-700">
-        Your account is now on single sign-on
+        {t("auth.ssoLinked.title")}
       </p>
       <p className="mt-1 text-sm text-gray-700">
         {variant === "web"
-          ? "One more step: sign in with SSO again to open your account. Your data and workspaces are all there."
-          : "One more step: close this window and sign in with SSO again in the Shelf app. Your data and workspaces are all there."}
+          ? t("auth.ssoLinked.web")
+          : t("auth.ssoLinked.mobile")}
       </p>
       {variant === "web" ? (
         <Button to="/sso-login" className="mt-4" width="full">
-          Sign in with SSO
+          {t("auth.ssoLinked.signIn")}
         </Button>
       ) : null}
     </div>
