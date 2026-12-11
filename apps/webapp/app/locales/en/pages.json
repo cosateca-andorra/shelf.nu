@@ -429,6 +429,16 @@
         "resolvedBy": "by {{name}}, ",
         "whatIsWrong": "What is wrong"
       }
+    },
+    "updates": {
+      "title": "Latest Updates",
+      "new": "New",
+      "learnMore": "Learn more",
+      "learnMoreAbout": "Learn more about {{title}}",
+      "empty": {
+        "title": "No updates yet",
+        "text": "Check back later for the latest news and updates"
+      }
     }
   }
 }

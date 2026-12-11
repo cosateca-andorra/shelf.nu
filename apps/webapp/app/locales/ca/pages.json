@@ -429,6 +429,16 @@
         "resolvedBy": "per {{name}}, ",
         "whatIsWrong": "Què passa"
       }
+    },
+    "updates": {
+      "title": "Últimes novetats",
+      "new": "Novetat",
+      "learnMore": "Més informació",
+      "learnMoreAbout": "Més informació sobre {{title}}",
+      "empty": {
+        "title": "Encara no hi ha novetats",
+        "text": "Torna-hi més tard per veure les últimes notícies i novetats"
+      }
     }
   }
 }
