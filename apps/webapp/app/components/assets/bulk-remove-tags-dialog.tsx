@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { useZorm } from "react-zorm";
 import { BulkUpdateTagsSchema } from "./bulk-assign-tags-dialog";
 import { BulkUpdateDialogContent } from "../bulk-update-dialog/bulk-update-dialog";
@@ -6,6 +7,7 @@ import { Button } from "../shared/button";
 import { BulkTagsPicker } from "../tag/bulk-tags-picker";
 
 export default function BulkRemoveTagsDialog() {
+  const { t } = useTranslation();
   const zo = useZorm("BulkRemoveTags", BulkUpdateTagsSchema);
 
   // Handle validation errors
@@ -22,8 +24,8 @@ export default function BulkRemoveTagsDialog() {
     <BulkUpdateDialogContent
       ref={zo.ref}
       type="tag-remove"
-      title="Remove tags from assets"
-      description="Remove tags to selected assets. Assets that don't have any of the selected tags, will be skipped."
+      title={t("assets.bulk.removeTagsTitle")}
+      description={t("assets.bulk.removeTagsDescription")}
       actionUrl="/api/assets/bulk-assign-tags?remove=true"
       arrayFieldId="assetIds"
       // TagsAutocomplete's suggestion listbox is absolutely positioned inside
@@ -57,7 +59,7 @@ export default function BulkRemoveTagsDialog() {
               disabled={disabled}
               onClick={handleCloseDialog}
             >
-              Cancel
+              {t("assets.cancel")}
             </Button>
             <Button
               type="submit"
@@ -65,7 +67,7 @@ export default function BulkRemoveTagsDialog() {
               width="full"
               disabled={disabled}
             >
-              Confirm
+              {t("assets.confirm")}
             </Button>
           </div>
         </div>

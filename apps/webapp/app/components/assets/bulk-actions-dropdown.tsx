@@ -6,6 +6,7 @@ import {
 } from "@shelf/labels";
 import { useAtomValue } from "jotai";
 import { DownloadIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useNavigation } from "react-router";
 import { useHydrated } from "remix-utils/use-hydrated";
 import { selectedBulkItemsAtom } from "~/atoms/list";
@@ -80,12 +81,13 @@ function BulkDownloadQrPlaceholder({
   onClose: () => void;
   children: ReactNode;
 }) {
+  const { t } = useTranslation();
   return (
     <DialogPortal>
       <Dialog
         open={open}
         onClose={onClose}
-        ariaLabel="Download QR codes"
+        ariaLabel={t("assets.bulkMenu.downloadQrTitle")}
         title={
           <div className="flex items-center justify-center rounded-full border-8 border-primary-50 bg-primary-100 p-2 text-primary-600">
             <DownloadIcon />
@@ -99,13 +101,15 @@ function BulkDownloadQrPlaceholder({
 }
 
 export default function BulkActionsDropdown() {
+  const { t } = useTranslation();
   const isHydrated = useHydrated();
 
   if (!isHydrated) {
     return (
       <Button variant="secondary" to="#" className="font-medium">
         <span className="flex items-center gap-2">
-          Actions <ChevronRight className="chev rotate-90" />
+          {t("assets.actionsMenu.actions")}{" "}
+          <ChevronRight className="chev rotate-90" />
         </span>
       </Button>
     );
@@ -121,6 +125,7 @@ export default function BulkActionsDropdown() {
 
 // react-doctor:no-giant-component — deferred for follow-up refactor
 function ConditionalDropdown() {
+  const { t } = useTranslation();
   const navigation = useNavigation();
   const isLoading = isFormProcessing(navigation.state);
   const [isBulkDownloadQrOpen, setIsBulkDownloadQrOpen] = useState(false);
@@ -181,8 +186,8 @@ function ConditionalDropdown() {
   const archivedBulkDisabled: { reason: string } | false = selectionIsArchived
     ? {
         reason: canArchiveAssets
-          ? "Archived assets are read-only. Reinstate them to make changes."
-          : "Archived assets are read-only. Ask an admin to reinstate them.",
+          ? t("assets.bulkMenu.archivedReadOnlyReinstate")
+          : t("assets.bulkMenu.archivedReadOnlyAskAdmin"),
       }
     : false;
 
@@ -330,7 +335,9 @@ function ConditionalDropdown() {
             >
               <div role="status" className="flex flex-col items-center gap-2">
                 <Spinner />
-                <span className="sr-only">Loading the QR code download</span>
+                <span className="sr-only">
+                  {t("assets.bulkMenu.qrLoading")}
+                </span>
               </div>
             </BulkDownloadQrPlaceholder>
           }
@@ -340,8 +347,7 @@ function ConditionalDropdown() {
               onClose={closeBulkDownloadQr}
             >
               <p className="text-center text-error-500">
-                The QR code download could not be loaded. Reload the page and
-                try again.
+                {t("assets.bulkMenu.qrFailed")}
               </p>
             </BulkDownloadQrPlaceholder>
           }
@@ -381,13 +387,14 @@ function ConditionalDropdown() {
             disabled={
               disabled
                 ? {
-                    reason:
-                      "You must select at least 1 asset to perform an action",
+                    reason: t("assets.bulkMenu.selectAtLeastOne"),
                   }
                 : false
             }
           >
-            <span className="flex items-center gap-2">Actions</span>
+            <span className="flex items-center gap-2">
+              {t("assets.actionsMenu.actions")}
+            </span>
           </Button>
         </DropdownMenuTrigger>
 
@@ -399,7 +406,9 @@ function ConditionalDropdown() {
           disabled={disabled}
           type="button"
         >
-          <span className="flex items-center gap-2">Actions</span>
+          <span className="flex items-center gap-2">
+            {t("assets.actionsMenu.actions")}
+          </span>
         </Button>
 
         <MobileDropdownStyles open={open} />
@@ -427,7 +436,7 @@ function ConditionalDropdown() {
                 width="full"
               >
                 <span className="flex items-center gap-2">
-                  <Icon icon="download" /> Download QR Codes
+                  <Icon icon="download" /> {t("assets.bulkMenu.downloadQr")}
                 </span>
               </Button>
             </DropdownMenuItem>
@@ -441,7 +450,7 @@ function ConditionalDropdown() {
               <DropdownMenuItem className="py-1 lg:p-0">
                 <BulkUpdateDialogTrigger
                   type="start-audit"
-                  label="Create audit"
+                  label={t("assets.bulkMenu.createAudit")}
                   onClick={closeMenu}
                   disabled={archivedBulkDisabled || isLoading}
                 />
@@ -458,7 +467,7 @@ function ConditionalDropdown() {
               <DropdownMenuItem className="border-b py-1 lg:p-0">
                 <BulkUpdateDialogTrigger
                   type="add-to-audit"
-                  label="Add to existing audit"
+                  label={t("assets.bulkMenu.addToAudit")}
                   onClick={closeMenu}
                   disabled={archivedBulkDisabled || isLoading}
                 />
@@ -475,7 +484,7 @@ function ConditionalDropdown() {
               <DropdownMenuItem className="py-1 lg:p-0">
                 <BulkUpdateDialogTrigger
                   type="release-custody"
-                  label="Release custody"
+                  label={t("assets.actionsMenu.releaseCustody")}
                   onClick={closeMenu}
                   disabled={
                     archivedBulkDisabled ||
@@ -484,10 +493,10 @@ function ConditionalDropdown() {
                     disableReleaseCustody
                       ? {
                           reason: someAssetPartOfUnavailableKit
-                            ? "Some of the selected assets have custody assigned via a kit. If you want to change their custody, please update the kit instead."
+                            ? t("assets.bulkMenu.custodyViaKit")
                             : disableReleaseCustody
-                            ? "Self service can only release their own custody."
-                            : "Some of the selected assets are not in custody.",
+                            ? t("assets.bulkMenu.selfServiceRelease")
+                            : t("assets.bulkMenu.notInCustody"),
                         }
                       : isLoading)
                   }
@@ -496,7 +505,11 @@ function ConditionalDropdown() {
               <DropdownMenuItem className="border-b py-1 lg:p-0">
                 <BulkUpdateDialogTrigger
                   type="assign-custody"
-                  label={assignsSelfOnly ? "Take custody" : "Assign custody"}
+                  label={
+                    assignsSelfOnly
+                      ? t("assets.actionsMenu.takeCustody")
+                      : t("assets.actionsMenu.assignCustody")
+                  }
                   onClick={closeMenu}
                   disabled={
                     archivedBulkDisabled ||
@@ -505,10 +518,10 @@ function ConditionalDropdown() {
                     someAssetIsIndividualKitMember
                       ? {
                           reason: someAssetPartOfUnavailableKit
-                            ? "Some of the selected assets have custody assigned via a kit. If you want to change their custody, please update the kit instead."
+                            ? t("assets.bulkMenu.custodyViaKit")
                             : someAssetIsIndividualKitMember
                             ? KIT_MEMBERS_CUSTODY_BLOCKED_REASON
-                            : "Some of the selected assets are not available.",
+                            : t("assets.bulkMenu.notAvailable"),
                         }
                       : isLoading)
                   }
@@ -541,7 +554,7 @@ function ConditionalDropdown() {
                   type="tag-add"
                   onClick={closeMenu}
                   disabled={archivedBulkDisabled || isLoading}
-                  label="Assign tags"
+                  label={t("assets.bulkMenu.assignTags")}
                 />
               </DropdownMenuItem>
               <DropdownMenuItem className="py-1 lg:p-0">
@@ -549,7 +562,7 @@ function ConditionalDropdown() {
                   type="tag-remove"
                   onClick={closeMenu}
                   disabled={archivedBulkDisabled || isLoading}
-                  label="Remove tags"
+                  label={t("assets.bulkMenu.removeTags")}
                 />
               </DropdownMenuItem>
             </When>
@@ -573,7 +586,7 @@ function ConditionalDropdown() {
               <DropdownMenuItem className="py-1 lg:p-0">
                 <BulkUpdateDialogTrigger
                   type="custom-field"
-                  label="Set custom field"
+                  label={t("assets.bulkMenu.setCustomField")}
                   onClick={closeMenu}
                   disabled={archivedBulkDisabled || isLoading}
                 />
@@ -585,7 +598,7 @@ function ConditionalDropdown() {
               <DropdownMenuItem className="py-1 lg:p-0">
                 <BulkUpdateDialogTrigger
                   type="reorder-point"
-                  label="Set min quantity"
+                  label={t("assets.bulkMenu.setMinQuantity")}
                   onClick={closeMenu}
                   disabled={archivedBulkDisabled || isLoading}
                 />
@@ -593,7 +606,7 @@ function ConditionalDropdown() {
               <DropdownMenuItem className="py-1 lg:p-0">
                 <BulkUpdateDialogTrigger
                   type="asset-model"
-                  label="Update asset model"
+                  label={t("assets.bulkMenu.updateModel")}
                   onClick={closeMenu}
                   disabled={archivedBulkDisabled || isLoading}
                 />
@@ -601,22 +614,21 @@ function ConditionalDropdown() {
               <DropdownMenuItem className="py-1 lg:p-0">
                 <BulkUpdateDialogTrigger
                   type="asset-model-remove"
-                  label="Remove from asset model"
+                  label={t("assets.bulkMenu.removeModel")}
                   onClick={closeMenu}
                   disabled={archivedBulkDisabled || isLoading}
                 />
               </DropdownMenuItem>
               <DropdownMenuItem className="border-t py-1 lg:p-0">
                 <BulkUpdateDialogTrigger
-                  label="Add to kit"
+                  label={t("assets.bulkMenu.addToKit")}
                   type="add-to-kit"
                   onClick={closeMenu}
                   disabled={
                     archivedBulkDisabled ||
                     (someAssetCheckedOut
                       ? {
-                          reason:
-                            "Some of the selected kits are checked out. Please finish your booking first, before adding them in kit.",
+                          reason: t("assets.bulkMenu.kitsCheckedOutAdd"),
                         }
                       : isLoading)
                   }
@@ -624,7 +636,7 @@ function ConditionalDropdown() {
               </DropdownMenuItem>
               <DropdownMenuItem className=" py-1 lg:p-0">
                 <BulkUpdateDialogTrigger
-                  label="Remove from kit"
+                  label={t("assets.bulkMenu.removeFromKit")}
                   type="remove-from-kit"
                   onClick={closeMenu}
                   disabled={archivedBulkDisabled || isLoading}
@@ -632,7 +644,7 @@ function ConditionalDropdown() {
               </DropdownMenuItem>
               <DropdownMenuItem className="border-t py-1 lg:p-0">
                 <BulkUpdateDialogTrigger
-                  label="Mark as available"
+                  label={t("assets.bulkMenu.markAvailable")}
                   type="available"
                   onClick={closeMenu}
                   disabled={archivedBulkDisabled || isLoading}
@@ -640,7 +652,7 @@ function ConditionalDropdown() {
               </DropdownMenuItem>
               <DropdownMenuItem className="border-b py-1 lg:p-0">
                 <BulkUpdateDialogTrigger
-                  label="Mark as unavailable"
+                  label={t("assets.bulkMenu.markUnavailable")}
                   type="unavailable"
                   onClick={closeMenu}
                   disabled={archivedBulkDisabled || isLoading}
@@ -651,11 +663,11 @@ function ConditionalDropdown() {
                 <DropdownMenuItem className="py-1 lg:p-0">
                   <BulkUpdateDialogTrigger
                     type="archive"
-                    label="Archive"
+                    label={t("assets.actionsMenu.archive")}
                     onClick={closeMenu}
                     disabled={
                       archivedView
-                        ? { reason: "These assets are already archived." }
+                        ? { reason: t("assets.bulkMenu.alreadyArchived") }
                         : isLoading
                     }
                   />
@@ -663,14 +675,13 @@ function ConditionalDropdown() {
                 <DropdownMenuItem className="border-b py-1 lg:p-0">
                   <BulkUpdateDialogTrigger
                     type="reinstate"
-                    label="Reinstate"
+                    label={t("assets.actionsMenu.reinstate")}
                     onClick={closeMenu}
                     disabled={
                       archivedView
                         ? isLoading
                         : {
-                            reason:
-                              "Switch to the Archived view to reinstate assets.",
+                            reason: t("assets.bulkMenu.switchToArchived"),
                           }
                     }
                   />
@@ -681,15 +692,14 @@ function ConditionalDropdown() {
               <DropdownMenuItem className="py-1 lg:p-0">
                 <BulkUpdateDialogTrigger
                   type="trash"
-                  label="Delete"
+                  label={t("assets.delete.confirm")}
                   onClick={closeMenu}
                   disabled={
                     // Archived assets can still be permanently deleted in bulk
                     // (Delete + Reinstate are the only allowed bulk actions).
                     someAssetCheckedOut
                       ? {
-                          reason:
-                            "Some of the selected kits are checked out. Please finish your booking first, before deleting them.",
+                          reason: t("assets.bulkMenu.kitsCheckedOutDelete"),
                         }
                       : isLoading
                   }
@@ -705,7 +715,7 @@ function ConditionalDropdown() {
                 width="full"
                 onClick={() => setOpen(false)}
               >
-                Close
+                {t("assets.close")}
               </Button>
             </DropdownMenuItem>
           </div>

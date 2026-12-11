@@ -15,7 +15,60 @@
     },
     "bulk": {
       "deletedTitle": "Actius eliminats",
-      "deletedMessage": "Els teus actius s'han eliminat correctament"
+      "deletedMessage": "Els teus actius s'han eliminat correctament",
+      "updateType": "Actualitza {{type}}",
+      "defaultDescription": "Ajusta {{type}} dels actius seleccionats ({{count}}).",
+      "types": {
+        "location": "la ubicació",
+        "category": "la categoria",
+        "asset-model": "el model d'actiu",
+        "asset-model-remove": "el model d'actiu",
+        "assign-custody": "la custòdia",
+        "release-custody": "la custòdia",
+        "trash": "l'eliminació",
+        "archive": "l'arxivat",
+        "reinstate": "la restauració",
+        "tag-add": "les etiquetes",
+        "tag-remove": "les etiquetes",
+        "available": "la disponibilitat",
+        "unavailable": "la disponibilitat",
+        "add-to-kit": "el kit",
+        "remove-from-kit": "el kit",
+        "start-audit": "l'auditoria",
+        "add-to-audit": "l'auditoria",
+        "reorder-point": "la quantitat mínima",
+        "custom-field": "el camp personalitzat",
+        "take-out-of-service": "l'estat de servei",
+        "put-back-in-service": "l'estat de servei"
+      },
+      "createCategory": "Crea una categoria nova",
+      "assignTagsTitle": "Assigna etiquetes als actius",
+      "assignTagsDescription": "Assigna etiquetes als actius seleccionats. Els actius que ja tinguin qualsevol de les etiquetes seleccionades s'ometran.",
+      "removeTagsTitle": "Elimina etiquetes dels actius",
+      "removeTagsDescription": "Elimina etiquetes dels actius seleccionats. Els actius que no tinguin cap de les etiquetes seleccionades s'ometran.",
+      "archiveTitle": "Arxiva actius",
+      "reinstateTitle": "Restaura actius",
+      "archiveDescription": "Arxiva tots els actius seleccionats. S'amagaran de les teves llistes i no es podran reservar ni assignar en custòdia. S'ometran els actius lliurats, en custòdia, en una reserva reservada o lliurada, amb quantitat o ja arxivats. Els pots restaurar en qualsevol moment.",
+      "reinstateDescription": "Restaura tots els actius seleccionats. Tornen a les teves llistes tal com estaven abans d'arxivar-los: un actiu que no es podia reservar o que estava fora de servei continua així. S'ometran els actius que no estan arxivats.",
+      "removeModelTitle_one": "Treu ({{count}}) actiu del seu model d'actiu",
+      "removeModelTitle_other": "Treu ({{count}}) actius del seu model d'actiu",
+      "removeModelDescription": "Els actius mantenen tota la resta. Només se'n treu l'enllaç al model d'actiu.",
+      "markTitle": "Marca els actius com a {{type}}",
+      "markDescription": "Marca tots els actius seleccionats com a {{type}}. S'ometran els actius que ja són {{type}}.",
+      "releaseTitle": "Allibera la custòdia dels actius",
+      "releaseDescription": "Segur que vols alliberar la custòdia de tots els actius seleccionats?",
+      "removeKitsTitle": "Treu els actius dels kits",
+      "removeKitsDescription": "Aquesta acció treurà els actius seleccionats dels seus kits. Segur que els vols treure?",
+      "minQuantityDescription": "L'estat de l'estoc mostra «Quedant poc» quan les unitats disponibles baixen fins a aquest nombre o per sota. Deixa-ho buit per esborrar-lo. S'ometran els actius amb seguiment individual de la selecció.",
+      "minQuantityPlaceholder": "p. ex. 5",
+      "addToKitTitle": "Afegeix actius a un kit",
+      "addToKitDescription_one": "{{count}} actiu s'afegirà al kit. Selecciona un kit on afegir els actius",
+      "addToKitDescription_other": "{{count}} actius s'afegiran al kit. Selecciona un kit on afegir els actius",
+      "selectKit": "Selecciona un kit",
+      "markType": {
+        "available": "disponibles",
+        "unavailable": "no disponibles"
+      }
     },
     "view": {
       "active": "En servei",
@@ -265,7 +318,9 @@
       }
     },
     "validation": {
-      "barcodeRequired": "El valor del codi de barres és obligatori"
+      "barcodeRequired": "El valor del codi de barres és obligatori",
+      "assetRequired": "Cal seleccionar com a mínim un actiu",
+      "tagRequired": "Cal seleccionar com a mínim una etiqueta"
     },
     "detail": {
       "deletedTitle": "Actiu eliminat",
@@ -405,6 +460,37 @@
       "adjustQuantity": "Ajusta la quantitat",
       "releaseCustody": "Allibera la custòdia",
       "duplicate": "Duplica"
-    }
+    },
+    "bulkMenu": {
+      "downloadQrTitle": "Descarrega els codis QR",
+      "downloadQr": "Descarrega els codis QR",
+      "archivedReadOnlyReinstate": "Els actius arxivats són de només lectura. Restaura'ls per fer-hi canvis.",
+      "archivedReadOnlyAskAdmin": "Els actius arxivats són de només lectura. Demana a un administrador que els restauri.",
+      "qrLoading": "Carregant la descàrrega de codis QR",
+      "qrFailed": "No s'ha pogut carregar la descàrrega de codis QR. Recarrega la pàgina i torna-ho a provar.",
+      "selectAtLeastOne": "Has de seleccionar com a mínim 1 actiu per fer una acció",
+      "createAudit": "Crea una auditoria",
+      "addToAudit": "Afegeix a una auditoria existent",
+      "custodyViaKit": "Alguns dels actius seleccionats tenen la custòdia assignada mitjançant un kit. Si en vols canviar la custòdia, actualitza el kit.",
+      "selfServiceRelease": "L'autoservei només pot alliberar la seva pròpia custòdia.",
+      "notInCustody": "Alguns dels actius seleccionats no són en custòdia.",
+      "notAvailable": "Alguns dels actius seleccionats no estan disponibles.",
+      "assignTags": "Assigna etiquetes",
+      "removeTags": "Elimina etiquetes",
+      "setCustomField": "Defineix un camp personalitzat",
+      "setMinQuantity": "Defineix la quantitat mínima",
+      "updateModel": "Actualitza el model d'actiu",
+      "removeModel": "Treu del model d'actiu",
+      "addToKit": "Afegeix a un kit",
+      "kitsCheckedOutAdd": "Alguns dels kits seleccionats estan lliurats. Acaba primer la reserva abans d'afegir-los a un kit.",
+      "removeFromKit": "Treu del kit",
+      "markAvailable": "Marca com a disponible",
+      "markUnavailable": "Marca com a no disponible",
+      "alreadyArchived": "Aquests actius ja estan arxivats.",
+      "switchToArchived": "Canvia a la vista d'arxivats per restaurar actius.",
+      "kitsCheckedOutDelete": "Alguns dels kits seleccionats estan lliurats. Acaba primer la reserva abans d'eliminar-los."
+    },
+    "confirm": "Confirma",
+    "loading": "Carregant..."
   }
 }

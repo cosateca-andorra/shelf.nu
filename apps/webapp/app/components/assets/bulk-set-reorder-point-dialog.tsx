@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 /**
  * Bulk "Set min quantity" dialog.
  *
@@ -54,6 +55,7 @@ export const BulkSetReorderPointSchema = z.object({
  * @returns The dialog content for the assets index bulk actions menu.
  */
 export default function BulkSetReorderPointDialog() {
+  const { t } = useTranslation();
   const zo = useZorm("BulkSetReorderPoint", BulkSetReorderPointSchema);
 
   return (
@@ -61,8 +63,8 @@ export default function BulkSetReorderPointDialog() {
       ref={zo.ref}
       type="reorder-point"
       arrayFieldId="assetIds"
-      title="Set min quantity"
-      description="Stock status shows “Running low” once available units fall to or below this number. Leave empty to clear it. Individually-tracked assets in your selection are skipped."
+      title={t("assets.bulkMenu.setMinQuantity")}
+      description={t("assets.bulk.minQuantityDescription")}
     >
       {({ disabled, handleCloseDialog, fetcherError }) => (
         <div className="modal-content-wrapper">
@@ -71,11 +73,11 @@ export default function BulkSetReorderPointDialog() {
               type="number"
               min={0}
               step={1}
-              label="Min quantity"
+              label={t("assets.columnLabels.minQuantity")}
               name={zo.fields.minQuantity()}
               disabled={disabled}
               className="w-full"
-              placeholder="e.g. 5"
+              placeholder={t("assets.bulk.minQuantityPlaceholder")}
               error={zo.errors.minQuantity()?.message}
             />
             {fetcherError ? (
@@ -91,7 +93,7 @@ export default function BulkSetReorderPointDialog() {
               onClick={handleCloseDialog}
               type="button"
             >
-              Cancel
+              {t("assets.cancel")}
             </Button>
             <Button
               variant="primary"
@@ -99,7 +101,7 @@ export default function BulkSetReorderPointDialog() {
               type="submit"
               disabled={disabled}
             >
-              Confirm
+              {t("assets.confirm")}
             </Button>
           </div>
         </div>

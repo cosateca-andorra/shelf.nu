@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
 import { MAX_LIST_ITEMS } from "~/utils/zod";
@@ -14,14 +15,19 @@ export default function BulkMarkAvailabilityDialog({
 }: {
   type: z.infer<typeof BulkMarkAvailabilitySchema>["type"];
 }) {
+  const { t } = useTranslation();
   const zo = useZorm("BulkMarkAvailability", BulkMarkAvailabilitySchema);
 
   return (
     <BulkUpdateDialogContent
       ref={zo.ref}
       type={type}
-      title={`Mark assets as ${type}`}
-      description={`Mark all selected assets as ${type}. Assets that are already ${type}, will be skipped.`}
+      title={t("assets.bulk.markTitle", {
+        type: t(`assets.bulk.markType.${type}`),
+      })}
+      description={t("assets.bulk.markDescription", {
+        type: t(`assets.bulk.markType.${type}`),
+      })}
       actionUrl="/api/assets/bulk-mark-availability"
       arrayFieldId="assetIds"
     >
@@ -41,7 +47,7 @@ export default function BulkMarkAvailabilityDialog({
               disabled={disabled}
               onClick={handleCloseDialog}
             >
-              Cancel
+              {t("assets.cancel")}
             </Button>
             <Button
               type="submit"
@@ -49,7 +55,7 @@ export default function BulkMarkAvailabilityDialog({
               width="full"
               disabled={disabled}
             >
-              Confirm
+              {t("assets.confirm")}
             </Button>
           </div>
         </div>

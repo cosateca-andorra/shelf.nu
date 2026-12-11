@@ -1,4 +1,5 @@
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
 import { selectedBulkItemsAtom } from "~/atoms/list";
@@ -15,6 +16,7 @@ export const BulkLocationUpdateSchema = z.object({
 });
 
 export default function BulkLocationUpdateDialog() {
+  const { t } = useTranslation();
   const zo = useZorm("BulkLocationUpdate", BulkLocationUpdateSchema);
 
   /**
@@ -58,7 +60,7 @@ export default function BulkLocationUpdateDialog() {
               disabled={disabled}
               onClick={handleCloseDialog}
             >
-              Cancel
+              {t("assets.cancel")}
             </Button>
             <Button
               type="submit"
@@ -66,7 +68,7 @@ export default function BulkLocationUpdateDialog() {
               width="full"
               disabled={disabled}
             >
-              Confirm
+              {t("assets.confirm")}
             </Button>
           </div>
         </div>

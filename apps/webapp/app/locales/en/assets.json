@@ -15,7 +15,60 @@
     },
     "bulk": {
       "deletedTitle": "Assets deleted",
-      "deletedMessage": "Your assets has been deleted successfully"
+      "deletedMessage": "Your assets has been deleted successfully",
+      "updateType": "Update {{type}}",
+      "defaultDescription": "Adjust the {{type}} of selected ({{count}}) assets.",
+      "types": {
+        "location": "location",
+        "category": "category",
+        "asset-model": "asset-model",
+        "asset-model-remove": "asset-model-remove",
+        "assign-custody": "assign-custody",
+        "release-custody": "release-custody",
+        "trash": "trash",
+        "archive": "archive",
+        "reinstate": "reinstate",
+        "tag-add": "tag-add",
+        "tag-remove": "tag-remove",
+        "available": "available",
+        "unavailable": "unavailable",
+        "add-to-kit": "add-to-kit",
+        "remove-from-kit": "remove-from-kit",
+        "start-audit": "start-audit",
+        "add-to-audit": "add-to-audit",
+        "reorder-point": "reorder-point",
+        "custom-field": "custom-field",
+        "take-out-of-service": "take-out-of-service",
+        "put-back-in-service": "put-back-in-service"
+      },
+      "createCategory": "Create new category",
+      "assignTagsTitle": "Assign tags to assets",
+      "assignTagsDescription": "Assign tags to selected assets. Assets that already have any of the selected tags, will be skipped.",
+      "removeTagsTitle": "Remove tags from assets",
+      "removeTagsDescription": "Remove tags to selected assets. Assets that don't have any of the selected tags, will be skipped.",
+      "archiveTitle": "Archive assets",
+      "reinstateTitle": "Reinstate assets",
+      "archiveDescription": "Archive all selected assets. They will be hidden from your lists and can't be booked or assigned custody. Assets that are checked out, in custody, in a reserved or checked-out booking, quantity-tracked, or already archived are skipped. You can reinstate them at any time.",
+      "reinstateDescription": "Reinstate all selected assets. They return to your lists as they were before archiving: an asset that was not bookable or out of service stays that way. Assets that aren't archived are skipped.",
+      "removeModelTitle_one": "Remove ({{count}}) asset from their asset model",
+      "removeModelTitle_other": "Remove ({{count}}) assets from their asset model",
+      "removeModelDescription": "The assets keep everything else. Only the link to their asset model is removed.",
+      "markTitle": "Mark assets as {{type}}",
+      "markDescription": "Mark all selected assets as {{type}}. Assets that are already {{type}}, will be skipped.",
+      "releaseTitle": "Release custody of assets",
+      "releaseDescription": "Are you sure you want to release custody of all selected assets?",
+      "removeKitsTitle": "Remove assets from kits",
+      "removeKitsDescription": "This action will remove the selected assets from their kits. Are you sure you want to remove them?",
+      "minQuantityDescription": "Stock status shows “Running low” once available units fall to or below this number. Leave empty to clear it. Individually-tracked assets in your selection are skipped.",
+      "minQuantityPlaceholder": "e.g. 5",
+      "addToKitTitle": "Add assets to a kit",
+      "addToKitDescription_one": "{{count}} asset will be added to the kit. Please select a kit to add the assets to",
+      "addToKitDescription_other": "{{count}} assets will be added to the kit. Please select a kit to add the assets to",
+      "selectKit": "Select a kit",
+      "markType": {
+        "available": "available",
+        "unavailable": "unavailable"
+      }
     },
     "view": {
       "active": "Active",
@@ -265,7 +318,9 @@
       }
     },
     "validation": {
-      "barcodeRequired": "Barcode value is required"
+      "barcodeRequired": "Barcode value is required",
+      "assetRequired": "At least one asset must be selected",
+      "tagRequired": "At least one tag must be selected"
     },
     "detail": {
       "deletedTitle": "Asset deleted",
@@ -405,6 +460,37 @@
       "adjustQuantity": "Adjust quantity",
       "releaseCustody": "Release custody",
       "duplicate": "Duplicate"
-    }
+    },
+    "bulkMenu": {
+      "downloadQrTitle": "Download QR codes",
+      "downloadQr": "Download QR Codes",
+      "archivedReadOnlyReinstate": "Archived assets are read-only. Reinstate them to make changes.",
+      "archivedReadOnlyAskAdmin": "Archived assets are read-only. Ask an admin to reinstate them.",
+      "qrLoading": "Loading the QR code download",
+      "qrFailed": "The QR code download could not be loaded. Reload the page and try again.",
+      "selectAtLeastOne": "You must select at least 1 asset to perform an action",
+      "createAudit": "Create audit",
+      "addToAudit": "Add to existing audit",
+      "custodyViaKit": "Some of the selected assets have custody assigned via a kit. If you want to change their custody, please update the kit instead.",
+      "selfServiceRelease": "Self service can only release their own custody.",
+      "notInCustody": "Some of the selected assets are not in custody.",
+      "notAvailable": "Some of the selected assets are not available.",
+      "assignTags": "Assign tags",
+      "removeTags": "Remove tags",
+      "setCustomField": "Set custom field",
+      "setMinQuantity": "Set min quantity",
+      "updateModel": "Update asset model",
+      "removeModel": "Remove from asset model",
+      "addToKit": "Add to kit",
+      "kitsCheckedOutAdd": "Some of the selected kits are checked out. Please finish your booking first, before adding them in kit.",
+      "removeFromKit": "Remove from kit",
+      "markAvailable": "Mark as available",
+      "markUnavailable": "Mark as unavailable",
+      "alreadyArchived": "These assets are already archived.",
+      "switchToArchived": "Switch to the Archived view to reinstate assets.",
+      "kitsCheckedOutDelete": "Some of the selected kits are checked out. Please finish your booking first, before deleting them."
+    },
+    "confirm": "Confirm",
+    "loading": "Loading..."
   }
 }
