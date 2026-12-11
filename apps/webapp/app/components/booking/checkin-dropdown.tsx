@@ -12,6 +12,7 @@
 import { useRef, useState } from "react";
 import type { Booking } from "@prisma/client";
 import { ChevronRightIcon, ListChecks, Zap } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useControlledDropdownMenu } from "~/hooks/use-controlled-dropdown-menu";
 import { useDisabled } from "~/hooks/use-disabled";
 import { firstDisplayedElement } from "~/utils/sheet-viewport";
@@ -57,6 +58,7 @@ export default function CheckinDropdown({
     setOpen,
   } = useControlledDropdownMenu();
   /** The Quick check-in dialog, rendered outside the menu. */
+  const { t } = useTranslation();
   const [checkinDialogOpen, setCheckinDialogOpen] = useState(false);
   const isNavigating = useDisabled();
   /** Whether the Quick check-in row can act right now. */
@@ -90,7 +92,7 @@ export default function CheckinDropdown({
         size="sm"
         to={`/bookings/${booking.id}/overview/checkin-assets`}
       >
-        Check-in
+        {t("bookings.checkin.label")}
       </Button>
     );
   }
@@ -106,7 +108,7 @@ export default function CheckinDropdown({
         disabled={disabled}
         portalContainer={portalContainer}
         formId={formId}
-        label="Quick check-in"
+        label={t("bookings.checkin.quick")}
         open={checkinDialogOpen}
         onOpenChange={setCheckinDialogOpen}
         returnFocusTo={visibleMenuTrigger}
@@ -127,7 +129,8 @@ export default function CheckinDropdown({
             size="sm"
           >
             <span className="flex items-center gap-2">
-              Check-in <ChevronRightIcon className="chev size-4 rotate-90" />
+              {t("bookings.checkin.label")}{" "}
+              <ChevronRightIcon className="chev size-4 rotate-90" />
             </span>
           </Button>
         </DropdownMenuTrigger>
@@ -142,7 +145,8 @@ export default function CheckinDropdown({
           size="sm"
         >
           <span className="flex items-center gap-2">
-            Check-in <ChevronRightIcon className="chev size-4" />
+            {t("bookings.checkin.label")}{" "}
+            <ChevronRightIcon className="chev size-4" />
           </span>
         </Button>
 
@@ -177,7 +181,7 @@ export default function CheckinDropdown({
                 disabled={quickCheckinBlocked}
               >
                 <span className="flex items-center gap-2">
-                  <Zap className="size-4" /> Quick check-in
+                  <Zap className="size-4" /> {t("bookings.checkin.quick")}
                 </span>
               </Button>
             </DropdownMenuItem>
@@ -193,7 +197,8 @@ export default function CheckinDropdown({
                 to={`/bookings/${booking.id}/overview/checkin-assets`}
               >
                 <span className="flex items-center gap-2">
-                  <ListChecks className="size-4" /> Explicit check-in
+                  <ListChecks className="size-4" />{" "}
+                  {t("bookings.checkin.explicit")}
                 </span>
               </Button>
             </DropdownMenuItem>

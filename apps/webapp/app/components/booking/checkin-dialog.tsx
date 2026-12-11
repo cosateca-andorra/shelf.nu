@@ -11,6 +11,7 @@
  */
 import { useState, type ReactNode } from "react";
 import type { Booking } from "@prisma/client";
+import { Trans, useTranslation } from "react-i18next";
 import { useDisabled } from "~/hooks/use-disabled";
 import { isBookingEarlyCheckin } from "~/modules/booking/helpers";
 import { Button, type ButtonProps } from "../shared/button";
@@ -103,7 +104,7 @@ export default function CheckinDialog({
   portalContainer,
   formId,
   intent = "checkIn",
-  label = "Check-in",
+  label: labelProp,
   variant = "default",
   icon,
   specificAssetIds,
@@ -113,6 +114,8 @@ export default function CheckinDialog({
   returnFocusTo,
   notice,
 }: CheckinDialogProps) {
+  const { t } = useTranslation();
+  const label = labelProp ?? t("bookings.checkin.label");
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
   /** A caller passing `open` drives the dialog and supplies its own trigger. */
   const isControlled = controlledOpen !== undefined;
@@ -137,8 +140,8 @@ export default function CheckinDialog({
   const assetCount = specificAssetIds?.length ?? 0;
   const scopeLabel =
     assetCount > 0
-      ? `${assetCount} asset${assetCount !== 1 ? "s" : ""}`
-      : "every asset";
+      ? t("bookings.checkin.scopeAssets", { count: assetCount })
+      : t("bookings.checkin.scopeEvery");
 
   return (
     <AlertDialog open={open} onOpenChange={setOpen}>
@@ -180,39 +183,45 @@ export default function CheckinDialog({
         }}
       >
         <AlertDialogHeader>
-          <AlertDialogTitle>Check in booking</AlertDialogTitle>
+          <AlertDialogTitle>{t("bookings.checkin.title")}</AlertDialogTitle>
         </AlertDialogHeader>
         <AlertDialogDescription>
-          This checks in {scopeLabel} of{" "}
-          <span className="font-bold text-gray-700">{booking.name}</span> and
-          completes the booking.
+          <Trans
+            i18nKey="bookings.checkin.description"
+            values={{ scope: scopeLabel, name: booking.name }}
+            components={{ b: <span className="font-bold text-gray-700" /> }}
+          />
           {isEarlyCheckin ? (
             <>
               <br />
               <br />
               {currentTimeIsBeforeFrom ? (
-                <>
-                  You are checking in the booking more than 15 minutes before
-                  the end date, however you are not allowed to adjust the end
-                  date because the current time(
-                  <span className="font-bold text-gray-700">
-                    <DateS date={new Date()} includeTime />
-                  </span>
-                  ) is before the start date(
-                  <span className="font-bold text-gray-700">
-                    <DateS date={booking.from} includeTime />
-                  </span>
-                  ) of the booking.
-                </>
+                <Trans
+                  i18nKey="bookings.checkin.beforeStart"
+                  components={{
+                    now: (
+                      <span className="font-bold text-gray-700">
+                        <DateS date={new Date()} includeTime />
+                      </span>
+                    ),
+                    from: (
+                      <span className="font-bold text-gray-700">
+                        <DateS date={booking.from} includeTime />
+                      </span>
+                    ),
+                  }}
+                />
               ) : (
-                <>
-                  You are checking in the booking more than 15 minutes before
-                  the end date. Adjust Date moves the end date to now (
-                  <span className="font-bold text-gray-700">
-                    <DateS date={new Date()} includeTime />
-                  </span>
-                  ). Don't Adjust Date keeps the original end date.
-                </>
+                <Trans
+                  i18nKey="bookings.checkin.early"
+                  components={{
+                    now: (
+                      <span className="font-bold text-gray-700">
+                        <DateS date={new Date()} includeTime />
+                      </span>
+                    ),
+                  }}
+                />
               )}
             </>
           ) : null}
@@ -228,7 +237,7 @@ export default function CheckinDialog({
               type="button"
               className={asksDateChoice ? "" : "flex-1"}
             >
-              Cancel
+              {t("bookings.checkin.cancel")}
             </Button>
           </AlertDialogCancel>
 
@@ -256,7 +265,7 @@ export default function CheckinDialog({
                 name="checkinIntentChoice"
                 value={CheckinIntentEnum["without-adjusted-date"]}
               >
-                Don't Adjust Date
+                {t("bookings.checkin.dontAdjust")}
               </Button>
               <Button
                 disabled={isDisabled}
@@ -267,7 +276,7 @@ export default function CheckinDialog({
                 name="checkinIntentChoice"
                 value={CheckinIntentEnum["with-adjusted-date"]}
               >
-                Adjust Date
+                {t("bookings.checkin.adjust")}
               </Button>
             </>
           ) : (
@@ -284,7 +293,7 @@ export default function CheckinDialog({
                 value: CheckinIntentEnum["without-adjusted-date"],
               })}
             >
-              Check in
+              {t("bookings.checkin.confirm")}
             </Button>
           )}
         </AlertDialogFooter>
