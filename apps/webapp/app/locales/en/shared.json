@@ -110,6 +110,76 @@
     "newVersion": {
       "title": "New version available",
       "hint": "Reload to get the latest version of Shelf."
+    },
+    "palette": {
+      "openLabel": "Open command palette",
+      "quickFind": "Quick find",
+      "quickFindEllipsis": "Quick find...",
+      "placeholder": "Search assets, audits, kits, bookings, locations, team members...",
+      "searching": "Searching...",
+      "error": "Something went wrong",
+      "noResults": "No results found",
+      "groups": {
+        "assets": "Assets",
+        "audits": "Audits",
+        "kits": "Kits",
+        "bookings": "Bookings",
+        "locations": "Locations",
+        "team": "Team Members",
+        "navigation": "Navigation",
+        "actions": "Quick actions"
+      },
+      "footerPersonal": "Search across all assets, audits, kits, and locations",
+      "footerTeam": "Search across all assets, audits, kits, bookings, locations, and team members",
+      "tips": "<b>Keyboard tips:</b> ↑↓ to navigate • ↵ to select • esc to close",
+      "nav": {
+        "assets": {
+          "label": "Assets",
+          "description": "Browse and manage all assets"
+        },
+        "kits": {
+          "label": "Kits",
+          "description": "Browse and manage asset kits"
+        },
+        "bookings": {
+          "label": "Bookings",
+          "description": "View upcoming and past bookings"
+        },
+        "audits": {
+          "label": "Audits",
+          "description": "View and manage inventory audits"
+        },
+        "team": {
+          "label": "Team",
+          "description": "Manage team members and roles"
+        },
+        "settings": {
+          "label": "Settings",
+          "description": "Adjust organization preferences"
+        },
+        "home": {
+          "label": "Home",
+          "description": "See analytics and key metrics"
+        }
+      },
+      "action": {
+        "createAsset": {
+          "label": "Create asset",
+          "description": "Add a new asset to your inventory"
+        },
+        "createKit": {
+          "label": "Create kit",
+          "description": "Bundle assets into a new kit"
+        },
+        "createBooking": {
+          "label": "Create booking",
+          "description": "Reserve assets for a new booking"
+        },
+        "inviteUser": {
+          "label": "Invite user",
+          "description": "Send an invite to a teammate"
+        }
+      }
     }
   }
 }

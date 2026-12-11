@@ -110,6 +110,76 @@
     "newVersion": {
       "title": "Nova versió disponible",
       "hint": "Recarrega per obtenir l'última versió de Shelf."
+    },
+    "palette": {
+      "openLabel": "Obre la paleta d'ordres",
+      "quickFind": "Cerca ràpida",
+      "quickFindEllipsis": "Cerca ràpida...",
+      "placeholder": "Cerca actius, auditories, kits, reserves, ubicacions, membres de l'equip...",
+      "searching": "S'està cercant...",
+      "error": "Alguna cosa ha anat malament",
+      "noResults": "No s'ha trobat cap resultat",
+      "groups": {
+        "assets": "Actius",
+        "audits": "Auditories",
+        "kits": "Kits",
+        "bookings": "Reserves",
+        "locations": "Ubicacions",
+        "team": "Membres de l'equip",
+        "navigation": "Navegació",
+        "actions": "Accions ràpides"
+      },
+      "footerPersonal": "Cerca entre tots els actius, auditories, kits i ubicacions",
+      "footerTeam": "Cerca entre tots els actius, auditories, kits, reserves, ubicacions i membres de l'equip",
+      "tips": "<b>Dreceres de teclat:</b> ↑↓ per navegar • ↵ per seleccionar • esc per tancar",
+      "nav": {
+        "assets": {
+          "label": "Actius",
+          "description": "Consulta i gestiona tots els actius"
+        },
+        "kits": {
+          "label": "Kits",
+          "description": "Consulta i gestiona els kits d'actius"
+        },
+        "bookings": {
+          "label": "Reserves",
+          "description": "Consulta les reserves properes i passades"
+        },
+        "audits": {
+          "label": "Auditories",
+          "description": "Consulta i gestiona les auditories d'inventari"
+        },
+        "team": {
+          "label": "Equip",
+          "description": "Gestiona els membres de l'equip i els rols"
+        },
+        "settings": {
+          "label": "Configuració",
+          "description": "Ajusta les preferències de l'organització"
+        },
+        "home": {
+          "label": "Inici",
+          "description": "Consulta les analítiques i les mètriques clau"
+        }
+      },
+      "action": {
+        "createAsset": {
+          "label": "Crea un actiu",
+          "description": "Afegeix un actiu nou a l'inventari"
+        },
+        "createKit": {
+          "label": "Crea un kit",
+          "description": "Agrupa actius en un kit nou"
+        },
+        "createBooking": {
+          "label": "Crea una reserva",
+          "description": "Reserva actius en una reserva nova"
+        },
+        "inviteUser": {
+          "label": "Convida un usuari",
+          "description": "Envia una invitació a un company d'equip"
+        }
+      }
     }
   }
 }
