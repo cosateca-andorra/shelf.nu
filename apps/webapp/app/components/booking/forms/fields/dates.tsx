@@ -1,5 +1,6 @@
 import type { Dispatch, SetStateAction } from "react";
 import { DateTime } from "luxon";
+import { Trans, useTranslation } from "react-i18next";
 import FormRow from "~/components/forms/form-row";
 import { DateTimePicker } from "~/components/shared/date-time-picker";
 import { InfoBox } from "~/components/shared/info-box";
@@ -40,6 +41,7 @@ export function DatesFields({
   isNewBooking?: boolean;
   workingHoursData: NonNullable<ReturnType<typeof useWorkingHours>>;
 }) {
+  const { t } = useTranslation();
   const { isLoading = true, error } = workingHoursData;
   const workingHoursDisabled = disabled || isLoading;
   const { maxBookingLength, bufferStartTime } = useBookingSettings();
@@ -47,14 +49,14 @@ export function DatesFields({
   return (
     <>
       <FormRow
-        rowLabel="Start Date"
+        rowLabel={t("bookings.form.startDate")}
         className="mobile-styling-only border-b-0 pb-[10px] pt-0"
         required
       >
         <DateTimePicker
           key="start-date-input"
           mode="datetime"
-          label="Start Date"
+          label={t("bookings.form.startDate")}
           hideLabel
           name={startDateName}
           disabled={workingHoursDisabled}
@@ -127,14 +129,14 @@ export function DatesFields({
         />
       </FormRow>
       <FormRow
-        rowLabel="End Date"
+        rowLabel={t("bookings.form.endDate")}
         className="mobile-styling-only mb-2.5 border-b-0 p-0"
         required
       >
         <DateTimePicker
           key={"end-date-input"}
           mode="datetime"
-          label="End Date"
+          label={t("bookings.form.endDate")}
           hideLabel
           name={endDateName}
           disabled={workingHoursDisabled}
@@ -151,21 +153,27 @@ export function DatesFields({
         />
 
         <p className="text-[14px] text-gray-600">
-          Within this period the assets in this booking will be checked out and
-          unavailable for other bookings.
+          {t("bookings.form.periodHint")}
         </p>
         {(maxBookingLength || bufferStartTime > 0) && (
           <Separator className="my-2" />
         )}
         {maxBookingLength && (
           <p className="text-[14px] text-gray-600">
-            Maximum booking length is <strong>{maxBookingLength} hours</strong>.
+            <Trans
+              i18nKey="bookings.form.maxLength"
+              values={{ hours: maxBookingLength }}
+              components={{ b: <strong /> }}
+            />
           </p>
         )}
         {bufferStartTime > 0 && (
           <p className="text-[14px] text-gray-600">
-            Minimum advance notice: <strong>{bufferStartTime} hours</strong>{" "}
-            before booking start time.
+            <Trans
+              i18nKey="bookings.form.minNotice"
+              values={{ hours: bufferStartTime }}
+              components={{ b: <strong /> }}
+            />
           </p>
         )}
       </FormRow>
@@ -175,7 +183,7 @@ export function DatesFields({
       />
       {error && (
         <p className="mt-1 text-sm text-orange-600">
-          Working hours validation unavailable: {error}
+          {t("bookings.form.workingHoursUnavailable", { error })}
         </p>
       )}
     </>
@@ -191,11 +199,12 @@ export function WorkingHoursInfo({
   loading: boolean;
   className?: string;
 }) {
+  const { t } = useTranslation();
   if (loading) {
     return (
       <InfoBox className={tw("py-2", className)}>
         <div className="flex items-center gap-2">
-          <div>Loading working hours</div>
+          <div>{t("bookings.form.loadingWorkingHours")}</div>
           <Spinner className="mt-1 size-4" />
         </div>
       </InfoBox>
@@ -207,15 +216,9 @@ export function WorkingHoursInfo({
 
   // Get working days from weekly schedule
   const workingDays: string[] = [];
-  const dayNames = [
-    "Sunday",
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
-  ];
+  const dayNames = [0, 1, 2, 3, 4, 5, 6].map((day) =>
+    t(`bookings.days.${day}`)
+  );
 
   const workingDaySchedules: Array<{
     day: string;
@@ -251,27 +254,30 @@ export function WorkingHoursInfo({
     <InfoBox className={tw("py-2", className)}>
       <div className="mt-1 text-sm text-gray-600">
         <p>
-          <strong>Working days:</strong>{" "}
-          {workingDays.length > 0 ? workingDays.join(", ") : "None"}
+          <strong>{t("bookings.form.workingDays")}</strong>{" "}
+          {workingDays.length > 0
+            ? workingDays.join(", ")
+            : t("bookings.form.none")}
         </p>
         {hasUniformHours ? (
           <p>
-            <strong>Working hours:</strong>{" "}
+            <strong>{t("bookings.form.workingHours")}</strong>{" "}
             <TimeDisplay time={workingDaySchedules[0].openTime} /> -{" "}
             <TimeDisplay time={workingDaySchedules[0].closeTime} />
           </p>
         ) : (
           <p>
-            <strong>Working hours:</strong> Vary by day
+            <strong>{t("bookings.form.workingHours")}</strong>{" "}
+            {t("bookings.form.varyByDay")}
           </p>
         )}
         {workingHours.overrides.length > 0 && (
           <p className="mt-1 text-xs text-gray-500">
-            Special dates and holidays are also considered
+            {t("bookings.form.specialDates")}
           </p>
         )}
         <p className="mt-1 text-xs text-gray-500">
-          Local hours of the physical location
+          {t("bookings.form.localHours")}
         </p>
         <div className="shrink-0">
           <WorkingHoursPreviewDialog workingHoursData={workingHoursData} />

@@ -1,6 +1,7 @@
 import { AssetStatus, AssetType, BookingStatus } from "@prisma/client";
 import type { Prisma } from "@prisma/client";
 import { addMinutes, isAfter, isBefore, subMinutes } from "date-fns";
+import type { TFunction } from "i18next";
 import { ONE_DAY, ONE_HOUR } from "~/utils/constants";
 import { getPrimaryLocation } from "../asset/utils";
 
@@ -491,7 +492,11 @@ export function isBookingEarlyCheckin(to: Date) {
 }
 
 // Calculate and format booking duration
-export function formatBookingDuration(from: Date, to: Date): string {
+export function formatBookingDuration(
+  from: Date,
+  to: Date,
+  t?: TFunction
+): string {
   const start = new Date(from);
   const end = new Date(to);
 
@@ -507,17 +512,23 @@ export function formatBookingDuration(from: Date, to: Date): string {
   let durationStr = "";
 
   if (days > 0) {
-    durationStr += `${days} day${days !== 1 ? "s" : ""}`;
+    durationStr += t
+      ? t("bookings.duration.days", { count: days })
+      : `${days} day${days !== 1 ? "s" : ""}`;
   }
 
   if (hours > 0) {
     durationStr += durationStr ? " · " : "";
-    durationStr += `${hours} hour${hours !== 1 ? "s" : ""}`;
+    durationStr += t
+      ? t("bookings.duration.hours", { count: hours })
+      : `${hours} hour${hours !== 1 ? "s" : ""}`;
   }
 
   if (minutes > 0 || (days === 0 && hours === 0)) {
     durationStr += durationStr ? " · " : "";
-    durationStr += `${minutes} minute${minutes !== 1 ? "s" : ""}`;
+    durationStr += t
+      ? t("bookings.duration.minutes", { count: minutes })
+      : `${minutes} minute${minutes !== 1 ? "s" : ""}`;
   }
 
   return durationStr;

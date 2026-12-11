@@ -33,14 +33,14 @@ function coerceLocalDate(timeZone?: string) {
   // (existing call sites), or a Date object (existing unit tests). `fromISO`
   // with a `zone` hint applies the zone only when the string has no offset.
   return z
-    .union([z.string().min(1, "Date is required"), z.date()])
+    .union([z.string().min(1, "bookings.validation.dateRequired"), z.date()])
     .transform((val, ctx) => {
       if (val instanceof Date) return val;
       const dt = DateTime.fromISO(val, { zone });
       if (!dt.isValid) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: "Invalid date format",
+          message: "bookings.validation.invalidDate",
         });
         return z.NEVER;
       }
@@ -177,7 +177,7 @@ function validateFutureDate(
         } from now`,
       };
     } else {
-      return { isValid: false, message: "Start date must be in the future" };
+      return { isValid: false, message: "bookings.validation.startInFuture" };
     }
   }
 
@@ -406,7 +406,7 @@ function buildBookingDateSchemas({
     if (data.endDate && data.startDate && data.endDate <= data.startDate) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: "End date cannot be earlier than start date",
+        message: "bookings.validation.endBeforeStart",
         path: ["endDate"],
       });
     }
@@ -501,7 +501,7 @@ export function BookingFormSchema({
 
   // Base schema - let TypeScript infer the complex Zod types
   const baseSchema = z.object({
-    name: z.string().min(2, "Name is required"),
+    name: z.string().min(2, "bookings.validation.nameRequired"),
     assetIds: z.array(z.string()).max(MAX_LIST_ITEMS).optional(),
     description: z.string().optional(),
     custodian: z
@@ -520,7 +520,7 @@ export function BookingFormSchema({
         }
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: "Please select a custodian",
+          message: "bookings.validation.custodianRequired",
         });
         return z.NEVER;
       })
@@ -534,7 +534,7 @@ export function BookingFormSchema({
     startDate: coerceLocalDate(prefs.timeZone).optional(),
     endDate: coerceLocalDate(prefs.timeZone).optional(),
     tags: tagsRequired
-      ? z.string().min(1, "At least one tag is required")
+      ? z.string().min(1, "bookings.validation.tagRequired")
       : z.string().optional(),
   });
 
@@ -745,6 +745,6 @@ export type ExtendBookingSchemaType = ReturnType<typeof ExtendBookingSchema>;
 export const CancelBookingSchema = z.object({
   cancellationReason: z
     .string()
-    .max(500, "Cancellation reason must be 500 characters or less")
+    .max(500, "bookings.validation.cancellationReasonLength")
     .optional(),
 });

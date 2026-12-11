@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { useAtom } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useFetcher, useLoaderData } from "react-router";
 import { useZorm } from "react-zorm";
 import { updateDynamicTitleAtom } from "~/atoms/dynamic-title-atom";
@@ -52,6 +53,7 @@ type NewBookingFormData = {
 };
 
 export function NewBookingForm({ booking, action }: NewBookingFormData) {
+  const { t } = useTranslation();
   const fetcher = useFetcher<NewBookingActionReturnType>();
   const { custodianRef, assetIds, kitId } = booking;
 
@@ -203,7 +205,7 @@ export function NewBookingForm({ booking, action }: NewBookingFormData) {
               <Card className="field-card m-0 overflow-visible">
                 <NotificationRecipientsField
                   disabled={disabled}
-                  creatorName="You"
+                  creatorName={t("bookings.form.you")}
                 />
               </Card>
             </div>
@@ -229,9 +231,11 @@ export function NewBookingForm({ booking, action }: NewBookingFormData) {
             id="new-booking-draft-hint"
             className="mt-1 text-left text-sm text-gray-600"
           >
-            This creates a draft. You can{" "}
-            {reservationIsRequest ? "request a reservation" : "reserve it"} from
-            the booking page.
+            {t("bookings.form.draftHint", {
+              action: reservationIsRequest
+                ? t("bookings.form.requestReservation")
+                : t("bookings.form.reserveIt"),
+            })}
           </p>
           <div className={tw("actions-wrapper mt-2 flex flex-col gap-2")}>
             {!assetIds ? (
@@ -244,7 +248,7 @@ export function NewBookingForm({ booking, action }: NewBookingFormData) {
                 name="intent"
                 width={"full"}
               >
-                Scan QR codes
+                {t("bookings.form.scanQr")}
               </Button>
             ) : null}
             <Button
@@ -257,7 +261,9 @@ export function NewBookingForm({ booking, action }: NewBookingFormData) {
               width={"full"}
               aria-describedby="new-booking-draft-hint"
             >
-              {assetIds ? "Create draft" : "View assets list"}
+              {assetIds
+                ? t("bookings.form.createDraft")
+                : t("bookings.form.viewAssetsList")}
             </Button>
             <hr />
             <Button
@@ -267,7 +273,7 @@ export function NewBookingForm({ booking, action }: NewBookingFormData) {
               disabled={disabled}
               className="cancellation-button whitespace-nowrap"
             >
-              Cancel
+              {t("bookings.form.cancel")}
             </Button>
           </div>
           <div className="h-3" />

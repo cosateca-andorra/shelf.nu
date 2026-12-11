@@ -6,6 +6,7 @@ import {
 } from "@shelf/labels";
 import { useAtom } from "jotai";
 import { DateTime } from "luxon";
+import { useTranslation } from "react-i18next";
 import { useActionData, useLoaderData, useNavigation } from "react-router";
 import { useZorm } from "react-zorm";
 import type { ZodObject, ZodString } from "zod";
@@ -25,6 +26,7 @@ import {
 import { useRoleAccess } from "~/hooks/use-role-access";
 import { useTrackedFormRef } from "~/hooks/use-unsaved-changes";
 import { useWorkingHours } from "~/hooks/use-working-hours";
+import { translateMessage } from "~/i18n";
 import { isReservationExpired } from "~/modules/booking/helpers";
 import { outOfServiceBookingReason } from "~/modules/booking/unavailable-assets";
 import type { UnavailableAssetRow } from "~/modules/booking/unavailable-assets";
@@ -96,6 +98,7 @@ export function UnavailableAssetsReason({
 }: {
   assets: UnavailableAssetRow[];
 }) {
+  const { t } = useTranslation();
   const named = assets.slice(0, MAX_NAMED_UNAVAILABLE_ASSETS);
   const remaining = assets.length - named.length;
 
@@ -108,14 +111,18 @@ export function UnavailableAssetsReason({
             <li key={asset.id}>
               {asset.title}
               {asset.kitName ? (
-                <span className="text-gray-500"> in kit {asset.kitName}</span>
+                <span className="text-gray-500">
+                  {t("bookings.form.inKit", { kit: asset.kitName })}
+                </span>
               ) : null}
             </li>
           ))}
         </ul>
       ) : null}
       {remaining > 0 ? (
-        <div className="mt-1 text-gray-500">and {remaining} more</div>
+        <div className="mt-1 text-gray-500">
+          {t("bookings.form.andMore", { count: remaining })}
+        </div>
       ) : null}
     </>
   );
@@ -209,6 +216,7 @@ function EditBookingFormInner({
   /** Resets the form to the loaded values (remounts it). */
   onDiscard: () => void;
 }) {
+  const { t } = useTranslation();
   const navigation = useNavigation();
   const {
     id,
@@ -493,7 +501,9 @@ function EditBookingFormInner({
    * Saving a draft keeps it a draft, so both Save buttons say so: a plain
    * "Save" reads as done, and the booking is not requested until Reserve.
    */
-  const saveLabel = bookingStatus?.isDraft ? "Save draft" : "Save";
+  const saveLabel = bookingStatus?.isDraft
+    ? t("bookings.form.saveDraft")
+    : t("bookings.form.save");
 
   /** The header Save button exists only while the booking can be edited. */
   const isEditable =
@@ -602,7 +612,7 @@ function EditBookingFormInner({
                         ) : bookingFlags?.hasAlreadyBookedAssets ? (
                           BOOKING_RESERVE_BLOCKED_LABELS.ALREADY_BOOKED
                         ) : startBlockedReason ? (
-                          startBlockedReason
+                          translateMessage(t, startBlockedReason)
                         ) : isProcessing ||
                           isLoadingWorkingHours ? undefined : (
                           BOOKING_RESERVE_BLOCKED_LABELS.NOTHING_TO_RESERVE
@@ -619,7 +629,9 @@ function EditBookingFormInner({
                 {/* When the workspace requires approval, a Self-service
                     user's Reserve is a REQUEST too, so the button must say so,
                     or the pending state that follows reads as a failure. */}
-                {reserveWordedAsRequest ? "Request reservation" : "Reserve"}
+                {reserveWordedAsRequest
+                  ? t("bookings.form.requestReservationButton")
+                  : t("bookings.form.reserve")}
               </Button>
             ) : null}
 
@@ -694,14 +706,14 @@ function EditBookingFormInner({
                           : outOfServiceReason
                           ? outOfServiceReason
                           : bookingFlags?.hasAssetsInCustody
-                          ? "Some assets in this booking are currently in custody. You need to resolve that before you can check-out"
+                          ? t("bookings.form.blockedCustody")
                           : bookingFlags?.hasKitsInCustody
-                          ? "Some kits in this booking are currently in custody. Release their custody before you can check-out"
+                          ? t("bookings.form.blockedKitCustody")
                           : bookingFlags?.hasAlreadyBookedAssets
-                          ? "Your booking has assets that are already booked for the desired period. You need to resolve that before you can check-out"
+                          ? t("bookings.form.blockedAlreadyBooked")
                           : isProcessing || isLoadingWorkingHours
                           ? undefined
-                          : "Some assets in this booking are not Available because they're part of an Ongoing or Overdue booking",
+                          : t("bookings.form.blockedNotAvailable"),
                       }
                     : false;
                 const checkoutDisabled = checkoutDisabledFor(
@@ -731,7 +743,7 @@ function EditBookingFormInner({
                       className="grow"
                       size="sm"
                     >
-                      Check Out
+                      {t("bookings.form.checkOut")}
                     </Button>
                   );
                 }
@@ -820,7 +832,7 @@ function EditBookingFormInner({
           {id ? (
             <input type="hidden" name="id" defaultValue={id} key={id} />
           ) : null}
-          <h3>Booking details</h3>
+          <h3>{t("bookings.form.details")}</h3>
           <div
             className={tw(
               "flex flex-col gap-3 lg:flex-row",
@@ -870,7 +882,9 @@ function EditBookingFormInner({
                 />
                 {expiredCheckoutNewToError ? (
                   <p role="alert" className="mt-2 text-sm text-error-500">
-                    New end date for the check-out: {expiredCheckoutNewToError}
+                    {t("bookings.form.newEndDateError", {
+                      error: translateMessage(t, expiredCheckoutNewToError),
+                    })}
                   </p>
                 ) : null}
               </div>
