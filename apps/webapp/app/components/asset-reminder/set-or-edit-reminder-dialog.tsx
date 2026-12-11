@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DateTime } from "luxon";
+import { useTranslation } from "react-i18next";
+import { Trans } from "react-i18next";
 import { Form, useLoaderData, useLocation, useActionData } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
@@ -11,6 +13,7 @@ import { useSearchParams } from "~/hooks/search-params";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
 import { useDisabled } from "~/hooks/use-disabled";
 import { useFormatPrefs } from "~/hooks/use-format-prefs";
+import { translateMessage } from "~/i18n";
 import {
   endsAtCalendarDay,
   REMINDER_REPEAT_VALUES,
@@ -67,8 +70,8 @@ export function createSetReminderSchema(
   const { timeZone } = options;
 
   return z.object({
-    name: z.string().min(1, "Please enter name."),
-    message: z.string().min(1, "Please enter message."),
+    name: z.string().min(1, "pages.reminders.validation.nameRequired"),
+    message: z.string().min(1, "pages.reminders.validation.messageRequired"),
     alertDateTime: z
       .preprocess((value) => {
         // Interpret the submitted wall-clock in the acting user's timezone so
@@ -89,11 +92,11 @@ export function createSetReminderSchema(
       // Fresh `Date.now()` on every validation — never a module-load snapshot.
       .refine(
         (date) => date.getTime() > Date.now(),
-        "Please select a date in the future"
+        "pages.reminders.validation.futureDate"
       ),
     teamMembers: z
       .array(z.string())
-      .min(1, "Please select at least one team member"),
+      .min(1, "pages.reminders.validation.teamMemberRequired"),
     repeat: z.enum(REMINDER_REPEAT_VALUES).default("never"),
     // why preprocess: an empty optional date input submits "" through the
     // multipart form, and z.coerce.date() would turn "" into Invalid Date
@@ -146,7 +149,7 @@ export function createSetReminderFormSchema(
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ["endsAt"],
-        message: "End date must be on or after the reminder date",
+        message: "pages.reminders.validation.endsBeforeAlert",
       });
     }
   });
@@ -183,6 +186,7 @@ export default function SetOrEditReminderDialog({
   reminder,
   action,
 }: SetOrEditReminderDialogProps) {
+  const { t } = useTranslation();
   const disabled = useDisabled();
 
   /**
@@ -192,6 +196,10 @@ export default function SetOrEditReminderDialog({
    * round-trip consistent when the two differ.
    */
   const { timeZone } = useFormatPrefs();
+
+  /** Field errors arrive as translation keys (schema) or ready text (server). */
+  const fieldError = (message?: string) =>
+    message ? translateMessage(t, message) : undefined;
 
   const pathname = useLocation().pathname;
   const [searchParams, setSearchParams] = useSearchParams();
@@ -334,9 +342,9 @@ export default function SetOrEditReminderDialog({
         headerClassName="border-b"
         title={
           <div className="-mb-3 w-full pb-6">
-            <h3>Set Reminder</h3>
+            <h3>{t("pages.reminders.dialog.title")}</h3>
             <p className="text-gray-600">
-              Notify you and / or others via email about this asset.
+              {t("pages.reminders.dialog.subtitle")}
             </p>
           </div>
         }
@@ -368,10 +376,10 @@ export default function SetOrEditReminderDialog({
               error={
                 validationErrors?.name?.message || zo.errors.name()?.message
               }
-              label="Name"
+              label={t("pages.shared.name")}
               disabled={disabled}
               required
-              placeholder="Enter name of reminder"
+              placeholder={t("pages.reminders.dialog.namePlaceholder")}
               className="mb-4"
             />
 
@@ -383,24 +391,26 @@ export default function SetOrEditReminderDialog({
                   validationErrors?.message?.message ||
                   zo.errors.message()?.message
                 }
-                label="Message"
+                label={t("pages.reminders.dialog.message")}
                 disabled={disabled}
                 required
-                placeholder="Enter description..."
+                placeholder={t("pages.reminders.dialog.messagePlaceholder")}
                 inputType="textarea"
                 className="mb-2"
               />
               <p className="text-gray-500">
-                This will show in the reminder mail that gets sent to selected
-                team member(s). Curious about the reminder mail?{" "}
-                <Button
-                  variant="link"
-                  to="https://www.shelf.nu/knowledge-base/asset-reminders"
-                  target="_blank"
-                >
-                  See a sample
-                </Button>
-                .
+                <Trans
+                  i18nKey="pages.reminders.dialog.messageHint"
+                  components={{
+                    sample: (
+                      <Button
+                        variant="link"
+                        to="https://www.shelf.nu/knowledge-base/asset-reminders"
+                        target="_blank"
+                      />
+                    ),
+                  }}
+                />
               </p>
             </div>
 
@@ -416,17 +426,17 @@ export default function SetOrEditReminderDialog({
                     : undefined
                 }
                 name={zo.fields.alertDateTime()}
-                error={
+                error={fieldError(
                   validationErrors?.alertDateTime?.message ||
-                  zo.errors.alertDateTime()?.message
-                }
-                label="Reminder Date"
+                    zo.errors.alertDateTime()?.message
+                )}
+                label={t("pages.reminders.dialog.date")}
                 disabled={disabled}
                 required
                 className="mb-2"
               />
               <p className="text-gray-500">
-                We will send the reminder at this date/time.
+                {t("pages.reminders.dialog.dateHint")}
               </p>
             </div>
 
@@ -439,20 +449,22 @@ export default function SetOrEditReminderDialog({
               endsAtDefault={endsAtDefault}
               repeatFieldName={zo.fields.repeat()}
               endsAtFieldName={zo.fields.endsAt()}
-              endsAtError={
+              endsAtError={fieldError(
                 validationErrors?.endsAt?.message || zo.errors.endsAt()?.message
-              }
+              )}
             />
           </div>
           <div>
             <Separator className="md:hidden" />
-            <p className="border-b p-3 font-medium">Select team member(s)</p>
+            <p className="border-b p-3 font-medium">
+              {t("pages.reminders.dialog.selectTeamMembers")}
+            </p>
             <TeamMembersSelector
               defaultValues={reminder?.teamMembers}
-              error={
+              error={fieldError(
                 validationErrors?.teamMembers?.message ||
-                zo.errors.teamMembers()?.message
-              }
+                  zo.errors.teamMembers()?.message
+              )}
             />
           </div>
           <div className="flex items-center justify-end gap-2 border-t p-4 md:col-span-2">
@@ -463,10 +475,10 @@ export default function SetOrEditReminderDialog({
               disabled={disabled}
               onClick={onClose}
             >
-              Cancel
+              {t("pages.shared.cancel")}
             </Button>
             <Button role="button" type="submit" disabled={disabled}>
-              Confirm
+              {t("pages.reminders.dialog.confirm")}
             </Button>
           </div>
         </Form>

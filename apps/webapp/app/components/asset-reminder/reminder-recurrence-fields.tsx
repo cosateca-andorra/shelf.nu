@@ -8,9 +8,14 @@
  *
  * @see {@link file://./set-or-edit-reminder-dialog.tsx}
  */
+import { useMemo } from "react";
+import type { TFunction } from "i18next";
+import { useTranslation } from "react-i18next";
+import { Trans } from "react-i18next";
 import { Button } from "~/components/shared/button";
 import { DateTimePicker } from "~/components/shared/date-time-picker";
 import { EnumPreferenceSelect } from "~/components/user/language-region/enum-preference-select";
+import { translateMessage } from "~/i18n";
 import {
   REMINDER_REPEAT_PRESETS,
   type ReminderRepeatValue,
@@ -44,34 +49,34 @@ type RepeatOption = {
 };
 
 /** Says when each cadence sends, under its label in the Repeat list. */
-const REPEAT_DESCRIPTIONS: Record<ReminderRepeatValue, string> = {
-  never: "Send this reminder once",
-  daily: "Every day at the reminder's time",
-  weekly: "Every week on the same weekday",
-  biweekly: "Every other week on the same weekday",
-  monthly: "Every month on the same day (the 29th to 31st can move earlier)",
-  quarterly:
-    "Every 3 months on the same day (the 29th to 31st can move earlier)",
-  semiannually:
-    "Every 6 months on the same day (the 29th to 31st can move earlier)",
-  yearly: "Every year on the same date (Feb 29 moves to Feb 28)",
+const REPEAT_DESCRIPTION_KEYS: Record<ReminderRepeatValue, string> = {
+  never: "pages.reminders.repeat.descriptions.never",
+  daily: "pages.reminders.repeat.descriptions.daily",
+  weekly: "pages.reminders.repeat.descriptions.weekly",
+  biweekly: "pages.reminders.repeat.descriptions.biweekly",
+  monthly: "pages.reminders.repeat.descriptions.monthly",
+  quarterly: "pages.reminders.repeat.descriptions.quarterly",
+  semiannually: "pages.reminders.repeat.descriptions.semiannually",
+  yearly: "pages.reminders.repeat.descriptions.yearly",
 };
 
 /** Builds the Repeat option for one cadence. */
-function repeatOption(value: ReminderRepeatValue): RepeatOption {
+function repeatOption(t: TFunction, value: ReminderRepeatValue): RepeatOption {
   return {
     value,
-    label: value === "never" ? "Never" : REMINDER_REPEAT_PRESETS[value].label,
-    description: REPEAT_DESCRIPTIONS[value],
+    label: t(
+      value === "never"
+        ? "pages.reminders.repeat.never"
+        : `pages.reminders.repeat.presets.${value}`
+    ),
+    description: t(REPEAT_DESCRIPTION_KEYS[value]),
   };
 }
 
 /** Never plus every preset, in the order they are offered. */
-const ALL_REPEAT_OPTIONS: RepeatOption[] = [
-  repeatOption("never"),
-  ...(Object.keys(REMINDER_REPEAT_PRESETS) as ReminderRepeatValue[]).map(
-    repeatOption
-  ),
+const ALL_REPEAT_VALUES: ReminderRepeatValue[] = [
+  "never",
+  ...(Object.keys(REMINDER_REPEAT_PRESETS) as ReminderRepeatValue[]),
 ];
 
 /**
@@ -95,15 +100,19 @@ export default function ReminderRecurrenceFields({
   endsAtFieldName,
   endsAtError,
 }: ReminderRecurrenceFieldsProps) {
+  const { t } = useTranslation();
   /**
    * Without the plan, only "Never" and the stored cadence are offered; a
    * one-time reminder has nothing to choose, so the control locks.
    */
-  const repeatOptions = canUseRecurringReminders
-    ? ALL_REPEAT_OPTIONS
-    : initialRepeat === "never"
-    ? [repeatOption("never")]
-    : [repeatOption("never"), repeatOption(initialRepeat)];
+  const repeatOptions = useMemo(() => {
+    const values: ReminderRepeatValue[] = canUseRecurringReminders
+      ? ALL_REPEAT_VALUES
+      : initialRepeat === "never"
+      ? ["never"]
+      : ["never", initialRepeat];
+    return values.map((value) => repeatOption(t, value));
+  }, [canUseRecurringReminders, initialRepeat, t]);
   const isLocked = !canUseRecurringReminders && initialRepeat === "never";
 
   return (
@@ -115,7 +124,7 @@ export default function ReminderRecurrenceFields({
             canUseRecurringReminders ? "text-gray-700" : "text-gray-500"
           }`}
         >
-          Repeat
+          {t("pages.reminders.repeat.label")}
         </label>
         <EnumPreferenceSelect
           id="reminder-repeat-trigger"
@@ -123,7 +132,7 @@ export default function ReminderRecurrenceFields({
           value={repeat}
           onChange={onRepeatChange}
           options={repeatOptions}
-          ariaLabel="Repeat"
+          ariaLabel={t("pages.reminders.repeat.label")}
           disabled={disabled || isLocked}
         />
         {/* A locked plan can keep the stored cadence or turn it off, never
@@ -135,20 +144,23 @@ export default function ReminderRecurrenceFields({
         ) : null}
         {canUseRecurringReminders ? (
           <p className="mt-1 text-gray-500">
-            Automatically send this reminder again on a schedule.
+            {t("pages.reminders.repeat.hint")}
           </p>
         ) : (
           <>
             <p className="mt-1 text-gray-500">
-              Recurring reminders are a premium feature.{" "}
-              <Button
-                variant="link"
-                className="inline text-sm"
-                to="/account-details/subscription"
-              >
-                Upgrade your plan
-              </Button>{" "}
-              to send reminders on a schedule.
+              <Trans
+                i18nKey="pages.reminders.repeat.premium"
+                components={{
+                  upgrade: (
+                    <Button
+                      variant="link"
+                      className="inline text-sm"
+                      to="/account-details/subscription"
+                    />
+                  ),
+                }}
+              />
             </p>
             {/* why: the Ends-on input doesn't render in the locked state,
                 but its stored value still round-trips through hidden inputs
@@ -158,8 +170,9 @@ export default function ReminderRecurrenceFields({
                 there is no associated rendered input for screen readers. */}
             {endsAtError ? (
               <p role="alert" className="mt-1 text-sm text-error-500">
-                {endsAtError} (this reminder's end date is fixed on your current
-                plan)
+                {t("pages.reminders.repeat.endsFixed", {
+                  error: translateMessage(t, endsAtError),
+                })}
               </p>
             ) : null}
           </>
@@ -172,14 +185,14 @@ export default function ReminderRecurrenceFields({
             mode="date"
             defaultValue={endsAtDefault}
             name={endsAtFieldName}
-            error={endsAtError}
-            label="Ends on (optional)"
+            error={endsAtError ? translateMessage(t, endsAtError) : undefined}
+            label={t("pages.reminders.repeat.endsOn")}
             disabled={disabled}
             clearable
             className="mb-2"
           />
           <p className="text-gray-500">
-            Leave empty to repeat until the reminder is deleted.
+            {t("pages.reminders.repeat.endsHint")}
           </p>
         </div>
       ) : null}

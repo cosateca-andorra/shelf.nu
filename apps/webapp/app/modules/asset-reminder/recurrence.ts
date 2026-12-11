@@ -16,6 +16,7 @@
  */
 import type { AssetReminder } from "@prisma/client";
 import { ReminderRecurrenceUnit } from "@prisma/client";
+import type { TFunction } from "i18next";
 import { DateTime, IANAZone } from "luxon";
 
 /** Form values for the dialog's Repeat select. "never" = one-shot. */
@@ -131,21 +132,38 @@ const UNIT_TO_LUXON: Record<
   YEAR: "years",
 };
 
-/** Human label for a cadence, e.g. "Monthly", "Every 2 weeks". */
+/**
+ * Human label for a cadence, e.g. "Monthly", "Every 2 weeks".
+ *
+ * @param reminder - The reminder's stored unit and interval
+ * @param t - Translates the label; without it the label is English, which is
+ *   what emails and other non-UI callers want
+ * @returns The label, or null for a one-shot reminder
+ */
 export function describeRecurrence(
-  reminder: Pick<AssetReminder, "recurrenceUnit" | "recurrenceInterval">
+  reminder: Pick<AssetReminder, "recurrenceUnit" | "recurrenceInterval">,
+  t?: TFunction
 ): string | null {
   if (!isRecurringReminder(reminder)) return null;
 
-  const preset = Object.values(REMINDER_REPEAT_PRESETS).find(
-    (p) =>
+  const preset = Object.entries(REMINDER_REPEAT_PRESETS).find(
+    ([, p]) =>
       p.unit === reminder.recurrenceUnit &&
       p.interval === reminder.recurrenceInterval
   );
-  if (preset) return preset.label;
+  if (preset) {
+    return t
+      ? t(`pages.reminders.repeat.presets.${preset[0]}`)
+      : preset[1].label;
+  }
 
   // Fallback for non-preset (unit, interval) data.
   const interval = reminder.recurrenceInterval ?? 1;
+  if (t) {
+    return t(`pages.reminders.repeat.custom.${reminder.recurrenceUnit}`, {
+      count: interval,
+    });
+  }
   const unitWord = {
     DAY: "day",
     WEEK: "week",

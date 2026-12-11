@@ -1,9 +1,11 @@
 import type { CSSProperties } from "react";
 import { useCallback, useMemo, useState } from "react";
 import { CheckIcon, UserIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Separator } from "~/components/shared/separator";
 import When from "~/components/when/when";
 import useApiQuery from "~/hooks/use-api-query";
+import { translateMessage } from "~/i18n";
 import type { ReminderTeamMember } from "~/routes/api+/reminders.team-members";
 import { handleActivationKeyPress } from "~/utils/keyboard";
 import { tw } from "~/utils/tw";
@@ -22,6 +24,7 @@ export default function TeamMembersSelector({
   error,
   defaultValues,
 }: TeamMembersSelectorProps) {
+  const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTeamMembers, setSelectedTeamMembers] = useState<string[]>(
     defaultValues?.length ? defaultValues : []
@@ -76,7 +79,7 @@ export default function TeamMembersSelector({
         <UserIcon className="size-4 text-gray-500" />
         <input
           type="text"
-          placeholder="Find team members"
+          placeholder={t("pages.reminders.teamMembers.find")}
           className="flex-1 border-none p-0 focus:border-none focus:ring-0"
           value={searchQuery}
           onChange={(event) => {
@@ -85,7 +88,9 @@ export default function TeamMembersSelector({
         />
       </div>
       <When truthy={!!error}>
-        <p className="px-3 pb-2 text-error-500">{error}</p>
+        <p className="px-3 pb-2 text-error-500">
+          {error ? translateMessage(t, error) : null}
+        </p>
       </When>
 
       <Separator />

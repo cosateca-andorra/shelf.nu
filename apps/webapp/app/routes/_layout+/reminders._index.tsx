@@ -1,3 +1,4 @@
+import { Trans, useTranslation } from "react-i18next";
 import { data } from "react-router";
 import type {
   MetaFunction,
@@ -7,6 +8,7 @@ import type {
 import RemindersTable from "~/components/asset-reminder/reminders-table";
 import Header from "~/components/layout/header";
 import type { HeaderData } from "~/components/layout/header/types";
+import { getT } from "~/i18n.server";
 import { getPaginatedAndFilterableReminders } from "~/modules/asset-reminder/service.server";
 import {
   REMINDER_INTENT_PERMISSION,
@@ -27,6 +29,7 @@ import { canUseRecurringReminders } from "~/utils/subscription.server";
 export async function loader({ context, request }: LoaderFunctionArgs) {
   const authSession = context.getSession();
   const { userId } = authSession;
+  const t = getT(request);
 
   try {
     const { organizationId, organizations } = await requirePermission({
@@ -47,7 +50,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       getOrganizationTierLimit({ organizationId, organizations }),
     ]);
 
-    const header: HeaderData = { title: "Reminders" };
+    const header: HeaderData = { title: t("nav.reminders") };
     const modelName = {
       singular: "reminder",
       plural: "reminders",
@@ -61,10 +64,10 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       page,
       perPage,
       totalPages,
-      searchFieldLabel: "Search reminders",
+      searchFieldLabel: t("pages.reminders.search.label"),
       searchFieldTooltip: {
-        title: "Search reminders",
-        text: "Search reminders by reminder name, message, asset name or team member name. Separate your keywords by a comma(,) to search with OR condition. For example: searching 'Laptop, maintenance' will find reminders matching any of these terms.",
+        title: t("pages.reminders.search.label"),
+        text: t("pages.reminders.search.tooltip"),
       },
       search,
       canUseRecurringReminders: canUseRecurringReminders(tierLimit),
@@ -106,13 +109,17 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export default function Reminders() {
+  const { t } = useTranslation();
   return (
     <>
       <Header
         subHeading={
           <>
-            To create a new reminder, navigate to the asset of your choice and
-            use <b>{"Actions > Set Reminder"}</b>
+            <Trans
+              i18nKey="pages.reminders.createHint"
+              values={{ action: t("pages.reminders.createHintAction") }}
+              components={{ b: <b /> }}
+            />
           </>
         }
       />
