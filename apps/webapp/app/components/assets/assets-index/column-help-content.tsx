@@ -15,6 +15,7 @@
  * @see {@link file://./advanced-table-header.tsx} - mounts this in a tooltip.
  */
 
+import { useTranslation } from "react-i18next";
 import { StockStatusBadge } from "~/components/assets/stock-status-badge";
 import { EmptyTableValue } from "~/components/shared/empty-table-value";
 import type { ColumnHelp } from "~/modules/asset-index-settings/column-help";
@@ -22,17 +23,31 @@ import type { ColumnHelp } from "~/modules/asset-index-settings/column-help";
 /**
  * Renders one column's help.
  *
+ * @param props.columnName - The column key, which scopes the translations
+ *   (`assets.columnHelp.<columnName>.*`). The English text in `help` is the
+ *   fallback for a key with no translation.
  * @param props.help - The structured help for the column.
  * @returns The tooltip body.
  */
-export function ColumnHelpContent({ help }: { help: ColumnHelp }) {
+export function ColumnHelpContent({
+  columnName,
+  help,
+}: {
+  columnName: string;
+  help: ColumnHelp;
+}) {
+  const { t } = useTranslation();
+  const tr = (path: string, fallback: string) =>
+    t(`assets.columnHelp.${columnName}.${path}`, { defaultValue: fallback });
   return (
     <div className="flex max-w-xs flex-col gap-2.5 text-left">
-      <p className="text-sm font-medium text-gray-900">{help.summary}</p>
+      <p className="text-sm font-medium text-gray-900">
+        {tr("summary", help.summary)}
+      </p>
 
       {help.formula ? (
         <div className="rounded border border-gray-200 bg-gray-50 p-2">
-          {help.formula.map((row) => (
+          {help.formula.map((row, index) => (
             <div
               key={row.label}
               className={
@@ -54,7 +69,7 @@ export function ColumnHelpContent({ help }: { help: ColumnHelp }) {
                     : "text-xs text-gray-600"
                 }
               >
-                {row.label}
+                {tr(`formula.${index}`, row.label)}
               </span>
             </div>
           ))}
@@ -63,7 +78,7 @@ export function ColumnHelpContent({ help }: { help: ColumnHelp }) {
 
       {help.legend ? (
         <div className="flex flex-col gap-1.5">
-          {help.legend.map((row) => (
+          {help.legend.map((row, index) => (
             <div
               key={row.status ?? "none"}
               className="flex items-start gap-2 text-xs"
@@ -85,7 +100,9 @@ export function ColumnHelpContent({ help }: { help: ColumnHelp }) {
                   />
                 )}
               </span>
-              <span className="pt-0.5 text-gray-600">{row.text}</span>
+              <span className="pt-0.5 text-gray-600">
+                {tr(`legend.${index}`, row.text)}
+              </span>
             </div>
           ))}
         </div>
@@ -93,7 +110,7 @@ export function ColumnHelpContent({ help }: { help: ColumnHelp }) {
 
       {help.note ? (
         <p className="border-l-2 border-gray-200 pl-2 text-xs text-gray-500">
-          {help.note}
+          {tr("note", help.note)}
         </p>
       ) : null}
 
@@ -104,7 +121,7 @@ export function ColumnHelpContent({ help }: { help: ColumnHelp }) {
             className="shrink-0 font-semibold"
             aria-hidden="true"
           />
-          <span>{help.blankWhen}</span>
+          <span>{tr("blankWhen", help.blankWhen)}</span>
         </p>
       ) : null}
     </div>

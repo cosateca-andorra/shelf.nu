@@ -1,4 +1,5 @@
 import { TriangleAlertIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { ASSET_STATUS_FILTER_LABELS } from "~/components/assets/asset-status-badge";
 import { StatusFilter } from "~/components/booking/status-filter";
 import DynamicDropdown from "~/components/dynamic-dropdown/dynamic-dropdown";
@@ -16,7 +17,7 @@ import {
 import { useAssetIndexViewState } from "~/hooks/use-asset-index-view-state";
 import { useCurrentOrganization } from "~/hooks/use-current-organization";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
-import { ASSET_SORTING_OPTIONS } from "~/modules/asset/sort-options";
+import type { ASSET_SORTING_OPTIONS } from "~/modules/asset/sort-options";
 import { ASSET_STATUS_FILTER_ITEMS } from "~/modules/asset/status-filter";
 import { userHasCustodyViewPermission } from "~/utils/permissions/custody-and-bookings-permissions.validator.client";
 import type { OrganizationPermissionSettings } from "~/utils/permissions/custody-and-bookings-permissions.validator.client";
@@ -40,7 +41,13 @@ export function AssetIndexFilters({
   }
   const hasFiltersToClear = useSearchParamHasValue(...filterParams);
   const clearFilters = useClearValueFromParams(...filterParams);
+  const { t } = useTranslation();
   const roles = useOrganizationRoles();
+  const sortingOptions = {
+    title: t("assets.sort.name"),
+    createdAt: t("assets.sort.createdAt"),
+    updatedAt: t("assets.sort.updatedAt"),
+  } satisfies Record<keyof typeof ASSET_SORTING_OPTIONS, string>;
 
   const { modeIsSimple, modeIsAdvanced } = useAssetIndexViewState();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -67,7 +74,7 @@ export function AssetIndexFilters({
           "right-of-search": (
             <div className="flex items-center gap-2">
               <SortBy
-                sortingOptions={ASSET_SORTING_OPTIONS}
+                sortingOptions={sortingOptions}
                 defaultSortingBy="createdAt"
                 className="flex-1"
               />
@@ -82,8 +89,8 @@ export function AssetIndexFilters({
                 type="button"
                 variant="secondary"
                 aria-pressed={lowStockActive}
-                aria-label="Low stock only"
-                title="Low stock only"
+                aria-label={t("assets.filters.lowStockOnly")}
+                title={t("assets.filters.lowStockOnly")}
                 className={tw(
                   "shrink-0 self-stretch whitespace-nowrap font-normal",
                   lowStockActive
@@ -100,7 +107,9 @@ export function AssetIndexFilters({
                     strokeWidth={1.5}
                     aria-hidden="true"
                   />
-                  <span className="hidden 2xl:inline">Low stock only</span>
+                  <span className="hidden 2xl:inline">
+                    {t("assets.filters.lowStockOnly")}
+                  </span>
                 </span>
               </Button>
 
@@ -119,7 +128,7 @@ export function AssetIndexFilters({
                 className="block min-w-28 max-w-none font-normal text-gray-600 hover:text-gray-700"
                 type="button"
               >
-                Clear all filters
+                {t("assets.filters.clearAll")}
               </Button>
               <div className="text-gray-600"> | </div>
             </div>
@@ -128,49 +137,50 @@ export function AssetIndexFilters({
             <DynamicDropdown
               trigger={
                 <div className="flex cursor-pointer items-center gap-2">
-                  Categories{" "}
+                  {t("assets.filters.categories")}{" "}
                   <ChevronRight className="hidden rotate-90 md:inline" />
                 </div>
               }
               model={{ name: "category", queryKey: "name" }}
-              label="Filter by category"
-              placeholder="Search categories"
+              label={t("assets.filters.byCategory")}
+              placeholder={t("assets.filters.searchCategories")}
               initialDataKey="categories"
               countKey="totalCategories"
               withoutValueItem={{
                 id: "uncategorized",
-                name: "Uncategorized",
+                name: t("assets.filters.uncategorized"),
               }}
             />
             <DynamicDropdown
               trigger={
                 <div className="flex cursor-pointer items-center gap-2">
-                  Tags <ChevronRight className="hidden rotate-90 md:inline" />
+                  {t("assets.filters.tags")}{" "}
+                  <ChevronRight className="hidden rotate-90 md:inline" />
                 </div>
               }
               model={{ name: "tag", queryKey: "name" }}
-              label="Filter by tag"
+              label={t("assets.filters.byTag")}
               initialDataKey="tags"
               countKey="totalTags"
               withoutValueItem={{
                 id: "untagged",
-                name: "Without tag",
+                name: t("assets.filters.withoutTag"),
               }}
             />
             <DynamicDropdown
               trigger={
                 <div className="flex cursor-pointer items-center gap-2">
-                  Locations{" "}
+                  {t("assets.filters.locations")}{" "}
                   <ChevronRight className="hidden rotate-90 md:inline" />
                 </div>
               }
               model={{ name: "location", queryKey: "name" }}
-              label="Filter by location"
+              label={t("assets.filters.byLocation")}
               initialDataKey="locations"
               countKey="totalLocations"
               withoutValueItem={{
                 id: "without-location",
-                name: "Without location",
+                name: t("assets.filters.withoutLocation"),
               }}
               renderItem={({ metadata }) => (
                 <div className="flex items-center gap-2">
@@ -187,7 +197,7 @@ export function AssetIndexFilters({
               <DynamicDropdown
                 trigger={
                   <div className="flex cursor-pointer items-center gap-2">
-                    Custodian{" "}
+                    {t("assets.filters.custodian")}{" "}
                     <ChevronRight className="hidden rotate-90 md:inline" />
                   </div>
                 }
@@ -199,13 +209,13 @@ export function AssetIndexFilters({
                   custodyPurpose: "custody-filter",
                 }}
                 renderItem={(item) => resolveTeamMemberName(item, true)}
-                label="Filter by custodian"
-                placeholder="Search team members"
+                label={t("assets.filters.byCustodian")}
+                placeholder={t("assets.filters.searchTeamMembers")}
                 initialDataKey="teamMembers"
                 countKey="totalTeamMembers"
                 withoutValueItem={{
                   id: "without-custody",
-                  name: "Without custody",
+                  name: t("assets.filters.withoutCustody"),
                 }}
               />
             </When>

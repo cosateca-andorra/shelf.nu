@@ -1,4 +1,5 @@
 import type { Tag } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import ItemsWithViewMore from "~/components/list/items-with-view-more";
 import { EmptyTableValue } from "~/components/shared/empty-table-value";
 import { Tag as TagBadge } from "~/components/shared/tag";
@@ -20,6 +21,7 @@ export const ListItemTagsColumn = ({
   /** Link each tag to `/assets?tag=<id>` */
   linkToAssets?: boolean;
 }) => {
+  const { t } = useTranslation();
   if (!tags || tags.length === 0) {
     return <EmptyTableValue />;
   }
@@ -35,7 +37,7 @@ export const ListItemTagsColumn = ({
           <AssetsFilterLink
             key={tag.id}
             filter={{ tag: tag.id }}
-            title={`View assets tagged ${tag.name}`}
+            title={t("assets.tags.viewTagged", { name: tag.name })}
           >
             <TagBadge color={tag.color ?? undefined} withDot={false}>
               {tag.name}

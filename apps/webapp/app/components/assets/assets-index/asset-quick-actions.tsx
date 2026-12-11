@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { archivedAssetBlockedReason } from "@shelf/labels";
 import { CopyIcon, PencilIcon, QrCodeIcon, Trash2Icon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "~/components/shared/button";
 import When from "~/components/when/when";
 import { useCanArchiveAssets } from "~/hooks/use-can-archive-assets";
@@ -31,6 +32,7 @@ export default function AssetQuickActions({
   style,
   asset,
 }: AssetQuickActionsProps) {
+  const { t } = useTranslation();
   const roles = useOrganizationRoles();
   const canArchiveAssets = useCanArchiveAssets();
   /**
@@ -58,8 +60,8 @@ export default function AssetQuickActions({
           variant="secondary"
           className={"p-2"}
           to={`/assets/${asset.id}/edit`}
-          aria-label="Edit asset information"
-          tooltip="Edit asset information"
+          aria-label={t("assets.actions.editInfo")}
+          tooltip={t("assets.actions.editInfo")}
           disabled={archivedDisabled}
         >
           <PencilIcon className="size-4" />
@@ -80,8 +82,8 @@ export default function AssetQuickActions({
             size="sm"
             variant="secondary"
             className={"p-2"}
-            aria-label="Show asset label"
-            tooltip="Show asset label"
+            aria-label={t("assets.actions.showLabel")}
+            tooltip={t("assets.actions.showLabel")}
           >
             <QrCodeIcon className="size-4" />
           </Button>
@@ -100,8 +102,8 @@ export default function AssetQuickActions({
           variant="secondary"
           className={"p-2"}
           to={`/assets/${asset.id}/overview/duplicate`}
-          aria-label="Duplicate asset"
-          tooltip="Duplicate asset"
+          aria-label={t("assets.actions.duplicate")}
+          tooltip={t("assets.actions.duplicate")}
           disabled={archivedDisabled}
         >
           <CopyIcon className="size-4" />
@@ -123,8 +125,8 @@ export default function AssetQuickActions({
               size="sm"
               variant="secondary"
               className={"p-2"}
-              aria-label="Delete asset"
-              tooltip="Delete asset"
+              aria-label={t("assets.actions.delete")}
+              tooltip={t("assets.actions.delete")}
             >
               <Trash2Icon className="size-4" />
             </Button>

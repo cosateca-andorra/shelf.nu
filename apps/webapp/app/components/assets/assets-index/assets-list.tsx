@@ -4,6 +4,7 @@ import { ASSET_QUANTITY_FIGURE_LABELS } from "@shelf/labels";
 import { m } from "framer-motion";
 import { useSetAtom } from "jotai";
 import { Package } from "lucide-react";
+import { Trans, useTranslation } from "react-i18next";
 import { useFetcher, useFetchers, useLoaderData } from "react-router";
 import { setDisabledBulkItemsAtom } from "~/atoms/list";
 import { List, type ListProps } from "~/components/list";
@@ -93,8 +94,7 @@ const MODEL_BULK_ACTIONS = <BookSelectedModelsDropdown />;
  * above a list that still has rows, and the empty state when it has none. One
  * constant so the two cannot drift into describing the feature differently.
  */
-const ASSET_MODEL_EXPLAINER =
-  "A model is a make and specification that several assets share, so a booking can ask for any unit of it.";
+const ASSET_MODEL_EXPLAINER_KEY = "assets.models.explainer";
 
 /**
  * The fill every header cell of the model view carries.
@@ -147,6 +147,7 @@ export const AssetsList = ({
     isModelView,
     modeIsSimple,
   } = useAssetIndexView();
+  const { t } = useTranslation();
   const columns = useAssetIndexColumns();
   // Memoize so the object reference stays stable across re-renders,
   // allowing React.memo on AdvancedAssetRow to work effectively.
@@ -246,7 +247,7 @@ export const AssetsList = ({
       <>
         <AssetModelSortHeader
           sortKey="name"
-          label="Name"
+          label={t("assets.models.columnName")}
           columnName="name"
           className={tw(
             "!border-b-0 border-r border-r-transparent",
@@ -257,10 +258,12 @@ export const AssetsList = ({
         {/* "Default category", not "Category": the cell shows the model's
             DEFAULT, which applies at creation only, so its assets may sit in
             other categories. */}
-        <Th className={MODEL_HEADER_FILL}>Default category</Th>
+        <Th className={MODEL_HEADER_FILL}>
+          {t("assets.models.defaultCategory")}
+        </Th>
         <AssetModelSortHeader
           sortKey="assets"
-          label="Assets"
+          label={t("assets.models.columnAssets")}
           className={MODEL_HEADER_FILL}
         />
         {/* "Status", not "Availability": the cell counts asset status, which is
@@ -270,18 +273,18 @@ export const AssetsList = ({
             what moved. */}
         <AssetModelSortHeader
           sortKey="available"
-          label="Status"
-          sortsBy="assets in"
+          label={t("assets.models.columnStatus")}
+          sortsBy={t("assets.models.sortsByAssetsIn")}
           className={MODEL_HEADER_FILL}
         />
         <AssetModelSortHeader
           sortKey="value"
-          label="Total value"
+          label={t("assets.models.columnTotalValue")}
           className={MODEL_HEADER_FILL}
         />
       </>
     ),
-    [canBookSelectedModels]
+    [canBookSelectedModels, t]
   );
   const setDisabledBulkItems = useSetAtom(setDisabledBulkItemsAtom);
   // The "No model" bucket is not a model, so there are no units of it to
@@ -301,32 +304,32 @@ export const AssetsList = ({
   const isSwappingMode = modeFetcher?.formData;
   const headerChildren = modeIsSimple ? (
     <>
-      <Th>Category</Th>
-      <Th>Tags</Th>
+      <Th>{t("assets.columns.category")}</Th>
+      <Th>{t("assets.columns.tags")}</Th>
       <When truthy={!isUserPage}>
         <Th className="flex items-center gap-1 whitespace-nowrap">
-          Custodian{" "}
+          {t("assets.columns.custodian")}{" "}
           <InfoTooltip
             iconClassName="size-4"
             content={
               <>
-                <h6>Asset custody</h6>
+                <h6>{t("assets.columns.custodyHelpTitle")}</h6>
                 <p>
-                  This column shows if a user has custody of the asset either
-                  via direct assignment or via a booking. If you see{" "}
-                  <GrayBadge>private</GrayBadge> that means you don't have the
-                  permissions to see who has custody of the asset.
+                  <Trans
+                    i18nKey="assets.columns.custodyHelp"
+                    components={{ badge: <GrayBadge /> }}
+                  />
                 </p>
               </>
             }
           />
         </Th>
       </When>
-      <Th>Location</Th>
+      <Th>{t("assets.columns.location")}</Th>
       <Th className="whitespace-nowrap">
         {ASSET_QUANTITY_FIGURE_LABELS.TOTAL}
       </Th>
-      <Th>Actions</Th>
+      <Th>{t("assets.columns.actions")}</Th>
     </>
   ) : (
     <AdvancedTableHeader columns={columns} />
@@ -351,7 +354,7 @@ export const AssetsList = ({
           className="absolute inset-0 z-[100] flex flex-col items-center  bg-gray-25/95 pt-[30vh]"
         >
           <Spinner />
-          <p className="mt-2">Changing mode...</p>
+          <p className="mt-2">{t("assets.index.changingMode")}</p>
         </m.div>
       </When>
 
@@ -367,9 +370,9 @@ export const AssetsList = ({
               <div className="-mb-2 flex flex-col gap-1 px-1 text-sm text-gray-500">
                 <div className="flex items-center gap-1">
                   <span>
-                    {`${totalRollupAssets} ${
-                      totalRollupAssets === 1 ? "asset" : "assets"
-                    } match your filters`}
+                    {t("assets.models.matchCount", {
+                      count: totalRollupAssets,
+                    })}
                   </span>
                   {/* The asset count here is deliberately smaller than the list
                       view's for the same filters: models are an INDIVIDUAL-only
@@ -380,13 +383,8 @@ export const AssetsList = ({
                     iconClassName="size-4"
                     content={
                       <>
-                        <h6>Asset models</h6>
-                        <p>
-                          Counts cover the assets matching your current filters.
-                          Asset models apply to individually-tracked assets
-                          only, so quantity-tracked assets are not included
-                          here.
-                        </p>
+                        <h6>{t("assets.models.title")}</h6>
+                        <p>{t("assets.models.countsHelp")}</p>
                       </>
                     }
                   />
@@ -410,20 +408,18 @@ export const AssetsList = ({
                   truthy={totalAssetModels === 0 && modelRollupItems.length > 0}
                 >
                   <p>
-                    No asset models in this workspace yet.{" "}
-                    {ASSET_MODEL_EXPLAINER}{" "}
+                    {t("assets.models.noneInWorkspace")}{" "}
+                    {t(ASSET_MODEL_EXPLAINER_KEY)}{" "}
                     {canCreateAssetModels ? (
                       <Button
                         to="/settings/asset-models/new"
                         variant="link"
                         className="font-normal"
                       >
-                        Create an asset model
+                        {t("assets.models.create")}
                       </Button>
                     ) : (
-                      <span>
-                        A workspace administrator creates them in settings.
-                      </span>
+                      <span>{t("assets.models.adminCreates")}</span>
                     )}
                   </p>
                 </When>
@@ -434,16 +430,14 @@ export const AssetsList = ({
                   header would slide over unpinned body cells. */}
               <AssetIndexSettingsProvider freezeColumn={false}>
                 <List
-                  title="Asset models"
+                  title={t("assets.models.title")}
                   // The ONLY model count on this screen. `totalItems` counts
                   // rendered rows, which includes the "No model" bucket, and a
                   // bucket is not a model; `totalModels` excludes it. Two
                   // counts of the same thing disagreeing is worse than either.
                   countLabelIsTotal
                   countLabel={() =>
-                    `${totalModelsShown} ${
-                      totalModelsShown === 1 ? "asset model" : "asset models"
-                    }`
+                    t("assets.models.count", { count: totalModelsShown })
                   }
                   ItemComponent={AssetModelRow}
                   customPagination={<AssetIndexPagination />}
@@ -477,16 +471,16 @@ export const AssetsList = ({
                   // either. The call to action is the model, because that is the
                   // part a reader can act on from here.
                   customEmptyStateContent={{
-                    title: "No asset models yet",
-                    text: ASSET_MODEL_EXPLAINER,
+                    title: t("assets.models.emptyTitle"),
+                    text: t(ASSET_MODEL_EXPLAINER_KEY),
                     ...(canCreateAssetModels
                       ? {
                           newButtonRoute: "/settings/asset-models/new",
-                          newButtonContent: "New asset model",
+                          newButtonContent: t("assets.models.new"),
                           // `EmptyState` names its default button after the
                           // loader's model, which is the asset. Spread last, so
                           // this is the accessible name that survives.
-                          buttonProps: { "aria-label": "New asset model" },
+                          buttonProps: { "aria-label": t("assets.models.new") },
                         }
                       : {}),
                   }}
@@ -528,7 +522,7 @@ export const AssetsList = ({
                           assetModel:
                             resource.extendedProps?.assetModel ?? null,
                         }}
-                        alt={`Image of ${resource.title}`}
+                        alt={t("assets.imageOf", { title: resource.title })}
                         className="size-14 shrink-0 rounded border object-cover"
                         withPreview
                       />
@@ -565,7 +559,7 @@ export const AssetsList = ({
             </>
           ) : (
             <List
-              title="Assets"
+              title={t("assets.title")}
               ItemComponent={modeIsSimple ? ListAssetContent : AdvancedAssetRow}
               customPagination={<AssetIndexPagination />}
               bulkActions={
@@ -605,6 +599,7 @@ export const ListAssetContent = ({
    */
   extraProps?: { linkState?: ListContextLinkState; holderUserId?: string };
 }) => {
+  const { t } = useTranslation();
   const { category, tags, custody: custodyArray } = item;
   // Render only the single primary-location badge in the list column —
   // a qty-tracked asset can sit at multiple locations via AssetLocation.
@@ -643,7 +638,7 @@ export const ListAssetContent = ({
                   mainImageExpiration: item.mainImageExpiration,
                   assetModel: item.assetModel ?? null,
                 }}
-                alt={`Image of ${item.title}`}
+                alt={t("assets.imageOf", { title: item.title })}
                 className="size-full rounded-[4px] border object-cover"
                 withPreview
               />
@@ -730,9 +725,9 @@ export const ListAssetContent = ({
                       <button
                         type="button"
                         className="shrink-0 cursor-help whitespace-nowrap rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-300 focus-visible:ring-offset-1"
-                        aria-label={`+${otherCustodians.length} more custodian${
-                          otherCustodians.length === 1 ? "" : "s"
-                        }`}
+                        aria-label={t("assets.columns.moreCustodians", {
+                          count: otherCustodians.length,
+                        })}
                       >
                         +{otherCustodians.length}
                       </button>
@@ -740,7 +735,9 @@ export const ListAssetContent = ({
                     <TooltipContent className="max-w-xs">
                       <ul className="flex flex-col gap-1 text-sm">
                         {[primaryCustody, ...otherCustodians].map((entry) => {
-                          const name = entry.custodian?.name ?? "Unknown";
+                          const name =
+                            entry.custodian?.name ??
+                            t("assets.columns.unknown");
                           const qty = entry.quantity;
                           // why: Custody rows carry their own `id`; fall back
                           // to a name+qty composite only when missing (the
@@ -811,13 +808,12 @@ export const ListAssetContent = ({
 };
 
 function AdvancedModeMobileFallback() {
+  const { t } = useTranslation();
   const fetcher = useFetcher();
   const disabled = useDisabled(fetcher);
   return (
     <div className="flex h-full flex-col items-center justify-center gap-2">
-      <p className="text-center">
-        Advanced mode is currently not available on mobile.
-      </p>
+      <p className="text-center">{t("assets.index.advancedNotOnMobile")}</p>
       <fetcher.Form
         method="post"
         action="/api/asset-index-settings"
@@ -831,7 +827,7 @@ function AdvancedModeMobileFallback() {
         <input type="hidden" name="intent" value="changeMode" />
 
         <Button type="submit" name="mode" value="SIMPLE" disabled={disabled}>
-          Change to simple mode
+          {t("assets.index.changeToSimple")}
         </Button>
       </fetcher.Form>
     </div>

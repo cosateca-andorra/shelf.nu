@@ -11,6 +11,7 @@ import type { Filter } from "~/components/assets/assets-index/advanced-filters/s
 import type { HeaderData } from "~/components/layout/header/types";
 import { db } from "~/database/db.server";
 import { hasGetAllValue } from "~/hooks/use-model-filters";
+import { getT } from "~/i18n.server";
 import type { AllowedModelNames } from "~/routes/api+/model-filters";
 import { redactTopBookingForViewer } from "~/utils/booking-visibility.server";
 import { bookingCustodianIsSelf } from "~/utils/bookings";
@@ -106,20 +107,6 @@ interface Props {
    */
   access: RoleAccess;
 }
-
-const searchFieldTooltipText = `
-Search assets based on asset fields. Separate your keywords by a comma(,) to search with OR condition. Supported fields are: 
-- Asset ID
-- Name
-- Description
-- Category
-- Location
-- Tags
-- Custodian names (first or last name)
-- QR code value
-- Custom field values
-- Barcodes values
-`;
 
 /** Minimal structural shape of one BookingAsset pivot row returned under the
  * availability `extraInclude`. Only the fields this helper reads/writes. */
@@ -458,14 +445,15 @@ export async function simpleModeLoader({
   }
 
   const userName = resolveUserDisplayName(user);
+  const t = getT(request);
   const header: HeaderData = {
     title: isPersonalOrg(currentOrganization)
       ? userName
-        ? `${userName}'s inventory`
-        : `Your inventory`
+        ? t("assets.index.inventoryOf", { name: userName })
+        : t("assets.index.yourInventory")
       : currentOrganization?.name
-      ? `${currentOrganization?.name}'s inventory`
-      : "Your inventory",
+      ? t("assets.index.inventoryOf", { name: currentOrganization.name })
+      : t("assets.index.yourInventory"),
   };
 
   const modelName = {
@@ -524,10 +512,10 @@ export async function simpleModeLoader({
       modelName,
       hasActiveFilters,
       canImportAssets: canImport,
-      searchFieldLabel: "Search assets",
+      searchFieldLabel: t("assets.index.searchLabel"),
       searchFieldTooltip: {
-        title: "Search your asset database",
-        text: parseMarkdownToReact(searchFieldTooltipText),
+        title: t("assets.index.searchTooltipTitle"),
+        text: parseMarkdownToReact(t("assets.index.searchTooltipText")),
       },
       totalCategories,
       totalTags,
@@ -1014,14 +1002,15 @@ export async function advancedModeLoader({
   }
 
   const userName = resolveUserDisplayName(user);
+  const t = getT(request);
   const header: HeaderData = {
     title: isPersonalOrg(currentOrganization)
       ? userName
-        ? `${userName}'s inventory`
-        : `Your inventory`
+        ? t("assets.index.inventoryOf", { name: userName })
+        : t("assets.index.yourInventory")
       : currentOrganization?.name
-      ? `${currentOrganization?.name}'s inventory`
-      : "Your inventory",
+      ? t("assets.index.inventoryOf", { name: currentOrganization.name })
+      : t("assets.index.yourInventory"),
   };
 
   const modelName = isModelView
@@ -1070,10 +1059,10 @@ export async function advancedModeLoader({
       modelName,
       hasActiveFilters,
       canImportAssets: advCanImport,
-      searchFieldLabel: "Search assets",
+      searchFieldLabel: t("assets.index.searchLabel"),
       searchFieldTooltip: {
-        title: "Search your asset database",
-        text: parseMarkdownToReact(searchFieldTooltipText),
+        title: t("assets.index.searchTooltipTitle"),
+        text: parseMarkdownToReact(t("assets.index.searchTooltipText")),
       },
       filters,
       organizationId,

@@ -7,11 +7,15 @@
  */
 import { describe, expect, it } from "vitest";
 
+import { createI18n } from "~/i18n";
 import { assetsEmptyStateContent } from "./assets-empty-state";
+
+const { t } = createI18n("en");
 
 describe("assetsEmptyStateContent", () => {
   it("offers the import beside 'Create your first asset' when the member may import", () => {
     const content = assetsEmptyStateContent({
+      t,
       archivedView: null,
       canImportAssets: true,
     });
@@ -25,6 +29,7 @@ describe("assetsEmptyStateContent", () => {
 
   it("leaves the import out when the member may not import", () => {
     const content = assetsEmptyStateContent({
+      t,
       archivedView: null,
       canImportAssets: false,
     });
@@ -35,6 +40,7 @@ describe("assetsEmptyStateContent", () => {
 
   it("offers no buttons in the Archived view, even to a member who may import", () => {
     const content = assetsEmptyStateContent({
+      t,
       archivedView: "archived",
       canImportAssets: true,
     });
