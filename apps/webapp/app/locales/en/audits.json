@@ -77,6 +77,72 @@
       "kitsTitle": "From Kits",
       "kitsText": "Audit the assets across one or more kits. Great for verifying that kit contents are complete. Select kits on the Kits page, then choose Actions → Create audit.",
       "kitsGo": "Go to Kits"
+    },
+    "filterContent": {
+      "ALL": {
+        "label": "All Assets",
+        "title": "No assets",
+        "text": "This audit has no assets."
+      },
+      "EXPECTED": {
+        "label": "Expected Assets",
+        "title": "No expected assets",
+        "text": "This audit has no assets assigned to it."
+      },
+      "FOUND": {
+        "label": "Found Assets",
+        "title": "No found assets",
+        "text": "No assets have been scanned yet. Start scanning to see found assets here."
+      },
+      "MISSING": {
+        "label": "Missing Assets",
+        "title": "No missing assets",
+        "text": "All expected assets have been found. Great job!"
+      },
+      "PENDING": {
+        "label": "Not scanned Assets",
+        "title": "Nothing left to scan",
+        "text": "Every expected asset has been found. Great job!"
+      },
+      "UNEXPECTED": {
+        "label": "Unexpected Assets",
+        "title": "No unexpected assets",
+        "text": "No unexpected assets were scanned during this audit."
+      }
+    },
+    "unassignedDetail": "Workspace owners, admins and managers can perform this audit because it has no specific assignee.",
+    "overview": {
+      "title": "Overview",
+      "headerTitle": "{{name}} · Overview",
+      "statistics": "Statistics",
+      "expected": "Expected",
+      "info": "Audit Information",
+      "status": "Status",
+      "created": "Created",
+      "dueDate": "Due date",
+      "started": "Started",
+      "completed": "Completed",
+      "createdBy": "Created by",
+      "assignedTo": "Assigned to",
+      "notAssigned": "Not assigned",
+      "unknown": "Unknown",
+      "auditStatus": "Audit Status",
+      "location": "Location",
+      "category": "Category",
+      "tags": "Tags",
+      "custodian": "Custodian",
+      "custodianTip": "The team member currently in custody of this asset.",
+      "viewAll": "View all"
+    },
+    "detail": {
+      "tabOverview": "Overview",
+      "tabActivity": "Activity",
+      "continueScanning": "Continue scanning",
+      "startScanning": "Start scanning",
+      "notAllowedTitle": "Not allowed",
+      "notAllowedEdit": "You are not allowed to edit this audit.",
+      "accessDeniedTitle": "Access denied",
+      "notAssigned": "You are not assigned to this audit."
     }
   }
 }

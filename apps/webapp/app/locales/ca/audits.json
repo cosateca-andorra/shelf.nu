@@ -77,6 +77,72 @@
       "kitsTitle": "Des de kits",
       "kitsText": "Audita els actius d'un o més kits. Perfecte per verificar que el contingut dels kits és complet. Selecciona kits a la pàgina de kits i tria Accions → Crea una auditoria.",
       "kitsGo": "Ves als kits"
+    },
+    "filterContent": {
+      "ALL": {
+        "label": "Tots els actius",
+        "title": "Cap actiu",
+        "text": "Aquesta auditoria no té cap actiu."
+      },
+      "EXPECTED": {
+        "label": "Actius esperats",
+        "title": "Cap actiu esperat",
+        "text": "Aquesta auditoria no té cap actiu assignat."
+      },
+      "FOUND": {
+        "label": "Actius trobats",
+        "title": "Cap actiu trobat",
+        "text": "Encara no s'ha escanejat cap actiu. Comença a escanejar per veure aquí els actius trobats."
+      },
+      "MISSING": {
+        "label": "Actius que falten",
+        "title": "Cap actiu no hi és",
+        "text": "S'han trobat tots els actius esperats. Bona feina!"
+      },
+      "PENDING": {
+        "label": "Actius no escanejats",
+        "title": "No queda res per escanejar",
+        "text": "S'han trobat tots els actius esperats. Bona feina!"
+      },
+      "UNEXPECTED": {
+        "label": "Actius inesperats",
+        "title": "Cap actiu inesperat",
+        "text": "No s'ha escanejat cap actiu inesperat en aquesta auditoria."
+      }
+    },
+    "unassignedDetail": "El propietari, els administradors i els gestors de l'espai de treball poden fer aquesta auditoria perquè no té cap persona assignada.",
+    "overview": {
+      "title": "Vista general",
+      "headerTitle": "{{name}} · Vista general",
+      "statistics": "Estadístiques",
+      "expected": "Esperats",
+      "info": "Informació de l'auditoria",
+      "status": "Estat",
+      "created": "Creada",
+      "dueDate": "Data límit",
+      "started": "Iniciada",
+      "completed": "Completada",
+      "createdBy": "Creada per",
+      "assignedTo": "Assignada a",
+      "notAssigned": "Sense assignar",
+      "unknown": "Desconegut",
+      "auditStatus": "Estat a l'auditoria",
+      "location": "Ubicació",
+      "category": "Categoria",
+      "tags": "Etiquetes",
+      "custodian": "Custodi",
+      "custodianTip": "El membre de l'equip que té actualment la custòdia d'aquest actiu.",
+      "viewAll": "Mostra-ho tot"
+    },
+    "detail": {
+      "tabOverview": "Vista general",
+      "tabActivity": "Activitat",
+      "continueScanning": "Continua escanejant",
+      "startScanning": "Comença a escanejar",
+      "notAllowedTitle": "No permès",
+      "notAllowedEdit": "No tens permís per editar aquesta auditoria.",
+      "accessDeniedTitle": "Accés denegat",
+      "notAssigned": "No tens assignada aquesta auditoria."
     }
   }
 }

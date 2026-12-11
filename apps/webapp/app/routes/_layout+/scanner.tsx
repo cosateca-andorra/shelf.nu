@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAtom, useSetAtom } from "jotai";
+import { useTranslation } from "react-i18next";
 import type {
   LinksFunction,
   LoaderFunctionArgs,
@@ -49,8 +50,6 @@ import {
   type ResolveAssetIdFromSamIdOptions,
 } from "./scanner-sam-id";
 import type { AllowedModelNames } from "../api+/model-filters";
-
-const DEFAULT_ERROR_TITLE = "Unsupported Barcode detected";
 
 export const links: LinksFunction = () => [
   { rel: "stylesheet", href: scannerCss },
@@ -176,10 +175,11 @@ const MIN_SCANNER_HEIGHT = 400;
 const BULK_SCAN_DRAFT_TARGET = "scanner";
 
 const QRScanner = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [paused, setPaused] = useState<boolean>(false);
   const [scanMessage, setScanMessage] = useState<string>(
-    "Processing QR code..."
+    t("scanner.page.processing")
   );
   const [errorMessage, setErrorMessage] = useState<string | undefined>();
   const [errorTitle, setErrorTitle] = useState<string | undefined>(undefined);
@@ -251,11 +251,11 @@ const QRScanner = () => {
         if (!value) {
           setErrorMessage(undefined);
           setErrorTitle(undefined);
-          setScanMessage("Processing QR code...");
+          setScanMessage(t("scanner.page.processing"));
         }
       }
     },
-    [] // No dependencies needed since we use the ref
+    [t] // The ref carries the action; only the language can change
   );
 
   // Define the handler using useCallback to prevent recreating it on every render
@@ -273,7 +273,7 @@ const QRScanner = () => {
         if (error) {
           triggerError();
           handleSetPaused(true);
-          setErrorTitle(DEFAULT_ERROR_TITLE);
+          setErrorTitle(t("scanner.page.unsupportedBarcode"));
           setErrorMessage(error);
           setScanMessage(""); // Clear scan message for error state
           return;
@@ -283,16 +283,14 @@ const QRScanner = () => {
         handleSetPaused(true);
         setErrorMessage(undefined); // Clear any previous errors
         setErrorTitle(undefined);
-        setScanMessage("Redirecting to mapped asset...");
+        setScanMessage(t("scanner.page.redirecting"));
 
         // Navigate to appropriate route based on code type
         if (type === "barcode") {
           if (!canUseBarcodes) {
             triggerError();
-            setErrorTitle("Barcode scanning disabled");
-            setErrorMessage(
-              "Your workspace does not support scanning barcodes. Contact your workspace owner to activate this feature or try scanning a Shelf QR code."
-            );
+            setErrorTitle(t("scanner.page.barcodeDisabledTitle"));
+            setErrorMessage(t("scanner.page.barcodeDisabledText"));
             setScanMessage("");
             isNavigating.current = false;
             return;
@@ -304,7 +302,7 @@ const QRScanner = () => {
         }
 
         if (type === "samId") {
-          setScanMessage("Looking up asset...");
+          setScanMessage(t("scanner.page.lookingUp"));
 
           const options: ResolveAssetIdFromSamIdOptions = {
             samId: value,
@@ -314,7 +312,7 @@ const QRScanner = () => {
           void resolveAssetIdFromSamId(options)
             .then((assetId) => {
               triggerSuccess();
-              setScanMessage("Redirecting to mapped asset...");
+              setScanMessage(t("scanner.page.redirecting"));
               void navigate(`/assets/${assetId}`);
             })
             .catch((samError) => {
@@ -325,7 +323,7 @@ const QRScanner = () => {
               );
 
               triggerError();
-              setErrorTitle(reason.title || "SAM ID lookup failed");
+              setErrorTitle(reason.title || t("scanner.page.samFailed"));
               setErrorMessage(reason.message);
               setScanMessage("");
               isNavigating.current = false;
@@ -356,12 +354,17 @@ const QRScanner = () => {
       canUseBarcodes,
       triggerSuccess,
       triggerError,
+      t,
     ]
   );
 
   return (
     <>
-      <Header title="QR code scanner" hidePageDescription hideBreadcrumbs />
+      <Header
+        title={t("scanner.page.title")}
+        hidePageDescription
+        hideBreadcrumbs
+      />
       <div
         ref={scannerContainerRef}
         className="-mx-4 flex flex-col overflow-hidden"

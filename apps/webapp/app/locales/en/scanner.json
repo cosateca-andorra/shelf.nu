@@ -1,1 +1,64 @@
-{ "scanner": {} }
+{
+  "scanner": {
+    "page": {
+      "title": "QR code scanner",
+      "processing": "Processing QR code...",
+      "redirecting": "Redirecting to mapped asset...",
+      "lookingUp": "Looking up asset...",
+      "unsupportedBarcode": "Unsupported Barcode detected",
+      "barcodeDisabledTitle": "Barcode scanning disabled",
+      "barcodeDisabledText": "Your workspace does not support scanning barcodes. Contact your workspace owner to activate this feature or try scanning a Shelf QR code.",
+      "samFailed": "SAM ID lookup failed"
+    },
+    "actions": {
+      "View asset": "View asset",
+      "Assign custody": "Assign custody",
+      "Release custody": "Release custody",
+      "Update location": "Update location",
+      "label": "Action: {{action}}",
+      "search": "Search action...",
+      "none": "No actions found",
+      "single": "single",
+      "bulk": "bulk"
+    },
+    "camera": {
+      "switch": "Switch camera",
+      "selection": "Camera selection",
+      "numbered": "Camera {{number}}"
+    },
+    "scanner": {
+      "back": "Back",
+      "modeScanner": "Scanner",
+      "modeCamera": "Camera",
+      "scanAgain": "Scan again",
+      "codeDetected": "Code detected",
+      "paused": "Scanner paused",
+      "waiting": "Waiting for scan...",
+      "clickField": "Please click on the text field before scanning",
+      "submitCode": "Submit scanned code: {{code}}",
+      "hint": "Scan with your barcode scanner, or type a code and press Enter.",
+      "contactSupport": "If the issue persists, please contact support.",
+      "reloadPage": "Reload Page",
+      "initializing": "Initializing camera...",
+      "initializingSlow": "Camera initialization is taking longer than expected. Please reload the page"
+    },
+    "drawer": {
+      "clearList": "Clear list",
+      "listEmpty": "List is empty",
+      "fillList": "Fill list by scanning codes...",
+      "cancel": "Cancel",
+      "confirm": "Confirm",
+      "scannedThisSession": "Scanned this session",
+      "rejectItem": "Scanning a {{type}} is not supported here.",
+      "fetchFailed": "Failed to fetch item",
+      "removeItem": "Remove scanned item",
+      "removeNamedItem": "Remove scanned item: {{name}}",
+      "code": "Code:",
+      "fetching": "Fetching item",
+      "id": "ID",
+      "scanned": "Scanned",
+      "qty": "Qty",
+      "quantity": "Quantity"
+    }
+  }
+}

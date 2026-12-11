@@ -8,6 +8,7 @@ import {
 } from "@radix-ui/react-popover";
 import { useAtom } from "jotai";
 import { Search } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { ChevronRight } from "~/components/icons/library";
 import { Button } from "~/components/shared/button";
 import When from "~/components/when/when";
@@ -76,6 +77,7 @@ export function useAvailableScannerActions(): ActionType[] {
 }
 
 export function ActionSwitcher() {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [action, setAction] = useAtom(scannerActionAtom);
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -90,9 +92,11 @@ export function ActionSwitcher() {
     if (!searchQuery) return availableActions;
 
     return availableActions.filter((action) =>
-      action.toLowerCase().includes(searchQuery.toLowerCase())
+      t(`scanner.actions.${action}`)
+        .toLowerCase()
+        .includes(searchQuery.toLowerCase())
     );
-  }, [searchQuery, availableActions]);
+  }, [searchQuery, availableActions, t]);
 
   const handleSearch = (event: ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(event.target.value);
@@ -167,7 +171,11 @@ export function ActionSwitcher() {
             )}
           >
             <ChevronRight className="ml-[2px] inline-block rotate-90" />
-            <span className="ml-2">Action: {action.toLowerCase()}</span>
+            <span className="ml-2">
+              {t("scanner.actions.label", {
+                action: t(`scanner.actions.${action}`).toLowerCase(),
+              })}
+            </span>
           </Button>
         </PopoverTrigger>
         <PopoverPortal>
@@ -181,7 +189,7 @@ export function ActionSwitcher() {
               <Search className="ml-4 size-4 text-gray-500" />
               <input
                 ref={searchInputRef}
-                placeholder="Search action..."
+                placeholder={t("scanner.actions.search")}
                 className="border-0 px-4 py-2 pl-2 text-[14px] focus:border-0 focus:ring-0"
                 value={searchQuery}
                 onChange={handleSearch}
@@ -212,15 +220,17 @@ export function ActionSwitcher() {
                 onClick={() => changeAction(action)}
                 onKeyDown={handleActivationKeyPress(() => changeAction(action))}
               >
-                <span className="font-medium">{action}</span>
+                <span className="font-medium">
+                  {t(`scanner.actions.${action}`)}
+                </span>
                 <span className="ml-2 font-normal text-gray-500">
-                  {getActionScope(action)}
+                  {t(`scanner.actions.${getActionScope(action)}`)}
                 </span>
               </div>
             ))}
             {filteredActions.length === 0 && (
               <div className="px-4 py-2 text-[14px] text-gray-500">
-                No columns found
+                {t("scanner.actions.none")}
               </div>
             )}
           </PopoverContent>
@@ -236,10 +246,10 @@ export function ActionSwitcher() {
 function getActionScope(action: ActionType) {
   switch (action) {
     case "View asset":
-      return "single";
+      return "single" as const;
     case "Assign custody":
     case "Release custody":
     case "Update location":
-      return "bulk";
+      return "bulk" as const;
   }
 }

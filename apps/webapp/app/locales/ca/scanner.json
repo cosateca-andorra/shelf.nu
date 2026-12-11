@@ -1,1 +1,64 @@
-{ "scanner": {} }
+{
+  "scanner": {
+    "page": {
+      "title": "Escàner de codis QR",
+      "processing": "Processant el codi QR...",
+      "redirecting": "Redirigint a l'actiu associat...",
+      "lookingUp": "Cercant l'actiu...",
+      "unsupportedBarcode": "S'ha detectat un codi de barres no compatible",
+      "barcodeDisabledTitle": "Escaneig de codis de barres desactivat",
+      "barcodeDisabledText": "El teu espai de treball no admet l'escaneig de codis de barres. Contacta amb el propietari de l'espai de treball per activar aquesta funció o prova d'escanejar un codi QR de Shelf.",
+      "samFailed": "No s'ha pogut cercar l'identificador SAM"
+    },
+    "actions": {
+      "View asset": "Mostra l'actiu",
+      "Assign custody": "Assigna la custòdia",
+      "Release custody": "Allibera la custòdia",
+      "Update location": "Actualitza la ubicació",
+      "label": "Acció: {{action}}",
+      "search": "Cerca una acció...",
+      "none": "No s'ha trobat cap acció",
+      "single": "individual",
+      "bulk": "en bloc"
+    },
+    "camera": {
+      "switch": "Canvia de càmera",
+      "selection": "Selecció de càmera",
+      "numbered": "Càmera {{number}}"
+    },
+    "scanner": {
+      "back": "Enrere",
+      "modeScanner": "Escàner",
+      "modeCamera": "Càmera",
+      "scanAgain": "Torna a escanejar",
+      "codeDetected": "Codi detectat",
+      "paused": "Escàner en pausa",
+      "waiting": "Esperant un escaneig...",
+      "clickField": "Fes clic al camp de text abans d'escanejar",
+      "submitCode": "Envia el codi escanejat: {{code}}",
+      "hint": "Escaneja amb el lector de codis de barres o escriu un codi i prem Intro.",
+      "contactSupport": "Si el problema persisteix, contacta amb l'assistència.",
+      "reloadPage": "Recarrega la pàgina",
+      "initializing": "Inicialitzant la càmera...",
+      "initializingSlow": "La inicialització de la càmera triga més del previst. Recarrega la pàgina"
+    },
+    "drawer": {
+      "clearList": "Buida la llista",
+      "listEmpty": "La llista és buida",
+      "fillList": "Omple la llista escanejant codis...",
+      "cancel": "Cancel·la",
+      "confirm": "Confirma",
+      "scannedThisSession": "Escanejats en aquesta sessió",
+      "rejectItem": "Escanejar un element de tipus {{type}} no és compatible aquí.",
+      "fetchFailed": "No s'ha pogut obtenir l'element",
+      "removeItem": "Elimina l'element escanejat",
+      "removeNamedItem": "Elimina l'element escanejat: {{name}}",
+      "code": "Codi:",
+      "fetching": "Obtenint l'element",
+      "id": "ID",
+      "scanned": "Escanejat",
+      "qty": "Qt.",
+      "quantity": "Quantitat"
+    }
+  }
+}

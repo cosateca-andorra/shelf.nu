@@ -58,3 +58,35 @@ export function auditStatusOptions(t: TFunction): Record<string, string> {
 export function auditAssetStatusText(t: TFunction, label: AuditStatusLabel) {
   return t(`audits.assetStatus.${ASSET_STATUS_KEY_BY_LABEL[label]}`);
 }
+
+/** Heading and empty state of the audit asset list for one status filter. */
+export type AuditFilterContent = {
+  label: string;
+  emptyState: { title: string; text: string };
+};
+
+/**
+ * Translated heading and empty state for the overview's status filter.
+ *
+ * Mirrors `getAuditFilterMetadata`: before the audit is completed the MISSING
+ * filter reads as "Not scanned", because nothing is missing until it closes.
+ *
+ * @param t - The translation function
+ * @param filterType - The `auditStatus` search param, or null for every asset
+ * @param isAuditCompleted - Whether the audit has been completed
+ */
+export function auditFilterContent(
+  t: TFunction,
+  filterType: string | null,
+  isAuditCompleted: boolean
+): AuditFilterContent {
+  const known = ["EXPECTED", "FOUND", "MISSING", "UNEXPECTED"];
+  const upper = (filterType || "ALL").toUpperCase();
+  let key = known.includes(upper) ? upper : "ALL";
+  if (key === "MISSING" && !isAuditCompleted) key = "PENDING";
+  const base = `audits.filterContent.${key}`;
+  return {
+    label: t(`${base}.label`),
+    emptyState: { title: t(`${base}.title`), text: t(`${base}.text`) },
+  };
+}

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { useCallback, useRef, useState } from "react";
 import { m } from "framer-motion";
 import { useSetAtom } from "jotai";
+import { useTranslation } from "react-i18next";
 import type { ScanListItem } from "~/atoms/qr-scanner";
 import { updateScannedItemAtom } from "~/atoms/qr-scanner";
 import { Button } from "~/components/shared/button";
@@ -98,6 +99,7 @@ export function GenericItemRow<T>({
   rejectItemType,
   rejectItemMessage,
 }: GenericItemRowProps<T>) {
+  const { t } = useTranslation();
   const setItem = useSetAtom(updateScannedItemAtom);
 
   // Track if item had data on initial mount (restored from DB)
@@ -172,7 +174,7 @@ export function GenericItemRow<T>({
           item: {
             error:
               rejectItemMessage ??
-              `Scanning a ${rejectItemType} is not supported here.`,
+              t("scanner.drawer.rejectItem", { type: rejectItemType }),
           },
         });
         return;
@@ -198,7 +200,7 @@ export function GenericItemRow<T>({
         }
       }
     },
-    [isBarcode, qrId, setItem, rejectItemType, rejectItemMessage]
+    [isBarcode, qrId, setItem, rejectItemType, rejectItemMessage, t]
   );
 
   /**
@@ -212,12 +214,12 @@ export function GenericItemRow<T>({
       // it as still owed a lookup lets a scan draft hold on to it and try
       // again on the next visit, instead of dropping a good scan.
       item: {
-        error: "Failed to fetch item",
+        error: t("scanner.drawer.fetchFailed"),
         pendingLookup: true,
         codeType: codeTypeRef.current,
       },
     });
-  }, [qrId, setItem]);
+  }, [qrId, setItem, t]);
 
   // Use the API hook to fetch item data
   const { error: fetchError } = useApiQuery<ApiResponse>({
@@ -234,7 +236,7 @@ export function GenericItemRow<T>({
 
   // Determine the current state for better loading UX
   const currentError =
-    item?.error || (fetchError ? "Failed to fetch item" : undefined);
+    item?.error || (fetchError ? t("scanner.drawer.fetchFailed") : undefined);
 
   return (
     <Tr skipEntrance={hadDataOnMountRef.current} className={rowClassName}>
@@ -254,10 +256,10 @@ export function GenericItemRow<T>({
           onClick={() => onRemove(qrId)}
           aria-label={
             item?.data && "title" in item.data
-              ? `Remove scanned item: ${item.data.title}`
+              ? t("scanner.drawer.removeNamedItem", { name: item.data.title })
               : item?.data && "name" in item.data
-              ? `Remove scanned item: ${item.data.name}`
-              : "Remove scanned item"
+              ? t("scanner.drawer.removeNamedItem", { name: item.data.name })
+              : t("scanner.drawer.removeItem")
           }
         />
       </Td>
@@ -335,16 +337,17 @@ export function DefaultLoadingState({
   qrId: string;
   error?: string;
 }) {
+  const { t } = useTranslation();
   return (
     <div className="max-w-full">
       <p>
-        Code: <span className="font-semibold">{qrId}</span>
+        {t("scanner.drawer.code")} <span className="font-semibold">{qrId}</span>
       </p>{" "}
       {error ? (
         <p className="whitespace-normal text-[12px] text-error-500">{error}</p>
       ) : (
         <TextLoader
-          text="Fetching item"
+          text={t("scanner.drawer.fetching")}
           className="text-[10px] text-gray-500"
         />
       )}
