@@ -1,0 +1,182 @@
+{
+  "scanner": {
+    "page": {
+      "title": "QR code scanner",
+      "processing": "Processing QR code...",
+      "redirecting": "Redirecting to mapped asset...",
+      "lookingUp": "Looking up asset...",
+      "unsupportedBarcode": "Unsupported Barcode detected",
+      "barcodeDisabledTitle": "Barcode scanning disabled",
+      "barcodeDisabledText": "Your workspace does not support scanning barcodes. Contact your workspace owner to activate this feature or try scanning a Shelf QR code.",
+      "samFailed": "SAM ID lookup failed"
+    },
+    "actions": {
+      "View asset": "View asset",
+      "Assign custody": "Assign custody",
+      "Release custody": "Release custody",
+      "Update location": "Update location",
+      "label": "Action: {{action}}",
+      "search": "Search action...",
+      "none": "No actions found",
+      "single": "single",
+      "bulk": "bulk"
+    },
+    "camera": {
+      "switch": "Switch camera",
+      "selection": "Camera selection",
+      "numbered": "Camera {{number}}"
+    },
+    "scanner": {
+      "back": "Back",
+      "modeScanner": "Scanner",
+      "modeCamera": "Camera",
+      "scanAgain": "Scan again",
+      "codeDetected": "Code detected",
+      "paused": "Scanner paused",
+      "waiting": "Waiting for scan...",
+      "clickField": "Please click on the text field before scanning",
+      "submitCode": "Submit scanned code: {{code}}",
+      "hint": "Scan with your barcode scanner, or type a code and press Enter.",
+      "contactSupport": "If the issue persists, please contact support.",
+      "reloadPage": "Reload Page",
+      "initializing": "Initializing camera...",
+      "initializingSlow": "Camera initialization is taking longer than expected. Please reload the page"
+    },
+    "drawer": {
+      "clearList": "Clear list",
+      "listEmpty": "List is empty",
+      "fillList": "Fill list by scanning codes...",
+      "cancel": "Cancel",
+      "confirm": "Confirm",
+      "scannedThisSession": "Scanned this session",
+      "rejectItem": "Scanning a {{type}} is not supported here.",
+      "fetchFailed": "Failed to fetch item",
+      "removeItem": "Remove scanned item",
+      "removeNamedItem": "Remove scanned item: {{name}}",
+      "code": "Code:",
+      "fetching": "Fetching item",
+      "id": "ID",
+      "scanned": "Scanned",
+      "qty": "Qty",
+      "quantity": "Quantity"
+    },
+    "qr": {
+      "success": {
+        "title": "Successfully linked asset to QR code",
+        "heading": "Succesfully linked",
+        "text": "Your {{type}} <b>{{name}}</b> has been linked with this QR code.",
+        "viewAsset": "View asset",
+        "viewKit": "View kit",
+        "scanner": "Go to scanner"
+      },
+      "type": {
+        "asset": "asset",
+        "kit": "kit"
+      },
+      "notFoundTitle": "QR not found",
+      "notFoundText": "The QR you are trying to access does not exist.",
+      "link": {
+        "title": "Link QR with asset",
+        "notYours": "This QR code doesn't belong to your current organization.",
+        "notAllowed": "Not allowed",
+        "heading": "Unlinked QR Code",
+        "fromClaim": "Thanks for claiming the code. Now its time to link it to a kit or asset.",
+        "unlinked": "This code is part of your Shelf environment but is not linked with an asset. Would you like to link it?",
+        "newAsset": "Create a new Asset and link",
+        "newKit": "Create a new Kit and link",
+        "existing": "Link to existing asset/kit",
+        "cancel": "Cancel",
+        "tabAssets": "Assets",
+        "tabKits": "Kits"
+      },
+      "public": {
+        "title": "QR not logged in",
+        "thanks": "Thank you for scanning",
+        "canContact": "Log in if you own this item. Contact the owner to report it found if it's lost.",
+        "unclaimed": "Log in if you own this item. This code hasn't been claimed yet.",
+        "login": "Log In",
+        "contactOwner": "Contact Owner",
+        "noAccount": "Don't have an account?",
+        "signUp": "Sign up"
+      },
+      "claim": {
+        "title": "Claim QR code for your organization",
+        "notFoundTitle": "Code not found",
+        "notFoundText": "The code you are trying to claim is not available for claiming.",
+        "notAllowed": "You cannot claim this QR code into that workspace.",
+        "heading": "Unclaimed QR Code",
+        "select": "Select the workspace for which you want to claim the QR code.",
+        "confirm": "Confirm"
+      },
+      "contact": {
+        "heading": "Contact Owner",
+        "help": "Assist the owner by sharing your contact information.",
+        "email": "Email",
+        "message": "Message",
+        "consent": "By leaving your contact information you agree that the owner of the asset can contact you.",
+        "send": "Send",
+        "sent": "Your message has been sent",
+        "invalidEmail": "Please enter a valid Email address",
+        "contentRequired": "Content is required",
+        "tooLong": "Please keep your message under {{max}} characters"
+      }
+    },
+    "uses": {
+      "itemsScanned": "Items scanned",
+      "asset": "asset",
+      "kit": "kit",
+      "assetsCount_one": "({{count}} asset)",
+      "assetsCount_other": "({{count}} assets)",
+      "done": "Done",
+      "error": "Error:",
+      "update": {
+        "heading": "Update location:",
+        "select": "Select location",
+        "submit": "Update location",
+        "nothingSelected": "No assets or kits selected to update location",
+        "currentlyIn": "Currently in: {{name}}",
+        "currentTitle": "Current Location",
+        "currentText": "Asset is currently located in {{name}}",
+        "dialogTitle": "Adding to location",
+        "processing": "Adding assets/kit to location",
+        "success": "Assets/kit successfully added to location",
+        "failed": "Failed to add assets/kit to location"
+      },
+      "assign": {
+        "submit": "Assign custody",
+        "teamMembers": "Team members",
+        "selectMember": "Select a team member",
+        "fromLocation": "From location",
+        "units": "units",
+        "noneLeft": "None left here",
+        "dialogTitle": "Assigning custody",
+        "processingAssets": "Assigning custody to assets",
+        "processingKits": "Assigning custody to kits",
+        "successAssets": "Assets are now in custody of {{name}}",
+        "successKits": "Kits are now in custody of {{name}}",
+        "failedAssets": "Failed to assign custody to assets.",
+        "failedKits": "Failed to assign custody to kits."
+      },
+      "release": {
+        "submit": "Release custody",
+        "inCustodyOf": "In custody of: {{name}}",
+        "assetInCustody": "Asset is in custody",
+        "assetInCustodyText": "This asset is in custody of {{name}}.",
+        "notInCustody": "Not in custody",
+        "assetNotTitle": "Asset is not in custody",
+        "assetNotText": "This asset is not in custody and cannot be released.",
+        "kitInCustody": "Kit is in custody",
+        "kitInCustodyText": "This kit is in custody of {{name}}.",
+        "kitNotTitle": "Kit is not in custody",
+        "kitNotText": "This kit is not in custody and cannot be released.",
+        "dialogTitle": "Releasing custody",
+        "processingAssets": "Releasing custody from assets",
+        "processingKits": "Releasing custody from kits",
+        "successAssets": "Assets have been released from custody",
+        "successKits": "Kits have been released from custody",
+        "failedAssets": "Failed to release custody from assets.",
+        "failedKits": "Failed to release custody from kits."
+      }
+    }
+  }
+}

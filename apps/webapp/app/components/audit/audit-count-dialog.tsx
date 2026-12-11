@@ -26,6 +26,7 @@ import type { FormEvent } from "react";
 import { useState } from "react";
 import { countPromptDefault } from "@shelf/quantity-control";
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { auditCountPromptAtom } from "~/atoms/qr-scanner";
 import { countExpectation } from "~/components/audit/audit-count-flow";
 import Input from "~/components/forms/input";
@@ -95,6 +96,7 @@ function AuditCountDialogContent({
   onSave,
   onCancel,
 }: AuditCountDialogContentProps) {
+  const { t } = useTranslation();
   const expectation = countExpectation({ isExpected, expectedQuantity });
   // Same rule as the phone's count sheet, from `@shelf/quantity-control`.
   const initial = countPromptDefault({
@@ -128,18 +130,21 @@ function AuditCountDialogContent({
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>
-            {mode === "recount" ? "Update count" : "How many did you find?"}
+            {mode === "recount"
+              ? t("audits.count.update")
+              : t("audits.count.howMany")}
           </AlertDialogTitle>
           <AlertDialogDescription>
             {expectation === "expected"
-              ? `${assetTitle} is tracked by quantity. ${expectedQuantity}${
-                  unit ? ` ${unit}` : ""
-                } expected.`
+              ? t("audits.count.expected", {
+                  title: assetTitle,
+                  quantity: `${expectedQuantity}${unit ? ` ${unit}` : ""}`,
+                })
               : expectation === "none-expected"
-              ? `${assetTitle} is tracked by quantity. None expected here. Count the units you found.`
-              : `${assetTitle} is tracked by quantity and is not on this audit's list. Count the units you found.`}
+              ? t("audits.count.noneExpected", { title: assetTitle })
+              : t("audits.count.notOnList", { title: assetTitle })}
             {mode === "recount" && foundQuantity !== null
-              ? ` Counted so far: ${foundQuantity}.`
+              ? ` ${t("audits.count.soFar", { count: foundQuantity })}`
               : ""}
           </AlertDialogDescription>
         </AlertDialogHeader>
@@ -148,7 +153,7 @@ function AuditCountDialogContent({
           <div className="flex items-end gap-2">
             <Input
               ref={inputRef}
-              label="Units found"
+              label={t("audits.count.unitsFound")}
               name="foundQuantity"
               type="number"
               inputMode="numeric"
@@ -160,7 +165,7 @@ function AuditCountDialogContent({
               className="w-40"
               error={
                 value.trim() !== "" && !isValid
-                  ? "Enter a whole number, 0 or more."
+                  ? t("audits.count.invalid")
                   : undefined
               }
             />
@@ -171,7 +176,9 @@ function AuditCountDialogContent({
 
           <AlertDialogFooter className="flex-wrap gap-2">
             <Button type="button" variant="secondary" onClick={onCancel}>
-              {mode === "first" ? "Discard scan" : "Cancel"}
+              {mode === "first"
+                ? t("audits.count.discard")
+                : t("audits.common.cancel")}
             </Button>
             {expectation === "expected" ? (
               <Button
@@ -179,11 +186,11 @@ function AuditCountDialogContent({
                 variant="secondary"
                 onClick={() => onSave(expectedQuantity)}
               >
-                All here ({expectedQuantity})
+                {t("audits.count.allHere", { count: expectedQuantity })}
               </Button>
             ) : null}
             <Button type="submit" variant="primary" disabled={!isValid}>
-              Save count
+              {t("audits.count.save")}
             </Button>
           </AlertDialogFooter>
         </form>

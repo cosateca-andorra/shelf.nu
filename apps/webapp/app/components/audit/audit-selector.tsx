@@ -8,6 +8,7 @@ import {
   PopoverTrigger,
 } from "@radix-ui/react-popover";
 import { Search } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "~/components/shared/button";
 import { handleActivationKeyPress } from "~/utils/keyboard";
 import { tw } from "~/utils/tw";
@@ -45,13 +46,14 @@ export interface AuditSelectorProps {
 const AuditSelector: FunctionComponent<AuditSelectorProps> = ({
   audits,
   name,
-  placeholder = "Select an audit",
+  placeholder,
   defaultValue,
   className,
   disabled,
   error,
   isLoading = false,
 }) => {
+  const { t } = useTranslation();
   // `selectedAudit` is initialized from `defaultValue` at mount using a lazy
   // initializer. Downstream callers don't currently change `defaultValue`
   // after mount, and the local selection is owned by this component once the
@@ -145,7 +147,8 @@ const AuditSelector: FunctionComponent<AuditSelectorProps> = ({
     }
   };
 
-  const displayText = selectedAuditName || placeholder;
+  const displayText =
+    selectedAuditName || placeholder || t("audits.selector.placeholder");
 
   return (
     <div className={className}>
@@ -177,7 +180,7 @@ const AuditSelector: FunctionComponent<AuditSelectorProps> = ({
               <Search className="ml-4 size-4 text-gray-500" />
               <input
                 ref={searchInputRef}
-                placeholder="Search audits..."
+                placeholder={t("audits.selector.search")}
                 className="border-0 px-4 py-2 pl-2 text-[14px] focus:border-0 focus:ring-0"
                 value={searchQuery}
                 onChange={handleSearch}
@@ -187,7 +190,8 @@ const AuditSelector: FunctionComponent<AuditSelectorProps> = ({
             {filteredAudits.length > 0 ? (
               filteredAudits.map((audit, index) => {
                 const creatorName =
-                  resolveUserDisplayName(audit.createdBy) || "Unknown";
+                  resolveUserDisplayName(audit.createdBy) ||
+                  t("audits.list.unknown");
 
                 // "Unassigned" and "Unknown" mean different things: nobody is
                 // assigned, versus someone is but has no name on record — an
@@ -197,10 +201,11 @@ const AuditSelector: FunctionComponent<AuditSelectorProps> = ({
                     ? audit.assignments
                         .map(
                           (assignment) =>
-                            resolveUserDisplayName(assignment.user) || "Unknown"
+                            resolveUserDisplayName(assignment.user) ||
+                            t("audits.list.unknown")
                         )
                         .join(", ")
-                    : "Unassigned";
+                    : t("audits.selector.unassigned");
 
                 return (
                   <div
@@ -222,14 +227,20 @@ const AuditSelector: FunctionComponent<AuditSelectorProps> = ({
                       {audit.name}
                     </div>
                     <div className="mt-1 flex flex-col gap-0.5 text-xs text-gray-600">
-                      <span>Created by: {creatorName}</span>
                       <span>
-                        {audit.assignments.length > 1
-                          ? "Assignees"
-                          : "Assignee"}
-                        : {assigneeNames}
+                        {t("audits.selector.createdBy", { name: creatorName })}
                       </span>
-                      <span>Expected assets: {audit.expectedAssetCount}</span>
+                      <span>
+                        {t("audits.selector.assignee", {
+                          count: audit.assignments.length > 1 ? 2 : 1,
+                          names: assigneeNames,
+                        })}
+                      </span>
+                      <span>
+                        {t("audits.selector.expectedAssets", {
+                          count: audit.expectedAssetCount,
+                        })}
+                      </span>
                     </div>
                   </div>
                 );
@@ -237,10 +248,10 @@ const AuditSelector: FunctionComponent<AuditSelectorProps> = ({
             ) : (
               <div className="px-4 py-3 text-sm text-gray-500">
                 {isLoading
-                  ? "Loading audits..."
+                  ? t("audits.selector.loading")
                   : searchQuery
-                  ? "No audits found"
-                  : "No pending audits found"}
+                  ? t("audits.selector.noneFound")
+                  : t("audits.selector.nonePending")}
               </div>
             )}
           </PopoverContent>

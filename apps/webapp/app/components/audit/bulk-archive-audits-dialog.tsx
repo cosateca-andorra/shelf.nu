@@ -10,6 +10,7 @@
  * @see {@link file://./audit-index-bulk-actions-dropdown.tsx} - Triggers this dialog
  */
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
@@ -30,6 +31,7 @@ export const BulkArchiveAuditsSchema = z.object({
  * Shows the count of selected audits and submits a bulk-archive request.
  */
 export default function BulkArchiveAuditsDialog() {
+  const { t } = useTranslation();
   const { totalItems } = useLoaderData<AuditsIndexLoaderData>();
 
   const auditsSelected = useAtomValue(selectedBulkItemsAtom);
@@ -45,8 +47,8 @@ export default function BulkArchiveAuditsDialog() {
       type="archive"
       arrayFieldId="auditIds"
       actionUrl="/api/audits/bulk-actions"
-      title={`Archive (${totalSelected}) audits`}
-      description={`Are you sure you want to archive all (${totalSelected}) audits? Archived audits are hidden from the default list view but can still be found using the status filter. This action cannot be undone.`}
+      title={t("audits.bulkArchive.title", { count: totalSelected })}
+      description={t("audits.bulkArchive.text", { count: totalSelected })}
     >
       {({ disabled, fetcherError, handleCloseDialog }) => (
         <>
@@ -64,7 +66,7 @@ export default function BulkArchiveAuditsDialog() {
               disabled={disabled}
               onClick={handleCloseDialog}
             >
-              Cancel
+              {t("audits.common.cancel")}
             </Button>
             <Button
               type="submit"
@@ -73,7 +75,7 @@ export default function BulkArchiveAuditsDialog() {
               disabled={disabled}
               className="border-error-600 bg-error-600 hover:border-error-800 hover:bg-error-800"
             >
-              Confirm
+              {t("audits.bulkArchive.confirm")}
             </Button>
           </div>
         </>

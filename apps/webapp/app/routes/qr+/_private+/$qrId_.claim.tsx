@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type {
   MetaFunction,
   LoaderFunctionArgs,
@@ -11,6 +12,7 @@ import { OrganizationSelect } from "~/components/layout/sidebar/organization-sel
 import { Button } from "~/components/shared/button";
 
 import { db } from "~/database/db.server";
+import { getT } from "~/i18n.server";
 import { setSelectedOrganizationIdCookie } from "~/modules/organization/context.server";
 import { claimQrCode } from "~/modules/qr/service.server";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
@@ -38,6 +40,7 @@ import {
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
   const authSession = context.getSession();
   const { userId } = authSession;
+  const t = getT(request);
   const { qrId } = getParams(params, z.object({ qrId: z.string() }));
   try {
     const { organizations, userOrganizations, currentOrganization } =
@@ -60,9 +63,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       .catch((cause) => {
         throw new ShelfError({
           cause,
-          title: "Code not found",
-          message:
-            "The code you are trying to claim is not available for claiming.",
+          title: t("scanner.qr.claim.notFoundTitle"),
+          message: t("scanner.qr.claim.notFoundText"),
           additionalData: {
             qrId,
             currentOrganizationId: currentOrganization.id,
@@ -95,7 +97,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
 
     return payload({
       header: {
-        title: "Claim QR code for your organization",
+        title: t("scanner.qr.claim.title"),
       },
       qrId,
       organizations: claimableOrganizations,
@@ -110,6 +112,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
 export async function action({ context, request, params }: ActionFunctionArgs) {
   const authSession = context.getSession();
   const { userId } = authSession;
+  const t = getT(request);
   const { qrId } = getParams(params, z.object({ qrId: z.string() }));
 
   try {
@@ -141,8 +144,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         if (!organizations.some((org) => org.id === organizationId)) {
           throw new ShelfError({
             cause: null,
-            title: "Not allowed",
-            message: "You cannot claim this QR code into that workspace.",
+            title: t("scanner.qr.link.notAllowed"),
+            message: t("scanner.qr.claim.notAllowed"),
             additionalData: { qrId, organizationId, userId },
             label: "QR",
             status: 403,
@@ -177,6 +180,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export default function QrLink() {
+  const { t } = useTranslation();
   const navigation = useNavigation();
   const disabled = isFormProcessing(navigation.state);
   /** A refused claim, for example after the caller's role changed. */
@@ -190,11 +194,9 @@ export default function QrLink() {
           </div>
           <div className="mb-8">
             <h1 className="mb-2 text-[24px] font-semibold">
-              Unclaimed QR Code
+              {t("scanner.qr.claim.heading")}
             </h1>
-            <p className="text-gray-600">
-              Select the workspace for which you want to claim the QR code.
-            </p>
+            <p className="text-gray-600">{t("scanner.qr.claim.select")}</p>
           </div>
           <div className="flex flex-col justify-center gap-2">
             <Form method="post" className="w-full">
@@ -211,7 +213,7 @@ export default function QrLink() {
                   type="submit"
                   disabled={disabled}
                 >
-                  Confirm
+                  {t("scanner.qr.claim.confirm")}
                 </Button>
                 <Button
                   variant="secondary"
@@ -221,7 +223,7 @@ export default function QrLink() {
                   type="button"
                   disabled={disabled}
                 >
-                  Cancel
+                  {t("scanner.qr.link.cancel")}
                 </Button>
               </div>
             </Form>

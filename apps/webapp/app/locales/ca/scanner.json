@@ -1,0 +1,182 @@
+{
+  "scanner": {
+    "page": {
+      "title": "Escàner de codis QR",
+      "processing": "Processant el codi QR...",
+      "redirecting": "Redirigint a l'actiu associat...",
+      "lookingUp": "Cercant l'actiu...",
+      "unsupportedBarcode": "S'ha detectat un codi de barres no compatible",
+      "barcodeDisabledTitle": "Escaneig de codis de barres desactivat",
+      "barcodeDisabledText": "El teu espai de treball no admet l'escaneig de codis de barres. Contacta amb el propietari de l'espai de treball per activar aquesta funció o prova d'escanejar un codi QR de Shelf.",
+      "samFailed": "No s'ha pogut cercar l'identificador SAM"
+    },
+    "actions": {
+      "View asset": "Mostra l'actiu",
+      "Assign custody": "Assigna la custòdia",
+      "Release custody": "Allibera la custòdia",
+      "Update location": "Actualitza la ubicació",
+      "label": "Acció: {{action}}",
+      "search": "Cerca una acció...",
+      "none": "No s'ha trobat cap acció",
+      "single": "individual",
+      "bulk": "en bloc"
+    },
+    "camera": {
+      "switch": "Canvia de càmera",
+      "selection": "Selecció de càmera",
+      "numbered": "Càmera {{number}}"
+    },
+    "scanner": {
+      "back": "Enrere",
+      "modeScanner": "Escàner",
+      "modeCamera": "Càmera",
+      "scanAgain": "Torna a escanejar",
+      "codeDetected": "Codi detectat",
+      "paused": "Escàner en pausa",
+      "waiting": "Esperant un escaneig...",
+      "clickField": "Fes clic al camp de text abans d'escanejar",
+      "submitCode": "Envia el codi escanejat: {{code}}",
+      "hint": "Escaneja amb el lector de codis de barres o escriu un codi i prem Intro.",
+      "contactSupport": "Si el problema persisteix, contacta amb l'assistència.",
+      "reloadPage": "Recarrega la pàgina",
+      "initializing": "Inicialitzant la càmera...",
+      "initializingSlow": "La inicialització de la càmera triga més del previst. Recarrega la pàgina"
+    },
+    "drawer": {
+      "clearList": "Buida la llista",
+      "listEmpty": "La llista és buida",
+      "fillList": "Omple la llista escanejant codis...",
+      "cancel": "Cancel·la",
+      "confirm": "Confirma",
+      "scannedThisSession": "Escanejats en aquesta sessió",
+      "rejectItem": "Escanejar un element de tipus {{type}} no és compatible aquí.",
+      "fetchFailed": "No s'ha pogut obtenir l'element",
+      "removeItem": "Elimina l'element escanejat",
+      "removeNamedItem": "Elimina l'element escanejat: {{name}}",
+      "code": "Codi:",
+      "fetching": "Obtenint l'element",
+      "id": "ID",
+      "scanned": "Escanejat",
+      "qty": "Qt.",
+      "quantity": "Quantitat"
+    },
+    "qr": {
+      "success": {
+        "title": "L'actiu s'ha enllaçat al codi QR",
+        "heading": "Enllaçat correctament",
+        "text": "El teu element <b>{{name}}</b> ({{type}}) s'ha enllaçat amb aquest codi QR.",
+        "viewAsset": "Mostra l'actiu",
+        "viewKit": "Mostra el kit",
+        "scanner": "Ves a l'escàner"
+      },
+      "type": {
+        "asset": "actiu",
+        "kit": "kit"
+      },
+      "notFoundTitle": "Codi QR no trobat",
+      "notFoundText": "El codi QR al qual vols accedir no existeix.",
+      "link": {
+        "title": "Enllaça el codi QR amb un actiu",
+        "notYours": "Aquest codi QR no pertany a l'organització actual.",
+        "notAllowed": "No permès",
+        "heading": "Codi QR sense enllaçar",
+        "fromClaim": "Gràcies per reclamar el codi. Ara toca enllaçar-lo amb un kit o un actiu.",
+        "unlinked": "Aquest codi forma part del teu entorn de Shelf, però no està enllaçat amb cap actiu. El vols enllaçar?",
+        "newAsset": "Crea un actiu nou i enllaça'l",
+        "newKit": "Crea un kit nou i enllaça'l",
+        "existing": "Enllaça amb un actiu o kit existent",
+        "cancel": "Cancel·la",
+        "tabAssets": "Actius",
+        "tabKits": "Kits"
+      },
+      "public": {
+        "title": "QR sense sessió",
+        "thanks": "Gràcies per escanejar",
+        "canContact": "Inicia la sessió si aquest element és teu. Si s'ha perdut, contacta amb el propietari per informar que l'has trobat.",
+        "unclaimed": "Inicia la sessió si aquest element és teu. Aquest codi encara no s'ha reclamat.",
+        "login": "Inicia la sessió",
+        "contactOwner": "Contacta amb el propietari",
+        "noAccount": "No tens cap compte?",
+        "signUp": "Registra't"
+      },
+      "claim": {
+        "title": "Reclama el codi QR per a la teva organització",
+        "notFoundTitle": "Codi no trobat",
+        "notFoundText": "El codi que vols reclamar no es pot reclamar.",
+        "notAllowed": "No pots reclamar aquest codi QR en aquest espai de treball.",
+        "heading": "Codi QR sense reclamar",
+        "select": "Selecciona l'espai de treball per al qual vols reclamar el codi QR.",
+        "confirm": "Confirma"
+      },
+      "contact": {
+        "heading": "Contacta amb el propietari",
+        "help": "Ajuda el propietari compartint les teves dades de contacte.",
+        "email": "Correu electrònic",
+        "message": "Missatge",
+        "consent": "En deixar les teves dades de contacte acceptes que el propietari de l'actiu pugui contactar amb tu.",
+        "send": "Envia",
+        "sent": "El teu missatge s'ha enviat",
+        "invalidEmail": "Introdueix una adreça de correu vàlida",
+        "contentRequired": "El missatge és obligatori",
+        "tooLong": "Mantén el missatge per sota de {{max}} caràcters"
+      }
+    },
+    "uses": {
+      "itemsScanned": "Elements escanejats",
+      "asset": "actiu",
+      "kit": "kit",
+      "assetsCount_one": "({{count}} actiu)",
+      "assetsCount_other": "({{count}} actius)",
+      "done": "Fet",
+      "error": "Error:",
+      "update": {
+        "heading": "Actualitza la ubicació:",
+        "select": "Selecciona una ubicació",
+        "submit": "Actualitza la ubicació",
+        "nothingSelected": "No hi ha cap actiu ni kit seleccionat per actualitzar la ubicació",
+        "currentlyIn": "Actualment a: {{name}}",
+        "currentTitle": "Ubicació actual",
+        "currentText": "L'actiu és actualment a {{name}}",
+        "dialogTitle": "Afegint a la ubicació",
+        "processing": "Afegint actius o kits a la ubicació",
+        "success": "Els actius o kits s'han afegit a la ubicació",
+        "failed": "No s'han pogut afegir els actius o kits a la ubicació"
+      },
+      "assign": {
+        "submit": "Assigna la custòdia",
+        "teamMembers": "Membres de l'equip",
+        "selectMember": "Selecciona un membre de l'equip",
+        "fromLocation": "Des de la ubicació",
+        "units": "unitats",
+        "noneLeft": "No en queda cap aquí",
+        "dialogTitle": "Assignant la custòdia",
+        "processingAssets": "Assignant la custòdia dels actius",
+        "processingKits": "Assignant la custòdia dels kits",
+        "successAssets": "Els actius ara són en custòdia de {{name}}",
+        "successKits": "Els kits ara són en custòdia de {{name}}",
+        "failedAssets": "No s'ha pogut assignar la custòdia dels actius.",
+        "failedKits": "No s'ha pogut assignar la custòdia dels kits."
+      },
+      "release": {
+        "submit": "Allibera la custòdia",
+        "inCustodyOf": "En custòdia de: {{name}}",
+        "assetInCustody": "L'actiu és en custòdia",
+        "assetInCustodyText": "Aquest actiu és en custòdia de {{name}}.",
+        "notInCustody": "No és en custòdia",
+        "assetNotTitle": "L'actiu no és en custòdia",
+        "assetNotText": "Aquest actiu no és en custòdia i no es pot alliberar.",
+        "kitInCustody": "El kit és en custòdia",
+        "kitInCustodyText": "Aquest kit és en custòdia de {{name}}.",
+        "kitNotTitle": "El kit no és en custòdia",
+        "kitNotText": "Aquest kit no és en custòdia i no es pot alliberar.",
+        "dialogTitle": "Alliberant la custòdia",
+        "processingAssets": "Alliberant la custòdia dels actius",
+        "processingKits": "Alliberant la custòdia dels kits",
+        "successAssets": "Els actius s'han alliberat de la custòdia",
+        "successKits": "Els kits s'han alliberat de la custòdia",
+        "failedAssets": "No s'ha pogut alliberar la custòdia dels actius.",
+        "failedKits": "No s'ha pogut alliberar la custòdia dels kits."
+      }
+    }
+  }
+}

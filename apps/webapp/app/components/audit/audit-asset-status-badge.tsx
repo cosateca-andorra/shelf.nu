@@ -2,9 +2,11 @@ import {
   AUDIT_ASSET_STATUS_LABELS,
   AUDIT_ASSET_STATUS_TONES,
 } from "@shelf/labels";
+import { useTranslation } from "react-i18next";
 import type { AuditStatusLabel } from "~/modules/audit/audit-filter-utils";
 
 import { toneBadgeColors } from "~/utils/status-tone-colors";
+import { auditAssetStatusText } from "./audit-labels";
 import { Badge } from "../shared/badge";
 
 interface AuditAssetStatusBadgeProps {
@@ -35,13 +37,14 @@ const STATUS_BY_LABEL: Record<
  * companion app's scan list ranks the same outcomes the same way.
  */
 export function AuditAssetStatusBadge({ status }: AuditAssetStatusBadgeProps) {
+  const { t } = useTranslation();
   const colors = toneBadgeColors(
     AUDIT_ASSET_STATUS_TONES[STATUS_BY_LABEL[status]]
   );
 
   return (
     <Badge color={colors.bg} textColor={colors.text} withDot={false}>
-      {status}
+      {auditAssetStatusText(t, status)}
     </Badge>
   );
 }

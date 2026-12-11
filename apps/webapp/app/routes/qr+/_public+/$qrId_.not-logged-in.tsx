@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { LoaderFunctionArgs } from "react-router";
 import { data, useLoaderData } from "react-router";
 import { z } from "zod";
@@ -26,6 +27,7 @@ export async function loader({ params }: LoaderFunctionArgs) {
 }
 
 export default function QrNotLoggedIn() {
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const { qrId, canContactOwner } = useLoaderData<typeof loader>();
   usePosition();
@@ -39,12 +41,12 @@ export default function QrNotLoggedIn() {
           </div>
           <div className="mb-8">
             <h1 className="mb-2 text-[24px] font-semibold">
-              Thank you for scanning
+              {t("scanner.qr.public.thanks")}
             </h1>
             <p className="text-gray-600">
               {canContactOwner
-                ? "Log in if you own this item. Contact the owner to report it found if it's lost."
-                : "Log in if you own this item. This code hasn't been claimed yet."}
+                ? t("scanner.qr.public.canContact")
+                : t("scanner.qr.public.unclaimed")}
             </p>
           </div>
           <div className="flex flex-col">
@@ -55,7 +57,7 @@ export default function QrNotLoggedIn() {
                 `/login?redirectTo=${searchParams.get("redirectTo")}`
               )}
             >
-              Log In
+              {t("scanner.qr.public.login")}
             </Button>
             {canContactOwner ? (
               <Button
@@ -63,20 +65,20 @@ export default function QrNotLoggedIn() {
                 to={`/qr/${qrId}/contact-owner`}
                 className="max-w-full"
               >
-                Contact Owner
+                {t("scanner.qr.public.contactOwner")}
               </Button>
             ) : null}
           </div>
         </div>
       </div>
       <div className="mt-6 text-center text-sm text-gray-500">
-        Don't have an account?{" "}
+        {t("scanner.qr.public.noAccount")}{" "}
         <Button
           variant="link"
           data-test-id="signupButton"
           to={encodeURI(`/join?redirectTo=${searchParams.get("redirectTo")}`)}
         >
-          Sign up
+          {t("scanner.qr.public.signUp")}
         </Button>
       </div>
     </>

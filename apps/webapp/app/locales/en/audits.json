@@ -1,0 +1,359 @@
+{
+  "audits": {
+    "model": {
+      "singular": "audit",
+      "plural": "audits"
+    },
+    "status": {
+      "PENDING": "Pending",
+      "ACTIVE": "Active",
+      "COMPLETED": "Completed",
+      "CANCELLED": "Cancelled",
+      "ARCHIVED": "Archived",
+      "OVERDUE": "Overdue"
+    },
+    "assetStatus": {
+      "PENDING": "Not scanned",
+      "FOUND": "Found",
+      "MISSING": "Missing",
+      "UNEXPECTED": "Unexpected"
+    },
+    "filter": {
+      "all": "All",
+      "ariaLabel": "Filter by audit status",
+      "placeholder": "Filter by status"
+    },
+    "sort": {
+      "name": "Name",
+      "createdAt": "Creation Date",
+      "dueDate": "Due date"
+    },
+    "list": {
+      "title": "Audits",
+      "searchTitle": "Search audits",
+      "searchText": "Search audits by name or description.",
+      "col": {
+        "status": "Status",
+        "description": "Description",
+        "createdBy": "Created by",
+        "assignees": "Assignees",
+        "dueDate": "Due date",
+        "created": "Created",
+        "started": "Started",
+        "completed": "Completed",
+        "expected": "Expected",
+        "found": "Found",
+        "unexpected": "Unexpected"
+      },
+      "notScannedTip": "Expected assets that have not been scanned. Once an audit is completed these are reported as “{{missing}}” on its overview page.",
+      "assetChip": "Asset:",
+      "removeAssetFilter": "Remove asset filter",
+      "unknown": "Unknown",
+      "viewExpected": "View the expected assets of {{name}}",
+      "viewFound": "View the found assets of {{name}}",
+      "viewUnexpected": "View the unexpected assets of {{name}}",
+      "viewPending": "View the {{status}} assets of {{name}}"
+    },
+    "bulk": {
+      "actions": "Actions",
+      "archive": "Archive",
+      "delete": "Delete",
+      "noArchivePermission": "You don't have permission to archive audits.",
+      "notArchivable": "Some of the selected audits are not completed or cancelled. You can only archive audits that are completed or cancelled.",
+      "noDeletePermission": "You don't have permission to delete audits.",
+      "notArchived": "Some of the selected audits are not archived. Only archived audits can be deleted.",
+      "filterArchivedFirst": "Filter the list to status = Archived before using Select all to delete."
+    },
+    "new": {
+      "button": "New Audit",
+      "title": "Create a New Audit",
+      "intro": "Audits help you verify your asset inventory by checking that expected assets are in their designated locations. Choose how you'd like to create your audit:",
+      "assetsTitle": "From Assets list (advanced mode)",
+      "assetsText": "Select specific assets from your inventory to include in the audit. Perfect for targeted checks of particular items. Use the actions menu on the Assets page to get started.",
+      "assetsGo": "Go to Assets",
+      "locationsTitle": "From Locations",
+      "locationsText": "Audit the assets across one or more locations. Ideal for room-by-room or area-based inventory checks. Select the locations you want on the Locations page, then choose Actions → Create audit.",
+      "locationsGo": "Go to Locations",
+      "kitsTitle": "From Kits",
+      "kitsText": "Audit the assets across one or more kits. Great for verifying that kit contents are complete. Select kits on the Kits page, then choose Actions → Create audit.",
+      "kitsGo": "Go to Kits"
+    },
+    "filterContent": {
+      "ALL": {
+        "label": "All Assets",
+        "title": "No assets",
+        "text": "This audit has no assets."
+      },
+      "EXPECTED": {
+        "label": "Expected Assets",
+        "title": "No expected assets",
+        "text": "This audit has no assets assigned to it."
+      },
+      "FOUND": {
+        "label": "Found Assets",
+        "title": "No found assets",
+        "text": "No assets have been scanned yet. Start scanning to see found assets here."
+      },
+      "MISSING": {
+        "label": "Missing Assets",
+        "title": "No missing assets",
+        "text": "All expected assets have been found. Great job!"
+      },
+      "PENDING": {
+        "label": "Not scanned Assets",
+        "title": "Nothing left to scan",
+        "text": "Every expected asset has been found. Great job!"
+      },
+      "UNEXPECTED": {
+        "label": "Unexpected Assets",
+        "title": "No unexpected assets",
+        "text": "No unexpected assets were scanned during this audit."
+      }
+    },
+    "unassignedDetail": "Workspace owners, admins and managers can perform this audit because it has no specific assignee.",
+    "overview": {
+      "title": "Overview",
+      "headerTitle": "{{name}} · Overview",
+      "statistics": "Statistics",
+      "expected": "Expected",
+      "info": "Audit Information",
+      "status": "Status",
+      "created": "Created",
+      "dueDate": "Due date",
+      "started": "Started",
+      "completed": "Completed",
+      "createdBy": "Created by",
+      "assignedTo": "Assigned to",
+      "notAssigned": "Not assigned",
+      "unknown": "Unknown",
+      "auditStatus": "Audit Status",
+      "location": "Location",
+      "category": "Category",
+      "tags": "Tags",
+      "custodian": "Custodian",
+      "custodianTip": "The team member currently in custody of this asset.",
+      "viewAll": "View all"
+    },
+    "detail": {
+      "tabOverview": "Overview",
+      "tabActivity": "Activity",
+      "continueScanning": "Continue scanning",
+      "startScanning": "Start scanning",
+      "notAllowedTitle": "Not allowed",
+      "notAllowedEdit": "You are not allowed to edit this audit.",
+      "accessDeniedTitle": "Access denied",
+      "notAssigned": "You are not assigned to this audit."
+    },
+    "actions": {
+      "actions": "Actions",
+      "edit": "Edit details",
+      "cancel": "Cancel audit",
+      "archive": "Archive",
+      "duplicate": "Duplicate audit",
+      "delete": "Delete",
+      "receipt": "Download Receipt",
+      "close": "Close"
+    },
+    "cancelDialog": {
+      "title": "Cancel {{name}}",
+      "text": "Are you sure you want to cancel this audit? This action cannot be undone."
+    },
+    "archiveDialog": {
+      "title": "Archive {{name}}",
+      "text": "Are you sure you want to archive this audit? Archived audits are hidden from the default list view but can still be found using the status filter. This action cannot be undone."
+    },
+    "deleteDialog": {
+      "title": "Delete \"{{name}}\"",
+      "text": "This will permanently delete this audit and all its data (scans, notes, and images). This action cannot be undone.",
+      "deleting": "Deleting..."
+    },
+    "common": {
+      "cancel": "Cancel"
+    },
+    "complete": {
+      "button": "Complete Audit",
+      "completing": "Completing...",
+      "confirm": "You are about to complete the audit <b>{{name}}</b>. This action cannot be undone.",
+      "nothingScanned": "No assets were scanned. Completing now marks all <b>{{count}}</b> expected assets as missing.",
+      "summary": "Audit Summary",
+      "expected": "Expected:",
+      "found": "Found:",
+      "missing": "Missing:",
+      "unexpected": "Unexpected:",
+      "noteLabel": "Completion Note (Optional)",
+      "noteHelp": "Add any final observations or notes about this audit.",
+      "notePlaceholder": "Add completion notes here..."
+    },
+    "start": {
+      "name": "Audit name",
+      "namePlaceholder": "Quarterly warehouse audit",
+      "description": "Description",
+      "descriptionPlaceholder": "Add context that will help auditors (optional).",
+      "dueDate": "Due date",
+      "selectAssignees": "Select assignees (optional).",
+      "assigneesNote": "Choosing assignees also lets those people perform it, including several at different times.",
+      "create": "Create audit"
+    },
+    "edit": {
+      "title": "Edit audit details",
+      "subtitle": "Update the name, description, due date, and assignees of this audit.",
+      "activeTitle": "Active audit",
+      "activeText": "This audit is currently active. Removing an assignee takes away their access to scan it right away.",
+      "selectAssignees": "Select assignees (optional)",
+      "saving": "Saving...",
+      "save": "Save changes"
+    },
+    "duplicate": {
+      "title": "Duplicate Audit: {{name}}",
+      "about": "You're about to duplicate the audit <b>{{name}}</b>.",
+      "willCreate": "A new audit named <b>{{name}} (Copy)</b> will be created with the same description, assets and assignees who are still in this workspace. Notes, scans, images, and the due date will not be copied.",
+      "dropped": "{{dropped}} of {{total}} assets from the original audit no longer exist and will not be included.",
+      "allGone": "None of the original assets exist anymore. Cannot duplicate this audit.",
+      "duplicating": "Duplicating...",
+      "confirm": "Confirm"
+    },
+    "context": {
+      "nameRequired": "Audit name is required",
+      "descriptionTooLong": "Description must be 1000 characters or fewer",
+      "dueDateFuture": "Due date must be in the future",
+      "assets_one": "1 asset",
+      "assets_other": "{{count}} assets",
+      "startLocation": "Start an audit for {{assets}} in \"{{name}}\".",
+      "startKit": "Start an audit for {{assets}} in kit \"{{name}}\".",
+      "startUser": "Start an audit for {{assets}} in custody of {{name}}.",
+      "start": "Start an audit for {{assets}}.",
+      "createAudit": "Create audit",
+      "includeChildren": "Include assets from child locations",
+      "creating": "Creating..."
+    },
+    "bulkArchive": {
+      "title": "Archive ({{count}}) audits",
+      "text": "Are you sure you want to archive all ({{count}}) audits? Archived audits are hidden from the default list view but can still be found using the status filter. This action cannot be undone.",
+      "confirm": "Confirm"
+    },
+    "bulkDelete": {
+      "title_one": "Delete {{count}} audit",
+      "title_other": "Delete {{count}} audits",
+      "text_one": "This permanently deletes {{count}} archived audit with all their scans, notes and images. This cannot be undone.",
+      "text_other": "This permanently deletes {{count}} archived audits with all their scans, notes and images. This cannot be undone."
+    },
+    "bulkRemove": {
+      "title_one": "Remove {{count}} asset from audit",
+      "title_other": "Remove {{count}} assets from audit",
+      "text_one": "Are you sure you want to remove {{count}} selected asset from the audit? This action cannot be undone.",
+      "text_other": "Are you sure you want to remove {{count}} selected assets from the audit? This action cannot be undone."
+    },
+    "removeAsset": {
+      "button": "Remove from audit",
+      "title": "Remove {{title}} from audit",
+      "text": "Are you sure you want to remove this asset from the audit? This action cannot be undone.",
+      "confirm": "Remove"
+    },
+    "row": {
+      "addComment": "Add comment",
+      "addImage": "Add image",
+      "actionsTrigger": "Actions Trigger"
+    },
+    "count": {
+      "update": "Update count",
+      "howMany": "How many did you find?",
+      "expected": "{{title}} is tracked by quantity. {{quantity}} expected.",
+      "noneExpected": "{{title}} is tracked by quantity. None expected here. Count the units you found.",
+      "notOnList": "{{title}} is tracked by quantity and is not on this audit's list. Count the units you found.",
+      "soFar": "Counted so far: {{count}}.",
+      "unitsFound": "Units found",
+      "invalid": "Enter a whole number, 0 or more.",
+      "discard": "Discard scan",
+      "allHere": "All here ({{count}})",
+      "save": "Save count"
+    },
+    "selector": {
+      "placeholder": "Select an audit",
+      "search": "Search audits...",
+      "unassigned": "Unassigned",
+      "createdBy": "Created by: {{name}}",
+      "assignee_one": "Assignee: {{names}}",
+      "assignee_other": "Assignees: {{names}}",
+      "expectedAssets": "Expected assets: {{count}}",
+      "loading": "Loading audits...",
+      "noneFound": "No audits found",
+      "nonePending": "No pending audits found"
+    },
+    "findings": {
+      "title": "Findings",
+      "tip": "The condition notes and photos people recorded while auditing, grouped by the asset they were recorded against. Notes about the audit itself, such as a completion note, appear first. System activity lives on the Activity tab.",
+      "assets_one": "{{count}} asset",
+      "assets_other": "{{count}} assets",
+      "empty": "Nothing was recorded during this audit",
+      "expandAria": "Expand findings",
+      "expand": "Expand",
+      "sheetWith": "{{assets}} with notes or photos from this audit",
+      "sheetNone": "Notes and photos about this audit",
+      "aboutAudit": "About this audit",
+      "generalImage": "General audit image",
+      "loadingMore": "Loading more findings",
+      "loadFailed": "Could not load more findings.",
+      "tryAgain": "Try again",
+      "loadMore": "Load more ({{count}} left)",
+      "photoOf": "Photo of {{name}}"
+    },
+    "drawer": {
+      "close": "Close",
+      "title": "Audit: {{name}} • {{found}}/{{expected}} found",
+      "titleUnexpected": " • {{count}} unexpected",
+      "unitsCounted": "Units counted:",
+      "notCounted": " • {{count}} not counted",
+      "notOnList": "{{count}} not on the list",
+      "savingScans": "Saving scans: {{count}} remaining",
+      "progress": "Audit progress: {{found}} of {{expected}} assets found",
+      "emptyExpanded": "No assets scanned yet. Start scanning to audit this {{context}}.",
+      "emptyCollapsed": "Scan assets to audit this {{context}}...",
+      "auditName": "Audit: <b>{{name}}</b>",
+      "summary": "Expected: {{expected}} • Found: {{found}} • Unexpected: {{unexpected}}",
+      "pending": "Pending",
+      "refused": "The server refused to remove a scan: {{reason}} Reload to see the audit as it is before you complete it.",
+      "refusedTitle": "The server refused to remove a scan.",
+      "refusedBody": "{{message}} The list may be out of date until you reload.",
+      "unsaved": "Some scans or counts are not saved yet: wait for them, or a reload now drops them.",
+      "reload": "Reload"
+    },
+    "contextTypes": {
+      "location": "location",
+      "kit": "kit",
+      "user": "custody",
+      "selection": "selection"
+    },
+    "expectedList": {
+      "auditing": "Auditing: <b>{{name}}</b>",
+      "summary": "Expected: {{expected}} • Found: {{found}} • Missing: {{missing}}",
+      "unexpected": " • Unexpected: {{count}}",
+      "start": "Start scanning assets to begin auditing this {{context}}.",
+      "keepGoing_one": "Keep scanning! {{count}} asset remaining.",
+      "keepGoing_other": "Keep scanning! {{count}} assets remaining.",
+      "heading": "Expected Assets ({{count}})",
+      "none": "No expected assets for this audit.",
+      "unexpectedScanned_one": "⚠️ {{count}} unexpected asset scanned",
+      "unexpectedScanned_other": "⚠️ {{count}} unexpected assets scanned",
+      "unexpectedNote": "These assets were not expected in this audit but were scanned."
+    },
+    "itemRow": {
+      "expected": "Expected",
+      "expectedTitle": "Expected asset",
+      "expectedText": "This asset belongs to this audit according to records.",
+      "unexpected": "Unexpected",
+      "unexpectedTitle": "Unexpected asset",
+      "unexpectedText": "This asset was not expected in this audit context.",
+      "asset": "asset",
+      "kit": "kit",
+      "pending": "Pending",
+      "pendingTitle": "Pending scan",
+      "pendingText": "This asset is expected but has not been scanned yet.",
+      "editCount": "Edit count"
+    },
+    "scan": {
+      "alreadyScanned": "Already scanned",
+      "alreadyScannedText": "Asset \"{{title}}\" has already been scanned",
+      "back": "Audit"
+    }
+  }
+}

@@ -28,6 +28,7 @@
 
 import { type ReactNode } from "react";
 import { auditCountLabel, isOutOfService } from "@shelf/labels";
+import { useTranslation } from "react-i18next";
 import {
   type AuditAssetMeta,
   type AuditScannedItem,
@@ -135,6 +136,7 @@ export function AuditItemRow({
   auditCounts,
   onEditCount,
 }: AuditItemRowProps) {
+  const { t } = useTranslation();
   const itemType = item?.type;
 
   return (
@@ -199,19 +201,17 @@ export function AuditItemRow({
           assetLabelPresets.outOfService(serviceBadges.outOfService, "audit"),
           {
             condition: isExpected,
-            badgeText: "Expected",
-            tooltipTitle: "Expected asset",
-            tooltipContent:
-              "This asset belongs to this audit according to records.",
+            badgeText: t("audits.itemRow.expected"),
+            tooltipTitle: t("audits.itemRow.expectedTitle"),
+            tooltipContent: t("audits.itemRow.expectedText"),
             priority: 100,
             className: "border-green-200 bg-green-50 text-green-700",
           },
           {
             condition: isUnexpected,
-            badgeText: "Unexpected",
-            tooltipTitle: "Unexpected asset",
-            tooltipContent:
-              "This asset was not expected in this audit context.",
+            badgeText: t("audits.itemRow.unexpected"),
+            tooltipTitle: t("audits.itemRow.unexpectedTitle"),
+            tooltipContent: t("audits.itemRow.unexpectedText"),
             priority: 90,
             // Warning, not danger: an asset in your hands but filed wrong is a
             // lesser problem than one that is gone, which is what danger is
@@ -259,7 +259,9 @@ export function AuditItemRow({
               )}
               <div className="flex flex-wrap items-center gap-1">
                 <span className={assetTypeBadgeClass}>
-                  {itemType === "asset" ? "asset" : "kit"}
+                  {itemType === "asset"
+                    ? t("audits.itemRow.asset")
+                    : t("audits.itemRow.kit")}
                 </span>
                 <AuditLabels />
                 {isAsset && data?.id && auditCounts[data.id] ? (
@@ -317,6 +319,7 @@ export function AuditPendingRow({
   auditAssetMeta,
   showLocation,
 }: AuditPendingRowProps) {
+  const { t } = useTranslation();
   return (
     <Tr skipEntrance>
       <td className="w-full p-0 md:p-0">
@@ -353,11 +356,13 @@ export function AuditPendingRow({
                 </span>
               )}
               <div className="flex flex-wrap items-center gap-1">
-                <span className={assetTypeBadgeClass}>asset</span>
+                <span className={assetTypeBadgeClass}>
+                  {t("audits.itemRow.asset")}
+                </span>
                 <AvailabilityBadge
-                  badgeText="Pending"
-                  tooltipTitle="Pending scan"
-                  tooltipContent="This asset is expected but has not been scanned yet."
+                  badgeText={t("audits.itemRow.pending")}
+                  tooltipTitle={t("audits.itemRow.pendingTitle")}
+                  tooltipContent={t("audits.itemRow.pendingText")}
                   className="border-gray-200 bg-gray-50 text-gray-600"
                 />
                 {typeof asset.expectedQuantity === "number" ? (
@@ -533,6 +538,7 @@ function AuditRowCount({
   isExpected: boolean;
   onEdit: () => void;
 }) {
+  const { t } = useTranslation();
   const label = auditCountLabel(
     { status: isExpected ? "FOUND" : "UNEXPECTED", ...count },
     count.unitOfMeasure
@@ -562,7 +568,7 @@ function AuditRowCount({
           onEdit();
         }}
       >
-        Edit count
+        {t("audits.itemRow.editCount")}
       </Button>
     </span>
   );

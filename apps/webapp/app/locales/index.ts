@@ -9,6 +9,7 @@
  * @see {@link file://./../i18n.ts} where these resources are loaded
  */
 import caAssets from "./ca/assets.json";
+import caAudits from "./ca/audits.json";
 import caAuth from "./ca/auth.json";
 import caBookings from "./ca/bookings.json";
 import caCommon from "./ca/common.json";
@@ -17,9 +18,11 @@ import caList from "./ca/list.json";
 import caLocations from "./ca/locations.json";
 import caNav from "./ca/nav.json";
 import caPages from "./ca/pages.json";
+import caScanner from "./ca/scanner.json";
 import caSettings from "./ca/settings.json";
 import caShared from "./ca/shared.json";
 import enAssets from "./en/assets.json";
+import enAudits from "./en/audits.json";
 import enAuth from "./en/auth.json";
 import enBookings from "./en/bookings.json";
 import enCommon from "./en/common.json";
@@ -28,6 +31,7 @@ import enList from "./en/list.json";
 import enLocations from "./en/locations.json";
 import enNav from "./en/nav.json";
 import enPages from "./en/pages.json";
+import enScanner from "./en/scanner.json";
 import enSettings from "./en/settings.json";
 import enShared from "./en/shared.json";
 
@@ -46,6 +50,8 @@ export const resources = {
       ...enKits,
       ...enLocations,
       ...enPages,
+      ...enAudits,
+      ...enScanner,
     },
   },
   ca: {
@@ -61,6 +67,8 @@ export const resources = {
       ...caKits,
       ...caLocations,
       ...caPages,
+      ...caAudits,
+      ...caScanner,
     },
   },
 };

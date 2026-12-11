@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { AssetStatus, AssetType } from "@prisma/client";
 import { useAtomValue, useSetAtom } from "jotai";
 import { CircleX } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
 import {
@@ -100,6 +101,7 @@ export default function ReleaseCustodyDrawer({
   isLoading?: boolean;
   defaultExpanded?: boolean;
 }) {
+  const { t } = useTranslation();
   // Get the scanned items from jotai
   const items = useAtomValue(scannedItemsAtom);
   const clearList = useSetAtom(clearScannedItemsAtom);
@@ -146,7 +148,7 @@ export default function ReleaseCustodyDrawer({
       schema={ReleaseCustodyFromScannedItemsSchema}
       items={items}
       onClearItems={clearList}
-      title="Items scanned"
+      title={t("scanner.uses.itemsScanned")}
       isLoading={isLoading}
       renderItem={renderItemRow}
       Blockers={Blockers}
@@ -159,6 +161,7 @@ export default function ReleaseCustodyDrawer({
 }
 
 function ReleaseCustodyForm({ disableSubmit }: { disableSubmit: boolean }) {
+  const { t } = useTranslation();
   const { assetIds, kitIds, idsTotalCount } = useAtomValue(scannedItemIdsAtom);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [custodyState, setCustodyState] = useState<CustodyState>({
@@ -344,7 +347,7 @@ function ReleaseCustodyForm({ disableSubmit }: { disableSubmit: boolean }) {
               width="full"
               disabled={disabled || disableSubmit || idsTotalCount === 0}
             >
-              Release custody
+              {t("scanner.uses.release.submit")}
             </Button>
           </div>
         </div>
@@ -355,6 +358,7 @@ function ReleaseCustodyForm({ disableSubmit }: { disableSubmit: boolean }) {
 
 // Implement item renderers if they're not already defined elsewhere
 export function AssetRow({ asset }: { asset: AssetFromQr }) {
+  const { t } = useTranslation();
   const qtyTracked = isQuantityTracked(asset);
   const inCustody = releasableUnits(asset);
   /**
@@ -375,12 +379,13 @@ export function AssetRow({ asset }: { asset: AssetFromQr }) {
     ),
     {
       condition: asset.status === AssetStatus.IN_CUSTODY,
-      badgeText: `In custody of: ${getPrimaryCustody(asset.custody)?.custodian
-        ?.name}`,
-      tooltipTitle: "Asset is in custody",
-      tooltipContent: `This asset is in custody of ${getPrimaryCustody(
-        asset.custody
-      )?.custodian?.name}.`,
+      badgeText: t("scanner.uses.release.inCustodyOf", {
+        name: getPrimaryCustody(asset.custody)?.custodian?.name,
+      }),
+      tooltipTitle: t("scanner.uses.release.assetInCustody"),
+      tooltipContent: t("scanner.uses.release.assetInCustodyText", {
+        name: getPrimaryCustody(asset.custody)?.custodian?.name,
+      }),
       priority: 110,
       className: "bg-gray-50 border-gray-200 text-gray-700",
     },
@@ -391,9 +396,9 @@ export function AssetRow({ asset }: { asset: AssetFromQr }) {
       condition:
         asset.type === AssetType.INDIVIDUAL &&
         asset.status !== AssetStatus.IN_CUSTODY,
-      badgeText: "Not in custody",
-      tooltipTitle: "Asset is not in custody",
-      tooltipContent: "This asset is not in custody and cannot be released.",
+      badgeText: t("scanner.uses.release.notInCustody"),
+      tooltipTitle: t("scanner.uses.release.assetNotTitle"),
+      tooltipContent: t("scanner.uses.release.assetNotText"),
       priority: 100,
     },
     assetLabelPresets.checkedOut(
@@ -428,7 +433,7 @@ export function AssetRow({ asset }: { asset: AssetFromQr }) {
               "text-xs text-gray-700"
             )}
           >
-            asset
+            {t("scanner.uses.asset")}
           </span>
           <AssetAvailabilityLabels />
         </div>
@@ -440,7 +445,7 @@ export function AssetRow({ asset }: { asset: AssetFromQr }) {
         <ScannedAssetQuantityInput
           assetId={asset.id}
           max={inCustody}
-          unit={asset.unitOfMeasure || "units"}
+          unit={asset.unitOfMeasure || t("scanner.uses.assign.units")}
         />
       ) : null}
     </div>
@@ -448,22 +453,27 @@ export function AssetRow({ asset }: { asset: AssetFromQr }) {
 }
 
 export function KitRow({ kit }: { kit: KitFromQr }) {
+  const { t } = useTranslation();
   // Use predefined presets to create label configurations appropriate for release custody
   const availabilityConfigs = [
     {
       condition: kit.status === AssetStatus.IN_CUSTODY,
-      badgeText: `In custody of: ${kit.custody?.custodian?.name}`,
-      tooltipTitle: "Kit is in custody",
-      tooltipContent: `This kit is in custody of ${kit.custody?.custodian?.name}.`,
+      badgeText: t("scanner.uses.release.inCustodyOf", {
+        name: kit.custody?.custodian?.name,
+      }),
+      tooltipTitle: t("scanner.uses.release.kitInCustody"),
+      tooltipContent: t("scanner.uses.release.kitInCustodyText", {
+        name: kit.custody?.custodian?.name,
+      }),
       priority: 110,
       className: "bg-gray-50 border-gray-200 text-gray-700",
     },
     // For release custody, we highlight kits that are NOT in custody (opposite of assign custody)
     {
       condition: kit.status !== AssetStatus.IN_CUSTODY,
-      badgeText: "Not in custody",
-      tooltipTitle: "Kit is not in custody",
-      tooltipContent: "This kit is not in custody and cannot be released.",
+      badgeText: t("scanner.uses.release.notInCustody"),
+      tooltipTitle: t("scanner.uses.release.kitNotTitle"),
+      tooltipContent: t("scanner.uses.release.kitNotText"),
       priority: 100,
     },
     kitLabelPresets.checkedOut(kit.status === AssetStatus.CHECKED_OUT),
@@ -482,7 +492,7 @@ export function KitRow({ kit }: { kit: KitFromQr }) {
       <p className="word-break whitespace-break-spaces font-medium">
         {kit.name}{" "}
         <span className="text-[12px] font-normal text-gray-700">
-          ({kit._count.assetKits} assets)
+          {t("scanner.uses.assetsCount", { count: kit._count.assetKits })}
         </span>
       </p>
 
@@ -494,7 +504,7 @@ export function KitRow({ kit }: { kit: KitFromQr }) {
             "text-xs text-gray-700"
           )}
         >
-          kit
+          {t("scanner.uses.kit")}
         </span>
         <KitAvailabilityLabels />
       </div>
@@ -513,6 +523,7 @@ function SubmittingDialog({
   custodyState: CustodyState;
   cleanupState: () => void;
 }) {
+  const { t } = useTranslation();
   return (
     <AlertDialog
       open={open}
@@ -523,7 +534,9 @@ function SubmittingDialog({
     >
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Releasing custody</AlertDialogTitle>
+          <AlertDialogTitle>
+            {t("scanner.uses.release.dialogTitle")}
+          </AlertDialogTitle>
           <AlertDialogDescription asChild>
             <div className="flex flex-col gap-4">
               <SubmissionState
@@ -544,7 +557,7 @@ function SubmittingDialog({
           <div className="flex justify-center gap-2">
             <AlertDialogCancel asChild>
               <Button type="button" variant="secondary">
-                Done
+                {t("scanner.uses.done")}
               </Button>
             </AlertDialogCancel>
           </div>
@@ -563,6 +576,7 @@ function SubmissionState({
   status: "processing" | "success" | "error" | "skipped";
   errorMessage?: string;
 }) {
+  const { t } = useTranslation();
   // Return null for skipped status to hide the component entirely
   if (status === "skipped") {
     return null;
@@ -572,7 +586,13 @@ function SubmissionState({
     return (
       <div className="flex flex-row gap-2">
         <Spinner />
-        <TextLoader text={`Releasing custody from ${type}s`} />
+        <TextLoader
+          text={t(
+            type === "asset"
+              ? "scanner.uses.release.processingAssets"
+              : "scanner.uses.release.processingKits"
+          )}
+        />
       </div>
     );
   } else if (status === "success") {
@@ -582,7 +602,11 @@ function SubmissionState({
           <CheckmarkIcon />
         </span>
         <div className="font-mono">
-          {type === "asset" ? "Assets" : "Kits"} have been released from custody
+          {t(
+            type === "asset"
+              ? "scanner.uses.release.successAssets"
+              : "scanner.uses.release.successKits"
+          )}
         </div>
       </div>
     );
@@ -592,12 +616,16 @@ function SubmissionState({
         <div className="flex flex-row items-center gap-2 text-left">
           <CircleX className="size-[18px] text-error-500" />
           <div className="font-mono">
-            Failed to release custody from {type}s.
+            {t(
+              type === "asset"
+                ? "scanner.uses.release.failedAssets"
+                : "scanner.uses.release.failedKits"
+            )}
           </div>
         </div>
         {errorMessage && (
           <span className="text-[12px] text-error-500">
-            <strong>Error:</strong> {errorMessage}
+            <strong>{t("scanner.uses.error")}</strong> {errorMessage}
           </span>
         )}
       </div>

@@ -15,6 +15,7 @@
  * @see {@link file://../bulk-update-dialog/bulk-delete-confirmation.tsx} - Shared body
  */
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
@@ -44,6 +45,7 @@ export const BulkDeleteAuditsSchema = z.object({
  * destructive submission is always a deliberate act.
  */
 export default function BulkDeleteAuditsDialog() {
+  const { t } = useTranslation();
   const { totalItems } = useLoaderData<AuditsIndexLoaderData>();
   const selectedAudits = useAtomValue(selectedBulkItemsAtom);
   const totalSelected = isSelectingAllItems(selectedAudits)
@@ -53,13 +55,10 @@ export default function BulkDeleteAuditsDialog() {
   const zo = useZorm("BulkDeleteAudits", BulkDeleteAuditsSchema);
 
   /** The dialog's words for `count` items, re-read after a refused count. */
-  const describe = (count: number) => {
-    const noun = count === 1 ? "audit" : "audits";
-    return {
-      title: `Delete ${count} ${noun}`,
-      description: `This permanently deletes ${count} archived ${noun} with all their scans, notes and images. This cannot be undone.`,
-    };
-  };
+  const describe = (count: number) => ({
+    title: t("audits.bulkDelete.title", { count }),
+    description: t("audits.bulkDelete.text", { count }),
+  });
 
   return (
     <BulkUpdateDialogContent

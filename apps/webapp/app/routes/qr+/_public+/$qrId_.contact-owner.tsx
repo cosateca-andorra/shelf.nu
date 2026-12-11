@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import {
   data,
   redirect,
@@ -48,14 +49,14 @@ export const REPORT_EMAIL_MAX_LENGTH = 254;
 export const NewReportSchema = z.object({
   email: z
     .string()
-    .max(REPORT_EMAIL_MAX_LENGTH, "Please enter a valid Email address")
+    .max(REPORT_EMAIL_MAX_LENGTH, "scanner.qr.contact.invalidEmail")
     // Piped, not chained: a string schema runs every check even after one
     // fails, so this is what keeps an oversized value from the email regex.
-    .pipe(z.string().email("Please enter a valid Email address"))
+    .pipe(z.string().email("scanner.qr.contact.invalidEmail"))
     .transform((email) => email.toLowerCase()),
   content: z
     .string()
-    .min(3, "Content is required")
+    .min(3, "scanner.qr.contact.contentRequired")
     .max(
       REPORT_CONTENT_MAX_LENGTH,
       `Please keep your message under ${REPORT_CONTENT_MAX_LENGTH} characters`
@@ -223,6 +224,7 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 }
 
 export default function ContactOwner() {
+  const { t } = useTranslation();
   const zo = useZorm("NewQuestionWizardScreen", NewReportSchema);
   const data = useActionData<typeof action>();
   const navigation = useNavigation();
@@ -241,10 +243,10 @@ export default function ContactOwner() {
     <>
       <div className="flex-1 py-8">
         <div className="mb-8">
-          <h1 className="mb-2 text-[24px] font-semibold">Contact Owner</h1>
-          <p className="text-gray-600">
-            Assist the owner by sharing your contact information.
-          </p>
+          <h1 className="mb-2 text-[24px] font-semibold">
+            {t("scanner.qr.contact.heading")}
+          </h1>
+          <p className="text-gray-600">{t("scanner.qr.contact.help")}</p>
         </div>
         <Form
           method="post"
@@ -252,7 +254,7 @@ export default function ContactOwner() {
           className={tw("text-left", isReported ? "hidden" : "")}
         >
           <Input
-            label="Email"
+            label={t("scanner.qr.contact.email")}
             className="mb-3"
             type="email"
             autoComplete="email"
@@ -265,7 +267,7 @@ export default function ContactOwner() {
           />
           <div className="mb-8">
             <Input
-              label="Message"
+              label={t("scanner.qr.contact.message")}
               inputType="textarea"
               name={zo.fields.content()}
               error={
@@ -275,8 +277,7 @@ export default function ContactOwner() {
               disabled={disabled}
             />
             <p className="mt-2.5 text-center text-gray-600">
-              By leaving your contact information you agree that the owner of
-              the asset can contact you.
+              {t("scanner.qr.contact.consent")}
             </p>
           </div>
           {formError ? (
@@ -285,7 +286,7 @@ export default function ContactOwner() {
             </p>
           ) : null}
           <Button type="submit" width="full" disabled={disabled}>
-            Send
+            {t("scanner.qr.contact.send")}
           </Button>
         </Form>
         <div
@@ -296,7 +297,7 @@ export default function ContactOwner() {
         >
           <p className="inline-flex items-center gap-2 font-semibold leading-none text-success-700">
             <SuccessIcon />
-            Your message has been sent
+            {t("scanner.qr.contact.sent")}
           </p>
         </div>
       </div>

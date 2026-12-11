@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 /**
  * Identifiers line for a scanned asset row.
  *
@@ -35,13 +37,18 @@ export function ScannedAssetIdentifiers({
   sequentialId,
   scannedCode,
 }: ScannedAssetIdentifiersProps) {
+  const { t } = useTranslation();
   // Scanning by asset ID resolves through the same endpoint, so the scanned
   // code can be the ID in any case the operator typed it in.
   const scannedTheId =
     !!sequentialId && scannedCode.toUpperCase() === sequentialId.toUpperCase();
   const parts = [
-    sequentialId ? { label: "ID", value: sequentialId } : null,
-    scannedTheId ? null : { label: "Scanned", value: scannedCode },
+    sequentialId
+      ? { label: t("scanner.drawer.id"), value: sequentialId }
+      : null,
+    scannedTheId
+      ? null
+      : { label: t("scanner.drawer.scanned"), value: scannedCode },
   ].filter((part) => part !== null);
 
   if (parts.length === 0) {
