@@ -1,15 +1,15 @@
 import type { AuditStatus } from "@prisma/client";
 import type { Prisma } from "@prisma/client";
-import {
-  AUDIT_ASSET_STATUS_LABELS,
-  AUDIT_STATUS_LABELS,
-  auditAssetStatusLabel,
-  isAuditCompleted,
-} from "@shelf/labels";
+import { auditAssetStatusLabel, isAuditCompleted } from "@shelf/labels";
+import { useTranslation } from "react-i18next";
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
 import { data, Link, useLoaderData } from "react-router";
 import { DescriptionColumn } from "~/components/assets/assets-index/advanced-asset-columns";
 import AuditIndexBulkActionsDropdown from "~/components/audit/audit-index-bulk-actions-dropdown";
+import {
+  auditAssetStatusText,
+  auditStatusOptions,
+} from "~/components/audit/audit-labels";
 import { AuditStatusBadgeWithOverdue } from "~/components/audit/audit-status-badge-with-overdue";
 import { AuditStatusFilter } from "~/components/audit/audit-status-filter";
 import { NewAuditInfoDialog } from "~/components/audit/new-audit-info-dialog";
@@ -31,8 +31,8 @@ import { UserBadge } from "~/components/shared/user-badge";
 import { Td, Th } from "~/components/table";
 import { db } from "~/database/db.server";
 import { useSearchParams } from "~/hooks/search-params";
+import { getT } from "~/i18n.server";
 import type { AuditFilterType } from "~/modules/audit/audit-filter-utils";
-import { AUDIT_SORTING_OPTIONS } from "~/modules/audit/constants";
 import type { AUDIT_LIST_INCLUDE } from "~/modules/audit/service.server";
 import { getAuditsForOrganization } from "~/modules/audit/service.server";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
@@ -55,6 +55,7 @@ import { resolveUserDisplayName } from "~/utils/user";
 export async function loader({ context, request }: LoaderFunctionArgs) {
   const authSession = context.getSession();
   const { userId } = authSession;
+  const t = getT(request);
 
   try {
     const { organizationId, access, userOrganizations } =
@@ -124,12 +125,12 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     const totalPages = Math.ceil(totalAudits / perPage);
 
     const header: HeaderData = {
-      title: "Audits",
+      title: t("audits.list.title"),
     };
 
     const modelName = {
-      singular: "audit",
-      plural: "audits",
+      singular: t("audits.model.singular"),
+      plural: t("audits.model.plural"),
     };
 
     return data(
@@ -154,8 +155,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
           action: [PermissionAction.archive, PermissionAction.delete],
         }),
         searchFieldTooltip: {
-          title: "Search audits",
-          text: "Search audits by name or description.",
+          title: t("audits.list.searchTitle"),
+          text: t("audits.list.searchText"),
         },
       }),
       {
@@ -178,6 +179,13 @@ export type AuditsIndexLoaderData = typeof loader;
 export default function AuditsIndexPage() {
   const { canCreateAudits, canBulkActAudits, assetFilter } =
     useLoaderData<typeof loader>();
+  const { t } = useTranslation();
+  /** Sort options keyed by the `orderBy` values the loader parses. */
+  const sortingOptions = {
+    name: t("audits.sort.name"),
+    createdAt: t("audits.sort.createdAt"),
+    dueDate: t("audits.sort.dueDate"),
+  };
   return (
     <>
       <Header>{canCreateAudits && <NewAuditInfoDialog />}</Header>
@@ -192,13 +200,13 @@ export default function AuditsIndexPage() {
               // which is why this list used to sentence-case "PENDING" by CSS.
               <AuditStatusFilter
                 name="status"
-                statusOptions={AUDIT_STATUS_LABELS}
+                statusOptions={auditStatusOptions(t)}
               />
             ),
             "right-of-search": (
               <>
                 <SortBy
-                  sortingOptions={AUDIT_SORTING_OPTIONS}
+                  sortingOptions={sortingOptions}
                   defaultSortingBy="createdAt"
                   defaultSortingDirection="desc"
                 />
@@ -214,16 +222,18 @@ export default function AuditsIndexPage() {
           ItemComponent={ListItemContent}
           headerChildren={
             <>
-              <Th>Status</Th>
-              <Th>Description</Th>
-              <Th>Created by</Th>
-              <Th>Assignees</Th>
-              <Th className="whitespace-nowrap">Due date</Th>
-              <Th>Created</Th>
-              <Th>Started</Th>
-              <Th>Completed</Th>
-              <Th className="text-right">Expected</Th>
-              <Th className="text-right">Found</Th>
+              <Th>{t("audits.list.col.status")}</Th>
+              <Th>{t("audits.list.col.description")}</Th>
+              <Th>{t("audits.list.col.createdBy")}</Th>
+              <Th>{t("audits.list.col.assignees")}</Th>
+              <Th className="whitespace-nowrap">
+                {t("audits.list.col.dueDate")}
+              </Th>
+              <Th>{t("audits.list.col.created")}</Th>
+              <Th>{t("audits.list.col.started")}</Th>
+              <Th>{t("audits.list.col.completed")}</Th>
+              <Th className="text-right">{t("audits.list.col.expected")}</Th>
+              <Th className="text-right">{t("audits.list.col.found")}</Th>
               {/* why: one header spans audits in every state, so it uses the
                   word that is true in both — "Not scanned". ("Missing" was
                   not: missingAssetCount is seeded with the full expected count
@@ -233,21 +243,20 @@ export default function AuditsIndexPage() {
                   completed; each CELL repeats that per-row in its title. */}
               <Th className="text-right">
                 <span className="inline-flex items-center gap-1">
-                  {AUDIT_ASSET_STATUS_LABELS.PENDING}
+                  {t("audits.assetStatus.PENDING")}
                   <InfoTooltip
                     iconClassName="size-3.5"
                     content={
                       <p className="text-sm text-gray-600">
-                        Expected assets that have not been scanned. Once an
-                        audit is completed these are reported as &ldquo;
-                        {AUDIT_ASSET_STATUS_LABELS.MISSING}&rdquo; on its
-                        overview page.
+                        {t("audits.list.notScannedTip", {
+                          missing: t("audits.assetStatus.MISSING"),
+                        })}
                       </p>
                     }
                   />
                 </span>
               </Th>
-              <Th className="text-right">Unexpected</Th>
+              <Th className="text-right">{t("audits.list.col.unexpected")}</Th>
             </>
           }
         />
@@ -267,6 +276,7 @@ export default function AuditsIndexPage() {
  * @param props.title - The filtered asset's title, or null when unscoped
  */
 function AssetFilterChip({ title }: { title: string | null }) {
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   if (title === null) return null;
   const next = new URLSearchParams(searchParams);
@@ -278,11 +288,12 @@ function AssetFilterChip({ title }: { title: string | null }) {
     <div className="flex min-w-0">
       <span className="inline-flex max-w-full items-center gap-1 rounded-full border border-gray-300 bg-gray-50 py-1.5 pl-3 pr-1.5 text-sm text-gray-700">
         <span className="truncate">
-          <span className="text-gray-500">Asset:</span> {title}
+          <span className="text-gray-500">{t("audits.list.assetChip")}</span>{" "}
+          {title}
         </span>
         <Link
           to={query ? `?${query}` : "."}
-          aria-label="Remove asset filter"
+          aria-label={t("audits.list.removeAssetFilter")}
           className="inline-flex size-5 items-center justify-center rounded-full text-gray-500 hover:bg-gray-200 hover:text-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
         >
           {iconsMap.x}
@@ -298,9 +309,12 @@ export type AuditListItem = Prisma.AuditSessionGetPayload<{
 }>;
 
 const ListItemContent = ({ item }: { item: AuditListItem }) => {
+  const { t } = useTranslation();
   const { createdBy } = item;
   const creatorName =
-    resolveUserDisplayName(createdBy) || createdBy?.email || "Unknown";
+    resolveUserDisplayName(createdBy) ||
+    createdBy?.email ||
+    t("audits.list.unknown");
   const creatorImg =
     createdBy?.profilePicture || "/static/images/default_pfp.jpg";
 
@@ -311,7 +325,7 @@ const ListItemContent = ({ item }: { item: AuditListItem }) => {
     name:
       resolveUserDisplayName(assignment.user) ||
       assignment.user?.email ||
-      "Unknown",
+      t("audits.list.unknown"),
     img: assignment.user?.profilePicture || "/static/images/default_pfp.jpg",
   }));
 
@@ -396,7 +410,7 @@ const ListItemContent = ({ item }: { item: AuditListItem }) => {
           count={item.expectedAssetCount}
           auditId={item.id}
           filter="EXPECTED"
-          label={`View the expected assets of ${item.name}`}
+          label={t("audits.list.viewExpected", { name: item.name })}
         />
       </Td>
 
@@ -405,7 +419,7 @@ const ListItemContent = ({ item }: { item: AuditListItem }) => {
           count={item.foundAssetCount}
           auditId={item.id}
           filter="FOUND"
-          label={`View the found assets of ${item.name}`}
+          label={t("audits.list.viewFound", { name: item.name })}
         />
       </Td>
 
@@ -415,18 +429,22 @@ const ListItemContent = ({ item }: { item: AuditListItem }) => {
           and the detail page from naming the same count differently. */}
       <Td
         className="text-right"
-        title={`${auditAssetStatusLabel("PENDING", isAuditCompleted(item))}: ${
-          item.missingAssetCount ?? 0
-        }`}
+        title={`${auditAssetStatusText(
+          t,
+          auditAssetStatusLabel("PENDING", isAuditCompleted(item))
+        )}: ${item.missingAssetCount ?? 0}`}
       >
         <AuditCountLink
           count={item.missingAssetCount}
           auditId={item.id}
           filter="MISSING"
-          label={`View the ${auditAssetStatusLabel(
-            "PENDING",
-            isAuditCompleted(item)
-          ).toLowerCase()} assets of ${item.name}`}
+          label={t("audits.list.viewPending", {
+            status: auditAssetStatusText(
+              t,
+              auditAssetStatusLabel("PENDING", isAuditCompleted(item))
+            ).toLowerCase(),
+            name: item.name,
+          })}
         />
       </Td>
 
@@ -435,7 +453,7 @@ const ListItemContent = ({ item }: { item: AuditListItem }) => {
           count={item.unexpectedAssetCount}
           auditId={item.id}
           filter="UNEXPECTED"
-          label={`View the unexpected assets of ${item.name}`}
+          label={t("audits.list.viewUnexpected", { name: item.name })}
         />
       </Td>
     </>

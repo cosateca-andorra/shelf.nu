@@ -1,0 +1,82 @@
+{
+  "audits": {
+    "model": {
+      "singular": "audit",
+      "plural": "audits"
+    },
+    "status": {
+      "PENDING": "Pending",
+      "ACTIVE": "Active",
+      "COMPLETED": "Completed",
+      "CANCELLED": "Cancelled",
+      "ARCHIVED": "Archived",
+      "OVERDUE": "Overdue"
+    },
+    "assetStatus": {
+      "PENDING": "Not scanned",
+      "FOUND": "Found",
+      "MISSING": "Missing",
+      "UNEXPECTED": "Unexpected"
+    },
+    "filter": {
+      "all": "All",
+      "ariaLabel": "Filter by audit status",
+      "placeholder": "Filter by status"
+    },
+    "sort": {
+      "name": "Name",
+      "createdAt": "Creation Date",
+      "dueDate": "Due date"
+    },
+    "list": {
+      "title": "Audits",
+      "searchTitle": "Search audits",
+      "searchText": "Search audits by name or description.",
+      "col": {
+        "status": "Status",
+        "description": "Description",
+        "createdBy": "Created by",
+        "assignees": "Assignees",
+        "dueDate": "Due date",
+        "created": "Created",
+        "started": "Started",
+        "completed": "Completed",
+        "expected": "Expected",
+        "found": "Found",
+        "unexpected": "Unexpected"
+      },
+      "notScannedTip": "Expected assets that have not been scanned. Once an audit is completed these are reported as “{{missing}}” on its overview page.",
+      "assetChip": "Asset:",
+      "removeAssetFilter": "Remove asset filter",
+      "unknown": "Unknown",
+      "viewExpected": "View the expected assets of {{name}}",
+      "viewFound": "View the found assets of {{name}}",
+      "viewUnexpected": "View the unexpected assets of {{name}}",
+      "viewPending": "View the {{status}} assets of {{name}}"
+    },
+    "bulk": {
+      "actions": "Actions",
+      "archive": "Archive",
+      "delete": "Delete",
+      "noArchivePermission": "You don't have permission to archive audits.",
+      "notArchivable": "Some of the selected audits are not completed or cancelled. You can only archive audits that are completed or cancelled.",
+      "noDeletePermission": "You don't have permission to delete audits.",
+      "notArchived": "Some of the selected audits are not archived. Only archived audits can be deleted.",
+      "filterArchivedFirst": "Filter the list to status = Archived before using Select all to delete."
+    },
+    "new": {
+      "button": "New Audit",
+      "title": "Create a New Audit",
+      "intro": "Audits help you verify your asset inventory by checking that expected assets are in their designated locations. Choose how you'd like to create your audit:",
+      "assetsTitle": "From Assets list (advanced mode)",
+      "assetsText": "Select specific assets from your inventory to include in the audit. Perfect for targeted checks of particular items. Use the actions menu on the Assets page to get started.",
+      "assetsGo": "Go to Assets",
+      "locationsTitle": "From Locations",
+      "locationsText": "Audit the assets across one or more locations. Ideal for room-by-room or area-based inventory checks. Select the locations you want on the Locations page, then choose Actions → Create audit.",
+      "locationsGo": "Go to Locations",
+      "kitsTitle": "From Kits",
+      "kitsText": "Audit the assets across one or more kits. Great for verifying that kit contents are complete. Select kits on the Kits page, then choose Actions → Create audit.",
+      "kitsGo": "Go to Kits"
+    }
+  }
+}

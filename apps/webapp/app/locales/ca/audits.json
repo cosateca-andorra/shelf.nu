@@ -1,0 +1,82 @@
+{
+  "audits": {
+    "model": {
+      "singular": "auditoria",
+      "plural": "auditories"
+    },
+    "status": {
+      "PENDING": "Pendent",
+      "ACTIVE": "Activa",
+      "COMPLETED": "Completada",
+      "CANCELLED": "Cancel·lada",
+      "ARCHIVED": "Arxivada",
+      "OVERDUE": "Endarrerida"
+    },
+    "assetStatus": {
+      "PENDING": "No escanejat",
+      "FOUND": "Trobat",
+      "MISSING": "Falta",
+      "UNEXPECTED": "Inesperat"
+    },
+    "filter": {
+      "all": "Totes",
+      "ariaLabel": "Filtra per estat de l'auditoria",
+      "placeholder": "Filtra per estat"
+    },
+    "sort": {
+      "name": "Nom",
+      "createdAt": "Data de creació",
+      "dueDate": "Data límit"
+    },
+    "list": {
+      "title": "Auditories",
+      "searchTitle": "Cerca auditories",
+      "searchText": "Cerca auditories pel nom o la descripció.",
+      "col": {
+        "status": "Estat",
+        "description": "Descripció",
+        "createdBy": "Creada per",
+        "assignees": "Assignades a",
+        "dueDate": "Data límit",
+        "created": "Creada",
+        "started": "Iniciada",
+        "completed": "Completada",
+        "expected": "Esperats",
+        "found": "Trobats",
+        "unexpected": "Inesperats"
+      },
+      "notScannedTip": "Actius esperats que no s'han escanejat. Quan l'auditoria es completa, es mostren com a «{{missing}}» a la seva vista general.",
+      "assetChip": "Actiu:",
+      "removeAssetFilter": "Elimina el filtre d'actiu",
+      "unknown": "Desconegut",
+      "viewExpected": "Mostra els actius esperats de {{name}}",
+      "viewFound": "Mostra els actius trobats de {{name}}",
+      "viewUnexpected": "Mostra els actius inesperats de {{name}}",
+      "viewPending": "Mostra els actius amb estat «{{status}}» de {{name}}"
+    },
+    "bulk": {
+      "actions": "Accions",
+      "archive": "Arxiva",
+      "delete": "Elimina",
+      "noArchivePermission": "No tens permís per arxivar auditories.",
+      "notArchivable": "Algunes de les auditories seleccionades no estan completades ni cancel·lades. Només pots arxivar auditories completades o cancel·lades.",
+      "noDeletePermission": "No tens permís per eliminar auditories.",
+      "notArchived": "Algunes de les auditories seleccionades no estan arxivades. Només es poden eliminar auditories arxivades.",
+      "filterArchivedFirst": "Filtra la llista per estat = Arxivada abans d'utilitzar Selecciona-ho tot per eliminar."
+    },
+    "new": {
+      "button": "Nova auditoria",
+      "title": "Crea una auditoria nova",
+      "intro": "Les auditories t'ajuden a verificar l'inventari d'actius comprovant que els actius esperats són a les ubicacions assignades. Tria com vols crear l'auditoria:",
+      "assetsTitle": "Des de la llista d'actius (mode avançat)",
+      "assetsText": "Selecciona actius concrets de l'inventari per incloure'ls a l'auditoria. Ideal per a comprovacions dirigides d'elements concrets. Per començar, utilitza el menú d'accions de la pàgina d'actius.",
+      "assetsGo": "Ves als actius",
+      "locationsTitle": "Des d'ubicacions",
+      "locationsText": "Audita els actius d'una o més ubicacions. Ideal per a inventaris sala per sala o per zones. Selecciona les ubicacions a la pàgina d'ubicacions i tria Accions → Crea una auditoria.",
+      "locationsGo": "Ves a les ubicacions",
+      "kitsTitle": "Des de kits",
+      "kitsText": "Audita els actius d'un o més kits. Perfecte per verificar que el contingut dels kits és complet. Selecciona kits a la pàgina de kits i tria Accions → Crea una auditoria.",
+      "kitsGo": "Ves als kits"
+    }
+  }
+}
