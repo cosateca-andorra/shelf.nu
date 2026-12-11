@@ -208,6 +208,77 @@
       "format": "Format no vàlid",
       "multipleOf": "Ha de ser un múltiple de {{value}}",
       "option": "Selecciona una opció vàlida"
+    },
+    "feedback": {
+      "type": {
+        "issue": "Incidència",
+        "idea": "Idea",
+        "legend": "Tipus"
+      },
+      "screenshot": {
+        "label": "Captura de pantalla <opt>(opcional)</opt>",
+        "previewAlt": "Previsualització de la captura",
+        "remove": "Elimina la captura",
+        "attach": "Adjunta una captura de pantalla",
+        "upload": "Puja una captura de pantalla",
+        "tooLarge": "El fitxer supera el límit de {{max}} MB"
+      },
+      "titleReport": "Informa d'aquesta incidència",
+      "titleShare": "Comparteix els teus comentaris",
+      "subtitleReport": "Explica'ns què ha passat. Els detalls tècnics s'inclouen automàticament.",
+      "subtitleShare": "Què vols compartir?",
+      "thanks": "Gràcies!",
+      "submitted": "Els teus comentaris s'han enviat.",
+      "errorDetailsTrace": "Els detalls de l'error (id de traça {{id}}) s'adjunten automàticament a l'informe.",
+      "errorDetailsEvent": "Els detalls de l'error (id d'error {{id}}) s'adjunten automàticament a l'informe.",
+      "errorDetails": "Els detalls de l'error s'adjunten automàticament a l'informe.",
+      "message": "Missatge",
+      "placeholderError": "Què intentaves fer quan s'ha produït aquest error?",
+      "placeholderIssue": "Explica'ns la incidència que tens...",
+      "placeholderIdea": "Comparteix la teva idea per millorar Shelf...",
+      "autoIncluded": "La pàgina actual i les dades del navegador s'inclouen automàticament per ajudar-nos a depurar.",
+      "chat": "Xateja amb nosaltres",
+      "sending": "S'està enviant...",
+      "send": "Envia els comentaris"
+    },
+    "importCard": {
+      "complete": "Importació completada",
+      "stopped": "Importació aturada",
+      "importing": "S'estan important actius",
+      "imported_one": "{{formatted}} actiu importat",
+      "imported_other": "{{formatted}} actius importats",
+      "stoppedDefault": "La importació s'ha aturat.",
+      "section": "Progrés de la importació d'actius",
+      "expand": "Amplia el progrés de la importació",
+      "collapse": "Redueix el progrés de la importació",
+      "close": "Tanca el progrés de la importació",
+      "warnings_one": "{{formatted}} avís",
+      "warnings_other": "{{formatted}} avisos",
+      "progressLabel": "Progrés de la importació",
+      "processed": "{{done}} de {{total}}",
+      "view": "Mostra el progrés"
+    },
+    "notes": {
+      "tooLong": "La nota ha de tenir {{max}} caràcters o menys",
+      "contentRequired": "El contingut és obligatori",
+      "placeholder": "Deixa una nota",
+      "submit": "Crea la nota",
+      "cancel": "Cancel·la",
+      "editorLabel": "nota"
+    },
+    "unsavedBar": {
+      "saving": "S'està desant...",
+      "title": "Canvis sense desar",
+      "discard": "Descarta",
+      "save": "Desa",
+      "leave": "Surt de la pàgina",
+      "stay": "Queda't",
+      "body": "Tens canvis sense desar. Vols sortir d'aquesta pàgina i perdre'ls?"
+    },
+    "unsavedAlert": {
+      "title": "Canvis sense desar",
+      "cancel": "No, descarta els canvis",
+      "confirm": "Sí, confirma el canvi"
     }
   }
 }

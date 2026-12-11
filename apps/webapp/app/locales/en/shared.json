@@ -208,6 +208,77 @@
       "format": "Invalid format",
       "multipleOf": "Must be a multiple of {{value}}",
       "option": "Please select a valid option"
+    },
+    "feedback": {
+      "type": {
+        "issue": "Issue",
+        "idea": "Idea",
+        "legend": "Type"
+      },
+      "screenshot": {
+        "label": "Screenshot <opt>(optional)</opt>",
+        "previewAlt": "Screenshot preview",
+        "remove": "Remove screenshot",
+        "attach": "Attach a screenshot",
+        "upload": "Upload screenshot",
+        "tooLarge": "File size exceeds the {{max}}MB limit"
+      },
+      "titleReport": "Report this issue",
+      "titleShare": "Share feedback",
+      "subtitleReport": "Tell us what happened. The technical details are included automatically.",
+      "subtitleShare": "What would you like to share?",
+      "thanks": "Thank you!",
+      "submitted": "Your feedback has been submitted.",
+      "errorDetailsTrace": "The error details (trace id {{id}}) are attached to your report automatically.",
+      "errorDetailsEvent": "The error details (error id {{id}}) are attached to your report automatically.",
+      "errorDetails": "The error details are attached to your report automatically.",
+      "message": "Message",
+      "placeholderError": "What were you trying to do when this error happened?",
+      "placeholderIssue": "Tell us about the issue you're experiencing...",
+      "placeholderIdea": "Share your idea for improving Shelf...",
+      "autoIncluded": "Your current page and browser details are included automatically to help us debug.",
+      "chat": "Chat with us",
+      "sending": "Sending...",
+      "send": "Send feedback"
+    },
+    "importCard": {
+      "complete": "Import complete",
+      "stopped": "Import stopped",
+      "importing": "Importing assets",
+      "imported_one": "{{formatted}} asset imported",
+      "imported_other": "{{formatted}} assets imported",
+      "stoppedDefault": "The import stopped.",
+      "section": "Asset import progress",
+      "expand": "Expand import progress",
+      "collapse": "Collapse import progress",
+      "close": "Close import progress",
+      "warnings_one": "{{formatted}} warning",
+      "warnings_other": "{{formatted}} warnings",
+      "progressLabel": "Import progress",
+      "processed": "{{done}} of {{total}}",
+      "view": "View progress"
+    },
+    "notes": {
+      "tooLong": "Note must be {{max}} characters or fewer",
+      "contentRequired": "Content is required",
+      "placeholder": "Leave a note",
+      "submit": "Create note",
+      "cancel": "Cancel",
+      "editorLabel": "note"
+    },
+    "unsavedBar": {
+      "saving": "Saving...",
+      "title": "Unsaved changes",
+      "discard": "Discard",
+      "save": "Save",
+      "leave": "Leave page",
+      "stay": "Stay",
+      "body": "You have changes that are not saved. Leave this page and lose them?"
+    },
+    "unsavedAlert": {
+      "title": "Unsaved changes",
+      "cancel": "No, discard changes",
+      "confirm": "Yes, confirm change"
     }
   }
 }

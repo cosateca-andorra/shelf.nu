@@ -1,6 +1,7 @@
 import type { ChangeEvent, FocusEvent } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAtom, type PrimitiveAtom } from "jotai";
+import { useTranslation } from "react-i18next";
 import type { FetcherWithComponents } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
@@ -9,6 +10,7 @@ import Input from "~/components/forms/input";
 import { MarkdownEditor } from "~/components/markdown/markdown-editor";
 import { Button } from "~/components/shared/button";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
+import { translateMessage, withParams } from "~/i18n";
 import { NOTE_MAX_CONTENT_LENGTH } from "~/utils/constants";
 import { stripMarkdocDelimiters } from "~/utils/markdoc-sanitize";
 
@@ -26,10 +28,10 @@ export const MarkdownNoteSchema = z.object({
     .string()
     .max(
       NOTE_MAX_CONTENT_LENGTH,
-      `Note must be ${NOTE_MAX_CONTENT_LENGTH} characters or fewer`
+      withParams("shared.notes.tooLong", { max: NOTE_MAX_CONTENT_LENGTH })
     )
     .transform(stripMarkdocDelimiters)
-    .pipe(z.string().min(3, "Content is required")),
+    .pipe(z.string().min(3, "shared.notes.contentRequired")),
 });
 
 interface MarkdownNoteFormProps {
@@ -63,11 +65,13 @@ export function MarkdownNoteForm({
   editingAtom,
   action,
   formId,
-  placeholder = "Leave a note",
-  submitLabel = "Create note",
-  cancelLabel = "Cancel",
-  editorLabel = "note",
+  placeholder,
+  submitLabel,
+  cancelLabel,
+  editorLabel,
 }: MarkdownNoteFormProps) {
+  const { t } = useTranslation();
+  const placeholderText = placeholder ?? t("shared.notes.placeholder");
   const zo = useZorm(formId, MarkdownNoteSchema);
   const hasError = zo.errors.content()?.message;
   const [isEditing, setIsEditing] = useAtom(editingAtom);
@@ -199,10 +203,10 @@ export function MarkdownNoteForm({
         {isEditing ? (
           <div className="relative flex flex-col pb-12 xl:pb-0">
             <MarkdownEditor
-              label={editorLabel}
+              label={editorLabel ?? t("shared.notes.editorLabel")}
               defaultValue=""
               name={zo.fields.content()}
-              placeholder={placeholder}
+              placeholder={placeholderText}
               rows={4}
               ref={editorRef}
               className="rounded-b-none"
@@ -219,10 +223,10 @@ export function MarkdownNoteForm({
                 onClick={() => setIsEditing(false)}
                 disabled={disabled}
               >
-                {cancelLabel}
+                {cancelLabel ?? t("shared.notes.cancel")}
               </Button>
               <Button type="submit" size="sm" disabled={disabled}>
-                {submitLabel}
+                {submitLabel ?? t("shared.notes.submit")}
               </Button>
             </div>
           </div>
@@ -232,13 +236,15 @@ export function MarkdownNoteForm({
             icon="write"
             className="text-gray-700"
             label=""
-            placeholder={placeholder}
+            placeholder={placeholderText}
             onFocus={() => setIsEditing(true)}
           />
         )}
 
         {hasError ? (
-          <div className="text-sm text-error-500">{hasError}</div>
+          <div className="text-sm text-error-500">
+            {translateMessage(t, hasError)}
+          </div>
         ) : null}
       </fetcher.Form>
     </div>
