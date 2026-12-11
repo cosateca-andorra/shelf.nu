@@ -3,8 +3,8 @@
  *
  * @see {@link file://./i18n.ts} the shared i18n setup
  */
+import { parse as parseCookies } from "cookie";
 import { parseAcceptLanguage } from "intl-parse-accept-language";
-import { getCookie } from "~/utils/cookies.server";
 import {
   createI18n,
   DEFAULT_LANGUAGE,
@@ -23,7 +23,11 @@ import {
  * @returns A supported language
  */
 export function getLocale(request: Request): Language {
-  const fromCookie = getCookie(LANGUAGE_COOKIE, request.headers);
+  // Parsed here rather than through `~/utils/cookies.server`: every loader
+  // calls this, and route tests mock that module wholesale.
+  const fromCookie = parseCookies(request.headers.get("cookie") ?? "")[
+    LANGUAGE_COOKIE
+  ];
   if (isLanguage(fromCookie)) return fromCookie;
 
   const fromHeader = parseAcceptLanguage(request.headers.get("accept-language"))
