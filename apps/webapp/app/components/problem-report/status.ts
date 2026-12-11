@@ -8,6 +8,7 @@
  * @see {@link file://./status-button.tsx}
  * @see {@link file://../../routes/_layout+/issues._index.tsx}
  */
+import type { TFunction } from "i18next";
 import { z } from "zod";
 
 /**
@@ -19,7 +20,7 @@ export const PROBLEM_REPORT_STATUS_ACTION = "/issues?index";
 
 /** The form a status button sends. */
 export const ProblemReportStatusFormSchema = z.object({
-  reportId: z.string().min(1, "The issue is missing."),
+  reportId: z.string().min(1, "pages.issues.validation.missing"),
   intent: z.enum(["resolve", "reopen"]),
 });
 
@@ -39,12 +40,15 @@ export type ProblemReportStatusIntent = z.infer<
  */
 export function problemReportStatusMessage(
   intent: ProblemReportStatusIntent,
-  changed: boolean
+  changed: boolean,
+  t: TFunction
 ) {
   if (intent === "resolve") {
     return changed
-      ? "Issue marked resolved."
-      : "This issue was already resolved.";
+      ? t("pages.issues.status.markedResolved")
+      : t("pages.issues.status.alreadyResolved");
   }
-  return changed ? "Issue reopened." : "This issue was already open.";
+  return changed
+    ? t("pages.issues.status.reopened")
+    : t("pages.issues.status.alreadyOpen");
 }

@@ -1,4 +1,5 @@
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
@@ -20,6 +21,7 @@ export const BulkDeleteTagsSchema = z.object({
 
 export default function BulkDeleteDialog() {
   const { totalItems } = useLoaderData<typeof loader>();
+  const { t } = useTranslation();
 
   const zo = useZorm("BulkDeleteTags", BulkDeleteTagsSchema);
 
@@ -30,13 +32,10 @@ export default function BulkDeleteDialog() {
     : selectedTags.length;
 
   /** The dialog's words for `count` items, re-read after a refused count. */
-  const describe = (count: number) => {
-    const noun = count === 1 ? "tag" : "tags";
-    return {
-      title: `Delete ${count} ${noun}`,
-      description: `This permanently deletes ${count} ${noun} and removes them from every asset and booking that has them. The assets and bookings are kept. This cannot be undone.`,
-    };
-  };
+  const describe = (count: number) => ({
+    title: t("pages.tags.bulkDelete.title", { count }),
+    description: t("pages.tags.bulkDelete.description", { count }),
+  });
 
   return (
     <BulkUpdateDialogContent

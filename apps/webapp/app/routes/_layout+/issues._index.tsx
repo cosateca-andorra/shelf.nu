@@ -14,6 +14,8 @@
  * @see {@link file://../../components/problem-report/reports-table.tsx}
  * @see {@link file://../../components/assets/asset-problem-reports-card.tsx}
  */
+import { useTranslation } from "react-i18next";
+import { Trans } from "react-i18next";
 import { data } from "react-router";
 import type {
   ActionFunctionArgs,
@@ -24,6 +26,7 @@ import Header from "~/components/layout/header";
 import type { HeaderData } from "~/components/layout/header/types";
 import { ProblemReportsTable } from "~/components/problem-report/reports-table";
 import { ProblemReportStatusFormSchema } from "~/components/problem-report/status";
+import { getT } from "~/i18n.server";
 import { getPaginatedProblemReports } from "~/modules/problem-report/list.server";
 import { changeProblemReportStatus } from "~/modules/problem-report/resolution.server";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
@@ -44,6 +47,7 @@ import { requirePermission } from "~/utils/roles.server";
 export async function loader({ context, request }: LoaderFunctionArgs) {
   const authSession = context.getSession();
   const { userId } = authSession;
+  const t = getT(request);
 
   try {
     const { organizationId } = await requirePermission({
@@ -64,7 +68,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       cookie,
     } = await getPaginatedProblemReports({ organizationId, request });
 
-    const header: HeaderData = { title: "Issues" };
+    const header: HeaderData = { title: t("nav.issues") };
 
     return data(
       payload({
@@ -77,10 +81,10 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
         totalPages,
         search,
         status,
-        searchFieldLabel: "Search issues",
+        searchFieldLabel: t("pages.issues.search.label"),
         searchFieldTooltip: {
-          title: "Search issues",
-          text: 'Search by the issue text or the asset name. Separate your keywords by a comma(,) to search with OR condition, up to 5 keywords. Put a keyword in double quotes, like "Lens", to find only an exact match.',
+          title: t("pages.issues.search.label"),
+          text: t("pages.issues.search.tooltip"),
         },
       }),
       // Sends the page size back so the member's choice is remembered.
@@ -137,14 +141,17 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 
 /** The page: its header and the list. */
 export default function ProblemReports() {
+  const { t } = useTranslation();
   return (
     <>
       <Header
         subHeading={
           <>
-            Issues members reported on assets with{" "}
-            <b>{"Actions > Report an issue"}</b>. Mark an issue resolved once it
-            is dealt with.
+            <Trans
+              i18nKey="pages.issues.subheading"
+              values={{ action: t("pages.issues.subheadingAction") }}
+              components={{ b: <b /> }}
+            />
           </>
         }
       />

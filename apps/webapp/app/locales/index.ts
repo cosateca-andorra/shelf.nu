@@ -16,6 +16,7 @@ import caKits from "./ca/kits.json";
 import caList from "./ca/list.json";
 import caLocations from "./ca/locations.json";
 import caNav from "./ca/nav.json";
+import caPages from "./ca/pages.json";
 import caSettings from "./ca/settings.json";
 import caShared from "./ca/shared.json";
 import enAssets from "./en/assets.json";
@@ -26,6 +27,7 @@ import enKits from "./en/kits.json";
 import enList from "./en/list.json";
 import enLocations from "./en/locations.json";
 import enNav from "./en/nav.json";
+import enPages from "./en/pages.json";
 import enSettings from "./en/settings.json";
 import enShared from "./en/shared.json";
 
@@ -43,6 +45,7 @@ export const resources = {
       ...enSettings,
       ...enKits,
       ...enLocations,
+      ...enPages,
     },
   },
   ca: {
@@ -57,6 +60,7 @@ export const resources = {
       ...caSettings,
       ...caKits,
       ...caLocations,
+      ...caPages,
     },
   },
 };

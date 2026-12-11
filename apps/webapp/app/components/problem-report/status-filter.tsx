@@ -7,6 +7,7 @@
  *
  * @see {@link file://../../modules/problem-report/status-filter.ts}
  */
+import { useTranslation } from "react-i18next";
 import {
   Select,
   SelectContent,
@@ -19,12 +20,12 @@ import { useDisabled } from "~/hooks/use-disabled";
 import {
   DEFAULT_PROBLEM_REPORT_STATUS_FILTER,
   PROBLEM_REPORT_STATUS_FILTERS,
-  PROBLEM_REPORT_STATUS_FILTER_LABELS,
   parseProblemReportStatusFilter,
 } from "~/modules/problem-report/status-filter";
 
 /** The select. Reads and writes the `status` search param. */
 export function ProblemReportStatusFilter() {
+  const { t } = useTranslation();
   const disabled = useDisabled();
   const [searchParams, setSearchParams] = useSearchParams();
   const status = parseProblemReportStatusFilter(searchParams.get("status"));
@@ -52,7 +53,7 @@ export function ProblemReportStatusFilter() {
         disabled={disabled}
       >
         <SelectTrigger
-          aria-label="Filter by status"
+          aria-label={t("pages.issues.filter.aria")}
           className="mt-2 px-3.5 py-2 text-left text-base text-gray-500 md:mt-0 md:max-w-fit"
         >
           <SelectValue />
@@ -70,7 +71,7 @@ export function ProblemReportStatusFilter() {
                 className="rounded-none border-b border-gray-200 px-6 py-4 pr-[5px]"
               >
                 <span className="mr-4 block text-[14px] text-gray-700">
-                  {PROBLEM_REPORT_STATUS_FILTER_LABELS[value]}
+                  {t(`pages.issues.filter.${value}`)}
                 </span>
               </SelectItem>
             ))}

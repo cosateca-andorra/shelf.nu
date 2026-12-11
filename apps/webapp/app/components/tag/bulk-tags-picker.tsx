@@ -12,8 +12,9 @@
  * @see {@link file://../assets/bulk-remove-tags-dialog.tsx}
  */
 import type { TagUseFor } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import { TagsAutocomplete } from "./tags-autocomplete";
-import { TAG_SEARCHING_TEXT, useTagSuggestions } from "./use-tag-suggestions";
+import { useTagSuggestions } from "./use-tag-suggestions";
 
 /**
  * Searchable tag picker with the search's error shown under it.
@@ -22,6 +23,7 @@ import { TAG_SEARCHING_TEXT, useTagSuggestions } from "./use-tag-suggestions";
  *   all entities). Omit to offer every tag.
  */
 export function BulkTagsPicker({ useFor }: { useFor?: TagUseFor }) {
+  const { t } = useTranslation();
   const { suggestions, onInputChange, isSearching, error } = useTagSuggestions({
     useFor,
   });
@@ -32,7 +34,7 @@ export function BulkTagsPicker({ useFor }: { useFor?: TagUseFor }) {
         existingTags={[]}
         suggestions={suggestions}
         onInputChange={onInputChange}
-        noOptionsText={isSearching ? TAG_SEARCHING_TEXT : undefined}
+        noOptionsText={isSearching ? t("pages.tags.searching") : undefined}
       />
 
       {error && <p className="text-sm text-error-500">{error}</p>}

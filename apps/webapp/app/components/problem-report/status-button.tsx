@@ -15,6 +15,7 @@
  * @see {@link file://./status.ts}
  */
 import { useId } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "~/components/shared/button";
 import { tw } from "~/utils/tw";
 import type { ProblemReportStatusIntent } from "./status";
@@ -45,8 +46,12 @@ export function ProblemReportStatusButton({
   request,
   className,
 }: ProblemReportStatusButtonProps) {
+  const { t } = useTranslation();
   const { fetcher, disabled, refusal, noteSubmit } = request;
   const intent: ProblemReportStatusIntent = resolved ? "reopen" : "resolve";
+  const label = resolved
+    ? t("pages.issues.status.reopen")
+    : t("pages.issues.status.markResolved");
 
   // One report can have two of these on screen (its row and its dialog), so
   // the id comes from the instance, not from the report.
@@ -66,13 +71,14 @@ export function ProblemReportStatusButton({
         variant="secondary"
         size="sm"
         disabled={disabled}
-        aria-label={`${
-          resolved ? "Reopen" : "Mark resolved"
-        }: issue on ${reportLabel}`}
+        aria-label={t("pages.issues.status.buttonAria", {
+          action: label,
+          asset: reportLabel,
+        })}
         aria-describedby={refusal ? errorId : undefined}
         className="whitespace-nowrap"
       >
-        {resolved ? "Reopen" : "Mark resolved"}
+        {label}
       </Button>
       {refusal ? (
         <p

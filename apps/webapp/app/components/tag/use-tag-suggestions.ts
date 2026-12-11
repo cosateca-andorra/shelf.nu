@@ -23,6 +23,7 @@ import {
   useState,
 } from "react";
 import type { TagUseFor } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import type { TagSuggestion } from "./tags-autocomplete";
 
@@ -78,6 +79,7 @@ function searchReducer(state: SearchState, action: SearchAction): SearchState {
  *   message of the request behind what is shown, if it failed.
  */
 export function useTagSuggestions({ useFor }: { useFor?: TagUseFor } = {}) {
+  const { t } = useTranslation();
   /**
    * Two fetchers, so a response is always known to be the first page or a
    * search result: the first page is loaded once and shown whenever the box
@@ -182,7 +184,7 @@ export function useTagSuggestions({ useFor }: { useFor?: TagUseFor } = {}) {
   // error is reported only once the search behind it has settled.
   const error =
     !isSearching && activeFetcher.data && !activeFetcher.data.filters
-      ? activeFetcher.data.error?.message ?? "Could not search tags"
+      ? activeFetcher.data.error?.message ?? t("pages.tags.searchFailed")
       : undefined;
 
   return {

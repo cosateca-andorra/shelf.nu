@@ -15,6 +15,7 @@
  */
 import type { CSSProperties } from "react";
 import { Text, ProgressCircle } from "@tremor/react";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { ClientOnly } from "remix-utils/client-only";
 import type { loader } from "~/routes/_layout+/home";
@@ -50,6 +51,7 @@ export function getFittedValueFontSize(text: string) {
 export default function InventoryValueChart() {
   const { currency, totalAssets, totalValuation, valueKnownAssets, locale } =
     useLoaderData<typeof loader>();
+  const { t } = useTranslation();
 
   const formattedValue = formatCurrency({
     value: totalValuation || 0,
@@ -61,7 +63,7 @@ export default function InventoryValueChart() {
     <div className="flex h-full min-w-0 flex-col rounded border border-gray-200 bg-white">
       <div className="flex items-center justify-between border-b px-4 py-3 md:px-6">
         <span className="text-[14px] font-semibold text-gray-900">
-          Inventory value
+          {t("pages.home.inventory.title")}
         </span>
       </div>
       {/* Size container: the layout below reacts to the card's width. */}
@@ -83,9 +85,12 @@ export default function InventoryValueChart() {
                     className="relative"
                   >
                     <span className="block text-center text-xs font-medium text-gray-600">
-                      Value Known <br />
+                      {t("pages.home.inventory.valueKnown")} <br />
                       <span className="block text-[14px] font-semibold leading-6 text-gray-900">
-                        {valueKnownAssets}/{totalAssets} assets
+                        {t("pages.home.inventory.knownOfTotal", {
+                          known: valueKnownAssets,
+                          total: totalAssets,
+                        })}
                       </span>
                       {`(${((valueKnownAssets / totalAssets) * 100).toFixed(
                         2
@@ -102,7 +107,7 @@ export default function InventoryValueChart() {
              */}
             <div className="w-full min-w-0 text-center [container-type:inline-size] [@container(min-width:36rem)]:flex-1 [@container(min-width:36rem)]:text-right">
               <Text className="mb-2 !text-[14px] font-medium text-gray-600">
-                Inventory value
+                {t("pages.home.inventory.title")}
               </Text>
               {/*
                * Where container-query units are supported, the value stays on
@@ -129,10 +134,10 @@ export default function InventoryValueChart() {
           </div>
         ) : (
           <DashboardEmptyState
-            text="No asset values yet"
-            subText="Add valuations to your assets to see your total inventory value here."
+            text={t("pages.home.inventory.emptyTitle")}
+            subText={t("pages.home.inventory.emptyText")}
             ctaTo="/assets"
-            ctaText="Go to assets"
+            ctaText={t("pages.home.goToAssets")}
           />
         )}
       </div>

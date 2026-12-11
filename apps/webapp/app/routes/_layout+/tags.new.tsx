@@ -1,4 +1,5 @@
 import { TagUseFor } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
 import { data, redirect, useActionData, useLoaderData } from "react-router";
 import { useZorm } from "react-zorm";
@@ -16,6 +17,8 @@ import { Button } from "~/components/shared/button";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
 
 import { useDisabled } from "~/hooks/use-disabled";
+import { translateMessage } from "~/i18n";
+import { getT } from "~/i18n.server";
 
 import { createTag } from "~/modules/tag/service.server";
 import { tagUseForOptions } from "~/modules/tag/use-for-options";
@@ -49,8 +52,6 @@ export const NewTagFormSchema = z.object({
     .pipe(z.array(z.nativeEnum(TagUseFor)).max(MAX_LIST_ITEMS)),
 });
 
-const title = "New Tag";
-
 export async function loader({ context, request }: LoaderFunctionArgs) {
   const authSession = context.getSession();
   const { userId } = authSession;
@@ -63,14 +64,15 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       action: PermissionAction.create,
     });
 
+    const t = getT(request);
     const header = {
-      title,
+      title: t("pages.tags.newTitle"),
     };
 
     return payload({
       header,
       colorFromServer: getRandomColor(),
-      tagUseFor: tagUseForOptions(),
+      tagUseFor: tagUseForOptions(t),
     });
   } catch (cause) {
     const reason = makeShelfError(cause, { userId });
@@ -106,9 +108,10 @@ export async function action({ context, request }: LoaderFunctionArgs) {
       organizationId,
     });
 
+    const t = getT(request);
     sendNotification({
-      title: "Tag created",
-      message: "Your tag has been created successfully",
+      title: t("pages.tags.notifications.createdTitle"),
+      message: t("pages.tags.notifications.createdMessage"),
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });
@@ -121,6 +124,7 @@ export async function action({ context, request }: LoaderFunctionArgs) {
 }
 
 export default function NewTag() {
+  const { t } = useTranslation();
   // Focus the Name input on mount of the new-tag page.
   const nameInputRef = useAutoFocus<HTMLInputElement>();
   const zo = useZorm("NewQuestionWizardScreen", NewTagFormSchema);
@@ -152,8 +156,8 @@ export default function NewTag() {
           <div className="gap-3 lg:flex lg:items-end">
             <Input
               ref={nameInputRef}
-              label="Name"
-              placeholder="Tag name"
+              label={t("pages.shared.name")}
+              placeholder={t("pages.tags.form.namePlaceholder")}
               className="mb-4 lg:mb-0 lg:max-w-[180px]"
               name={zo.fields.name()}
               onChange={(e) => setPreviewName(e.target.value)}
@@ -166,8 +170,8 @@ export default function NewTag() {
               required={zodFieldIsRequired(NewTagFormSchema.shape.name)}
             />
             <Input
-              label="Description"
-              placeholder="Description (optional)"
+              label={t("pages.shared.description")}
+              placeholder={t("pages.shared.descriptionOptional")}
               name={zo.fields.description()}
               disabled={disabled}
               data-test-id="tagDescription"
@@ -193,12 +197,11 @@ export default function NewTag() {
               items={tagUseFor}
               labelKey="label"
               valueKey="value"
-              label="Use for"
-              placeholder="Select use for"
+              label={t("pages.tags.useForLabel")}
+              placeholder={t("pages.tags.form.useForPlaceholder")}
               tooltip={{
-                title: "Use for",
-                content:
-                  "When no specific entry is selected, this tag will be available for all entries.",
+                title: t("pages.tags.useForLabel"),
+                content: t("pages.tags.form.useForTooltip"),
               }}
             />
           </div>
@@ -210,10 +213,10 @@ export default function NewTag() {
               size="sm"
               disabled={disabled}
             >
-              Cancel
+              {t("pages.shared.cancel")}
             </Button>
             <Button type="submit" size="sm" disabled={disabled}>
-              Create
+              {t("pages.shared.create")}
             </Button>
           </div>
         </div>
@@ -226,7 +229,7 @@ export default function NewTag() {
         {/* Any other failure (e.g. a duplicate name) has no field to point at */}
         {actionData?.error && !nameError && !colorError ? (
           <div className="mt-3 text-sm text-error-500">
-            {actionData.error.message}
+            {translateMessage(t, actionData.error.message)}
           </div>
         ) : null}
       </Form>

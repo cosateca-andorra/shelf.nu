@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Link, useFetcher, useLoaderData } from "react-router";
 import type { loader } from "~/routes/_layout+/home";
 import { tw } from "~/utils/tw";
@@ -16,6 +17,7 @@ import SubHeading from "../shared/sub-heading";
 
 export default function OnboardingChecklist() {
   const fetcher = useFetcher();
+  const { t } = useTranslation();
   const { checklistOptions, canImportAssets } = useLoaderData<typeof loader>();
 
   return (
@@ -25,16 +27,17 @@ export default function OnboardingChecklist() {
           as="h2"
           className="break-all text-display-xs font-semibold md:text-display-sm"
         >
-          Welcome
+          {t("pages.home.checklist.welcome")}
         </Heading>
-        <SubHeading>Complete all tasks to unlock your dashboard.</SubHeading>
+        <SubHeading>{t("pages.home.checklist.subheading")}</SubHeading>
       </div>
       <div className="mb-8">
         <div className="mb-4">
-          <h4 className=" text-lg font-semibold">Stay organized</h4>
+          <h4 className=" text-lg font-semibold">
+            {t("pages.home.checklist.organized.title")}
+          </h4>
           <p className="text-[14px] text-gray-600">
-            Organizing your assets improves overview and unlocks the power of
-            our filters and search bar.
+            {t("pages.home.checklist.organized.text")}
           </p>
         </div>
         <ul className="onboarding-checklist -mx-1 xl:flex xl:flex-wrap">
@@ -52,10 +55,10 @@ export default function OnboardingChecklist() {
                 <div className="text-[14px]">
                   <div className="mb-3">
                     <h6 className="font-medium text-gray-700">
-                      Create your first asset
+                      {t("pages.home.checklist.asset.title")}
                     </h6>
                     <p className=" text-gray-600">
-                      Each asset gets it’s own encrypted QR tag.
+                      {t("pages.home.checklist.asset.text")}
                     </p>
                   </div>
                   <div className="flex gap-3">
@@ -64,10 +67,10 @@ export default function OnboardingChecklist() {
                       target="_blank"
                       className=" font-semibold text-gray-600"
                     >
-                      Learn more
+                      {t("pages.home.checklist.learnMore")}
                     </Link>
                     <Button variant="link" to="/assets/new">
-                      New asset
+                      {t("pages.home.checklist.asset.cta")}
                     </Button>
                   </div>
                 </div>
@@ -89,16 +92,15 @@ export default function OnboardingChecklist() {
                   <div className="text-[14px]">
                     <div className="mb-3">
                       <h6 className="font-medium text-gray-700">
-                        Import your assets
+                        {t("pages.home.checklist.import.title")}
                       </h6>
                       <p className=" text-gray-600">
-                        Upload the spreadsheet you use today. Shelf matches its
-                        columns for you to review.
+                        {t("pages.home.checklist.import.text")}
                       </p>
                     </div>
                     <div className="flex gap-3">
                       <Button variant="link" to="/assets/import">
-                        Import a spreadsheet
+                        {t("pages.home.checklist.import.cta")}
                       </Button>
                     </div>
                   </div>
@@ -123,11 +125,10 @@ export default function OnboardingChecklist() {
                 <div className="text-[14px]">
                   <div className="mb-3">
                     <h6 className="font-medium text-gray-700">
-                      Create a custom category
+                      {t("pages.home.checklist.category.title")}
                     </h6>
                     <p className=" text-gray-600">
-                      View, edit or delete our default categories and build your
-                      own.
+                      {t("pages.home.checklist.category.text")}
                     </p>
                   </div>
                   <div className="flex gap-3">
@@ -136,10 +137,10 @@ export default function OnboardingChecklist() {
                       target="_blank"
                       className=" font-semibold text-gray-600"
                     >
-                      Learn more
+                      {t("pages.home.checklist.learnMore")}
                     </Link>
                     <Button variant="link" to="/categories/new">
-                      New category
+                      {t("pages.home.checklist.category.cta")}
                     </Button>
                   </div>
                 </div>
@@ -162,15 +163,16 @@ export default function OnboardingChecklist() {
                 </div>
                 <div className="text-[14px]">
                   <div className="mb-3">
-                    <h6 className="font-medium text-gray-700">Create a tag</h6>
+                    <h6 className="font-medium text-gray-700">
+                      {t("pages.home.checklist.tag.title")}
+                    </h6>
                     <p className=" text-gray-600">
-                      Tags are small pieces of information that can be added to
-                      assets.
+                      {t("pages.home.checklist.tag.text")}
                     </p>
                   </div>
                   <div className="flex gap-3">
                     <Button variant="link" to="/tags/new">
-                      New tag
+                      {t("pages.home.checklist.tag.cta")}
                     </Button>
                   </div>
                 </div>
@@ -184,10 +186,11 @@ export default function OnboardingChecklist() {
       </div>
       <div className="mb-8">
         <div className="mb-4">
-          <h4 className=" text-lg font-semibold">Team, custody and bookings</h4>
+          <h4 className=" text-lg font-semibold">
+            {t("pages.home.checklist.team.title")}
+          </h4>
           <p className="text-[14px] text-gray-600">
-            Assign custody to your team members. Consider upgrading to Team to
-            invite other users to your workspace.
+            {t("pages.home.checklist.team.text")}
           </p>
         </div>
         <ul className="onboarding-checklist -mx-1 xl:flex xl:flex-wrap">
@@ -205,11 +208,10 @@ export default function OnboardingChecklist() {
                 <div className="text-[14px]">
                   <div className="mb-3">
                     <h6 className="font-medium text-gray-700">
-                      Add a team member
+                      {t("pages.home.checklist.member.title")}
                     </h6>
                     <p className=" text-gray-600">
-                      Track who has custody over an asset by adding your team
-                      members to shelf.
+                      {t("pages.home.checklist.member.text")}
                     </p>
                   </div>
                   <div className="flex gap-3">
@@ -218,10 +220,10 @@ export default function OnboardingChecklist() {
                       target="_blank"
                       className=" font-semibold text-gray-600"
                     >
-                      Learn more
+                      {t("pages.home.checklist.learnMore")}
                     </Link>
                     <Button variant="link" to="/settings/team">
-                      New team member
+                      {t("pages.home.checklist.member.cta")}
                     </Button>
                   </div>
                 </div>
@@ -245,11 +247,10 @@ export default function OnboardingChecklist() {
                 <div className="text-[14px]">
                   <div className="mb-3">
                     <h6 className="font-medium text-gray-700">
-                      Assign custody over an asset
+                      {t("pages.home.checklist.custody.title")}
                     </h6>
                     <p className=" text-gray-600">
-                      View, edit or delete our default categories and build your
-                      own.
+                      {t("pages.home.checklist.custody.text")}
                     </p>
                   </div>
                   <div className="flex gap-3">
@@ -258,7 +259,7 @@ export default function OnboardingChecklist() {
                       target="_blank"
                       className=" font-semibold text-gray-600"
                     >
-                      Learn more
+                      {t("pages.home.checklist.learnMore")}
                     </Link>
                   </div>
                 </div>
@@ -272,10 +273,11 @@ export default function OnboardingChecklist() {
       </div>
       <div className="mb-8">
         <div className="mb-4">
-          <h4 className=" text-lg font-semibold">Customize your experience</h4>
+          <h4 className=" text-lg font-semibold">
+            {t("pages.home.checklist.customize.title")}
+          </h4>
           <p className="text-[14px] text-gray-600">
-            Optimize your workflow and use Shelf in way that works for you and
-            your organizations.
+            {t("pages.home.checklist.customize.text")}
           </p>
         </div>
         <ul className="onboarding-checklist -mx-1 xl:flex xl:flex-wrap">
@@ -293,10 +295,10 @@ export default function OnboardingChecklist() {
                 <div className="text-[14px]">
                   <div className="mb-3">
                     <h6 className="font-medium text-gray-700">
-                      Create a custom field
+                      {t("pages.home.checklist.field.title")}
                     </h6>
                     <p className=" text-gray-600">
-                      Improve your asset database with custom field types.
+                      {t("pages.home.checklist.field.text")}
                     </p>
                   </div>
                   <div className="flex gap-3">
@@ -305,10 +307,10 @@ export default function OnboardingChecklist() {
                       target="_blank"
                       className=" font-semibold text-gray-600"
                     >
-                      Learn more
+                      {t("pages.home.checklist.learnMore")}
                     </Link>
                     <Button variant="link" to="/settings/custom-fields/new">
-                      New custom field
+                      {t("pages.home.checklist.field.cta")}
                     </Button>
                   </div>
                 </div>
@@ -326,7 +328,7 @@ export default function OnboardingChecklist() {
       >
         <input type="hidden" name="skipOnboardingChecklist" value="skipped" />
         <Button variant="link" type="submit">
-          Skip tour, continue to dashboard
+          {t("pages.home.checklist.skip")}
         </Button>
       </fetcher.Form>
     </div>

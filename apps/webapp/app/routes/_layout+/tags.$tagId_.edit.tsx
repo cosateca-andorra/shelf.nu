@@ -1,4 +1,5 @@
 import { TagUseFor } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
 import { data, redirect, useActionData, useLoaderData } from "react-router";
 import { useZorm } from "react-zorm";
@@ -16,6 +17,8 @@ import { Button } from "~/components/shared/button";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
 
 import { useDisabled } from "~/hooks/use-disabled";
+import { translateMessage } from "~/i18n";
+import { getT } from "~/i18n.server";
 
 import { getTag, updateTag } from "~/modules/tag/service.server";
 import {
@@ -52,8 +55,6 @@ export const UpdateTagFormSchema = z.object({
     .pipe(z.array(z.nativeEnum(TagUseFor)).max(MAX_LIST_ITEMS)),
 });
 
-const title = "Edit Tag";
-
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
   const authSession = context.getSession();
   const { userId } = authSession;
@@ -71,15 +72,16 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
 
     const tag = await getTag({ id, organizationId });
 
+    const t = getT(request);
     const header = {
-      title,
+      title: t("pages.tags.editTitle"),
     };
 
     return payload({
       header,
       tag,
       colorFromServer: tag.color ?? undefined,
-      tagUseFor: tagUseForOptions(),
+      tagUseFor: tagUseForOptions(t),
     });
   } catch (cause) {
     const reason = makeShelfError(cause, { userId, id });
@@ -116,9 +118,10 @@ export async function action({ context, request, params }: LoaderFunctionArgs) {
       organizationId,
     });
 
+    const t = getT(request);
     sendNotification({
-      title: "Tag Updated",
-      message: "Your tag has been updated successfully",
+      title: t("pages.tags.notifications.updatedTitle"),
+      message: t("pages.tags.notifications.updatedMessage"),
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });
@@ -131,6 +134,7 @@ export async function action({ context, request, params }: LoaderFunctionArgs) {
 }
 
 export default function EditTag() {
+  const { t } = useTranslation();
   // Focus the Name input on mount of the edit page.
   const nameInputRef = useAutoFocus<HTMLInputElement>();
   const zo = useZorm("NewQuestionWizardScreen", UpdateTagFormSchema);
@@ -168,8 +172,8 @@ export default function EditTag() {
           <div className="gap-3 lg:flex lg:items-end">
             <Input
               ref={nameInputRef}
-              label="Name"
-              placeholder="Tag name"
+              label={t("pages.shared.name")}
+              placeholder={t("pages.tags.form.namePlaceholder")}
               className="mb-4 lg:mb-0 lg:max-w-[180px]"
               name={zo.fields.name()}
               onChange={(e) => setPreviewName(e.target.value)}
@@ -183,8 +187,8 @@ export default function EditTag() {
               defaultValue={tag.name}
             />
             <Input
-              label="Description"
-              placeholder="Description (optional)"
+              label={t("pages.shared.description")}
+              placeholder={t("pages.shared.descriptionOptional")}
               name={zo.fields.description()}
               disabled={disabled}
               data-test-id="tagDescription"
@@ -210,17 +214,16 @@ export default function EditTag() {
             </div>
 
             <MultiSelect
-              defaultSelected={selectedTagUseForOptions(tag.useFor)}
+              defaultSelected={selectedTagUseForOptions(tag.useFor, t)}
               name="useFor"
               items={tagUseFor}
               labelKey="label"
               valueKey="value"
-              label="Use for"
-              placeholder="Select use for"
+              label={t("pages.tags.useForLabel")}
+              placeholder={t("pages.tags.form.useForPlaceholder")}
               tooltip={{
-                title: "Use for",
-                content:
-                  "When no specific entry is selected, this tag will be available for all entries.",
+                title: t("pages.tags.useForLabel"),
+                content: t("pages.tags.form.useForTooltip"),
               }}
             />
           </div>
@@ -232,10 +235,10 @@ export default function EditTag() {
               size="sm"
               disabled={disabled}
             >
-              Cancel
+              {t("pages.shared.cancel")}
             </Button>
             <Button type="submit" size="sm" disabled={disabled}>
-              Update
+              {t("pages.shared.update")}
             </Button>
           </div>
         </div>
@@ -248,7 +251,7 @@ export default function EditTag() {
         {/* Any other failure (e.g. a duplicate name) has no field to point at */}
         {actionData?.error && !nameError && !colorError ? (
           <div className="mt-3 text-sm text-error-500">
-            {actionData.error.message}
+            {translateMessage(t, actionData.error.message)}
           </div>
         ) : null}
       </Form>

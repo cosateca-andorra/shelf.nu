@@ -312,7 +312,7 @@ describe("createSetReminderSchema future-date validation", () => {
     expect(result.success).toBe(false);
     if (!result.success) {
       expect(result.error.issues[0]?.message).toBe(
-        "Please select a date in the future"
+        "pages.reminders.validation.futureDate"
       );
     }
   });
