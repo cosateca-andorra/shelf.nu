@@ -1,10 +1,12 @@
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { data, redirect, useLoaderData } from "react-router";
 import type { MetaFunction, LoaderFunctionArgs } from "react-router";
 import { dynamicTitleAtom } from "~/atoms/dynamic-title-atom";
 import KitsForm, { NewKitFormSchema } from "~/components/kits/form";
 import Header from "~/components/layout/header";
 import { useSearchParams } from "~/hooks/search-params";
+import { getT } from "~/i18n.server";
 import {
   getCategoriesForCreateAndEdit,
   getLocationsForCreateAndEdit,
@@ -125,8 +127,8 @@ export async function action({ context, request }: LoaderFunctionArgs) {
     });
 
     sendNotification({
-      title: "Kit created",
-      message: "Your kit has been created successfully!",
+      title: getT(request)("kits.new.createdTitle"),
+      message: getT(request)("kits.new.createdMessage"),
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });
@@ -139,13 +141,14 @@ export async function action({ context, request }: LoaderFunctionArgs) {
 }
 
 export default function CreateNewKit() {
+  const { t } = useTranslation();
   const title = useAtomValue(dynamicTitleAtom);
   const { referer } = useLoaderData<typeof loader>();
   const [searchParams] = useSearchParams();
   const qrId = searchParams.get("qrId");
   return (
     <>
-      <Header title={title ?? "Untitled kit"} />
+      <Header title={title ?? t("kits.new.untitled")} />
       <KitsForm qrId={qrId} referer={referer} />
     </>
   );

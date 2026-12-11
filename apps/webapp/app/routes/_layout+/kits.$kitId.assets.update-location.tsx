@@ -10,6 +10,7 @@
  * @see {@link file://./kits.$kitId.assets.tsx} the tab this modal sits over
  */
 import { MapPinIcon } from "lucide-react";
+import { Trans, useTranslation } from "react-i18next";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import {
   data,
@@ -22,6 +23,8 @@ import { z } from "zod";
 import { LocationSelect } from "~/components/location/location-select";
 import { Button } from "~/components/shared/button";
 import { useDisabled } from "~/hooks/use-disabled";
+import { translateMessage } from "~/i18n";
+import { getT } from "~/i18n.server";
 import { getLocationsForCreateAndEdit } from "~/modules/asset/service.server";
 import { KIT_ACTIVE_MEMBER_COUNT } from "~/modules/kit/fields";
 import { getKit, updateKitLocation } from "~/modules/kit/service.server";
@@ -122,8 +125,8 @@ export async function action({ params, request, context }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: "Location updated",
-      message: "Your kit's location has been updated successfully",
+      title: getT(request)("kits.updateLocation.doneTitle"),
+      message: getT(request)("kits.updateLocation.doneMessage"),
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });
@@ -139,6 +142,7 @@ export async function action({ params, request, context }: ActionFunctionArgs) {
  * The modal's form: a location picker, the cascade warning, and confirm/cancel.
  */
 export default function UpdateKitLocation() {
+  const { t } = useTranslation();
   const disabled = useDisabled();
   const { kit } = useLoaderData<typeof loader>();
   /**
@@ -155,20 +159,25 @@ export default function UpdateKitLocation() {
           <MapPinIcon />
         </div>
         <div className="mb-5">
-          <h4>Update location</h4>
+          <h4>{t("kits.updateLocation.heading")}</h4>
           <p>
-            Adjust the location of{" "}
-            <span className="font-medium">{kit.name}</span>.
+            <Trans
+              i18nKey="kits.updateLocation.adjust"
+              values={{ name: kit.name }}
+              components={{ b: <span className="font-medium" /> }}
+            />
           </p>
           {kit._count.assetKits > 0 && (
             <div className="mt-3 rounded-md border border-blue-200 bg-blue-50 p-3">
               <p className="text-sm text-blue-800">
-                <strong>Note:</strong> This will also update the location of all{" "}
-                <span className="font-medium">
-                  {kit._count.assetKits} asset
-                  {kit._count.assetKits > 1 ? "s" : ""}
-                </span>{" "}
-                within this kit.
+                <Trans
+                  i18nKey="kits.updateLocation.note"
+                  count={kit._count.assetKits}
+                  components={{
+                    strong: <strong />,
+                    b: <span className="font-medium" />,
+                  }}
+                />
               </p>
             </div>
           )}
@@ -179,13 +188,13 @@ export default function UpdateKitLocation() {
 
         {actionData?.error ? (
           <div className="mb-8 text-sm text-error-500" role="alert">
-            {actionData.error.message}
+            {translateMessage(t, actionData.error.message)}
           </div>
         ) : null}
 
         <div className="flex gap-3">
           <Button to=".." variant="secondary" width="full" disabled={disabled}>
-            Cancel
+            {t("kits.updateLocation.cancel")}
           </Button>
           <Button
             variant="primary"
@@ -193,7 +202,7 @@ export default function UpdateKitLocation() {
             type="submit"
             disabled={disabled}
           >
-            Confirm
+            {t("kits.updateLocation.confirm")}
           </Button>
         </div>
       </div>

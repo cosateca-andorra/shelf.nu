@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { HeaderData } from "~/components/layout/header/types";
 import { db } from "~/database/db.server";
 import { hasGetAllValue } from "~/hooks/use-model-filters";
+import { getT } from "~/i18n.server";
 import { decorateBookingsForList } from "~/modules/booking/list-flags.server";
 import {
   getBookings,
@@ -39,6 +40,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
   const { userId } = context.getSession();
+  const t = getT(request);
   const { kitId } = getParams(params, z.object({ kitId: z.string() }));
 
   try {
@@ -140,7 +142,9 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     const totalPages = Math.ceil(bookingCount / perPage);
 
     const header: HeaderData = {
-      title: kit ? `${kit.name}'s bookings` : "Kit Bookings",
+      title: kit
+        ? t("kits.bookings.title", { name: kit.name })
+        : t("kits.bookings.titleFallback"),
     };
 
     const modelName = {
@@ -160,7 +164,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       ...teamMembersData,
       ...tagsData,
       searchFieldTooltip: {
-        title: "Search your bookings",
+        title: t("kits.bookings.searchTooltipTitle"),
         text: parseMarkdownToReact(bookingsSearchFieldTooltipText),
       },
     });

@@ -1,4 +1,5 @@
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useNavigation } from "react-router";
 import { useHydrated } from "remix-utils/use-hydrated";
 import { selectedBulkItemsAtom } from "~/atoms/list";
@@ -33,13 +34,14 @@ import { MobileDropdownStyles } from "../shared/mobile-dropdown-styles";
 import When from "../when/when";
 
 export default function BulkActionsDropdown() {
+  const { t } = useTranslation();
   const isHydrated = useHydrated();
 
   if (!isHydrated) {
     return (
       <Button variant="secondary" to="#">
         <span className="flex items-center gap-2">
-          Actions <ChevronRight className="chev rotate-90" />
+          {t("kits.bulk.actions")} <ChevronRight className="chev rotate-90" />
         </span>
       </Button>
     );
@@ -53,6 +55,7 @@ export default function BulkActionsDropdown() {
 }
 
 function ConditionalDropdown() {
+  const { t } = useTranslation();
   const {
     ref: dropdownRef,
     onOpenChange,
@@ -166,7 +169,9 @@ function ConditionalDropdown() {
           disabled={disabled}
         >
           <Button type="button" variant="secondary">
-            <span className="flex items-center gap-2">Actions</span>
+            <span className="flex items-center gap-2">
+              {t("kits.bulk.actions")}
+            </span>
           </Button>
         </DropdownMenuTrigger>
 
@@ -178,7 +183,9 @@ function ConditionalDropdown() {
           disabled={disabled}
           type="button"
         >
-          <span className="flex items-center gap-2">Actions</span>
+          <span className="flex items-center gap-2">
+            {t("kits.bulk.actions")}
+          </span>
         </Button>
 
         <MobileDropdownStyles open={open} />
@@ -206,7 +213,7 @@ function ConditionalDropdown() {
               >
                 <BulkUpdateDialogTrigger
                   type="start-audit"
-                  label="Create audit"
+                  label={t("kits.bulk.createAudit")}
                   onClick={closeMenu}
                 />
               </DropdownMenuItem>
@@ -222,14 +229,14 @@ function ConditionalDropdown() {
               <DropdownMenuItem className="py-1 lg:p-0">
                 <BulkUpdateDialogTrigger
                   type="release-custody"
-                  label="Release custody"
+                  label={t("kits.bulk.releaseCustody")}
                   onClick={closeMenu}
                   disabled={
                     !allKitsInCustody || disableReleaseCustody
                       ? {
                           reason: disableReleaseCustody
-                            ? "Self service can only release their own custody."
-                            : "Some of the selected kits are not in custody",
+                            ? t("kits.bulk.selfReleaseOnly")
+                            : t("kits.bulk.notInCustody"),
                         }
                       : isLoading
                   }
@@ -238,15 +245,19 @@ function ConditionalDropdown() {
               <DropdownMenuItem className="border-b py-1 lg:p-0">
                 <BulkUpdateDialogTrigger
                   type="assign-custody"
-                  label={assignsSelfOnly ? "Take custody" : "Assign custody"}
+                  label={
+                    assignsSelfOnly
+                      ? t("kits.bulk.takeCustody")
+                      : t("kits.bulk.assignCustody")
+                  }
                   onClick={closeMenu}
                   disabled={
                     !allKitsAvailable ||
                     someAssetsInsideKitsCheckedOutOrInCustody
                       ? {
                           reason: someAssetsInsideKitsCheckedOutOrInCustody
-                            ? "Some of the asset(s) inside this kits are either checked out or in custody. You need to resolve that before you can assign custody."
-                            : "Some of the selected kits are not available",
+                            ? t("kits.bulk.assetsBlockCustody")
+                            : t("kits.bulk.notAvailable"),
                         }
                       : isLoading
                   }
@@ -285,13 +296,12 @@ function ConditionalDropdown() {
               >
                 <BulkUpdateDialogTrigger
                   type="trash"
-                  label="Delete"
+                  label={t("kits.bulk.delete")}
                   onClick={closeMenu}
                   disabled={
                     someKitsCheckedOut
                       ? {
-                          reason:
-                            "Some of the selected kits are checked out. Please finish your booking first, before deleting them.",
+                          reason: t("kits.bulk.checkedOutNoDelete"),
                         }
                       : isLoading
                   }
@@ -308,7 +318,7 @@ function ConditionalDropdown() {
                 width="full"
                 onClick={closeMenu}
               >
-                Close
+                {t("kits.bulk.close")}
               </Button>
             </DropdownMenuItem>
           </div>

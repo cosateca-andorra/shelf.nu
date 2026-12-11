@@ -1,12 +1,14 @@
-import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
+import { Trans, useTranslation } from "react-i18next";
 import { data, redirect, useLoaderData, useNavigation } from "react-router";
 
+import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { z } from "zod";
 import { Form } from "~/components/custom-form";
 import { UserXIcon } from "~/components/icons/library";
 import { Button } from "~/components/shared/button";
 import { db } from "~/database/db.server";
 import { useRoleAccess } from "~/hooks/use-role-access";
+import { getT } from "~/i18n.server";
 import { kitReleasedMessage } from "~/modules/custody/release-messages";
 import { lookUpReleaseWording } from "~/modules/custody/release-wording-lookup.server";
 import { getOutOfServiceMembersByKitId } from "~/modules/kit/out-of-service-members.server";
@@ -72,6 +74,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
 export async function action({ context, request, params }: ActionFunctionArgs) {
   const authSession = context.getSession();
   const { userId } = authSession;
+  const t = getT(request);
 
   const { kitId } = getParams(params, z.object({ kitId: z.string() }), {
     additionalData: { userId },
@@ -99,8 +102,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
       if (custody?.custodian?.userId !== userId) {
         throw new ShelfError({
           cause: null,
-          title: "Action not allowed",
-          message: "Self user can release custody of themselves only.",
+          title: t("kits.releaseCustody.notAllowedTitle"),
+          message: t("kits.releaseCustody.selfOnly"),
           additionalData: { userId, kitId },
           label: "Kit",
         });
@@ -139,7 +142,10 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     );
 
     sendNotification({
-      title: `‘${kit.name}’ is no longer in custody of ‘${custodianName}’`,
+      title: t("kits.releaseCustody.doneTitle", {
+        kit: kit.name,
+        custodian: custodianName,
+      }),
       message: kitReleasedMessage(outOfServiceMembers),
       icon: { name: "success", variant: "success" },
       senderId: userId,
@@ -157,6 +163,7 @@ export function links() {
 }
 
 export default function ReleaseKitCustody() {
+  const { t } = useTranslation();
   const { kit } = useLoaderData<typeof loader>();
 
   const navigation = useNavigation();
@@ -171,17 +178,20 @@ export default function ReleaseKitCustody() {
           <UserXIcon />
         </div>
         <div className="mb-5">
-          <h4>Release custody of kit</h4>
+          <h4>{t("kits.releaseCustody.heading")}</h4>
           <p>
-            Are you sure you want to release{" "}
-            {assignsSelfOnly ? (
-              "your"
-            ) : (
-              <span className="font-medium">
-                {resolveTeamMemberName(kit.custody.custodian)}’s
-              </span>
-            )}{" "}
-            custody over <span className="font-medium">{kit.name}</span>?
+            <Trans
+              i18nKey={
+                assignsSelfOnly
+                  ? "kits.releaseCustody.confirmSelf"
+                  : "kits.releaseCustody.confirmOther"
+              }
+              values={{
+                kit: kit.name,
+                custodian: resolveTeamMemberName(kit.custody.custodian),
+              }}
+              components={{ b: <span className="font-medium" /> }}
+            />
           </p>
         </div>
         <div className="">
@@ -197,7 +207,7 @@ export default function ReleaseKitCustody() {
               width="full"
               disabled={disabled}
             >
-              Cancel
+              {t("kits.releaseCustody.cancel")}
             </Button>
             <Button
               variant="primary"
@@ -205,7 +215,7 @@ export default function ReleaseKitCustody() {
               type="submit"
               disabled={disabled}
             >
-              Confirm
+              {t("kits.releaseCustody.confirm")}
             </Button>
           </Form>
         </div>

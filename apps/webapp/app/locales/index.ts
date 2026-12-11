@@ -12,7 +12,9 @@ import caAssets from "./ca/assets.json";
 import caAuth from "./ca/auth.json";
 import caBookings from "./ca/bookings.json";
 import caCommon from "./ca/common.json";
+import caKits from "./ca/kits.json";
 import caList from "./ca/list.json";
+import caLocations from "./ca/locations.json";
 import caNav from "./ca/nav.json";
 import caSettings from "./ca/settings.json";
 import caShared from "./ca/shared.json";
@@ -20,7 +22,9 @@ import enAssets from "./en/assets.json";
 import enAuth from "./en/auth.json";
 import enBookings from "./en/bookings.json";
 import enCommon from "./en/common.json";
+import enKits from "./en/kits.json";
 import enList from "./en/list.json";
+import enLocations from "./en/locations.json";
 import enNav from "./en/nav.json";
 import enSettings from "./en/settings.json";
 import enShared from "./en/shared.json";
@@ -37,6 +41,8 @@ export const resources = {
       ...enAssets,
       ...enBookings,
       ...enSettings,
+      ...enKits,
+      ...enLocations,
     },
   },
   ca: {
@@ -49,6 +55,8 @@ export const resources = {
       ...caAssets,
       ...caBookings,
       ...caSettings,
+      ...caKits,
+      ...caLocations,
     },
   },
 };

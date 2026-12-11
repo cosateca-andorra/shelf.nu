@@ -3,6 +3,7 @@ import { data, redirect } from "react-router";
 import { z } from "zod";
 import { MarkdownNoteSchema } from "~/components/notes/markdown-note-form";
 import { db } from "~/database/db.server";
+import { getT } from "~/i18n.server";
 import {
   createLocationNote,
   deleteLocationNote,
@@ -69,8 +70,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Note created",
-          message: "Your location note has been created successfully",
+          title: getT(request)("locations.note.createdTitle"),
+          message: getT(request)("locations.note.createdMessage"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -105,8 +106,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Note deleted",
-          message: "Your location note has been deleted successfully",
+          title: getT(request)("locations.note.deletedTitle"),
+          message: getT(request)("locations.note.deletedMessage"),
           icon: { name: "trash", variant: "error" },
           senderId: authSession.userId,
         });

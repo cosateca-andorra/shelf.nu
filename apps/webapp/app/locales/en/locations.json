@@ -1,0 +1,116 @@
+{
+  "locations": {
+    "list": {
+      "title": "Locations",
+      "newLocation": "New location",
+      "newLocationAria": "new location",
+      "mainImage": "{{name}} main image",
+      "openChildren": "Open {{name}} and its child locations",
+      "viewAssets": "View the assets in {{name}}",
+      "viewKits": "View the kits in {{name}}",
+      "empty": {
+        "title": "No locations yet",
+        "textCanCreate": "Locations help you track where your assets are. Create locations to organize assets by room, building, or site.",
+        "textReadOnly": "Locations help you track where your assets are. Locations added to this workspace will appear here.",
+        "create": "Create your first location"
+      },
+      "columns": {
+        "description": "Description",
+        "parent": "Parent location",
+        "children": "Child locations",
+        "assets": "Assets",
+        "kits": "Kits",
+        "actions": "Actions"
+      }
+    },
+    "menu": {
+      "actions": "Actions",
+      "createAudit": "Create audit",
+      "edit": "Edit",
+      "delete": "Delete",
+      "close": "Close"
+    },
+    "delete": {
+      "trigger": "Delete",
+      "title": "Delete {{name}}",
+      "description": "This permanently deletes the location with its notes and image. Assets and kits stored here are left without a location. This cannot be undone.",
+      "children_one": "This location has <strong>{{count}}</strong> child location. They will move to the root level if you delete this location.",
+      "children_other": "This location has <strong>{{count}}</strong> child locations. They will move to the root level if you delete this location.",
+      "cancel": "Cancel",
+      "deleting": "Deleting...",
+      "confirm": "Delete"
+    },
+    "quickActions": {
+      "edit": "Edit location",
+      "manageAssets": "Manage location assets",
+      "scan": "Scan assets or kits",
+      "delete": "Delete location"
+    },
+    "detail": {
+      "deletedTitle": "Location deleted",
+      "deletedMessage": "Your location has been deleted successfully",
+      "tabs": {
+        "overview": "Overview",
+        "assets": "Assets",
+        "kits": "Kits",
+        "activity": "Activity"
+      },
+      "childLocations": "Child locations",
+      "details": "Details",
+      "address": "Address",
+      "seeInMaps": "See in Google Maps",
+      "geocodingBy": "Geocoding by <a>OpenStreetMap Nominatim</a>",
+      "notGeolocated": "We couldn't geolocate your address. Please try formatting it differently.",
+      "addAddress": "Add an address to see it on the map."
+    },
+    "overview": {
+      "title": "{{name}}'s overview",
+      "id": "ID",
+      "created": "Created",
+      "address": "Address",
+      "description": "Description",
+      "totalValue": "Total value",
+      "totalValueTooltip": "A sum of all assets' values stored at this location. If no assets are present, this will be zero."
+    },
+    "activity": {
+      "title": "{{name}}'s activity",
+      "notes": "Notes",
+      "noPermissionTitle": "Insufficient permissions",
+      "noPermission": "You are not allowed to view location notes"
+    },
+    "edit": {
+      "updatedTitle": "Location updated",
+      "updatedMessage": "Your location has been updated successfully"
+    },
+    "new": {
+      "createdTitle": "Location created",
+      "createdMessage": "Your location has been created successfully",
+      "untitled": "Untitled location"
+    },
+    "note": {
+      "createdTitle": "Note created",
+      "createdMessage": "Your location note has been created successfully",
+      "deletedTitle": "Note deleted",
+      "deletedMessage": "Your location note has been deleted successfully"
+    },
+    "form": {
+      "nameRequired": "Name is required",
+      "name": "Name",
+      "namePlaceholder": "Storage room",
+      "parent": "Parent location",
+      "parentHelp": "Optional. Nest this location under an existing one to build breadcrumbs.",
+      "noParent": "No parent",
+      "mainImage": "Main image",
+      "imageHint": "Accepts PNG, JPG, JPEG, or WebP (max.4 MB)",
+      "address": "Address",
+      "addressHelp": "Will set location’s geo position to address. Make sure to add an accurate address, to ensure the map location is as accurate as possible",
+      "description": "Description",
+      "descriptionHelp": "This is the initial object description. It will be shown on the location page. You can always change it.",
+      "descriptionPlaceholder": "Add a description for your location.",
+      "save": "Save",
+      "cancel": "Cancel",
+      "addAnother": "Add another",
+      "addAnotherHint": "Save the location and add a new one"
+    }
+  }
+}
