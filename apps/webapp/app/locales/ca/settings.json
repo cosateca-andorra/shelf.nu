@@ -629,6 +629,17 @@
       "searchAria": "Cerca preferències de codi per mostrar",
       "none": "No s'ha trobat cap opció",
       "preview": "Les files de la llista es veuran així:"
+    },
+    "member": {
+      "assets": "Actius",
+      "bookings": "Reserves",
+      "notes": "Notes",
+      "teamMemberAlt": "membre de l'equip",
+      "actions": "Accions",
+      "noAssetsTitle": "Cap actiu en custòdia",
+      "noAssetsText": "Ara mateix aquest usuari no té cap actiu en custòdia.",
+      "bookingsHeader": "Reserves del membre de l'equip",
+      "notFound": "No s'ha trobat l'usuari en aquest espai de treball"
     }
   }
 }

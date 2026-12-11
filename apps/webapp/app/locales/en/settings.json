@@ -629,6 +629,17 @@
       "searchAria": "Search display code preferences",
       "none": "No options found",
       "preview": "List rows will look like:"
+    },
+    "member": {
+      "assets": "Assets",
+      "bookings": "Bookings",
+      "notes": "Notes",
+      "teamMemberAlt": "team-member",
+      "actions": "Actions",
+      "noAssetsTitle": "No assets in custody",
+      "noAssetsText": "This user currently has no assets in their custody.",
+      "bookingsHeader": "Team member bookings",
+      "notFound": "User not found in this workspace"
     }
   }
 }

@@ -2,6 +2,7 @@ import type { MetaFunction } from "react-router";
 import { data, type LoaderFunctionArgs } from "react-router";
 import { z } from "zod";
 import type { HeaderData } from "~/components/layout/header/types";
+import { getT } from "~/i18n.server";
 import { bookingStatusFilterWhereParams } from "~/modules/booking/constants";
 import { decorateBookingsForList } from "~/modules/booking/list-flags.server";
 import {
@@ -40,6 +41,7 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => [
 ];
 
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -140,7 +142,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     const totalPages = Math.ceil(bookingCount / perPage);
 
     const header: HeaderData = {
-      title: "Team member bookings",
+      title: t("settings.member.bookingsHeader"),
     };
     const modelName = {
       singular: "booking",
@@ -159,7 +161,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
         modelName,
         ...tagsData,
         searchFieldTooltip: {
-          title: "Search your bookings",
+          title: t("settings.me.searchBookings"),
           text: parseMarkdownToReact(bookingsSearchFieldTooltipText),
         },
       }),
