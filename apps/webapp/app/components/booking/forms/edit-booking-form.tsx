@@ -26,7 +26,6 @@ import {
 import { useRoleAccess } from "~/hooks/use-role-access";
 import { useTrackedFormRef } from "~/hooks/use-unsaved-changes";
 import { useWorkingHours } from "~/hooks/use-working-hours";
-import { translateMessage } from "~/i18n";
 import { isReservationExpired } from "~/modules/booking/helpers";
 import { outOfServiceBookingReason } from "~/modules/booking/unavailable-assets";
 import type { UnavailableAssetRow } from "~/modules/booking/unavailable-assets";
@@ -52,6 +51,7 @@ import {
 import { userHasPermission } from "~/utils/permissions/permission.validator.client";
 import { isExplicitScanRequired } from "~/utils/permissions/role-access";
 import { tw } from "~/utils/tw";
+import { translateBookingValidation } from "./validation-messages";
 import { Form } from "../../custom-form";
 import { CustodianField } from "./fields/custodian";
 import { DatesFields } from "./fields/dates";
@@ -612,7 +612,7 @@ function EditBookingFormInner({
                         ) : bookingFlags?.hasAlreadyBookedAssets ? (
                           BOOKING_RESERVE_BLOCKED_LABELS.ALREADY_BOOKED
                         ) : startBlockedReason ? (
-                          translateMessage(t, startBlockedReason)
+                          translateBookingValidation(t, startBlockedReason)
                         ) : isProcessing ||
                           isLoadingWorkingHours ? undefined : (
                           BOOKING_RESERVE_BLOCKED_LABELS.NOTHING_TO_RESERVE
@@ -883,7 +883,10 @@ function EditBookingFormInner({
                 {expiredCheckoutNewToError ? (
                   <p role="alert" className="mt-2 text-sm text-error-500">
                     {t("bookings.form.newEndDateError", {
-                      error: translateMessage(t, expiredCheckoutNewToError),
+                      error: translateBookingValidation(
+                        t,
+                        expiredCheckoutNewToError
+                      ),
                     })}
                   </p>
                 ) : null}

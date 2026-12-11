@@ -210,7 +210,7 @@ describe("BookingFormSchema - time restrictions", () => {
         const errorMessages = result.error.issues.map((e) => e.message);
         expect(
           errorMessages.some((msg) =>
-            msg.includes("bookings.validation.endBeforeStart")
+            msg.includes("End date cannot be earlier than start date")
           )
         ).toBe(true);
       }
@@ -474,7 +474,7 @@ describe("BookingFormSchema - override timezone handling", () => {
  * with no offset. Previously the schema fed that wire string into
  * `z.coerce.date()`, which is interpreted in the server's local zone (UTC in
  * production). For users west of UTC, valid future bookings were rejected as
- * "bookings.validation.startInFuture". The fix parses the wire string with
+ * "Start date must be in the future". The fix parses the wire string with
  * Luxon using `prefs.timeZone`.
  */
 describe("BookingFormSchema - datetime-local wire string (1HC regression)", () => {
@@ -580,7 +580,9 @@ describe("BookingFormSchema - datetime-local wire string (1HC regression)", () =
     if (!result.success) {
       const errorMessages = result.error.issues.map((e) => e.message);
       expect(
-        errorMessages.some((msg) => msg === "bookings.validation.startInFuture")
+        errorMessages.some((msg) =>
+          msg.toLowerCase().includes("must be in the future")
+        )
       ).toBe(true);
     }
   });
@@ -610,7 +612,9 @@ describe("BookingFormSchema - datetime-local wire string (1HC regression)", () =
     if (!result.success) {
       const errorMessages = result.error.issues.map((e) => e.message);
       expect(
-        errorMessages.some((msg) => msg === "bookings.validation.invalidDate")
+        errorMessages.some((msg) =>
+          msg.toLowerCase().includes("invalid date format")
+        )
       ).toBe(true);
     }
   });
@@ -935,7 +939,7 @@ describe("DuplicateBookingSchema - date validation", () => {
           (e) => e.path.join(".") === "endDate"
         );
         expect(endDateIssue?.message).toBe(
-          "bookings.validation.endBeforeStart"
+          "End date cannot be earlier than start date"
         );
       }
     });
@@ -1175,7 +1179,7 @@ describe("BookingFormSchema - pref timezone drives the stored UTC (config date f
  * A caller that omitted the zone used to fall through to `coerceLocalDate`'s UTC
  * default, so the typed wall-clock was read as UTC. For America/Chicago (UTC-5
  * in summer) that shifts the instant 5 hours into the past, and the plain
- * future-date check rejects it with "bookings.validation.startInFuture". The
+ * future-date check rejects it with "Start date must be in the future". The
  * user therefore could not book anything less than their UTC offset ahead —
  * reported from the field as "unable to create a booking unless the time is
  * 5 hours in advance".
@@ -1267,7 +1271,7 @@ describe("BookingFormSchema - near-future start, user west of UTC", () => {
     // three hours BEFORE the current 13:00, so it looks like the past.
     const result = parseWith("UTC", "2026-08-18T15:00", "2026-08-18T17:00");
     expect(result.success).toBe(false);
-    expect(messages(result)).toContain("bookings.validation.startInFuture");
+    expect(messages(result)).toContain("Start date must be in the future");
   });
 
   it("shows the rejection window equals the user's UTC offset", () => {
@@ -1370,7 +1374,7 @@ describe("BookingFormSchema - custodian field", () => {
       expect(
         result.error.issues.find((issue) => issue.path[0] === "custodian")
           ?.message
-      ).toBe("bookings.validation.custodianRequired");
+      ).toBe("Please select a custodian");
     }
   });
 

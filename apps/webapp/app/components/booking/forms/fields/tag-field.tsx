@@ -4,6 +4,7 @@ import { useLoaderData } from "react-router";
 import FormRow from "~/components/forms/form-row";
 import MultiSelect from "~/components/multi-select/multi-select";
 import { tw } from "~/utils/tw";
+import { translateBookingValidation } from "../validation-messages";
 
 type TagFieldProps = {
   className?: string;
@@ -46,7 +47,7 @@ export default function TagField({
         name="tags"
         disabled={disabled}
         required={required}
-        error={error}
+        error={error ? translateBookingValidation(t, error) : error}
       />
     </FormRow>
   );

@@ -5,6 +5,7 @@ import FormRow from "~/components/forms/form-row";
 import type { ModelFilterItem } from "~/hooks/use-model-filters";
 import type { NewBookingLoaderReturnType } from "~/routes/_layout+/bookings.new";
 import { resolveTeamMemberName } from "~/utils/user";
+import { translateBookingValidation } from "../validation-messages";
 
 // Extract the team member type from the loader return type
 export type TeamMemberType = ReturnType<
@@ -83,7 +84,11 @@ export function CustodianField({
         }
       />
 
-      {error ? <div className="text-sm text-error-500">{error}</div> : null}
+      {error ? (
+        <div className="text-sm text-error-500">
+          {translateBookingValidation(t, error)}
+        </div>
+      ) : null}
       <p className="mt-2 text-[14px] text-gray-600">
         {t("bookings.form.custodianHint")}
       </p>

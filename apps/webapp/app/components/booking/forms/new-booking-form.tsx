@@ -28,6 +28,7 @@ import { DescriptionField } from "./fields/description";
 import { NameField } from "./fields/name";
 import { NotificationRecipientsField } from "./fields/notification-recipients";
 import { BookingFormSchema, type BookingFormSchemaType } from "./forms-schema";
+import { translateBookingValidation } from "./validation-messages";
 import { Button } from "../../shared/button";
 import { Card } from "../../shared/card";
 
@@ -186,9 +187,14 @@ export function NewBookingForm({ booking, action }: NewBookingFormData) {
                   existingTags={[]}
                   suggestions={tagsSuggestions}
                   required={bookingSettings.tagsRequired}
-                  error={
-                    validationErrors?.tags?.message || zo.errors.tags()?.message
-                  }
+                  error={(() => {
+                    const message =
+                      validationErrors?.tags?.message ||
+                      zo.errors.tags()?.message;
+                    return message
+                      ? translateBookingValidation(t, message)
+                      : message;
+                  })()}
                 />
               </Card>
               <Card className="field-card m-0">

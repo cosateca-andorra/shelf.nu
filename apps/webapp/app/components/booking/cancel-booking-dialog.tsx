@@ -26,13 +26,13 @@ import {
 } from "~/components/shared/modal";
 import { useDisabled } from "~/hooks/use-disabled";
 import { useFetcherOutcomeSinceOpen } from "~/hooks/use-fetcher-error-since-open";
-import { translateMessage } from "~/i18n";
 import { getValidationErrors } from "~/utils/http";
 import type { DataOrErrorResponse } from "~/utils/http.server";
 import { tw } from "~/utils/tw";
 import { BookingActionTrigger } from "./booking-action-trigger";
 import type { BookingActionTriggerVariant } from "./booking-action-trigger";
 import { CancelBookingSchema } from "./forms/forms-schema";
+import { translateBookingValidation } from "./forms/validation-messages";
 import { AlertIcon } from "../icons/library";
 
 /** Props for {@link CancelBookingDialog}. */
@@ -126,7 +126,7 @@ export function CancelBookingDialog({
             {(validationErrors?.cancellationReason?.message ||
               zo.errors.cancellationReason()?.message) && (
               <p className="text-sm text-error-500">
-                {translateMessage(
+                {translateBookingValidation(
                   t,
                   validationErrors?.cancellationReason?.message ||
                     zo.errors.cancellationReason()?.message ||

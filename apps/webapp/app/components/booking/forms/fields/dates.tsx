@@ -15,6 +15,7 @@ import type {
 } from "~/hooks/use-working-hours";
 import { DATE_TIME_FORMAT } from "~/utils/constants";
 import { tw } from "~/utils/tw";
+import { translateBookingValidation } from "../validation-messages";
 
 export function DatesFields({
   startDate,
@@ -60,7 +61,11 @@ export function DatesFields({
           hideLabel
           name={startDateName}
           disabled={workingHoursDisabled}
-          error={startDateError}
+          error={
+            startDateError
+              ? translateBookingValidation(t, startDateError)
+              : startDateError
+          }
           className="w-full"
           // Controlled (mirrors the End Date input below) so the field stays in
           // sync with `startDate` state. When the parent re-renders with a new
@@ -140,7 +145,11 @@ export function DatesFields({
           hideLabel
           name={endDateName}
           disabled={workingHoursDisabled}
-          error={endDateError}
+          error={
+            endDateError
+              ? translateBookingValidation(t, endDateError)
+              : endDateError
+          }
           className="w-full"
           placeholder="Booking"
           required

@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import FormRow from "~/components/forms/form-row";
 import Input from "~/components/forms/input";
+import { translateBookingValidation } from "../validation-messages";
 
 export function DescriptionField({
   description,
@@ -25,7 +26,7 @@ export function DescriptionField({
         hideLabel
         name={fieldName}
         disabled={disabled}
-        error={error}
+        error={error ? translateBookingValidation(t, error) : error}
         className="mobile-styling-only w-full p-0"
         defaultValue={description || undefined}
         placeholder={t("bookings.form.descriptionPlaceholder")}
