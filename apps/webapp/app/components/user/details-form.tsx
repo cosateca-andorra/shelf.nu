@@ -1,4 +1,5 @@
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useActionData } from "react-router";
 import { useZorm } from "react-zorm";
 import z from "zod";
@@ -20,11 +21,9 @@ import { Card } from "../shared/card";
 export const UserDetailsFormSchema = z.object({
   email: z
     .string()
-    .email("Please enter a valid email.")
+    .email("settings.validation.validEmailDot")
     .transform((email) => email.toLowerCase()),
-  username: z
-    .string()
-    .min(4, { message: "Must be at least 4 characters long" }),
+  username: z.string().min(4, { message: "settings.validation.min4" }),
   firstName: z.string().optional(),
   lastName: z.string().optional(),
 });
@@ -40,6 +39,7 @@ export function UserDetailsForm({
 }: {
   user: ReturnType<typeof getUserWithContact>;
 }) {
+  const { t } = useTranslation();
   const zo = useZorm("NewQuestionWizardScreen", UserDetailsFormSchema);
   const data = useActionData<UserPageActionData>();
   const usernameError =
@@ -51,7 +51,7 @@ export function UserDetailsForm({
   const isDisabled =
     disabled ||
     (user.sso && {
-      reason: "You cannot edit your details when using SSO.",
+      reason: t("settings.details.ssoLocked"),
     });
 
   const profilePictureError =
@@ -62,9 +62,11 @@ export function UserDetailsForm({
   return (
     <Card className="my-0">
       <div className="mb-6">
-        <h3 className="text-text-lg font-semibold">My details</h3>
+        <h3 className="text-text-lg font-semibold">
+          {t("settings.details.title")}
+        </h3>
         <p className="text-sm text-gray-600">
-          Update your photo and personal details here.
+          {t("settings.details.subtitle")}
         </p>
       </div>
       <Form
@@ -75,13 +77,13 @@ export function UserDetailsForm({
         encType="multipart/form-data"
       >
         <FormRow
-          rowLabel={"Full name"}
+          rowLabel={t("settings.details.fullName")}
           className="border-t"
           required={zodFieldIsRequired(UserDetailsFormSchema.shape.firstName)}
         >
           <div className="flex gap-6">
             <Input
-              label="First name"
+              label={t("settings.details.firstName")}
               autoComplete="given-name"
               type="text"
               name={zo.fields.firstName()}
@@ -93,7 +95,7 @@ export function UserDetailsForm({
               disabled={isDisabled}
             />
             <Input
-              label="Last name"
+              label={t("settings.details.lastName")}
               autoComplete="family-name"
               type="text"
               name={zo.fields.lastName()}
@@ -107,7 +109,7 @@ export function UserDetailsForm({
           </div>
         </FormRow>
         <FormRow
-          rowLabel="Email address"
+          rowLabel={t("settings.details.email")}
           className="relative"
           required={zodFieldIsRequired(UserDetailsFormSchema.shape.email.in)}
         >
@@ -129,17 +131,17 @@ export function UserDetailsForm({
             value={user?.email}
             className="w-full"
             disabled={true}
-            title="To change your email address, please contact support."
+            title={t("settings.details.emailTitle")}
             required={zodFieldIsRequired(UserDetailsFormSchema.shape.email.in)}
           />
           <ChangeEmailForm currentEmail={user?.email} />
         </FormRow>
         <FormRow
-          rowLabel="Username"
+          rowLabel={t("settings.details.username")}
           required={zodFieldIsRequired(UserDetailsFormSchema.shape.username)}
         >
           <Input
-            label="Username"
+            label={t("settings.details.username")}
             hideLabel={true}
             addOn="shelf.nu/"
             type="text"
@@ -152,12 +154,15 @@ export function UserDetailsForm({
             disabled={isDisabled}
           />
         </FormRow>
-        <FormRow rowLabel="Profile picture" className="border-b-0">
+        <FormRow
+          rowLabel={t("settings.details.profilePicture")}
+          className="border-b-0"
+        >
           <ImageFileField
             name="profile-picture"
-            label="Profile picture"
+            label={t("settings.details.profilePicture")}
             currentImage={<ProfilePicture />}
-            previewAlt="New profile picture"
+            previewAlt={t("settings.details.newProfilePicture")}
             previewClassName="size-16 rounded-[4px] object-cover"
             error={profilePictureError}
             disabled={disabled}
@@ -171,7 +176,7 @@ export function UserDetailsForm({
             name="intent"
             value="updateUser"
           >
-            Save
+            {t("settings.common.save")}
           </Button>
         </div>
       </Form>

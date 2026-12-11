@@ -17,7 +17,7 @@
 import type { DateFormatPreference } from "@prisma/client";
 import { EnumPreferenceSelect } from "./enum-preference-select";
 
-/** One selectable date-format option. */
+/** One selectable date-format option; label and description are translation keys. */
 type Option = {
   value: DateFormatPreference;
   label: string;
@@ -27,28 +27,28 @@ type Option = {
 const OPTIONS: Option[] = [
   {
     value: "DD_MM_YYYY",
-    label: "Day / Month / Year",
-    description: "e.g. 03/04/2026",
+    label: "settings.langRegion.dmy",
+    description: "settings.langRegion.egDmy",
   },
   {
     value: "MM_DD_YYYY",
-    label: "Month / Day / Year",
-    description: "e.g. 04/03/2026",
+    label: "settings.langRegion.mdy",
+    description: "settings.langRegion.egMdy",
   },
   {
     value: "YYYY_MM_DD",
-    label: "Year / Month / Day",
-    description: "e.g. 2026-04-03",
+    label: "settings.langRegion.ymd",
+    description: "settings.langRegion.egYmd",
   },
   {
     value: "MMM_DD_YYYY",
-    label: "Month name / Day / Year",
-    description: "e.g. Jul 20, 2026",
+    label: "settings.langRegion.mmmdy",
+    description: "settings.langRegion.egMmmdy",
   },
   {
     value: "DD_MMM_YYYY",
-    label: "Day / Month name / Year",
-    description: "e.g. 20 Jul 2026",
+    label: "settings.langRegion.dmmmy",
+    description: "settings.langRegion.egDmmmy",
   },
 ];
 
@@ -78,7 +78,7 @@ export function DateFormatSelect(props: DateFormatSelectProps) {
     <EnumPreferenceSelect
       {...props}
       options={OPTIONS}
-      ariaLabel="Date format options"
+      ariaLabel="settings.langRegion.dateFormatOptions"
     />
   );
 }
