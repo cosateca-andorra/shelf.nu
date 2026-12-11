@@ -1259,9 +1259,18 @@
       ]
     },
     "MANAGER": {
-      "asset": ["read", "out-of-service", "custody"],
-      "assetIndexSettings": ["read", "update"],
-      "qr": ["read"],
+      "asset": [
+        "read",
+        "out-of-service",
+        "custody"
+      ],
+      "assetIndexSettings": [
+        "read",
+        "update"
+      ],
+      "qr": [
+        "read"
+      ],
       "booking": [
         "create",
         "read",
@@ -1277,40 +1286,104 @@
         "manage-assets",
         "manage-kits"
       ],
-      "bookingNote": ["create", "read", "update", "delete"],
+      "bookingNote": [
+        "create",
+        "read",
+        "update",
+        "delete"
+      ],
       "tag": [],
       "category": [],
-      "location": ["read"],
+      "location": [
+        "read"
+      ],
       "locationNote": [],
       "customField": [],
       "workspace": [],
-      "teamMember": ["read"],
-      "teamMemberProfile": ["read"],
+      "teamMember": [
+        "read"
+      ],
+      "teamMemberProfile": [
+        "read"
+      ],
       "dashboard": [],
       "generalSettings": [],
-      "workingHours": ["read"],
+      "workingHours": [
+        "read"
+      ],
       "subscription": [],
-      "kit": ["read", "custody"],
-      "note": ["create", "read", "delete"],
-      "scan": ["read"],
-      "custody": ["read"],
-      "assetReminders": ["create", "read", "update", "delete"],
-      "audit": ["create", "read", "update", "delete", "archive"],
-      "auditNote": ["create", "read", "update", "delete"],
+      "kit": [
+        "read",
+        "custody"
+      ],
+      "note": [
+        "create",
+        "read",
+        "delete"
+      ],
+      "scan": [
+        "read"
+      ],
+      "custody": [
+        "read"
+      ],
+      "assetReminders": [
+        "create",
+        "read",
+        "update",
+        "delete"
+      ],
+      "audit": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "archive"
+      ],
+      "auditNote": [
+        "create",
+        "read",
+        "update",
+        "delete"
+      ],
       "reports": [],
       "teamMemberNote": [],
-      "nonRegisteredMember": ["create", "read", "update"],
-      "assetModel": ["read"],
+      "nonRegisteredMember": [
+        "create",
+        "read",
+        "update"
+      ],
+      "assetModel": [
+        "read"
+      ],
       "emailSettings": [],
-      "user-data": ["read", "update"],
-      "update": ["read"],
-      "command-palette-search": ["read"],
-      "problemReport": ["create", "read", "update"]
+      "user-data": [
+        "read",
+        "update"
+      ],
+      "update": [
+        "read"
+      ],
+      "command-palette-search": [
+        "read"
+      ],
+      "problemReport": [
+        "create",
+        "read",
+        "update"
+      ]
     },
     "SELF_SERVICE": {
-      "asset": ["read", "custody"],
-      "assetIndexSettings": ["read"],
-      "qr": ["read"],
+      "asset": [
+        "read",
+        "custody"
+      ],
+      "assetIndexSettings": [
+        "read"
+      ],
+      "qr": [
+        "read"
+      ],
       "booking": [
         "create",
         "read",
@@ -1324,7 +1397,10 @@
         "manage-assets",
         "manage-kits"
       ],
-      "bookingNote": ["create", "read"],
+      "bookingNote": [
+        "create",
+        "read"
+      ],
       "tag": [],
       "category": [],
       "location": [],
@@ -1335,29 +1411,55 @@
       "teamMemberProfile": [],
       "dashboard": [],
       "generalSettings": [],
-      "workingHours": ["read"],
+      "workingHours": [
+        "read"
+      ],
       "subscription": [],
-      "kit": ["read", "custody"],
+      "kit": [
+        "read",
+        "custody"
+      ],
       "note": [],
       "scan": [],
       "custody": [],
       "assetReminders": [],
-      "audit": ["read", "update"],
-      "auditNote": ["create", "read"],
+      "audit": [
+        "read",
+        "update"
+      ],
+      "auditNote": [
+        "create",
+        "read"
+      ],
       "reports": [],
       "teamMemberNote": [],
       "nonRegisteredMember": [],
       "assetModel": [],
       "emailSettings": [],
-      "user-data": ["read", "update"],
-      "update": ["read"],
-      "command-palette-search": ["read"],
-      "problemReport": ["create"]
+      "user-data": [
+        "read",
+        "update"
+      ],
+      "update": [
+        "read"
+      ],
+      "command-palette-search": [
+        "read"
+      ],
+      "problemReport": [
+        "create"
+      ]
     },
     "BASE": {
-      "asset": ["read"],
-      "assetIndexSettings": ["read"],
-      "qr": ["read"],
+      "asset": [
+        "read"
+      ],
+      "assetIndexSettings": [
+        "read"
+      ],
+      "qr": [
+        "read"
+      ],
       "booking": [
         "create",
         "read",
@@ -1367,7 +1469,10 @@
         "manage-assets",
         "manage-kits"
       ],
-      "bookingNote": ["create", "read"],
+      "bookingNote": [
+        "create",
+        "read"
+      ],
       "tag": [],
       "category": [],
       "location": [],
@@ -1378,24 +1483,45 @@
       "teamMemberProfile": [],
       "dashboard": [],
       "generalSettings": [],
-      "workingHours": ["read"],
+      "workingHours": [
+        "read"
+      ],
       "subscription": [],
-      "kit": ["read"],
+      "kit": [
+        "read"
+      ],
       "note": [],
       "scan": [],
       "custody": [],
       "assetReminders": [],
-      "audit": ["read", "update"],
-      "auditNote": ["create", "read"],
+      "audit": [
+        "read",
+        "update"
+      ],
+      "auditNote": [
+        "create",
+        "read"
+      ],
       "reports": [],
       "teamMemberNote": [],
       "nonRegisteredMember": [],
-      "assetModel": ["read"],
+      "assetModel": [
+        "read"
+      ],
       "emailSettings": [],
-      "user-data": ["read", "update"],
-      "update": ["read"],
-      "command-palette-search": ["read"],
-      "problemReport": ["create"]
+      "user-data": [
+        "read",
+        "update"
+      ],
+      "update": [
+        "read"
+      ],
+      "command-palette-search": [
+        "read"
+      ],
+      "problemReport": [
+        "create"
+      ]
     },
     "OWNER+ADMIN": {
       "asset": [
@@ -7688,9 +7814,18 @@
       ]
     },
     "MANAGER+SELF_SERVICE": {
-      "asset": ["read", "out-of-service", "custody"],
-      "assetIndexSettings": ["read", "update"],
-      "qr": ["read"],
+      "asset": [
+        "read",
+        "out-of-service",
+        "custody"
+      ],
+      "assetIndexSettings": [
+        "read",
+        "update"
+      ],
+      "qr": [
+        "read"
+      ],
       "booking": [
         "create",
         "read",
@@ -7706,40 +7841,106 @@
         "manage-assets",
         "manage-kits"
       ],
-      "bookingNote": ["create", "read", "update", "delete"],
+      "bookingNote": [
+        "create",
+        "read",
+        "update",
+        "delete"
+      ],
       "tag": [],
       "category": [],
-      "location": ["read"],
+      "location": [
+        "read"
+      ],
       "locationNote": [],
       "customField": [],
       "workspace": [],
-      "teamMember": ["read"],
-      "teamMemberProfile": ["read"],
+      "teamMember": [
+        "read"
+      ],
+      "teamMemberProfile": [
+        "read"
+      ],
       "dashboard": [],
       "generalSettings": [],
-      "workingHours": ["read"],
+      "workingHours": [
+        "read"
+      ],
       "subscription": [],
-      "kit": ["read", "custody"],
-      "note": ["create", "read", "delete"],
-      "scan": ["read"],
-      "custody": ["read"],
-      "assetReminders": ["create", "read", "update", "delete"],
-      "audit": ["create", "read", "update", "delete", "archive"],
-      "auditNote": ["create", "read", "update", "delete"],
+      "kit": [
+        "read",
+        "custody"
+      ],
+      "note": [
+        "create",
+        "read",
+        "delete"
+      ],
+      "scan": [
+        "read"
+      ],
+      "custody": [
+        "read"
+      ],
+      "assetReminders": [
+        "create",
+        "read",
+        "update",
+        "delete"
+      ],
+      "audit": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "archive"
+      ],
+      "auditNote": [
+        "create",
+        "read",
+        "update",
+        "delete"
+      ],
       "reports": [],
       "teamMemberNote": [],
-      "nonRegisteredMember": ["create", "read", "update"],
-      "assetModel": ["read"],
+      "nonRegisteredMember": [
+        "create",
+        "read",
+        "update"
+      ],
+      "assetModel": [
+        "read"
+      ],
       "emailSettings": [],
-      "user-data": ["read", "update"],
-      "update": ["read"],
-      "command-palette-search": ["read"],
-      "problemReport": ["create", "read", "update"]
+      "user-data": [
+        "read",
+        "update"
+      ],
+      "update": [
+        "read"
+      ],
+      "command-palette-search": [
+        "read"
+      ],
+      "problemReport": [
+        "create",
+        "read",
+        "update"
+      ]
     },
     "MANAGER+BASE": {
-      "asset": ["read", "out-of-service", "custody"],
-      "assetIndexSettings": ["read", "update"],
-      "qr": ["read"],
+      "asset": [
+        "read",
+        "out-of-service",
+        "custody"
+      ],
+      "assetIndexSettings": [
+        "read",
+        "update"
+      ],
+      "qr": [
+        "read"
+      ],
       "booking": [
         "create",
         "read",
@@ -7755,35 +7956,92 @@
         "manage-assets",
         "manage-kits"
       ],
-      "bookingNote": ["create", "read", "update", "delete"],
+      "bookingNote": [
+        "create",
+        "read",
+        "update",
+        "delete"
+      ],
       "tag": [],
       "category": [],
-      "location": ["read"],
+      "location": [
+        "read"
+      ],
       "locationNote": [],
       "customField": [],
       "workspace": [],
-      "teamMember": ["read"],
-      "teamMemberProfile": ["read"],
+      "teamMember": [
+        "read"
+      ],
+      "teamMemberProfile": [
+        "read"
+      ],
       "dashboard": [],
       "generalSettings": [],
-      "workingHours": ["read"],
+      "workingHours": [
+        "read"
+      ],
       "subscription": [],
-      "kit": ["read", "custody"],
-      "note": ["create", "read", "delete"],
-      "scan": ["read"],
-      "custody": ["read"],
-      "assetReminders": ["create", "read", "update", "delete"],
-      "audit": ["create", "read", "update", "delete", "archive"],
-      "auditNote": ["create", "read", "update", "delete"],
+      "kit": [
+        "read",
+        "custody"
+      ],
+      "note": [
+        "create",
+        "read",
+        "delete"
+      ],
+      "scan": [
+        "read"
+      ],
+      "custody": [
+        "read"
+      ],
+      "assetReminders": [
+        "create",
+        "read",
+        "update",
+        "delete"
+      ],
+      "audit": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "archive"
+      ],
+      "auditNote": [
+        "create",
+        "read",
+        "update",
+        "delete"
+      ],
       "reports": [],
       "teamMemberNote": [],
-      "nonRegisteredMember": ["create", "read", "update"],
-      "assetModel": ["read"],
+      "nonRegisteredMember": [
+        "create",
+        "read",
+        "update"
+      ],
+      "assetModel": [
+        "read"
+      ],
       "emailSettings": [],
-      "user-data": ["read", "update"],
-      "update": ["read"],
-      "command-palette-search": ["read"],
-      "problemReport": ["create", "read", "update"]
+      "user-data": [
+        "read",
+        "update"
+      ],
+      "update": [
+        "read"
+      ],
+      "command-palette-search": [
+        "read"
+      ],
+      "problemReport": [
+        "create",
+        "read",
+        "update"
+      ]
     },
     "SELF_SERVICE+OWNER": {
       "asset": [
@@ -9044,9 +9302,18 @@
       ]
     },
     "SELF_SERVICE+MANAGER": {
-      "asset": ["read", "out-of-service", "custody"],
-      "assetIndexSettings": ["read", "update"],
-      "qr": ["read"],
+      "asset": [
+        "read",
+        "out-of-service",
+        "custody"
+      ],
+      "assetIndexSettings": [
+        "read",
+        "update"
+      ],
+      "qr": [
+        "read"
+      ],
       "booking": [
         "create",
         "read",
@@ -9062,40 +9329,104 @@
         "manage-assets",
         "manage-kits"
       ],
-      "bookingNote": ["create", "read", "update", "delete"],
+      "bookingNote": [
+        "create",
+        "read",
+        "update",
+        "delete"
+      ],
       "tag": [],
       "category": [],
-      "location": ["read"],
+      "location": [
+        "read"
+      ],
       "locationNote": [],
       "customField": [],
       "workspace": [],
-      "teamMember": ["read"],
-      "teamMemberProfile": ["read"],
+      "teamMember": [
+        "read"
+      ],
+      "teamMemberProfile": [
+        "read"
+      ],
       "dashboard": [],
       "generalSettings": [],
-      "workingHours": ["read"],
+      "workingHours": [
+        "read"
+      ],
       "subscription": [],
-      "kit": ["read", "custody"],
-      "note": ["create", "read", "delete"],
-      "scan": ["read"],
-      "custody": ["read"],
-      "assetReminders": ["create", "read", "update", "delete"],
-      "audit": ["create", "read", "update", "delete", "archive"],
-      "auditNote": ["create", "read", "update", "delete"],
+      "kit": [
+        "read",
+        "custody"
+      ],
+      "note": [
+        "create",
+        "read",
+        "delete"
+      ],
+      "scan": [
+        "read"
+      ],
+      "custody": [
+        "read"
+      ],
+      "assetReminders": [
+        "create",
+        "read",
+        "update",
+        "delete"
+      ],
+      "audit": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "archive"
+      ],
+      "auditNote": [
+        "create",
+        "read",
+        "update",
+        "delete"
+      ],
       "reports": [],
       "teamMemberNote": [],
-      "nonRegisteredMember": ["create", "read", "update"],
-      "assetModel": ["read"],
+      "nonRegisteredMember": [
+        "create",
+        "read",
+        "update"
+      ],
+      "assetModel": [
+        "read"
+      ],
       "emailSettings": [],
-      "user-data": ["read", "update"],
-      "update": ["read"],
-      "command-palette-search": ["read"],
-      "problemReport": ["create", "read", "update"]
+      "user-data": [
+        "read",
+        "update"
+      ],
+      "update": [
+        "read"
+      ],
+      "command-palette-search": [
+        "read"
+      ],
+      "problemReport": [
+        "create",
+        "read",
+        "update"
+      ]
     },
     "SELF_SERVICE+BASE": {
-      "asset": ["read", "custody"],
-      "assetIndexSettings": ["read"],
-      "qr": ["read"],
+      "asset": [
+        "read",
+        "custody"
+      ],
+      "assetIndexSettings": [
+        "read"
+      ],
+      "qr": [
+        "read"
+      ],
       "booking": [
         "create",
         "read",
@@ -9109,7 +9440,10 @@
         "manage-assets",
         "manage-kits"
       ],
-      "bookingNote": ["create", "read"],
+      "bookingNote": [
+        "create",
+        "read"
+      ],
       "tag": [],
       "category": [],
       "location": [],
@@ -9120,24 +9454,46 @@
       "teamMemberProfile": [],
       "dashboard": [],
       "generalSettings": [],
-      "workingHours": ["read"],
+      "workingHours": [
+        "read"
+      ],
       "subscription": [],
-      "kit": ["read", "custody"],
+      "kit": [
+        "read",
+        "custody"
+      ],
       "note": [],
       "scan": [],
       "custody": [],
       "assetReminders": [],
-      "audit": ["read", "update"],
-      "auditNote": ["create", "read"],
+      "audit": [
+        "read",
+        "update"
+      ],
+      "auditNote": [
+        "create",
+        "read"
+      ],
       "reports": [],
       "teamMemberNote": [],
       "nonRegisteredMember": [],
-      "assetModel": ["read"],
+      "assetModel": [
+        "read"
+      ],
       "emailSettings": [],
-      "user-data": ["read", "update"],
-      "update": ["read"],
-      "command-palette-search": ["read"],
-      "problemReport": ["create"]
+      "user-data": [
+        "read",
+        "update"
+      ],
+      "update": [
+        "read"
+      ],
+      "command-palette-search": [
+        "read"
+      ],
+      "problemReport": [
+        "create"
+      ]
     },
     "BASE+OWNER": {
       "asset": [
@@ -10398,9 +10754,18 @@
       ]
     },
     "BASE+MANAGER": {
-      "asset": ["read", "out-of-service", "custody"],
-      "assetIndexSettings": ["read", "update"],
-      "qr": ["read"],
+      "asset": [
+        "read",
+        "out-of-service",
+        "custody"
+      ],
+      "assetIndexSettings": [
+        "read",
+        "update"
+      ],
+      "qr": [
+        "read"
+      ],
       "booking": [
         "create",
         "read",
@@ -10416,40 +10781,104 @@
         "manage-assets",
         "manage-kits"
       ],
-      "bookingNote": ["create", "read", "update", "delete"],
+      "bookingNote": [
+        "create",
+        "read",
+        "update",
+        "delete"
+      ],
       "tag": [],
       "category": [],
-      "location": ["read"],
+      "location": [
+        "read"
+      ],
       "locationNote": [],
       "customField": [],
       "workspace": [],
-      "teamMember": ["read"],
-      "teamMemberProfile": ["read"],
+      "teamMember": [
+        "read"
+      ],
+      "teamMemberProfile": [
+        "read"
+      ],
       "dashboard": [],
       "generalSettings": [],
-      "workingHours": ["read"],
+      "workingHours": [
+        "read"
+      ],
       "subscription": [],
-      "kit": ["read", "custody"],
-      "note": ["create", "read", "delete"],
-      "scan": ["read"],
-      "custody": ["read"],
-      "assetReminders": ["create", "read", "update", "delete"],
-      "audit": ["create", "read", "update", "delete", "archive"],
-      "auditNote": ["create", "read", "update", "delete"],
+      "kit": [
+        "read",
+        "custody"
+      ],
+      "note": [
+        "create",
+        "read",
+        "delete"
+      ],
+      "scan": [
+        "read"
+      ],
+      "custody": [
+        "read"
+      ],
+      "assetReminders": [
+        "create",
+        "read",
+        "update",
+        "delete"
+      ],
+      "audit": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "archive"
+      ],
+      "auditNote": [
+        "create",
+        "read",
+        "update",
+        "delete"
+      ],
       "reports": [],
       "teamMemberNote": [],
-      "nonRegisteredMember": ["create", "read", "update"],
-      "assetModel": ["read"],
+      "nonRegisteredMember": [
+        "create",
+        "read",
+        "update"
+      ],
+      "assetModel": [
+        "read"
+      ],
       "emailSettings": [],
-      "user-data": ["read", "update"],
-      "update": ["read"],
-      "command-palette-search": ["read"],
-      "problemReport": ["create", "read", "update"]
+      "user-data": [
+        "read",
+        "update"
+      ],
+      "update": [
+        "read"
+      ],
+      "command-palette-search": [
+        "read"
+      ],
+      "problemReport": [
+        "create",
+        "read",
+        "update"
+      ]
     },
     "BASE+SELF_SERVICE": {
-      "asset": ["read", "custody"],
-      "assetIndexSettings": ["read"],
-      "qr": ["read"],
+      "asset": [
+        "read",
+        "custody"
+      ],
+      "assetIndexSettings": [
+        "read"
+      ],
+      "qr": [
+        "read"
+      ],
       "booking": [
         "create",
         "read",
@@ -10463,7 +10892,10 @@
         "manage-assets",
         "manage-kits"
       ],
-      "bookingNote": ["create", "read"],
+      "bookingNote": [
+        "create",
+        "read"
+      ],
       "tag": [],
       "category": [],
       "location": [],
@@ -10474,24 +10906,46 @@
       "teamMemberProfile": [],
       "dashboard": [],
       "generalSettings": [],
-      "workingHours": ["read"],
+      "workingHours": [
+        "read"
+      ],
       "subscription": [],
-      "kit": ["read", "custody"],
+      "kit": [
+        "read",
+        "custody"
+      ],
       "note": [],
       "scan": [],
       "custody": [],
       "assetReminders": [],
-      "audit": ["read", "update"],
-      "auditNote": ["create", "read"],
+      "audit": [
+        "read",
+        "update"
+      ],
+      "auditNote": [
+        "create",
+        "read"
+      ],
       "reports": [],
       "teamMemberNote": [],
       "nonRegisteredMember": [],
-      "assetModel": ["read"],
+      "assetModel": [
+        "read"
+      ],
       "emailSettings": [],
-      "user-data": ["read", "update"],
-      "update": ["read"],
-      "command-palette-search": ["read"],
-      "problemReport": ["create"]
+      "user-data": [
+        "read",
+        "update"
+      ],
+      "update": [
+        "read"
+      ],
+      "command-palette-search": [
+        "read"
+      ],
+      "problemReport": [
+        "create"
+      ]
     },
     "(none)": {
       "asset": [],
@@ -10569,9 +11023,17 @@
       "OWNER": {},
       "ADMIN": {},
       "MANAGER": {
-        "asset": ["create", "update"],
-        "qr": ["update"],
-        "kit": ["create", "update"]
+        "asset": [
+          "create",
+          "update"
+        ],
+        "qr": [
+          "update"
+        ],
+        "kit": [
+          "create",
+          "update"
+        ]
       },
       "SELF_SERVICE": {},
       "BASE": {},
@@ -10586,29 +11048,61 @@
       "MANAGER+OWNER": {},
       "MANAGER+ADMIN": {},
       "MANAGER+SELF_SERVICE": {
-        "asset": ["create", "update"],
-        "qr": ["update"],
-        "kit": ["create", "update"]
+        "asset": [
+          "create",
+          "update"
+        ],
+        "qr": [
+          "update"
+        ],
+        "kit": [
+          "create",
+          "update"
+        ]
       },
       "MANAGER+BASE": {
-        "asset": ["create", "update"],
-        "qr": ["update"],
-        "kit": ["create", "update"]
+        "asset": [
+          "create",
+          "update"
+        ],
+        "qr": [
+          "update"
+        ],
+        "kit": [
+          "create",
+          "update"
+        ]
       },
       "SELF_SERVICE+OWNER": {},
       "SELF_SERVICE+ADMIN": {},
       "SELF_SERVICE+MANAGER": {
-        "asset": ["create", "update"],
-        "qr": ["update"],
-        "kit": ["create", "update"]
+        "asset": [
+          "create",
+          "update"
+        ],
+        "qr": [
+          "update"
+        ],
+        "kit": [
+          "create",
+          "update"
+        ]
       },
       "SELF_SERVICE+BASE": {},
       "BASE+OWNER": {},
       "BASE+ADMIN": {},
       "BASE+MANAGER": {
-        "asset": ["create", "update"],
-        "qr": ["update"],
-        "kit": ["create", "update"]
+        "asset": [
+          "create",
+          "update"
+        ],
+        "qr": [
+          "update"
+        ],
+        "kit": [
+          "create",
+          "update"
+        ]
       },
       "BASE+SELF_SERVICE": {},
       "(none)": {},
@@ -10721,7 +11215,13 @@
       "mobile": "BASE"
     }
   },
-  "D-01:precedence": ["OWNER", "ADMIN", "MANAGER", "SELF_SERVICE", "BASE"],
+  "D-01:precedence": [
+    "OWNER",
+    "ADMIN",
+    "MANAGER",
+    "SELF_SERVICE",
+    "BASE"
+  ],
   "D-01/B9:membership": {
     "OWNER": {
       "effectiveRole": "OWNER",
@@ -10940,8 +11440,18 @@
       "eligibleAsNewOwner": false
     }
   },
-  "D-05:ssoAssignable": ["ADMIN", "MANAGER", "SELF_SERVICE", "BASE"],
-  "D-04:invitable": ["ADMIN", "BASE", "MANAGER", "SELF_SERVICE"],
+  "D-05:ssoAssignable": [
+    "ADMIN",
+    "MANAGER",
+    "SELF_SERVICE",
+    "BASE"
+  ],
+  "D-04:invitable": [
+    "ADMIN",
+    "BASE",
+    "MANAGER",
+    "SELF_SERVICE"
+  ],
   "D-04:invite-guard": {
     "OWNER": {
       "ADMIN": "allowed",
@@ -12322,31 +12832,147 @@
     }
   },
   "D-21": {
-    "OWNER": ["DRAFT", "RESERVED", "ONGOING", "OVERDUE"],
-    "ADMIN": ["DRAFT", "RESERVED", "ONGOING", "OVERDUE"],
-    "MANAGER": ["DRAFT", "RESERVED", "ONGOING", "OVERDUE"],
-    "SELF_SERVICE": ["DRAFT", "RESERVED"],
-    "BASE": ["DRAFT"],
-    "OWNER+ADMIN": ["DRAFT", "RESERVED", "ONGOING", "OVERDUE"],
-    "OWNER+MANAGER": ["DRAFT", "RESERVED", "ONGOING", "OVERDUE"],
-    "OWNER+SELF_SERVICE": ["DRAFT", "RESERVED", "ONGOING", "OVERDUE"],
-    "OWNER+BASE": ["DRAFT", "RESERVED", "ONGOING", "OVERDUE"],
-    "ADMIN+OWNER": ["DRAFT", "RESERVED", "ONGOING", "OVERDUE"],
-    "ADMIN+MANAGER": ["DRAFT", "RESERVED", "ONGOING", "OVERDUE"],
-    "ADMIN+SELF_SERVICE": ["DRAFT", "RESERVED", "ONGOING", "OVERDUE"],
-    "ADMIN+BASE": ["DRAFT", "RESERVED", "ONGOING", "OVERDUE"],
-    "MANAGER+OWNER": ["DRAFT", "RESERVED", "ONGOING", "OVERDUE"],
-    "MANAGER+ADMIN": ["DRAFT", "RESERVED", "ONGOING", "OVERDUE"],
-    "MANAGER+SELF_SERVICE": ["DRAFT", "RESERVED", "ONGOING", "OVERDUE"],
-    "MANAGER+BASE": ["DRAFT", "RESERVED", "ONGOING", "OVERDUE"],
-    "SELF_SERVICE+OWNER": ["DRAFT", "RESERVED", "ONGOING", "OVERDUE"],
-    "SELF_SERVICE+ADMIN": ["DRAFT", "RESERVED", "ONGOING", "OVERDUE"],
-    "SELF_SERVICE+MANAGER": ["DRAFT", "RESERVED", "ONGOING", "OVERDUE"],
-    "SELF_SERVICE+BASE": ["DRAFT", "RESERVED"],
-    "BASE+OWNER": ["DRAFT", "RESERVED", "ONGOING", "OVERDUE"],
-    "BASE+ADMIN": ["DRAFT", "RESERVED", "ONGOING", "OVERDUE"],
-    "BASE+MANAGER": ["DRAFT", "RESERVED", "ONGOING", "OVERDUE"],
-    "BASE+SELF_SERVICE": ["DRAFT", "RESERVED"],
+    "OWNER": [
+      "DRAFT",
+      "RESERVED",
+      "ONGOING",
+      "OVERDUE"
+    ],
+    "ADMIN": [
+      "DRAFT",
+      "RESERVED",
+      "ONGOING",
+      "OVERDUE"
+    ],
+    "MANAGER": [
+      "DRAFT",
+      "RESERVED",
+      "ONGOING",
+      "OVERDUE"
+    ],
+    "SELF_SERVICE": [
+      "DRAFT",
+      "RESERVED"
+    ],
+    "BASE": [
+      "DRAFT"
+    ],
+    "OWNER+ADMIN": [
+      "DRAFT",
+      "RESERVED",
+      "ONGOING",
+      "OVERDUE"
+    ],
+    "OWNER+MANAGER": [
+      "DRAFT",
+      "RESERVED",
+      "ONGOING",
+      "OVERDUE"
+    ],
+    "OWNER+SELF_SERVICE": [
+      "DRAFT",
+      "RESERVED",
+      "ONGOING",
+      "OVERDUE"
+    ],
+    "OWNER+BASE": [
+      "DRAFT",
+      "RESERVED",
+      "ONGOING",
+      "OVERDUE"
+    ],
+    "ADMIN+OWNER": [
+      "DRAFT",
+      "RESERVED",
+      "ONGOING",
+      "OVERDUE"
+    ],
+    "ADMIN+MANAGER": [
+      "DRAFT",
+      "RESERVED",
+      "ONGOING",
+      "OVERDUE"
+    ],
+    "ADMIN+SELF_SERVICE": [
+      "DRAFT",
+      "RESERVED",
+      "ONGOING",
+      "OVERDUE"
+    ],
+    "ADMIN+BASE": [
+      "DRAFT",
+      "RESERVED",
+      "ONGOING",
+      "OVERDUE"
+    ],
+    "MANAGER+OWNER": [
+      "DRAFT",
+      "RESERVED",
+      "ONGOING",
+      "OVERDUE"
+    ],
+    "MANAGER+ADMIN": [
+      "DRAFT",
+      "RESERVED",
+      "ONGOING",
+      "OVERDUE"
+    ],
+    "MANAGER+SELF_SERVICE": [
+      "DRAFT",
+      "RESERVED",
+      "ONGOING",
+      "OVERDUE"
+    ],
+    "MANAGER+BASE": [
+      "DRAFT",
+      "RESERVED",
+      "ONGOING",
+      "OVERDUE"
+    ],
+    "SELF_SERVICE+OWNER": [
+      "DRAFT",
+      "RESERVED",
+      "ONGOING",
+      "OVERDUE"
+    ],
+    "SELF_SERVICE+ADMIN": [
+      "DRAFT",
+      "RESERVED",
+      "ONGOING",
+      "OVERDUE"
+    ],
+    "SELF_SERVICE+MANAGER": [
+      "DRAFT",
+      "RESERVED",
+      "ONGOING",
+      "OVERDUE"
+    ],
+    "SELF_SERVICE+BASE": [
+      "DRAFT",
+      "RESERVED"
+    ],
+    "BASE+OWNER": [
+      "DRAFT",
+      "RESERVED",
+      "ONGOING",
+      "OVERDUE"
+    ],
+    "BASE+ADMIN": [
+      "DRAFT",
+      "RESERVED",
+      "ONGOING",
+      "OVERDUE"
+    ],
+    "BASE+MANAGER": [
+      "DRAFT",
+      "RESERVED",
+      "ONGOING",
+      "OVERDUE"
+    ],
+    "BASE+SELF_SERVICE": [
+      "DRAFT",
+      "RESERVED"
+    ],
     "(none)": [],
     "UNKNOWN_ROLE": []
   },
@@ -22704,7 +23330,9 @@
       "asset-models",
       "team"
     ],
-    "MANAGER": ["team"],
+    "MANAGER": [
+      "team"
+    ],
     "SELF_SERVICE": [],
     "BASE": [],
     "OWNER+ADMIN": [
@@ -22787,8 +23415,12 @@
       "asset-models",
       "team"
     ],
-    "MANAGER+SELF_SERVICE": ["team"],
-    "MANAGER+BASE": ["team"],
+    "MANAGER+SELF_SERVICE": [
+      "team"
+    ],
+    "MANAGER+BASE": [
+      "team"
+    ],
     "SELF_SERVICE+OWNER": [
       "general",
       "bookings",
@@ -22805,7 +23437,9 @@
       "asset-models",
       "team"
     ],
-    "SELF_SERVICE+MANAGER": ["team"],
+    "SELF_SERVICE+MANAGER": [
+      "team"
+    ],
     "SELF_SERVICE+BASE": [],
     "BASE+OWNER": [
       "general",
@@ -22823,7 +23457,9 @@
       "asset-models",
       "team"
     ],
-    "BASE+MANAGER": ["team"],
+    "BASE+MANAGER": [
+      "team"
+    ],
     "BASE+SELF_SERVICE": [],
     "(none)": [],
     "UNKNOWN_ROLE": []
@@ -25846,7 +26482,9 @@
   "B9:D-05:sso-transition": {
     "OWNER": {
       "ADMIN": {
-        "rolesAfter": ["OWNER"],
+        "rolesAfter": [
+          "OWNER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -25854,7 +26492,9 @@
         }
       },
       "MANAGER": {
-        "rolesAfter": ["OWNER"],
+        "rolesAfter": [
+          "OWNER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -25862,7 +26502,9 @@
         }
       },
       "SELF_SERVICE": {
-        "rolesAfter": ["OWNER"],
+        "rolesAfter": [
+          "OWNER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -25870,7 +26512,9 @@
         }
       },
       "BASE": {
-        "rolesAfter": ["OWNER"],
+        "rolesAfter": [
+          "OWNER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -25878,7 +26522,9 @@
         }
       },
       "none": {
-        "rolesAfter": ["OWNER"],
+        "rolesAfter": [
+          "OWNER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -25888,7 +26534,9 @@
     },
     "ADMIN": {
       "ADMIN": {
-        "rolesAfter": ["ADMIN"],
+        "rolesAfter": [
+          "ADMIN"
+        ],
         "newRole": "ADMIN",
         "transfers": {
           "ownership": false,
@@ -25896,7 +26544,9 @@
         }
       },
       "MANAGER": {
-        "rolesAfter": ["MANAGER"],
+        "rolesAfter": [
+          "MANAGER"
+        ],
         "newRole": "MANAGER",
         "transfers": {
           "ownership": false,
@@ -25904,7 +26554,9 @@
         }
       },
       "SELF_SERVICE": {
-        "rolesAfter": ["SELF_SERVICE"],
+        "rolesAfter": [
+          "SELF_SERVICE"
+        ],
         "newRole": "SELF_SERVICE",
         "transfers": {
           "ownership": true,
@@ -25912,7 +26564,9 @@
         }
       },
       "BASE": {
-        "rolesAfter": ["BASE"],
+        "rolesAfter": [
+          "BASE"
+        ],
         "newRole": "BASE",
         "transfers": {
           "ownership": true,
@@ -25930,7 +26584,9 @@
     },
     "MANAGER": {
       "ADMIN": {
-        "rolesAfter": ["ADMIN"],
+        "rolesAfter": [
+          "ADMIN"
+        ],
         "newRole": "ADMIN",
         "transfers": {
           "ownership": false,
@@ -25938,7 +26594,9 @@
         }
       },
       "MANAGER": {
-        "rolesAfter": ["MANAGER"],
+        "rolesAfter": [
+          "MANAGER"
+        ],
         "newRole": "MANAGER",
         "transfers": {
           "ownership": false,
@@ -25946,7 +26604,9 @@
         }
       },
       "SELF_SERVICE": {
-        "rolesAfter": ["SELF_SERVICE"],
+        "rolesAfter": [
+          "SELF_SERVICE"
+        ],
         "newRole": "SELF_SERVICE",
         "transfers": {
           "ownership": true,
@@ -25954,7 +26614,9 @@
         }
       },
       "BASE": {
-        "rolesAfter": ["BASE"],
+        "rolesAfter": [
+          "BASE"
+        ],
         "newRole": "BASE",
         "transfers": {
           "ownership": true,
@@ -25972,7 +26634,9 @@
     },
     "SELF_SERVICE": {
       "ADMIN": {
-        "rolesAfter": ["ADMIN"],
+        "rolesAfter": [
+          "ADMIN"
+        ],
         "newRole": "ADMIN",
         "transfers": {
           "ownership": false,
@@ -25980,7 +26644,9 @@
         }
       },
       "MANAGER": {
-        "rolesAfter": ["MANAGER"],
+        "rolesAfter": [
+          "MANAGER"
+        ],
         "newRole": "MANAGER",
         "transfers": {
           "ownership": false,
@@ -25988,7 +26654,9 @@
         }
       },
       "SELF_SERVICE": {
-        "rolesAfter": ["SELF_SERVICE"],
+        "rolesAfter": [
+          "SELF_SERVICE"
+        ],
         "newRole": "SELF_SERVICE",
         "transfers": {
           "ownership": false,
@@ -25996,7 +26664,9 @@
         }
       },
       "BASE": {
-        "rolesAfter": ["BASE"],
+        "rolesAfter": [
+          "BASE"
+        ],
         "newRole": "BASE",
         "transfers": {
           "ownership": false,
@@ -26014,7 +26684,9 @@
     },
     "BASE": {
       "ADMIN": {
-        "rolesAfter": ["ADMIN"],
+        "rolesAfter": [
+          "ADMIN"
+        ],
         "newRole": "ADMIN",
         "transfers": {
           "ownership": false,
@@ -26022,7 +26694,9 @@
         }
       },
       "MANAGER": {
-        "rolesAfter": ["MANAGER"],
+        "rolesAfter": [
+          "MANAGER"
+        ],
         "newRole": "MANAGER",
         "transfers": {
           "ownership": false,
@@ -26030,7 +26704,9 @@
         }
       },
       "SELF_SERVICE": {
-        "rolesAfter": ["SELF_SERVICE"],
+        "rolesAfter": [
+          "SELF_SERVICE"
+        ],
         "newRole": "SELF_SERVICE",
         "transfers": {
           "ownership": false,
@@ -26038,7 +26714,9 @@
         }
       },
       "BASE": {
-        "rolesAfter": ["BASE"],
+        "rolesAfter": [
+          "BASE"
+        ],
         "newRole": "BASE",
         "transfers": {
           "ownership": false,
@@ -26056,7 +26734,10 @@
     },
     "OWNER+ADMIN": {
       "ADMIN": {
-        "rolesAfter": ["OWNER", "ADMIN"],
+        "rolesAfter": [
+          "OWNER",
+          "ADMIN"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26064,7 +26745,10 @@
         }
       },
       "MANAGER": {
-        "rolesAfter": ["OWNER", "ADMIN"],
+        "rolesAfter": [
+          "OWNER",
+          "ADMIN"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26072,7 +26756,10 @@
         }
       },
       "SELF_SERVICE": {
-        "rolesAfter": ["OWNER", "ADMIN"],
+        "rolesAfter": [
+          "OWNER",
+          "ADMIN"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26080,7 +26767,10 @@
         }
       },
       "BASE": {
-        "rolesAfter": ["OWNER", "ADMIN"],
+        "rolesAfter": [
+          "OWNER",
+          "ADMIN"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26088,7 +26778,10 @@
         }
       },
       "none": {
-        "rolesAfter": ["OWNER", "ADMIN"],
+        "rolesAfter": [
+          "OWNER",
+          "ADMIN"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26098,7 +26791,10 @@
     },
     "OWNER+MANAGER": {
       "ADMIN": {
-        "rolesAfter": ["OWNER", "MANAGER"],
+        "rolesAfter": [
+          "OWNER",
+          "MANAGER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26106,7 +26802,10 @@
         }
       },
       "MANAGER": {
-        "rolesAfter": ["OWNER", "MANAGER"],
+        "rolesAfter": [
+          "OWNER",
+          "MANAGER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26114,7 +26813,10 @@
         }
       },
       "SELF_SERVICE": {
-        "rolesAfter": ["OWNER", "MANAGER"],
+        "rolesAfter": [
+          "OWNER",
+          "MANAGER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26122,7 +26824,10 @@
         }
       },
       "BASE": {
-        "rolesAfter": ["OWNER", "MANAGER"],
+        "rolesAfter": [
+          "OWNER",
+          "MANAGER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26130,7 +26835,10 @@
         }
       },
       "none": {
-        "rolesAfter": ["OWNER", "MANAGER"],
+        "rolesAfter": [
+          "OWNER",
+          "MANAGER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26140,7 +26848,10 @@
     },
     "OWNER+SELF_SERVICE": {
       "ADMIN": {
-        "rolesAfter": ["OWNER", "SELF_SERVICE"],
+        "rolesAfter": [
+          "OWNER",
+          "SELF_SERVICE"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26148,7 +26859,10 @@
         }
       },
       "MANAGER": {
-        "rolesAfter": ["OWNER", "SELF_SERVICE"],
+        "rolesAfter": [
+          "OWNER",
+          "SELF_SERVICE"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26156,7 +26870,10 @@
         }
       },
       "SELF_SERVICE": {
-        "rolesAfter": ["OWNER", "SELF_SERVICE"],
+        "rolesAfter": [
+          "OWNER",
+          "SELF_SERVICE"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26164,7 +26881,10 @@
         }
       },
       "BASE": {
-        "rolesAfter": ["OWNER", "SELF_SERVICE"],
+        "rolesAfter": [
+          "OWNER",
+          "SELF_SERVICE"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26172,7 +26892,10 @@
         }
       },
       "none": {
-        "rolesAfter": ["OWNER", "SELF_SERVICE"],
+        "rolesAfter": [
+          "OWNER",
+          "SELF_SERVICE"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26182,7 +26905,10 @@
     },
     "OWNER+BASE": {
       "ADMIN": {
-        "rolesAfter": ["OWNER", "BASE"],
+        "rolesAfter": [
+          "OWNER",
+          "BASE"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26190,7 +26916,10 @@
         }
       },
       "MANAGER": {
-        "rolesAfter": ["OWNER", "BASE"],
+        "rolesAfter": [
+          "OWNER",
+          "BASE"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26198,7 +26927,10 @@
         }
       },
       "SELF_SERVICE": {
-        "rolesAfter": ["OWNER", "BASE"],
+        "rolesAfter": [
+          "OWNER",
+          "BASE"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26206,7 +26938,10 @@
         }
       },
       "BASE": {
-        "rolesAfter": ["OWNER", "BASE"],
+        "rolesAfter": [
+          "OWNER",
+          "BASE"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26214,7 +26949,10 @@
         }
       },
       "none": {
-        "rolesAfter": ["OWNER", "BASE"],
+        "rolesAfter": [
+          "OWNER",
+          "BASE"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26224,7 +26962,10 @@
     },
     "ADMIN+OWNER": {
       "ADMIN": {
-        "rolesAfter": ["ADMIN", "OWNER"],
+        "rolesAfter": [
+          "ADMIN",
+          "OWNER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26232,7 +26973,10 @@
         }
       },
       "MANAGER": {
-        "rolesAfter": ["ADMIN", "OWNER"],
+        "rolesAfter": [
+          "ADMIN",
+          "OWNER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26240,7 +26984,10 @@
         }
       },
       "SELF_SERVICE": {
-        "rolesAfter": ["ADMIN", "OWNER"],
+        "rolesAfter": [
+          "ADMIN",
+          "OWNER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26248,7 +26995,10 @@
         }
       },
       "BASE": {
-        "rolesAfter": ["ADMIN", "OWNER"],
+        "rolesAfter": [
+          "ADMIN",
+          "OWNER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26256,7 +27006,10 @@
         }
       },
       "none": {
-        "rolesAfter": ["ADMIN", "OWNER"],
+        "rolesAfter": [
+          "ADMIN",
+          "OWNER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26266,7 +27019,9 @@
     },
     "ADMIN+MANAGER": {
       "ADMIN": {
-        "rolesAfter": ["ADMIN"],
+        "rolesAfter": [
+          "ADMIN"
+        ],
         "newRole": "ADMIN",
         "transfers": {
           "ownership": false,
@@ -26274,7 +27029,9 @@
         }
       },
       "MANAGER": {
-        "rolesAfter": ["MANAGER"],
+        "rolesAfter": [
+          "MANAGER"
+        ],
         "newRole": "MANAGER",
         "transfers": {
           "ownership": false,
@@ -26282,7 +27039,9 @@
         }
       },
       "SELF_SERVICE": {
-        "rolesAfter": ["SELF_SERVICE"],
+        "rolesAfter": [
+          "SELF_SERVICE"
+        ],
         "newRole": "SELF_SERVICE",
         "transfers": {
           "ownership": true,
@@ -26290,7 +27049,9 @@
         }
       },
       "BASE": {
-        "rolesAfter": ["BASE"],
+        "rolesAfter": [
+          "BASE"
+        ],
         "newRole": "BASE",
         "transfers": {
           "ownership": true,
@@ -26308,7 +27069,9 @@
     },
     "ADMIN+SELF_SERVICE": {
       "ADMIN": {
-        "rolesAfter": ["ADMIN"],
+        "rolesAfter": [
+          "ADMIN"
+        ],
         "newRole": "ADMIN",
         "transfers": {
           "ownership": false,
@@ -26316,7 +27079,9 @@
         }
       },
       "MANAGER": {
-        "rolesAfter": ["MANAGER"],
+        "rolesAfter": [
+          "MANAGER"
+        ],
         "newRole": "MANAGER",
         "transfers": {
           "ownership": false,
@@ -26324,7 +27089,9 @@
         }
       },
       "SELF_SERVICE": {
-        "rolesAfter": ["SELF_SERVICE"],
+        "rolesAfter": [
+          "SELF_SERVICE"
+        ],
         "newRole": "SELF_SERVICE",
         "transfers": {
           "ownership": true,
@@ -26332,7 +27099,9 @@
         }
       },
       "BASE": {
-        "rolesAfter": ["BASE"],
+        "rolesAfter": [
+          "BASE"
+        ],
         "newRole": "BASE",
         "transfers": {
           "ownership": true,
@@ -26350,7 +27119,9 @@
     },
     "ADMIN+BASE": {
       "ADMIN": {
-        "rolesAfter": ["ADMIN"],
+        "rolesAfter": [
+          "ADMIN"
+        ],
         "newRole": "ADMIN",
         "transfers": {
           "ownership": false,
@@ -26358,7 +27129,9 @@
         }
       },
       "MANAGER": {
-        "rolesAfter": ["MANAGER"],
+        "rolesAfter": [
+          "MANAGER"
+        ],
         "newRole": "MANAGER",
         "transfers": {
           "ownership": false,
@@ -26366,7 +27139,9 @@
         }
       },
       "SELF_SERVICE": {
-        "rolesAfter": ["SELF_SERVICE"],
+        "rolesAfter": [
+          "SELF_SERVICE"
+        ],
         "newRole": "SELF_SERVICE",
         "transfers": {
           "ownership": true,
@@ -26374,7 +27149,9 @@
         }
       },
       "BASE": {
-        "rolesAfter": ["BASE"],
+        "rolesAfter": [
+          "BASE"
+        ],
         "newRole": "BASE",
         "transfers": {
           "ownership": true,
@@ -26392,7 +27169,10 @@
     },
     "MANAGER+OWNER": {
       "ADMIN": {
-        "rolesAfter": ["MANAGER", "OWNER"],
+        "rolesAfter": [
+          "MANAGER",
+          "OWNER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26400,7 +27180,10 @@
         }
       },
       "MANAGER": {
-        "rolesAfter": ["MANAGER", "OWNER"],
+        "rolesAfter": [
+          "MANAGER",
+          "OWNER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26408,7 +27191,10 @@
         }
       },
       "SELF_SERVICE": {
-        "rolesAfter": ["MANAGER", "OWNER"],
+        "rolesAfter": [
+          "MANAGER",
+          "OWNER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26416,7 +27202,10 @@
         }
       },
       "BASE": {
-        "rolesAfter": ["MANAGER", "OWNER"],
+        "rolesAfter": [
+          "MANAGER",
+          "OWNER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26424,7 +27213,10 @@
         }
       },
       "none": {
-        "rolesAfter": ["MANAGER", "OWNER"],
+        "rolesAfter": [
+          "MANAGER",
+          "OWNER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26434,7 +27226,9 @@
     },
     "MANAGER+ADMIN": {
       "ADMIN": {
-        "rolesAfter": ["ADMIN"],
+        "rolesAfter": [
+          "ADMIN"
+        ],
         "newRole": "ADMIN",
         "transfers": {
           "ownership": false,
@@ -26442,7 +27236,9 @@
         }
       },
       "MANAGER": {
-        "rolesAfter": ["MANAGER"],
+        "rolesAfter": [
+          "MANAGER"
+        ],
         "newRole": "MANAGER",
         "transfers": {
           "ownership": false,
@@ -26450,7 +27246,9 @@
         }
       },
       "SELF_SERVICE": {
-        "rolesAfter": ["SELF_SERVICE"],
+        "rolesAfter": [
+          "SELF_SERVICE"
+        ],
         "newRole": "SELF_SERVICE",
         "transfers": {
           "ownership": true,
@@ -26458,7 +27256,9 @@
         }
       },
       "BASE": {
-        "rolesAfter": ["BASE"],
+        "rolesAfter": [
+          "BASE"
+        ],
         "newRole": "BASE",
         "transfers": {
           "ownership": true,
@@ -26476,7 +27276,9 @@
     },
     "MANAGER+SELF_SERVICE": {
       "ADMIN": {
-        "rolesAfter": ["ADMIN"],
+        "rolesAfter": [
+          "ADMIN"
+        ],
         "newRole": "ADMIN",
         "transfers": {
           "ownership": false,
@@ -26484,7 +27286,9 @@
         }
       },
       "MANAGER": {
-        "rolesAfter": ["MANAGER"],
+        "rolesAfter": [
+          "MANAGER"
+        ],
         "newRole": "MANAGER",
         "transfers": {
           "ownership": false,
@@ -26492,7 +27296,9 @@
         }
       },
       "SELF_SERVICE": {
-        "rolesAfter": ["SELF_SERVICE"],
+        "rolesAfter": [
+          "SELF_SERVICE"
+        ],
         "newRole": "SELF_SERVICE",
         "transfers": {
           "ownership": true,
@@ -26500,7 +27306,9 @@
         }
       },
       "BASE": {
-        "rolesAfter": ["BASE"],
+        "rolesAfter": [
+          "BASE"
+        ],
         "newRole": "BASE",
         "transfers": {
           "ownership": true,
@@ -26518,7 +27326,9 @@
     },
     "MANAGER+BASE": {
       "ADMIN": {
-        "rolesAfter": ["ADMIN"],
+        "rolesAfter": [
+          "ADMIN"
+        ],
         "newRole": "ADMIN",
         "transfers": {
           "ownership": false,
@@ -26526,7 +27336,9 @@
         }
       },
       "MANAGER": {
-        "rolesAfter": ["MANAGER"],
+        "rolesAfter": [
+          "MANAGER"
+        ],
         "newRole": "MANAGER",
         "transfers": {
           "ownership": false,
@@ -26534,7 +27346,9 @@
         }
       },
       "SELF_SERVICE": {
-        "rolesAfter": ["SELF_SERVICE"],
+        "rolesAfter": [
+          "SELF_SERVICE"
+        ],
         "newRole": "SELF_SERVICE",
         "transfers": {
           "ownership": true,
@@ -26542,7 +27356,9 @@
         }
       },
       "BASE": {
-        "rolesAfter": ["BASE"],
+        "rolesAfter": [
+          "BASE"
+        ],
         "newRole": "BASE",
         "transfers": {
           "ownership": true,
@@ -26560,7 +27376,10 @@
     },
     "SELF_SERVICE+OWNER": {
       "ADMIN": {
-        "rolesAfter": ["SELF_SERVICE", "OWNER"],
+        "rolesAfter": [
+          "SELF_SERVICE",
+          "OWNER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26568,7 +27387,10 @@
         }
       },
       "MANAGER": {
-        "rolesAfter": ["SELF_SERVICE", "OWNER"],
+        "rolesAfter": [
+          "SELF_SERVICE",
+          "OWNER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26576,7 +27398,10 @@
         }
       },
       "SELF_SERVICE": {
-        "rolesAfter": ["SELF_SERVICE", "OWNER"],
+        "rolesAfter": [
+          "SELF_SERVICE",
+          "OWNER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26584,7 +27409,10 @@
         }
       },
       "BASE": {
-        "rolesAfter": ["SELF_SERVICE", "OWNER"],
+        "rolesAfter": [
+          "SELF_SERVICE",
+          "OWNER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26592,7 +27420,10 @@
         }
       },
       "none": {
-        "rolesAfter": ["SELF_SERVICE", "OWNER"],
+        "rolesAfter": [
+          "SELF_SERVICE",
+          "OWNER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26602,7 +27433,9 @@
     },
     "SELF_SERVICE+ADMIN": {
       "ADMIN": {
-        "rolesAfter": ["ADMIN"],
+        "rolesAfter": [
+          "ADMIN"
+        ],
         "newRole": "ADMIN",
         "transfers": {
           "ownership": false,
@@ -26610,7 +27443,9 @@
         }
       },
       "MANAGER": {
-        "rolesAfter": ["MANAGER"],
+        "rolesAfter": [
+          "MANAGER"
+        ],
         "newRole": "MANAGER",
         "transfers": {
           "ownership": false,
@@ -26618,7 +27453,9 @@
         }
       },
       "SELF_SERVICE": {
-        "rolesAfter": ["SELF_SERVICE"],
+        "rolesAfter": [
+          "SELF_SERVICE"
+        ],
         "newRole": "SELF_SERVICE",
         "transfers": {
           "ownership": true,
@@ -26626,7 +27463,9 @@
         }
       },
       "BASE": {
-        "rolesAfter": ["BASE"],
+        "rolesAfter": [
+          "BASE"
+        ],
         "newRole": "BASE",
         "transfers": {
           "ownership": true,
@@ -26644,7 +27483,9 @@
     },
     "SELF_SERVICE+MANAGER": {
       "ADMIN": {
-        "rolesAfter": ["ADMIN"],
+        "rolesAfter": [
+          "ADMIN"
+        ],
         "newRole": "ADMIN",
         "transfers": {
           "ownership": false,
@@ -26652,7 +27493,9 @@
         }
       },
       "MANAGER": {
-        "rolesAfter": ["MANAGER"],
+        "rolesAfter": [
+          "MANAGER"
+        ],
         "newRole": "MANAGER",
         "transfers": {
           "ownership": false,
@@ -26660,7 +27503,9 @@
         }
       },
       "SELF_SERVICE": {
-        "rolesAfter": ["SELF_SERVICE"],
+        "rolesAfter": [
+          "SELF_SERVICE"
+        ],
         "newRole": "SELF_SERVICE",
         "transfers": {
           "ownership": true,
@@ -26668,7 +27513,9 @@
         }
       },
       "BASE": {
-        "rolesAfter": ["BASE"],
+        "rolesAfter": [
+          "BASE"
+        ],
         "newRole": "BASE",
         "transfers": {
           "ownership": true,
@@ -26686,7 +27533,9 @@
     },
     "SELF_SERVICE+BASE": {
       "ADMIN": {
-        "rolesAfter": ["ADMIN"],
+        "rolesAfter": [
+          "ADMIN"
+        ],
         "newRole": "ADMIN",
         "transfers": {
           "ownership": false,
@@ -26694,7 +27543,9 @@
         }
       },
       "MANAGER": {
-        "rolesAfter": ["MANAGER"],
+        "rolesAfter": [
+          "MANAGER"
+        ],
         "newRole": "MANAGER",
         "transfers": {
           "ownership": false,
@@ -26702,7 +27553,9 @@
         }
       },
       "SELF_SERVICE": {
-        "rolesAfter": ["SELF_SERVICE"],
+        "rolesAfter": [
+          "SELF_SERVICE"
+        ],
         "newRole": "SELF_SERVICE",
         "transfers": {
           "ownership": false,
@@ -26710,7 +27563,9 @@
         }
       },
       "BASE": {
-        "rolesAfter": ["BASE"],
+        "rolesAfter": [
+          "BASE"
+        ],
         "newRole": "BASE",
         "transfers": {
           "ownership": false,
@@ -26728,7 +27583,10 @@
     },
     "BASE+OWNER": {
       "ADMIN": {
-        "rolesAfter": ["BASE", "OWNER"],
+        "rolesAfter": [
+          "BASE",
+          "OWNER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26736,7 +27594,10 @@
         }
       },
       "MANAGER": {
-        "rolesAfter": ["BASE", "OWNER"],
+        "rolesAfter": [
+          "BASE",
+          "OWNER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26744,7 +27605,10 @@
         }
       },
       "SELF_SERVICE": {
-        "rolesAfter": ["BASE", "OWNER"],
+        "rolesAfter": [
+          "BASE",
+          "OWNER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26752,7 +27616,10 @@
         }
       },
       "BASE": {
-        "rolesAfter": ["BASE", "OWNER"],
+        "rolesAfter": [
+          "BASE",
+          "OWNER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26760,7 +27627,10 @@
         }
       },
       "none": {
-        "rolesAfter": ["BASE", "OWNER"],
+        "rolesAfter": [
+          "BASE",
+          "OWNER"
+        ],
         "newRole": "OWNER",
         "transfers": {
           "ownership": false,
@@ -26770,7 +27640,9 @@
     },
     "BASE+ADMIN": {
       "ADMIN": {
-        "rolesAfter": ["ADMIN"],
+        "rolesAfter": [
+          "ADMIN"
+        ],
         "newRole": "ADMIN",
         "transfers": {
           "ownership": false,
@@ -26778,7 +27650,9 @@
         }
       },
       "MANAGER": {
-        "rolesAfter": ["MANAGER"],
+        "rolesAfter": [
+          "MANAGER"
+        ],
         "newRole": "MANAGER",
         "transfers": {
           "ownership": false,
@@ -26786,7 +27660,9 @@
         }
       },
       "SELF_SERVICE": {
-        "rolesAfter": ["SELF_SERVICE"],
+        "rolesAfter": [
+          "SELF_SERVICE"
+        ],
         "newRole": "SELF_SERVICE",
         "transfers": {
           "ownership": true,
@@ -26794,7 +27670,9 @@
         }
       },
       "BASE": {
-        "rolesAfter": ["BASE"],
+        "rolesAfter": [
+          "BASE"
+        ],
         "newRole": "BASE",
         "transfers": {
           "ownership": true,
@@ -26812,7 +27690,9 @@
     },
     "BASE+MANAGER": {
       "ADMIN": {
-        "rolesAfter": ["ADMIN"],
+        "rolesAfter": [
+          "ADMIN"
+        ],
         "newRole": "ADMIN",
         "transfers": {
           "ownership": false,
@@ -26820,7 +27700,9 @@
         }
       },
       "MANAGER": {
-        "rolesAfter": ["MANAGER"],
+        "rolesAfter": [
+          "MANAGER"
+        ],
         "newRole": "MANAGER",
         "transfers": {
           "ownership": false,
@@ -26828,7 +27710,9 @@
         }
       },
       "SELF_SERVICE": {
-        "rolesAfter": ["SELF_SERVICE"],
+        "rolesAfter": [
+          "SELF_SERVICE"
+        ],
         "newRole": "SELF_SERVICE",
         "transfers": {
           "ownership": true,
@@ -26836,7 +27720,9 @@
         }
       },
       "BASE": {
-        "rolesAfter": ["BASE"],
+        "rolesAfter": [
+          "BASE"
+        ],
         "newRole": "BASE",
         "transfers": {
           "ownership": true,
@@ -26854,7 +27740,9 @@
     },
     "BASE+SELF_SERVICE": {
       "ADMIN": {
-        "rolesAfter": ["ADMIN"],
+        "rolesAfter": [
+          "ADMIN"
+        ],
         "newRole": "ADMIN",
         "transfers": {
           "ownership": false,
@@ -26862,7 +27750,9 @@
         }
       },
       "MANAGER": {
-        "rolesAfter": ["MANAGER"],
+        "rolesAfter": [
+          "MANAGER"
+        ],
         "newRole": "MANAGER",
         "transfers": {
           "ownership": false,
@@ -26870,7 +27760,9 @@
         }
       },
       "SELF_SERVICE": {
-        "rolesAfter": ["SELF_SERVICE"],
+        "rolesAfter": [
+          "SELF_SERVICE"
+        ],
         "newRole": "SELF_SERVICE",
         "transfers": {
           "ownership": false,
@@ -26878,7 +27770,9 @@
         }
       },
       "BASE": {
-        "rolesAfter": ["BASE"],
+        "rolesAfter": [
+          "BASE"
+        ],
         "newRole": "BASE",
         "transfers": {
           "ownership": false,
@@ -26896,7 +27790,9 @@
     },
     "(none)": {
       "ADMIN": {
-        "rolesAfter": ["ADMIN"],
+        "rolesAfter": [
+          "ADMIN"
+        ],
         "newRole": "ADMIN",
         "transfers": {
           "ownership": false,
@@ -26904,7 +27800,9 @@
         }
       },
       "MANAGER": {
-        "rolesAfter": ["MANAGER"],
+        "rolesAfter": [
+          "MANAGER"
+        ],
         "newRole": "MANAGER",
         "transfers": {
           "ownership": false,
@@ -26912,7 +27810,9 @@
         }
       },
       "SELF_SERVICE": {
-        "rolesAfter": ["SELF_SERVICE"],
+        "rolesAfter": [
+          "SELF_SERVICE"
+        ],
         "newRole": "SELF_SERVICE",
         "transfers": {
           "ownership": false,
@@ -26920,7 +27820,9 @@
         }
       },
       "BASE": {
-        "rolesAfter": ["BASE"],
+        "rolesAfter": [
+          "BASE"
+        ],
         "newRole": "BASE",
         "transfers": {
           "ownership": false,
@@ -26938,7 +27840,9 @@
     },
     "UNKNOWN_ROLE": {
       "ADMIN": {
-        "rolesAfter": ["ADMIN"],
+        "rolesAfter": [
+          "ADMIN"
+        ],
         "newRole": "ADMIN",
         "transfers": {
           "ownership": false,
@@ -26946,7 +27850,9 @@
         }
       },
       "MANAGER": {
-        "rolesAfter": ["MANAGER"],
+        "rolesAfter": [
+          "MANAGER"
+        ],
         "newRole": "MANAGER",
         "transfers": {
           "ownership": false,
@@ -26954,7 +27860,9 @@
         }
       },
       "SELF_SERVICE": {
-        "rolesAfter": ["SELF_SERVICE"],
+        "rolesAfter": [
+          "SELF_SERVICE"
+        ],
         "newRole": "SELF_SERVICE",
         "transfers": {
           "ownership": false,
@@ -26962,7 +27870,9 @@
         }
       },
       "BASE": {
-        "rolesAfter": ["BASE"],
+        "rolesAfter": [
+          "BASE"
+        ],
         "newRole": "BASE",
         "transfers": {
           "ownership": false,
