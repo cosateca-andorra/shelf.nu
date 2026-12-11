@@ -1,8 +1,10 @@
+import { useTranslation } from "react-i18next";
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
 import { data, Link, Outlet, useRouteLoaderData } from "react-router";
 import { ErrorContent } from "~/components/errors";
 import Header from "~/components/layout/header";
 import HorizontalTabs from "~/components/layout/horizontal-tabs";
+import { getT } from "~/i18n.server";
 import type { loader as layoutLoader } from "~/routes/_layout+/_layout";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
 import { makeShelfError } from "~/utils/error";
@@ -18,6 +20,7 @@ export const handle = {
 };
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
   try {
@@ -28,8 +31,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       action: PermissionAction.read,
     });
 
-    const title = "Account Details";
-    const subHeading = "Manage your preferences here.";
+    const title = t("settings.account.title");
+    const subHeading = t("settings.layout.subheading");
     const header = {
       title,
       subHeading,
@@ -49,11 +52,12 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 export const shouldRevalidate = () => false;
 
 export default function AccountDetailsPage() {
+  const { t } = useTranslation();
   const items = [
-    { to: "general", content: "General" },
-    { to: "workspace", content: "Workspaces" },
-    { to: "calendars", content: "Calendars" },
-    { to: "notifications", content: "Notifications" },
+    { to: "general", content: t("settings.accountTabs.General") },
+    { to: "workspace", content: t("settings.accountTabs.Workspaces") },
+    { to: "calendars", content: t("settings.accountTabs.Calendars") },
+    { to: "notifications", content: t("settings.accountTabs.Notifications") },
   ];
 
   const enablePremium = useRouteLoaderData<typeof layoutLoader>(
@@ -61,7 +65,10 @@ export default function AccountDetailsPage() {
   )?.enablePremium;
 
   if (enablePremium) {
-    items.push({ to: "subscription", content: "Subscription" });
+    items.push({
+      to: "subscription",
+      content: t("settings.accountTabs.Subscription"),
+    });
   }
 
   return (

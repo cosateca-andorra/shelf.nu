@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { MetaArgs, LoaderFunctionArgs } from "react-router";
 import { data, Outlet, useLoaderData } from "react-router";
 import Header from "~/components/layout/header";
@@ -44,6 +45,7 @@ export function meta({ data }: MetaArgs<typeof loader>) {
 }
 
 export default function Me() {
+  const { t } = useTranslation();
   const { user } = useLoaderData<typeof loader>();
   const roles = useOrganizationRoles();
 
@@ -56,9 +58,9 @@ export default function Me() {
   });
 
   const TABS: Item[] = [
-    { to: "assets", content: "Assets" },
-    { to: "bookings", content: "Bookings" },
-    ...(canReadNotes ? [{ to: "notes", content: "Notes" }] : []),
+    { to: "assets", content: t("settings.me.assets") },
+    { to: "bookings", content: t("settings.me.bookings") },
+    ...(canReadNotes ? [{ to: "notes", content: t("settings.me.notes") }] : []),
   ];
 
   return (
@@ -70,7 +72,7 @@ export default function Me() {
               src={
                 user.profilePicture ?? "/static/images/asset-placeholder.jpg"
               }
-              alt="team-member"
+              alt={t("settings.me.teamMemberAlt")}
               className="mr-4 size-14 rounded"
             />
           ),
@@ -81,7 +83,7 @@ export default function Me() {
               to={`/account-details/general`}
               className={"ml-auto"}
             >
-              Edit
+              {t("settings.me.edit")}
             </Button>
           ),
         }}

@@ -11,6 +11,7 @@
  * @see {@link file://./../api+/mobile+/notification-preferences.ts}
  * @see {@link file://./account-details.tsx}
  */
+import { useTranslation } from "react-i18next";
 import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
@@ -22,6 +23,8 @@ import { ErrorContent } from "~/components/errors";
 import { Switch } from "~/components/forms/switch";
 import { Card } from "~/components/shared/card";
 import { useDisabled } from "~/hooks/use-disabled";
+import { translateMessage } from "~/i18n";
+import { getT } from "~/i18n.server";
 import {
   getNotificationPreferences,
   updateNotificationPreferences,
@@ -46,31 +49,32 @@ const UpdatePreferenceSchema = z.object({
   enabled: z.enum(["on", "off"]).transform((value) => value === "on"),
 });
 
-/** The name and the one-sentence explanation shown for each switch. */
+/** The translation keys of the name and the one-sentence explanation shown for each switch. */
 const SWITCH_COPY: Record<
   NotificationPreferenceKey,
   { label: string; help: string }
 > = {
   pushEnabled: {
-    label: "Push notifications",
-    help: "Turn this off to pause every push to your phones; your choices below are kept for when you turn it back on.",
+    label: "settings.notifications.pushTitle",
+    help: "settings.notifications.pushHelp",
   },
   bookings: {
-    label: "Bookings",
-    help: "Updates and reminders about bookings you are the custodian of, such as check-out and check-in reminders and overdue notices.",
+    label: "settings.notifications.bookings",
+    help: "settings.notifications.bookingsHelp",
   },
   audits: {
-    label: "Audits",
-    help: "Audits assigned to you, with reminders before they are due, and a notice when an audit you are assigned to or created is overdue.",
+    label: "settings.notifications.audits",
+    help: "settings.notifications.auditsHelp",
   },
   stockAndReminders: {
-    label: "Stock and reminders",
-    help: "Asset reminders that you are included in, when they are due.",
+    label: "settings.notifications.stock",
+    help: "settings.notifications.stockHelp",
   },
 };
 
 /** Reads the switches and whether any of the person's workspaces has push. */
 export async function loader({ context, request }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -88,7 +92,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     ]);
 
     return payload({
-      title: "Notifications",
+      title: t("settings.notifications.title"),
       preferences,
       pushAvailable: organizationsWithPush.length > 0,
     });
@@ -141,20 +145,21 @@ export const handle = {
  * person's workspaces includes push, then one row per switch.
  */
 export default function NotificationSettings() {
+  const { t } = useTranslation();
   const { preferences, pushAvailable } = useLoaderData<typeof loader>();
 
   return (
     <Card className="my-0 p-0">
       <div className="border-b border-gray-200 px-4 py-5 md:px-6">
         <h3 className="text-text-lg font-semibold text-gray-900">
-          Push notifications
+          {t("settings.notifications.pushTitle")}
         </h3>
         <p className="mt-1 text-sm text-gray-600">
-          Push arrives on phones where you are signed in to the Shelf app.
+          {t("settings.notifications.pushArrives")}
         </p>
         {pushAvailable ? null : (
           <p className="mt-4 rounded border border-warning-300 bg-warning-25 p-4 text-sm text-warning-700">
-            Push notifications are not included in your workspaces' plans.
+            {t("settings.notifications.noPush")}
           </p>
         )}
       </div>
@@ -194,6 +199,7 @@ function PreferenceSwitch({
   preference: NotificationPreferenceKey;
   enabled: boolean;
 }) {
+  const { t } = useTranslation();
   const fetcher = useFetcher<DataOrErrorResponse>({
     key: `notification-preference-${preference}`,
   });
@@ -216,10 +222,10 @@ function PreferenceSwitch({
     <li className="flex items-start justify-between gap-6 border-b border-gray-200 py-5 last:border-b-0">
       <div>
         <label htmlFor={id} className="text-sm font-medium text-gray-900">
-          {label}
+          {t(label)}
         </label>
         <p id={`${id}-help`} className="mt-1 text-sm text-gray-600">
-          {help}
+          {t(help)}
         </p>
         {errorMessage ? (
           <p
@@ -227,7 +233,7 @@ function PreferenceSwitch({
             role="alert"
             className="mt-1 text-sm text-error-600"
           >
-            {errorMessage}
+            {translateMessage(t, errorMessage)}
           </p>
         ) : null}
       </div>

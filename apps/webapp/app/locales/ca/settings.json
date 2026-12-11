@@ -534,6 +534,50 @@
       "imageAlt": "Imatge de {{name}}",
       "viewAssets_one": "Mostra {{count}} actiu de {{name}}",
       "viewAssets_other": "Mostra {{count}} actius de {{name}}"
+    },
+    "accountTabs": {
+      "General": "General",
+      "Workspaces": "Espais de treball",
+      "Calendars": "Calendaris",
+      "Notifications": "Notificacions",
+      "Subscription": "Subscripció"
+    },
+    "notifications": {
+      "title": "Notificacions",
+      "pushTitle": "Notificacions push",
+      "pushHelp": "Desactiva-ho per aturar totes les notificacions push als teus telèfons; les teves opcions de sota es conserven per quan ho tornis a activar.",
+      "bookings": "Reserves",
+      "bookingsHelp": "Novetats i recordatoris de les reserves de les quals ets custodi, com ara recordatoris de lliurament i de retorn i avisos d'endarreriment.",
+      "audits": "Auditories",
+      "auditsHelp": "Auditories que t'han assignat, amb recordatoris abans que venci el termini, i un avís quan una auditoria que tens assignada o has creat va endarrerida.",
+      "stock": "Estoc i recordatoris",
+      "stockHelp": "Recordatoris d'actius en què estàs inclòs, quan toca.",
+      "pushArrives": "Les notificacions push arriben als telèfons on has iniciat sessió a l'aplicació de Shelf.",
+      "noPush": "Les notificacions push no estan incloses als plans dels teus espais de treball."
+    },
+    "calendars": {
+      "title": "Calendaris",
+      "intro": "Subscriu el teu calendari extern (Google, Apple o Outlook) a un feed en directe de les teves reserves de Shelf, per espai de treball. Els calendaris s'actualitzen segons el calendari de la seva aplicació (sovint unes quantes hores). Mantén aquests enllaços privats: qualsevol persona que en tingui un pot veure aquestes reserves.",
+      "workspaces": "Espais de treball",
+      "none": "Encara no tens cap espai de treball amb reserves.",
+      "howTo": "A Google Calendar: <b>Altres calendaris → Des d'un URL</b>, i enganxa un enllaç. En regenerar-lo es crea un enllaç nou i l'anterior deixa de funcionar."
+    },
+    "me": {
+      "breadcrumb": "El meu perfil",
+      "assets": "Actius",
+      "bookings": "Reserves",
+      "notes": "Notes",
+      "edit": "Edita",
+      "teamMemberAlt": "membre de l'equip",
+      "noAssetsTitle": "Cap actiu",
+      "noAssetsText": "Encara no has creat cap actiu i no tens cap actiu assignat.",
+      "myBookings": "Les meves reserves",
+      "searchBookings": "Cerca les teves reserves",
+      "noteCreatedTitle": "Nota creada",
+      "noteCreatedMessage": "La teva nota s'ha creat correctament",
+      "noteDeletedTitle": "Nota eliminada",
+      "noteDeletedMessage": "La teva nota s'ha eliminat correctament",
+      "notMember": "No ets membre d'aquest espai de treball"
     }
   }
 }

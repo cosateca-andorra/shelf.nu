@@ -534,6 +534,50 @@
       "imageAlt": "{{name}} image",
       "viewAssets_one": "View {{count}} asset of {{name}}",
       "viewAssets_other": "View {{count}} assets of {{name}}"
+    },
+    "accountTabs": {
+      "General": "General",
+      "Workspaces": "Workspaces",
+      "Calendars": "Calendars",
+      "Notifications": "Notifications",
+      "Subscription": "Subscription"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "pushTitle": "Push notifications",
+      "pushHelp": "Turn this off to pause every push to your phones; your choices below are kept for when you turn it back on.",
+      "bookings": "Bookings",
+      "bookingsHelp": "Updates and reminders about bookings you are the custodian of, such as check-out and check-in reminders and overdue notices.",
+      "audits": "Audits",
+      "auditsHelp": "Audits assigned to you, with reminders before they are due, and a notice when an audit you are assigned to or created is overdue.",
+      "stock": "Stock and reminders",
+      "stockHelp": "Asset reminders that you are included in, when they are due.",
+      "pushArrives": "Push arrives on phones where you are signed in to the Shelf app.",
+      "noPush": "Push notifications are not included in your workspaces' plans."
+    },
+    "calendars": {
+      "title": "Calendars",
+      "intro": "Subscribe your external calendar (Google, Apple or Outlook) to a live feed of your Shelf bookings, per workspace. Calendars refresh on their app’s own schedule (often a few hours). Keep these links private: anyone with one can see those bookings.",
+      "workspaces": "Workspaces",
+      "none": "You don’t have any workspaces with bookings yet.",
+      "howTo": "In Google Calendar: <b>Other calendars → From URL</b>, then paste a link. Regenerating creates a new link and stops the old one."
+    },
+    "me": {
+      "breadcrumb": "My profile",
+      "assets": "Assets",
+      "bookings": "Bookings",
+      "notes": "Notes",
+      "edit": "Edit",
+      "teamMemberAlt": "team-member",
+      "noAssetsTitle": "No assets",
+      "noAssetsText": "You have not created any assets yet and no assets are assigned to you.",
+      "myBookings": "My bookings",
+      "searchBookings": "Search your bookings",
+      "noteCreatedTitle": "Note created",
+      "noteCreatedMessage": "Your note has been created successfully",
+      "noteDeletedTitle": "Note deleted",
+      "noteDeletedMessage": "Your note has been deleted successfully",
+      "notMember": "You are not a member of this workspace"
     }
   }
 }
