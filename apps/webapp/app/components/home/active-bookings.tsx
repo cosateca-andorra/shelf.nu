@@ -1,3 +1,4 @@
+import { Trans, useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { useCanUseBookings } from "~/hooks/use-can-use-bookings";
 import type { loader } from "~/routes/_layout+/home";
@@ -23,12 +24,13 @@ function isReturningSoon(date: string | Date): boolean {
 export default function ActiveBookings() {
   const { activeBookings } = useLoaderData<typeof loader>();
   const canUseBookings = useCanUseBookings();
+  const { t } = useTranslation();
 
   return (
     <div className="flex h-full flex-col rounded border border-gray-200 bg-white">
       <div className="flex items-center justify-between border-b px-4 py-3 md:px-6">
         <span className="text-[14px] font-semibold text-gray-900">
-          Active bookings
+          {t("pages.home.activeBookings.title")}
         </span>
         <div className="flex items-center gap-2">
           {canUseBookings && (
@@ -37,7 +39,7 @@ export default function ActiveBookings() {
               variant="block-link-gray"
               className="!mt-0 text-xs"
             >
-              View all
+              {t("pages.home.viewAll")}
             </Button>
           )}
         </div>
@@ -45,8 +47,8 @@ export default function ActiveBookings() {
       {!canUseBookings ? (
         <div className="flex flex-1 items-center justify-center p-4">
           <PremiumFeatureTeaser
-            headline="See who has what, live"
-            description="Track every checked-out asset in real time and know exactly when it's coming back."
+            headline={t("pages.home.activeBookings.teaserHeadline")}
+            description={t("pages.home.activeBookings.teaserDescription")}
           />
         </div>
       ) : activeBookings.length > 0 ? (
@@ -85,7 +87,9 @@ export default function ActiveBookings() {
                           )}
                           {assetCount > 0 && (
                             <>
-                              {assetCount} asset{assetCount !== 1 ? "s" : ""}
+                              {t("pages.home.assetCount", {
+                                count: assetCount,
+                              })}
                               {" · "}
                             </>
                           )}
@@ -96,7 +100,10 @@ export default function ActiveBookings() {
                                 : ""
                             }
                           >
-                            Due <DateS date={booking.to} />
+                            <Trans
+                              i18nKey="pages.home.due"
+                              components={{ date: <DateS date={booking.to} /> }}
+                            />
                           </span>
                         </span>
                       </div>
@@ -110,8 +117,8 @@ export default function ActiveBookings() {
       ) : (
         <div className="flex flex-1 items-center justify-center p-4">
           <DashboardEmptyState
-            text="No active bookings"
-            subText="Checked-out bookings will appear here."
+            text={t("pages.home.activeBookings.emptyTitle")}
+            subText={t("pages.home.activeBookings.emptyText")}
           />
         </div>
       )}

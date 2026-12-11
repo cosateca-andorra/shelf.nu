@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { useCanUseBookings } from "~/hooks/use-can-use-bookings";
 import type { loader } from "~/routes/_layout+/home";
@@ -17,12 +18,13 @@ type BookingItem = ReturnType<
 export default function UpcomingBookings() {
   const { upcomingBookings } = useLoaderData<typeof loader>();
   const canUseBookings = useCanUseBookings();
+  const { t } = useTranslation();
 
   return (
     <div className="flex h-full flex-col rounded border border-gray-200 bg-white">
       <div className="flex items-center justify-between border-b px-4 py-3 md:px-6">
         <span className="text-[14px] font-semibold text-gray-900">
-          Upcoming bookings
+          {t("pages.home.upcomingBookings.title")}
         </span>
         <div className="flex items-center gap-2">
           {canUseBookings && (
@@ -31,7 +33,7 @@ export default function UpcomingBookings() {
               variant="block-link-gray"
               className="!mt-0 text-xs"
             >
-              View all
+              {t("pages.home.viewAll")}
             </Button>
           )}
         </div>
@@ -39,8 +41,8 @@ export default function UpcomingBookings() {
       {!canUseBookings ? (
         <div className="flex flex-1 items-center justify-center p-4">
           <PremiumFeatureTeaser
-            headline="Schedule & track checkouts"
-            description="Reserve assets ahead of time and never double-book equipment again."
+            headline={t("pages.home.upcomingBookings.teaserHeadline")}
+            description={t("pages.home.upcomingBookings.teaserDescription")}
           />
         </div>
       ) : upcomingBookings.length > 0 ? (
@@ -78,7 +80,9 @@ export default function UpcomingBookings() {
                           )}
                           {assetCount > 0 && (
                             <>
-                              {assetCount} asset{assetCount !== 1 ? "s" : ""}
+                              {t("pages.home.assetCount", {
+                                count: assetCount,
+                              })}
                               {" · "}
                             </>
                           )}
@@ -96,10 +100,10 @@ export default function UpcomingBookings() {
       ) : (
         <div className="flex flex-1 items-center justify-center p-4">
           <DashboardEmptyState
-            text="No planned bookings"
-            subText="Bookings with Reserved status will appear here."
+            text={t("pages.home.upcomingBookings.emptyTitle")}
+            subText={t("pages.home.upcomingBookings.emptyText")}
             ctaTo="/bookings/new"
-            ctaText="Create a booking"
+            ctaText={t("pages.home.upcomingBookings.emptyCta")}
           />
         </div>
       )}

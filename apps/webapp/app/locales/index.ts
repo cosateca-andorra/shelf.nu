@@ -12,13 +12,19 @@ import caAuth from "./ca/auth.json";
 import caCommon from "./ca/common.json";
 import caList from "./ca/list.json";
 import caNav from "./ca/nav.json";
+import caPages from "./ca/pages.json";
 import enAuth from "./en/auth.json";
 import enCommon from "./en/common.json";
 import enList from "./en/list.json";
 import enNav from "./en/nav.json";
+import enPages from "./en/pages.json";
 
 /** All translations, keyed by language, in i18next's resource shape. */
 export const resources = {
-  en: { translation: { ...enCommon, ...enNav, ...enList, ...enAuth } },
-  ca: { translation: { ...caCommon, ...caNav, ...caList, ...caAuth } },
+  en: {
+    translation: { ...enCommon, ...enNav, ...enList, ...enAuth, ...enPages },
+  },
+  ca: {
+    translation: { ...caCommon, ...caNav, ...caList, ...caAuth, ...caPages },
+  },
 };

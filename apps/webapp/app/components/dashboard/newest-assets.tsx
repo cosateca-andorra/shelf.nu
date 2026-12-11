@@ -1,4 +1,5 @@
 import type { Asset, Category } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import type { loader } from "~/routes/_layout+/home";
 import { ClickableTr } from "./clickable-tr";
@@ -27,11 +28,12 @@ const PLACEHOLDER_ROW_KEYS = [
 
 export default function NewestAssets() {
   const { newAssets } = useLoaderData<typeof loader>();
+  const { t } = useTranslation();
   return (
     <div className="flex h-full flex-col rounded border border-gray-200 bg-white">
       <div className="flex items-center justify-between border-b px-4 py-3 md:px-6">
         <span className="text-[14px] font-semibold text-gray-900">
-          Newest assets
+          {t("pages.home.newest.title")}
         </span>
         <div className="flex items-center gap-2">
           <Button
@@ -39,7 +41,7 @@ export default function NewestAssets() {
             variant="block-link-gray"
             className="!mt-0 text-xs"
           >
-            View all
+            {t("pages.home.viewAll")}
           </Button>
         </div>
       </div>
@@ -80,10 +82,10 @@ export default function NewestAssets() {
       ) : (
         <div className="flex flex-1 items-center justify-center p-4">
           <DashboardEmptyState
-            text="No assets yet"
-            subText="Create your first asset to start building your inventory."
+            text={t("pages.home.noAssetsYet")}
+            subText={t("pages.home.newest.emptyText")}
             ctaTo="/assets/new"
-            ctaText="Create an asset"
+            ctaText={t("pages.home.createAsset")}
           />
         </div>
       )}
@@ -109,6 +111,7 @@ const Row = ({
     assetModel: { image: string | null; thumbnailImage: string | null } | null;
   };
 }) => {
+  const { t } = useTranslation();
   const { category } = item;
   return (
     <>
@@ -125,7 +128,7 @@ const Row = ({
                   mainImageExpiration: item.mainImageExpiration,
                   assetModel: item.assetModel,
                 }}
-                alt={`Image of ${item.title}`}
+                alt={t("pages.home.newest.imageAlt", { title: item.title })}
                 className="size-full rounded-[4px] border object-cover"
                 withPreview
               />
