@@ -480,6 +480,60 @@
       "egDmmmy": "p. ex. 20 Jul 2026",
       "egH12": "p. ex. 2:30 PM",
       "egH24": "p. ex. 14:30"
+    },
+    "tabs": {
+      "General": "General",
+      "Bookings": "Reserves",
+      "Emails": "Correus electrònics",
+      "Custom fields": "Camps personalitzats",
+      "Asset models": "Models d'actius",
+      "Team": "Equip",
+      "Users": "Usuaris",
+      "Invites": "Invitacions",
+      "Non-registered members": "Membres no registrats"
+    },
+    "layout": {
+      "title": "Configuració",
+      "subheading": "Gestiona aquí les teves preferències.",
+      "unauthorizedTitle": "No autoritzat",
+      "noPermission": "No tens permís per fer aquesta acció"
+    },
+    "customFields": {
+      "header": "Camps personalitzats",
+      "confirmRequired": "La confirmació és obligatòria",
+      "confirmMismatch": "El text de confirmació no coincideix amb el nom del camp personalitzat (sense distingir majúscules).",
+      "deletedTitle": "Camp personalitzat eliminat",
+      "deletedMessage": "S'ha eliminat el camp personalitzat «{{name}}». Ara pots crear un camp nou amb el mateix nom si cal.",
+      "ariaNew": "nou camp personalitzat",
+      "noMore": "No pots crear més camps personalitzats actius amb el teu pla actual.",
+      "new": "Nou camp personalitzat",
+      "categories": "Categories",
+      "required": "Obligatori",
+      "status": "Estat",
+      "usedOn": "Utilitzat a",
+      "actions": "Accions",
+      "all": "Totes",
+      "yes": "Sí",
+      "no": "No",
+      "inactive": "Inactiu",
+      "active": "Actiu",
+      "assets_one": "{{count}} actiu",
+      "assets_other": "{{count}} actius"
+    },
+    "assetModels": {
+      "header": "Models d'actius",
+      "subHeading": "Els models d'actius són plantilles per agrupar actius similars. Fes-los servir per definir valors per defecte i fer el seguiment de grups d'elements idèntics, com models de portàtils o tipus d'equipament.",
+      "shortHelp": "Els models d'actius són plantilles per agrupar actius similars. Fes-los servir per definir valors per defecte i fer el seguiment de grups d'elements idèntics.",
+      "ariaNew": "nou model d'actiu",
+      "new": "Nou model d'actiu",
+      "description": "Descripció",
+      "defaultCategory": "Categoria per defecte",
+      "assets": "Actius",
+      "actions": "Accions",
+      "rowTitle": "Model d'actiu: {{name}}",
+      "imageAlt": "Imatge de {{name}}",
+      "viewAssets_one": "Mostra {{count}} actiu de {{name}}",
+      "viewAssets_other": "Mostra {{count}} actius de {{name}}"
     }
   }
 }

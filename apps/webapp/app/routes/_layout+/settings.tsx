@@ -6,6 +6,7 @@ import HorizontalTabs from "~/components/layout/horizontal-tabs";
 import { SectionLinksProvider } from "~/components/shared/card";
 import When from "~/components/when/when";
 import { useSectionHashSync } from "~/hooks/use-section-hash-sync";
+import { getT } from "~/i18n.server";
 import type { RouteHandleWithName } from "~/modules/types";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
 import { makeShelfError, ShelfError } from "~/utils/error";
@@ -31,6 +32,7 @@ export const handle = {
  * @see {@link file://../../utils/permissions/settings-tabs.ts}
  */
 export async function loader({ context, request }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -45,15 +47,19 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     const tabs = visibleSettingsTabs({
       roles,
       isPersonalOrg: _isPersonalOrg,
-    }).map(({ to, content }) => ({ to, content }));
+    }).map(({ to, content }) => ({
+      to,
+      // English tab names doubles as its translation key.
+      content: t(`settings.tabs.${content}`, { defaultValue: content }),
+    }));
 
     if (tabs.length === 0) {
       // A permission that opens a tab only in team workspaces (Bookings,
       // Emails) admits no one to a personal workspace's settings.
       throw new ShelfError({
         cause: null,
-        title: "Unauthorized",
-        message: "You have no permission to perform this action",
+        title: t("settings.layout.unauthorizedTitle"),
+        message: t("settings.layout.noPermission"),
         additionalData: { userId },
         status: 403,
         label: "Permission",
@@ -63,8 +69,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
 
     return payload({
       header: {
-        title: "Settings",
-        subHeading: "Manage your preferences here.",
+        title: t("settings.layout.title"),
+        subHeading: t("settings.layout.subheading"),
       },
       _isPersonalOrg,
       tabs,

@@ -480,6 +480,60 @@
       "egDmmmy": "e.g. 20 Jul 2026",
       "egH12": "e.g. 2:30 PM",
       "egH24": "e.g. 14:30"
+    },
+    "tabs": {
+      "General": "General",
+      "Bookings": "Bookings",
+      "Emails": "Emails",
+      "Custom fields": "Custom fields",
+      "Asset models": "Asset models",
+      "Team": "Team",
+      "Users": "Users",
+      "Invites": "Invites",
+      "Non-registered members": "Non-registered members"
+    },
+    "layout": {
+      "title": "Settings",
+      "subheading": "Manage your preferences here.",
+      "unauthorizedTitle": "Unauthorized",
+      "noPermission": "You have no permission to perform this action"
+    },
+    "customFields": {
+      "header": "Custom Fields",
+      "confirmRequired": "Confirmation is required",
+      "confirmMismatch": "Confirmation text does not match the custom field name (case-insensitive).",
+      "deletedTitle": "Custom field deleted",
+      "deletedMessage": "The custom field \"{{name}}\" has been deleted. You can now create a new field with the same name if needed.",
+      "ariaNew": "new custom field",
+      "noMore": "You are not able to create more active custom fields within your current plan.",
+      "new": "New custom field",
+      "categories": "Categories",
+      "required": "Required",
+      "status": "Status",
+      "usedOn": "Used on",
+      "actions": "Actions",
+      "all": "All",
+      "yes": "Yes",
+      "no": "No",
+      "inactive": "Inactive",
+      "active": "Active",
+      "assets_one": "{{count}} asset",
+      "assets_other": "{{count}} assets"
+    },
+    "assetModels": {
+      "header": "Asset Models",
+      "subHeading": "Asset models are templates for grouping similar assets. Use them to define default values and track groups of identical items like laptop models or equipment types.",
+      "shortHelp": "Asset models are templates for grouping similar assets. Use them to define default values and track groups of identical items.",
+      "ariaNew": "new asset model",
+      "new": "New asset model",
+      "description": "Description",
+      "defaultCategory": "Default category",
+      "assets": "Assets",
+      "actions": "Actions",
+      "rowTitle": "Asset model: {{name}}",
+      "imageAlt": "{{name}} image",
+      "viewAssets_one": "View {{count}} asset of {{name}}",
+      "viewAssets_other": "View {{count}} assets of {{name}}"
     }
   }
 }

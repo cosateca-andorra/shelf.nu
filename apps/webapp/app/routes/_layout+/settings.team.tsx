@@ -86,7 +86,11 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
       upgradeCtaLabel: upgradeCta.label,
       upgradeBannerCollapsed: !!userPrefsCookie.teamUpgradeBannerCollapsed,
       tabs: visibleTeamTabs({ roles, isPersonalOrg }).map(
-        ({ to, content }) => ({ to, content })
+        ({ to, content }) => ({
+          to,
+          // English tab names doubles as its translation key.
+          content: t(`settings.tabs.${content}`, { defaultValue: content }),
+        })
       ),
     });
   } catch (cause) {
