@@ -9,6 +9,7 @@ import {
   PopoverContent,
 } from "@radix-ui/react-popover";
 import { RepeatIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Link, useLoaderData } from "react-router";
 import { StockStatusBadge } from "~/components/assets/stock-status-badge";
 import { EventCardContent } from "~/components/calendar/event-card";
@@ -100,6 +101,7 @@ export function AdvancedIndexColumn({
   /** History state for the name link, so the asset page can step through this list. */
   linkState?: ListContextLinkState;
 }) {
+  const { t } = useTranslation();
   const { locale, currentOrganization, lastAuditDateAccess, linkTitles } =
     useLoaderData<AssetIndexLoaderData>();
   const { prefs } = useDateFormatter();
@@ -135,7 +137,7 @@ export function AdvancedIndexColumn({
         {field.customField.type === CustomFieldType.MULTILINE_TEXT ? (
           <Popover>
             <PopoverTrigger className="underline hover:cursor-pointer">
-              View content
+              {t("assets.columns.viewContent")}
             </PopoverTrigger>
             <PopoverPortal>
               <PopoverContent
@@ -193,7 +195,7 @@ export function AdvancedIndexColumn({
                     mainImageExpiration: item.mainImageExpiration,
                     assetModel: item.assetModel ?? null,
                   }}
-                  alt={`Image of ${item.title}`}
+                  alt={t("assets.imageOf", { title: item.title })}
                   className="size-10 shrink-0 rounded-[4px] border object-cover"
                   withPreview={true}
                 />
@@ -318,10 +320,10 @@ export function AdvancedIndexColumn({
         <TextColumn
           value={
             item.archivedAt
-              ? "No (archived)"
+              ? t("assets.columns.noArchived")
               : item.availableToBook
-              ? "Yes"
-              : "No"
+              ? t("assets.columns.yes")
+              : t("assets.columns.no")
           }
         />
       );
@@ -371,7 +373,7 @@ export function AdvancedIndexColumn({
               QTY
             </span>
           ) : (
-            "Individual"
+            t("assets.columns.individual")
           )}
         </Td>
       );
@@ -753,6 +755,7 @@ const DESCRIPTION_TOOLTIP_MAX_LENGTH = 600;
  * Description column component - exported for reuse in other index pages
  */
 export function DescriptionColumn({ value }: { value: string }) {
+  const { t } = useTranslation();
   const plainPreview = cleanMarkdownFormatting(value ?? "");
   const hasContent = Boolean(value && value.trim().length > 0);
   const previewText = plainPreview.length > 0 ? plainPreview : value.trim();
@@ -770,7 +773,7 @@ export function DescriptionColumn({ value }: { value: string }) {
             </TooltipTrigger>
 
             <TooltipContent side="top" className="max-w-[400px]">
-              <h5>Asset description</h5>
+              <h5>{t("assets.columns.descriptionTitle")}</h5>
               {/* Descriptions are typed in a plain textarea, so they get no
                   external links (tooltip content is not interactive anyway)
                   and no Markdoc tags: a tag a member types here must not
@@ -782,7 +785,7 @@ export function DescriptionColumn({ value }: { value: string }) {
               />
               {isTooltipTruncated ? (
                 <p className="mt-2 text-xs text-gray-500">
-                  Open the asset to read the full description
+                  {t("assets.columns.openForDescription")}
                 </p>
               ) : null}
             </TooltipContent>
@@ -888,6 +891,7 @@ function CustodyColumnContent({
   primary: NonNullable<AdvancedIndexAsset["custody"]>[number];
   others: NonNullable<AdvancedIndexAsset["custody"]>[number][];
 }) {
+  const { t } = useTranslation();
   const hasOthers = others.length > 0;
 
   const primaryBadge = (
@@ -911,9 +915,9 @@ function CustodyColumnContent({
               type="button"
               className="shrink-0 cursor-help whitespace-nowrap rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-300 focus-visible:ring-offset-1"
               data-testid="custody-more-chip"
-              aria-label={`+${others.length} more custodian${
-                others.length === 1 ? "" : "s"
-              }`}
+              aria-label={t("assets.columns.moreCustodians", {
+                count: others.length,
+              })}
             >
               +{others.length}
             </button>
@@ -924,7 +928,10 @@ function CustodyColumnContent({
           >
             <ul className="flex flex-col gap-1 text-sm">
               {[primary, ...others].map((entry) => {
-                const name = entry.custodian?.name ?? entry.name ?? "Unknown";
+                const name =
+                  entry.custodian?.name ??
+                  entry.name ??
+                  t("assets.columns.unknown");
                 const qty = entry.quantity;
                 // why: Custody rows carry their own `id`; the upstream
                 // `formatCustodyList` type is generic, so we cast to read
@@ -975,6 +982,7 @@ function KitColumnContent({
   primary: AdvancedIndexAsset["kits"][number];
   others: AdvancedIndexAsset["kits"][number][];
 }) {
+  const { t } = useTranslation();
   const hasOthers = others.length > 0;
 
   const primaryLink = (
@@ -1001,9 +1009,9 @@ function KitColumnContent({
               type="button"
               className="shrink-0 cursor-help whitespace-nowrap rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-300 focus-visible:ring-offset-1"
               data-testid="kit-more-chip"
-              aria-label={`+${others.length} more kit${
-                others.length === 1 ? "" : "s"
-              }`}
+              aria-label={t("assets.columns.moreKits", {
+                count: others.length,
+              })}
             >
               +{others.length}
             </button>
@@ -1093,8 +1101,9 @@ function UpcomingReminderColumn({
   assetId: string;
   upcomingReminder: AdvancedIndexAsset["upcomingReminder"];
 }) {
+  const { t } = useTranslation();
   if (!upcomingReminder) {
-    return <Td>No upcoming reminder</Td>;
+    return <Td>{t("assets.columns.noUpcomingReminder")}</Td>;
   }
 
   const recurrenceLabel = describeRecurrence(upcomingReminder);
@@ -1109,7 +1118,7 @@ function UpcomingReminderColumn({
               {recurrenceLabel ? (
                 <RepeatIcon
                   className="size-3 text-gray-400"
-                  aria-label="Recurring reminder"
+                  aria-label={t("assets.columns.recurringReminder")}
                 />
               ) : null}
             </span>
@@ -1120,7 +1129,9 @@ function UpcomingReminderColumn({
           <p className="mb-1 font-bold">{upcomingReminder.name}</p>
           <p>{upcomingReminder.message.substring(0, 1000)}</p>
           {recurrenceLabel ? (
-            <p className="mt-1 text-gray-500">Repeats: {recurrenceLabel}</p>
+            <p className="mt-1 text-gray-500">
+              {t("assets.columns.repeats", { label: recurrenceLabel })}
+            </p>
           ) : null}
         </TooltipContent>
       </Tooltip>
@@ -1133,6 +1144,7 @@ function UpcomingBookingsColumn({
 }: {
   bookings: AdvancedIndexAsset["bookings"];
 }) {
+  const { t } = useTranslation();
   const roles = useOrganizationRoles();
   const organization = useCurrentOrganization();
   // A reservation request still waiting for a decision is drawn in the
@@ -1145,7 +1157,7 @@ function UpcomingBookingsColumn({
   });
 
   if (!bookings || bookings.length === 0) {
-    return <Td>No upcoming bookings</Td>;
+    return <Td>{t("assets.columns.noUpcomingBookings")}</Td>;
   }
 
   return (
@@ -1153,9 +1165,7 @@ function UpcomingBookingsColumn({
       <Popover>
         <PopoverTrigger asChild>
           <Button type="button" variant="link-gray">
-            {bookings.length > 1
-              ? `${bookings.length} upcoming bookings`
-              : "1 upcoming booking"}
+            {t("assets.columns.upcomingBookings", { count: bookings.length })}
           </Button>
         </PopoverTrigger>
 
@@ -1164,7 +1174,9 @@ function UpcomingBookingsColumn({
             align="start"
             className="flex max-h-64 w-auto max-w-full flex-col gap-1 overflow-auto rounded-md border bg-white p-4"
           >
-            <h5 className="mb-1 border-b pb-2 text-sm">Upcoming Bookings</h5>
+            <h5 className="mb-1 border-b pb-2 text-sm">
+              {t("assets.columns.upcomingBookingsTitle")}
+            </h5>
             {bookings.map((booking) => {
               const custodianName = booking?.custodianUser
                 ? resolveUserDisplayName(booking.custodianUser)
@@ -1220,7 +1232,7 @@ function UpcomingBookingsColumn({
                           id: null,
                           name: booking.creator
                             ? resolveUserDisplayName(booking.creator)
-                            : "Unknown",
+                            : t("assets.columns.unknown"),
                           user: booking.creator ?? null,
                         },
                       }}

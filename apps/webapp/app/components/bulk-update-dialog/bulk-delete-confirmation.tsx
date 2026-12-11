@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 /**
  * Bulk Delete Confirmation
  *
@@ -62,6 +63,7 @@ export function BulkDeleteConfirmation({
   fetcherErrorAdditionalData,
   onCancel,
 }: BulkDeleteConfirmationProps) {
+  const { t } = useTranslation();
   const expected = bulkDeleteCount(count, fetcherErrorAdditionalData);
   const { value, setValue, isConfirmed } = useTypeToConfirm(expected);
 
@@ -88,7 +90,7 @@ export function BulkDeleteConfirmation({
           disabled={disabled}
           onClick={onCancel}
         >
-          Cancel
+          {t("assets.cancel")}
         </Button>
         <Button
           type="submit"
@@ -98,7 +100,7 @@ export function BulkDeleteConfirmation({
           className="border-error-600 bg-error-600 hover:border-error-800 hover:bg-error-800"
           data-test-id="confirm-bulk-delete-button"
         >
-          {disabled ? "Deleting..." : "Delete"}
+          {disabled ? t("assets.deleting") : t("assets.delete.confirm")}
         </Button>
       </div>
     </>

@@ -26,8 +26,11 @@ import {
   PopoverPortal,
   PopoverTrigger,
 } from "@radix-ui/react-popover";
+import type { TFunction } from "i18next";
 import { Check, ChevronDown } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useSearchParams } from "~/hooks/search-params";
+import { translateModelName } from "~/i18n";
 import { tw } from "~/utils/tw";
 
 /**
@@ -38,11 +41,11 @@ import { tw } from "~/utils/tw";
  */
 type ArchivedFilter = "active" | "archived" | "all";
 
-/** The views in menu order, with the word each adds to the title. */
-const ARCHIVED_VIEWS: { value: ArchivedFilter; label: string }[] = [
-  { value: "active", label: "Active" },
-  { value: "archived", label: "Archived" },
-  { value: "all", label: "All" },
+/** The views in menu order, with the translation key of each label. */
+const ARCHIVED_VIEWS: { value: ArchivedFilter; labelKey: string }[] = [
+  { value: "active", labelKey: "assets.view.active" },
+  { value: "archived", labelKey: "assets.view.archived" },
+  { value: "all", labelKey: "assets.view.all" },
 ];
 
 /**
@@ -78,14 +81,24 @@ export function useArchivedView(
  * The list title for a view: the plain plural for Active, so the default looks
  * exactly like a list without the menu, and a qualified one otherwise.
  *
+ * @param t - The translation function from `useTranslation()`
  * @param view - The selected view
  * @param plural - The list's noun, lower case ("assets")
  * @returns e.g. "Assets", "Archived assets", "All assets"
  */
-export function archivedViewTitle(view: ArchivedFilter, plural: string) {
-  if (view === "archived") return `Archived ${plural}`;
-  if (view === "all") return `All ${plural}`;
-  return plural.charAt(0).toUpperCase() + plural.slice(1);
+export function archivedViewTitle(
+  t: TFunction,
+  view: ArchivedFilter,
+  plural: string
+) {
+  const noun = translateModelName(t, plural);
+  const title =
+    view === "archived"
+      ? t("assets.view.archivedTitle", { plural: noun })
+      : view === "all"
+      ? t("assets.view.allTitle", { plural: noun })
+      : noun;
+  return title.charAt(0).toUpperCase() + title.slice(1);
 }
 
 /**
@@ -95,6 +108,7 @@ export function archivedViewTitle(view: ArchivedFilter, plural: string) {
  * @param props.plural - The list's noun in lower case, e.g. "assets"
  */
 export function ArchivedViewMenu({ plural }: { plural: string }) {
+  const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const [open, setOpen] = useState(false);
   const current = toArchivedView(searchParams.get("archived"));
@@ -120,13 +134,12 @@ export function ArchivedViewMenu({ plural }: { plural: string }) {
       <PopoverTrigger asChild>
         <button
           type="button"
-          aria-label={`Showing ${archivedViewTitle(
-            current,
-            plural
-          ).toLowerCase()}. Change view`}
+          aria-label={t("assets.view.changeView", {
+            title: archivedViewTitle(t, current, plural).toLowerCase(),
+          })}
           className="-mx-1 inline-flex items-center gap-1 rounded px-1 text-left font-semibold normal-case text-gray-900 hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-500"
         >
-          {archivedViewTitle(current, plural)}
+          {archivedViewTitle(t, current, plural)}
           <ChevronDown
             aria-hidden="true"
             className={tw(
@@ -142,7 +155,7 @@ export function ArchivedViewMenu({ plural }: { plural: string }) {
           sideOffset={6}
           className="z-[999999] w-48 rounded border border-gray-200 bg-white py-1 shadow-lg"
         >
-          <div role="group" aria-label="Asset view">
+          <div role="group" aria-label={t("assets.view.groupLabel")}>
             {ARCHIVED_VIEWS.map((view) => {
               const isSelected = view.value === current;
               return (
@@ -156,7 +169,7 @@ export function ArchivedViewMenu({ plural }: { plural: string }) {
                     isSelected && "bg-gray-50 font-medium text-gray-900"
                   )}
                 >
-                  {view.label}
+                  {t(view.labelKey)}
                   {isSelected ? (
                     <Check
                       aria-hidden="true"

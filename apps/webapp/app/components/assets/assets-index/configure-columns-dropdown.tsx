@@ -7,6 +7,7 @@ import {
   PopoverTrigger,
 } from "@radix-ui/react-popover";
 import { Reorder, useDragControls } from "framer-motion";
+import { useTranslation } from "react-i18next";
 import { useFetcher, useLoaderData } from "react-router";
 import { FakeCheckbox } from "~/components/forms/fake-checkbox";
 import { ChevronRight } from "~/components/icons/library";
@@ -19,12 +20,10 @@ import {
 import { useAssetIndexView } from "~/hooks/use-asset-index-view";
 import { useDisabled } from "~/hooks/use-disabled";
 import { useKeyboardReorder } from "~/hooks/use-keyboard-reorder";
-import {
-  parseColumnName,
-  type Column,
-} from "~/modules/asset-index-settings/helpers";
+import { type Column } from "~/modules/asset-index-settings/helpers";
 import type { AssetIndexLoaderData } from "~/routes/_layout+/assets._index";
 import { tw } from "~/utils/tw";
+import { useColumnLabel } from "./use-column-label";
 
 /**
  * Picks which asset columns the advanced index shows, and in what order.
@@ -40,6 +39,8 @@ import { tw } from "~/utils/tw";
  * @see {@link file://./asset-model-assets-sheet.tsx}
  */
 export function ConfigureColumnsDropdown() {
+  const { t } = useTranslation();
+  const columnLabel = useColumnLabel();
   const fetcher = useFetcher({
     key: "asset-index-settings-columns",
   });
@@ -48,8 +49,8 @@ export function ConfigureColumnsDropdown() {
   const { settings } = useLoaderData<AssetIndexLoaderData>();
   const { isModelView } = useAssetIndexView();
   const triggerLabel = isModelView
-    ? "Columns for a model's asset list"
-    : "Columns configuration";
+    ? t("assets.columnsConfig.modelTrigger")
+    : t("assets.columnsConfig.trigger");
   const initialColumns = (settings?.columns as Column[])?.sort(
     (a, b) => a.position - b.position
   );
@@ -69,7 +70,7 @@ export function ConfigureColumnsDropdown() {
   const { handleKeyDown, announcement, itemRefs } = useKeyboardReorder({
     items: currentColumns,
     onReorder: setCurrentColumns,
-    getItemName: (column) => parseColumnName(column.name),
+    getItemName: (column) => columnLabel(column.name),
   });
   const instructionsId = useId();
 
@@ -135,27 +136,30 @@ export function ConfigureColumnsDropdown() {
             <div className="content-inner relative mb-[60px] max-h-[412px] overflow-y-scroll">
               {isModelView ? (
                 <p className="border-b px-[10px] py-2 text-xs text-gray-500">
-                  These columns apply to the asset list inside a model, not to
-                  the model rows.
+                  {t("assets.columnsConfig.modelNote")}
                 </p>
               ) : null}
               <div className="py-[2px]">
                 <div className="px-[10px] py-2 text-gray-500">
-                  Fixed columns
+                  {t("assets.columnsConfig.fixed")}
                 </div>
                 <ColumnRow className="flex items-center gap-1 pb-2">
                   <FakeCheckbox
                     checked={true}
                     className={tw("mr-1 text-gray-600")}
                   />
-                  Name
+                  {t("assets.columnLabels.name")}
                 </ColumnRow>
               </div>
 
               <div className="border-t py-[2px]">
                 <div className="flex items-center justify-between px-[10px] py-2 text-gray-500">
                   <div>
-                    <div>Columns ({currentColumns.length})</div>
+                    <div>
+                      {t("assets.columnsConfig.columns", {
+                        count: currentColumns.length,
+                      })}
+                    </div>
                     <ReorderHint />
                   </div>
                   <ColumnsBulkActions
@@ -165,16 +169,14 @@ export function ConfigureColumnsDropdown() {
                 </div>
                 {/* Screen reader instructions */}
                 <div className="sr-only" id={instructionsId}>
-                  Press Space or Enter on a column label to toggle its
-                  visibility. Press Alt plus Arrow Up or Arrow Down on a drag
-                  handle to move the column.
+                  {t("assets.columnsConfig.instructions")}
                 </div>
                 <Reorder.Group
                   values={currentColumns}
                   onReorder={setCurrentColumns}
                   as="ul"
                   role="list"
-                  aria-label="Reorderable columns list"
+                  aria-label={t("assets.columnsConfig.listLabel")}
                   aria-describedby={instructionsId}
                 >
                   {currentColumns.map((column, index) => (
@@ -201,7 +203,7 @@ export function ConfigureColumnsDropdown() {
                 variant="secondary"
                 width="full"
               >
-                Apply
+                {t("assets.columnsConfig.apply")}
               </Button>
             </footer>
           </fetcher.Form>
@@ -235,15 +237,21 @@ function ColumnItem({
   /** Flips the column's visibility. */
   onToggle: () => void;
 }) {
+  const { t } = useTranslation();
+  const columnLabel = useColumnLabel();
   const dragControls = useDragControls();
-  const name = parseColumnName(column.name);
+  const name = columnLabel(column.name);
 
   return (
     <Reorder.Item
       value={column}
       as="li"
       role="listitem"
-      aria-label={`${name}, position ${index + 1} of ${total}`}
+      aria-label={t("assets.columnsConfig.position", {
+        name,
+        position: index + 1,
+        total,
+      })}
       dragListener={false}
       dragControls={dragControls}
       {...reorderItemProps}
@@ -334,6 +342,7 @@ function ColumnsBulkActions({
   onSelectAll: () => void;
   onDeselectAll: () => void;
 }) {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
@@ -357,7 +366,7 @@ function ColumnsBulkActions({
               setIsOpen(false);
             }}
           >
-            Select all
+            {t("assets.columnsConfig.selectAll")}
           </Button>
 
           <Button
@@ -370,7 +379,7 @@ function ColumnsBulkActions({
               setIsOpen(false);
             }}
           >
-            Deselect all
+            {t("assets.columnsConfig.deselectAll")}
           </Button>
         </PopoverContent>
       </PopoverPortal>

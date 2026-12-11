@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { TagUseFor } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
 import { MAX_LIST_ITEMS } from "~/utils/zod";
@@ -16,19 +17,20 @@ export const BulkUpdateTagsSchema = z.object({
   assetIds: z
     .array(z.string())
     .max(MAX_LIST_ITEMS)
-    .min(1, "At least one asset must be selected"),
+    .min(1, "assets.validation.assetRequired"),
   // Transform comma-separated string to array and validate
   tags: z
     .string()
     .transform((str) => str.split(",").filter(Boolean))
     .pipe(
       z.array(z.string()).max(MAX_LIST_ITEMS).min(1, {
-        message: "At least one tag must be selected",
+        message: "assets.validation.tagRequired",
       })
     ),
 });
 
 export default function BulkAssignTagsDialog() {
+  const { t } = useTranslation();
   const zo = useZorm("BulkAssignTags", BulkUpdateTagsSchema);
 
   // Handle validation errors
@@ -45,8 +47,8 @@ export default function BulkAssignTagsDialog() {
     <BulkUpdateDialogContent
       ref={zo.ref}
       type="tag-add"
-      title="Assign tags to assets"
-      description="Assign tags to selected assets. Assets that already have any of the selected tags, will be skipped."
+      title={t("assets.bulk.assignTagsTitle")}
+      description={t("assets.bulk.assignTagsDescription")}
       actionUrl="/api/assets/bulk-assign-tags"
       arrayFieldId="assetIds"
       // TagsAutocomplete's suggestion listbox is absolutely positioned inside
@@ -80,7 +82,7 @@ export default function BulkAssignTagsDialog() {
               disabled={disabled}
               onClick={handleCloseDialog}
             >
-              Cancel
+              {t("assets.cancel")}
             </Button>
             <Button
               type="submit"
@@ -88,7 +90,7 @@ export default function BulkAssignTagsDialog() {
               width="full"
               disabled={disabled}
             >
-              Confirm
+              {t("assets.confirm")}
             </Button>
           </div>
         </div>

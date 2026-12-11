@@ -6,6 +6,7 @@ import {
   PopoverPortal,
   PopoverTrigger,
 } from "@radix-ui/react-popover";
+import { useTranslation } from "react-i18next";
 import { ChevronRight } from "~/components/icons/library";
 import type { DisabledProp } from "~/components/shared/button";
 import { Button } from "~/components/shared/button";
@@ -105,6 +106,9 @@ export function OperatorSelector({
   setFilter: (filter: Filter["operator"]) => void;
   disabled?: DisabledProp;
 }) {
+  const { t } = useTranslation();
+  const operatorLabel = (op: FilterOperator) =>
+    t(`assets.operators.${op}`, { defaultValue: operatorsMap[op][1] });
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
 
@@ -179,7 +183,7 @@ export function OperatorSelector({
         <Button
           type="button"
           variant="secondary"
-          title={operatorsMap[operator][1]}
+          title={operatorLabel(operator)}
           className="w-[62px] font-normal"
           disabled={disabled}
         >
@@ -216,7 +220,7 @@ export function OperatorSelector({
                   handleSelect(k as FilterOperator)
                 )}
               >
-                <FilterOperatorDisplay symbol={v[0]} text={v[1]} />
+                <FilterOperatorDisplay symbol={v[0]} text={operatorLabel(k)} />
               </div>
             );
           })}
