@@ -1,5 +1,6 @@
 import { OrganizationType } from "@prisma/client";
 import { EXPLICIT_REQUIREMENT_LABELS } from "@shelf/labels";
+import { useTranslation } from "react-i18next";
 import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
@@ -44,6 +45,7 @@ import type { HeaderData } from "~/components/layout/header/types";
 import { Overrides } from "~/components/working-hours/overrides/overrides";
 import { EnableWorkingHoursForm } from "~/components/working-hours/toggle-working-hours-form";
 import { WeeklyScheduleForm } from "~/components/working-hours/weekly-schedule-form";
+import { getT } from "~/i18n.server";
 import { scheduleExpiryArchiveForExistingReservations } from "~/modules/booking/service.server";
 import {
   getBookingSettingsForOrganization,
@@ -105,6 +107,7 @@ const TEMPLATE_INTENTS = [
 ];
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -119,9 +122,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     if (currentOrganization.type === OrganizationType.PERSONAL) {
       throw new ShelfError({
         cause: null,
-        title: "Not allowed",
-        message:
-          "You are not allowed to access working hours in a personal workspace.",
+        title: t("settings.bookingsSettings.notAllowed"),
+        message: t("settings.bookingsSettings.personalHours"),
         label: "Settings",
         shouldBeCaptured: false,
       });
@@ -147,7 +149,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     ]);
 
     const header: HeaderData = {
-      title: "Bookings settings",
+      title: t("settings.bookingsSettings.header"),
     };
 
     return payload({
@@ -178,6 +180,7 @@ export const ErrorBoundary = () => <ErrorContent />;
 
 export type BookingSettingsActionData = typeof action;
 export async function action({ context, request }: ActionFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -253,8 +256,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Settings updated",
-          message: "Booking time restrictions have been updated successfully",
+          title: t("settings.bookingsSettings.updated"),
+          message: t("settings.bookingsSettings.timeUpdated"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -280,8 +283,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Settings updated",
-          message: "Tags requirement setting has been updated successfully",
+          title: t("settings.bookingsSettings.updated"),
+          message: t("settings.bookingsSettings.tagsUpdated"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -315,7 +318,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
           requireApprovalForSelfService ? "Self service" : null,
         ].filter(Boolean);
         sendNotification({
-          title: "Settings updated",
+          title: t("settings.bookingsSettings.updated"),
           message:
             gated.length > 0
               ? `New reservations by ${gated.join(
@@ -347,8 +350,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Settings updated",
-          message: "Auto-archive setting has been updated successfully",
+          title: t("settings.bookingsSettings.updated"),
+          message: t("settings.bookingsSettings.autoArchiveUpdated"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -403,8 +406,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         }
 
         sendNotification({
-          title: "Settings updated",
-          message: "Auto-archive setting has been updated successfully",
+          title: t("settings.bookingsSettings.updated"),
+          message: t("settings.bookingsSettings.autoArchiveUpdated"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -426,8 +429,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Settings updated",
-          message: "Auto-archive days setting has been updated successfully",
+          title: t("settings.bookingsSettings.updated"),
+          message: t("settings.bookingsSettings.autoArchiveDaysUpdated"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -447,8 +450,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Workspace updated",
-          message: "Your workspace has been updated successfully",
+          title: t("settings.general.updatedTitle"),
+          message: t("settings.general.updatedMessage"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -467,8 +470,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         if (!validation.success) {
           throw new ShelfError({
             cause: validation.error,
-            title: "Invalid Schedule",
-            message: "Please check your working hours schedule for errors",
+            title: t("settings.bookingsSettings.invalidSchedule"),
+            message: t("settings.bookingsSettings.invalidScheduleMsg"),
             additionalData: {
               userId,
               organizationId,
@@ -491,8 +494,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Schedule updated",
-          message: "Your weekly schedule has been updated successfully",
+          title: t("settings.bookingsSettings.scheduleUpdatedTitle"),
+          message: t("settings.bookingsSettings.scheduleUpdated"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -516,8 +519,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Override created",
-          message: "Working hours override has been created successfully",
+          title: t("settings.bookingsSettings.overrideCreatedTitle"),
+          message: t("settings.bookingsSettings.overrideCreated"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -540,8 +543,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         await deleteWorkingHoursOverride(overrideId, organizationId);
 
         sendNotification({
-          title: "Override deleted",
-          message: "Your working hours override has been deleted successfully",
+          title: t("settings.bookingsSettings.overrideDeletedTitle"),
+          message: t("settings.bookingsSettings.overrideDeleted"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -560,9 +563,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Settings updated",
-          message:
-            "Booking creator notification setting has been updated successfully",
+          title: t("settings.bookingsSettings.updated"),
+          message: t("settings.bookingsSettings.creatorNotifUpdated"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -582,8 +584,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Settings updated",
-          message: "Admin notification setting has been updated successfully",
+          title: t("settings.bookingsSettings.updated"),
+          message: t("settings.bookingsSettings.adminNotifUpdated"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -607,8 +609,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Settings updated",
-          message: "Always-notify users have been updated successfully",
+          title: t("settings.bookingsSettings.updated"),
+          message: t("settings.bookingsSettings.alwaysNotifyUpdated"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -621,9 +623,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         if (!access.ownsWorkspace) {
           throw new ShelfError({
             cause: null,
-            title: "Not allowed",
-            message:
-              "Only the workspace owner can change explicit check-in settings",
+            title: t("settings.bookingsSettings.notAllowed"),
+            message: t("settings.bookingsSettings.ownerCheckin"),
             status: 403,
             label: "Booking Settings",
             shouldBeCaptured: false,
@@ -648,8 +649,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Settings updated",
-          message: "Explicit check-in settings have been updated successfully",
+          title: t("settings.bookingsSettings.updated"),
+          message: t("settings.bookingsSettings.checkinUpdated"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -662,9 +663,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         if (!access.ownsWorkspace) {
           throw new ShelfError({
             cause: null,
-            title: "Not allowed",
-            message:
-              "Only the workspace owner can change explicit check-out settings",
+            title: t("settings.bookingsSettings.notAllowed"),
+            message: t("settings.bookingsSettings.ownerCheckout"),
             status: 403,
             label: "Booking Settings",
             shouldBeCaptured: false,
@@ -689,8 +689,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Settings updated",
-          message: "Explicit check-out settings have been updated successfully",
+          title: t("settings.bookingsSettings.updated"),
+          message: t("settings.bookingsSettings.checkoutUpdated"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -717,9 +717,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Settings updated",
-          message:
-            "Progressive check-in counting setting has been updated successfully",
+          title: t("settings.bookingsSettings.updated"),
+          message: t("settings.bookingsSettings.progressiveUpdated"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -733,8 +732,10 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
         const template = await createPdfTemplate({ organizationId, name });
         sendNotification({
-          title: "Template added",
-          message: `"${template.name}" is ready to set up.`,
+          title: t("settings.bookingsSettings.templateAddedTitle"),
+          message: t("settings.bookingsSettings.templateAdded", {
+            name: template.name,
+          }),
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -752,8 +753,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
           config,
         });
         sendNotification({
-          title: "Template saved",
-          message: `"${name}" prints with the new settings.`,
+          title: t("settings.bookingsSettings.templateSavedTitle"),
+          message: t("settings.bookingsSettings.templateSaved", { name }),
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -792,6 +793,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
   }
 }
 export default function GeneralPage() {
+  const { t } = useTranslation();
   const {
     workingHours,
     bookingSettings,
@@ -808,9 +810,8 @@ export default function GeneralPage() {
       {/* Booking approval settings form */}
       <ApprovalSettings
         header={{
-          title: "Booking approval",
-          subHeading:
-            "Choose which roles' reservations wait for an administrator or manager to say yes before the gear goes out.",
+          title: t("settings.bookingsSettings.approvalTitle"),
+          subHeading: t("settings.bookingsSettings.approvalHelp"),
         }}
         defaultValues={{
           requireApprovalForBase: bookingSettings.requireApprovalForBase,
@@ -823,8 +824,7 @@ export default function GeneralPage() {
       <ExplicitCheckinSettings
         header={{
           title: EXPLICIT_REQUIREMENT_LABELS.CHECKIN.TITLE,
-          subHeading:
-            "Switch on a role to remove its one-click check-in. That role checks items in by scanning them or by selecting them from the list, on the web and on the phone. Only the workspace owner can change this setting.",
+          subHeading: t("settings.bookingsSettings.checkinHelp"),
         }}
         defaultValues={{
           requireExplicitCheckinForAdmin:
@@ -838,8 +838,7 @@ export default function GeneralPage() {
       <ExplicitCheckoutSettings
         header={{
           title: EXPLICIT_REQUIREMENT_LABELS.CHECKOUT.TITLE,
-          subHeading:
-            "Switch on a role to remove its one-click check-out. That role checks items out by scanning them or by selecting them from the list, on the web and on the phone. Only the workspace owner can change this setting.",
+          subHeading: t("settings.bookingsSettings.checkoutHelp"),
         }}
         defaultValues={{
           requireExplicitCheckoutForAdmin:
@@ -853,9 +852,8 @@ export default function GeneralPage() {
       <div>
         <ProgressiveCheckinSettings
           header={{
-            title: "Counting options",
-            subHeading:
-              "Choose how kits are counted when visualising booking check-in/out progress.",
+            title: t("settings.bookingsSettings.countingTitle"),
+            subHeading: t("settings.bookingsSettings.countingHelp"),
           }}
           defaultValue={bookingSettings.countKitsAsSingleUnit}
         />
@@ -864,9 +862,8 @@ export default function GeneralPage() {
       {/* Tags required settings form */}
       <TagsRequiredSettings
         header={{
-          title: "Tags requirement",
-          subHeading:
-            "Control whether users must add tags to their bookings. This helps with categorization and organization of bookings.",
+          title: t("settings.bookingsSettings.tagsTitle"),
+          subHeading: t("settings.bookingsSettings.tagsHelp"),
         }}
         defaultValue={bookingSettings.tagsRequired}
       />
@@ -874,9 +871,8 @@ export default function GeneralPage() {
       {/* Auto-archive settings form */}
       <AutoArchiveSettings
         header={{
-          title: "Automation",
-          subHeading:
-            "Configure automatic actions for completed bookings to keep your workspace clean.",
+          title: t("settings.bookingsSettings.automationTitle"),
+          subHeading: t("settings.bookingsSettings.automationHelp"),
         }}
         defaultAutoArchiveBookings={bookingSettings.autoArchiveBookings}
         defaultAutoArchiveExpiredReservations={
@@ -888,9 +884,8 @@ export default function GeneralPage() {
       {/* Time settings form */}
       <TimeSettings
         header={{
-          title: "Booking time restrictions",
-          subHeading:
-            "Control booking timing constraints including minimum advance notice and maximum booking duration.",
+          title: t("settings.bookingsSettings.timeTitle"),
+          subHeading: t("settings.bookingsSettings.timeHelp"),
         }}
         defaultBufferValue={bookingSettings.bufferStartTime}
         defaultMaxLengthValue={bookingSettings.maxBookingLength}
@@ -903,9 +898,8 @@ export default function GeneralPage() {
       <EnableWorkingHoursForm
         enabled={workingHours.enabled}
         header={{
-          title: "Working hours",
-          subHeading:
-            "Manage your workspace's working hours. This will allow you to limit when bookings' start and end times and dates.",
+          title: t("settings.bookingsSettings.hoursTitle"),
+          subHeading: t("settings.bookingsSettings.hoursHelp"),
         }}
       />
       {/* New weekly schedule form - only show if working hours are enabled */}
