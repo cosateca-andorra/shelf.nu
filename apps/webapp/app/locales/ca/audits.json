@@ -143,6 +143,74 @@
       "notAllowedEdit": "No tens permís per editar aquesta auditoria.",
       "accessDeniedTitle": "Accés denegat",
       "notAssigned": "No tens assignada aquesta auditoria."
+    },
+    "actions": {
+      "actions": "Accions",
+      "edit": "Edita els detalls",
+      "cancel": "Cancel·la l'auditoria",
+      "archive": "Arxiva",
+      "duplicate": "Duplica l'auditoria",
+      "delete": "Elimina",
+      "receipt": "Descarrega el rebut",
+      "close": "Tanca"
+    },
+    "cancelDialog": {
+      "title": "Cancel·la {{name}}",
+      "text": "Segur que vols cancel·lar aquesta auditoria? Aquesta acció no es pot desfer."
+    },
+    "archiveDialog": {
+      "title": "Arxiva {{name}}",
+      "text": "Segur que vols arxivar aquesta auditoria? Les auditories arxivades s'amaguen de la llista per defecte, però es poden trobar amb el filtre d'estat. Aquesta acció no es pot desfer."
+    },
+    "deleteDialog": {
+      "title": "Elimina «{{name}}»",
+      "text": "Això eliminarà definitivament aquesta auditoria i totes les seves dades (escanejos, notes i imatges). Aquesta acció no es pot desfer.",
+      "deleting": "Eliminant..."
+    },
+    "common": {
+      "cancel": "Cancel·la"
+    },
+    "complete": {
+      "button": "Completa l'auditoria",
+      "completing": "Completant...",
+      "confirm": "Estàs a punt de completar l'auditoria <b>{{name}}</b>. Aquesta acció no es pot desfer.",
+      "nothingScanned": "No s'ha escanejat cap actiu. Si la completes ara, tots els <b>{{count}}</b> actius esperats es marcaran com a que falten.",
+      "summary": "Resum de l'auditoria",
+      "expected": "Esperats:",
+      "found": "Trobats:",
+      "missing": "Que falten:",
+      "unexpected": "Inesperats:",
+      "noteLabel": "Nota de finalització (opcional)",
+      "noteHelp": "Afegeix qualsevol observació final o nota sobre aquesta auditoria.",
+      "notePlaceholder": "Afegeix aquí les notes de finalització..."
+    },
+    "start": {
+      "name": "Nom de l'auditoria",
+      "namePlaceholder": "Auditoria trimestral del magatzem",
+      "description": "Descripció",
+      "descriptionPlaceholder": "Afegeix context que ajudi els auditors (opcional).",
+      "dueDate": "Data límit",
+      "selectAssignees": "Selecciona els assignats (opcional).",
+      "assigneesNote": "Si tries assignats, aquestes persones també podran fer-la, fins i tot diverses en moments diferents.",
+      "create": "Crea l'auditoria"
+    },
+    "edit": {
+      "title": "Edita els detalls de l'auditoria",
+      "subtitle": "Actualitza el nom, la descripció, la data límit i els assignats d'aquesta auditoria.",
+      "activeTitle": "Auditoria activa",
+      "activeText": "Aquesta auditoria és activa. Si elimines un assignat, perd l'accés per escanejar-la immediatament.",
+      "selectAssignees": "Selecciona els assignats (opcional)",
+      "saving": "Desant...",
+      "save": "Desa els canvis"
+    },
+    "duplicate": {
+      "title": "Duplica l'auditoria: {{name}}",
+      "about": "Estàs a punt de duplicar l'auditoria <b>{{name}}</b>.",
+      "willCreate": "Es crearà una auditoria nova anomenada <b>{{name}} (Copy)</b> amb la mateixa descripció, els mateixos actius i els assignats que encara són a l'espai de treball. No es copiaran les notes, els escanejos, les imatges ni la data límit.",
+      "dropped": "{{dropped}} de {{total}} actius de l'auditoria original ja no existeixen i no s'inclouran.",
+      "allGone": "Cap dels actius originals existeix ja. No es pot duplicar aquesta auditoria.",
+      "duplicating": "Duplicant...",
+      "confirm": "Confirma"
     }
   }
 }

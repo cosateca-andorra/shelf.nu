@@ -143,6 +143,74 @@
       "notAllowedEdit": "You are not allowed to edit this audit.",
       "accessDeniedTitle": "Access denied",
       "notAssigned": "You are not assigned to this audit."
+    },
+    "actions": {
+      "actions": "Actions",
+      "edit": "Edit details",
+      "cancel": "Cancel audit",
+      "archive": "Archive",
+      "duplicate": "Duplicate audit",
+      "delete": "Delete",
+      "receipt": "Download Receipt",
+      "close": "Close"
+    },
+    "cancelDialog": {
+      "title": "Cancel {{name}}",
+      "text": "Are you sure you want to cancel this audit? This action cannot be undone."
+    },
+    "archiveDialog": {
+      "title": "Archive {{name}}",
+      "text": "Are you sure you want to archive this audit? Archived audits are hidden from the default list view but can still be found using the status filter. This action cannot be undone."
+    },
+    "deleteDialog": {
+      "title": "Delete \"{{name}}\"",
+      "text": "This will permanently delete this audit and all its data (scans, notes, and images). This action cannot be undone.",
+      "deleting": "Deleting..."
+    },
+    "common": {
+      "cancel": "Cancel"
+    },
+    "complete": {
+      "button": "Complete Audit",
+      "completing": "Completing...",
+      "confirm": "You are about to complete the audit <b>{{name}}</b>. This action cannot be undone.",
+      "nothingScanned": "No assets were scanned. Completing now marks all <b>{{count}}</b> expected assets as missing.",
+      "summary": "Audit Summary",
+      "expected": "Expected:",
+      "found": "Found:",
+      "missing": "Missing:",
+      "unexpected": "Unexpected:",
+      "noteLabel": "Completion Note (Optional)",
+      "noteHelp": "Add any final observations or notes about this audit.",
+      "notePlaceholder": "Add completion notes here..."
+    },
+    "start": {
+      "name": "Audit name",
+      "namePlaceholder": "Quarterly warehouse audit",
+      "description": "Description",
+      "descriptionPlaceholder": "Add context that will help auditors (optional).",
+      "dueDate": "Due date",
+      "selectAssignees": "Select assignees (optional).",
+      "assigneesNote": "Choosing assignees also lets those people perform it, including several at different times.",
+      "create": "Create audit"
+    },
+    "edit": {
+      "title": "Edit audit details",
+      "subtitle": "Update the name, description, due date, and assignees of this audit.",
+      "activeTitle": "Active audit",
+      "activeText": "This audit is currently active. Removing an assignee takes away their access to scan it right away.",
+      "selectAssignees": "Select assignees (optional)",
+      "saving": "Saving...",
+      "save": "Save changes"
+    },
+    "duplicate": {
+      "title": "Duplicate Audit: {{name}}",
+      "about": "You're about to duplicate the audit <b>{{name}}</b>.",
+      "willCreate": "A new audit named <b>{{name}} (Copy)</b> will be created with the same description, assets and assignees who are still in this workspace. Notes, scans, images, and the due date will not be copied.",
+      "dropped": "{{dropped}} of {{total}} assets from the original audit no longer exist and will not be included.",
+      "allGone": "None of the original assets exist anymore. Cannot duplicate this audit.",
+      "duplicating": "Duplicating...",
+      "confirm": "Confirm"
     }
   }
 }

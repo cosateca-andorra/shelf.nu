@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
 import { CheckCircle2, X } from "lucide-react";
+import { Trans, useTranslation } from "react-i18next";
 import { Form } from "react-router";
 import { AuditImageUploadSection } from "~/components/audit/audit-image-upload-box";
 import { ScanSubmitFailureAlert } from "~/components/scanner/drawer/scan-submit-failure-alert";
@@ -69,6 +70,7 @@ export default function CompleteAuditDialog({
   stats,
   units = null,
 }: CompleteAuditDialogProps) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const formDisabled = useDisabled();
@@ -77,7 +79,7 @@ export default function CompleteAuditDialog({
     <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger asChild>
         <Button disabled={disabled} variant="primary" type="button">
-          Complete Audit
+          {t("audits.complete.button")}
         </Button>
       </AlertDialogTrigger>
 
@@ -101,7 +103,7 @@ export default function CompleteAuditDialog({
           <AlertDialogHeader>
             <div className="flex items-center gap-2">
               <CheckCircle2 className="size-5 text-success-500" />
-              <AlertDialogTitle>Complete Audit</AlertDialogTitle>
+              <AlertDialogTitle>{t("audits.complete.button")}</AlertDialogTitle>
             </div>
             <button
               type="button"
@@ -110,49 +112,63 @@ export default function CompleteAuditDialog({
               disabled={formDisabled}
             >
               <X className="size-4" />
-              <span className="sr-only">Close</span>
+              <span className="sr-only">{t("audits.actions.close")}</span>
             </button>
           </AlertDialogHeader>
 
           <AlertDialogDescription asChild>
             <div className="space-y-4">
               <p>
-                You are about to complete the audit{" "}
-                <span className="font-semibold text-gray-900">{auditName}</span>
-                . This action cannot be undone.
+                <Trans
+                  i18nKey="audits.complete.confirm"
+                  values={{ name: auditName }}
+                  components={{
+                    b: <span className="font-semibold text-gray-900" />,
+                  }}
+                />
               </p>
 
               {stats.foundCount + stats.unexpectedCount === 0 ? (
                 <div className="rounded-lg border border-warning-300 bg-warning-25 p-3 text-sm text-warning-700">
-                  No assets were scanned. Completing now marks all{" "}
-                  <span className="font-semibold">{stats.expectedCount}</span>{" "}
-                  expected assets as missing.
+                  <Trans
+                    i18nKey="audits.complete.nothingScanned"
+                    values={{ count: stats.expectedCount }}
+                    components={{ b: <span className="font-semibold" /> }}
+                  />
                 </div>
               ) : null}
 
               <div className="rounded-lg bg-gray-50 p-4">
                 <h4 className="mb-2 text-sm font-semibold text-gray-700">
-                  Audit Summary
+                  {t("audits.complete.summary")}
                 </h4>
                 <div className="grid grid-cols-2 gap-2 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Expected:</span>
+                    <span className="text-gray-600">
+                      {t("audits.complete.expected")}
+                    </span>
                     <span className="font-medium">{stats.expectedCount}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Found:</span>
+                    <span className="text-gray-600">
+                      {t("audits.complete.found")}
+                    </span>
                     <span className="font-medium text-success-600">
                       {stats.foundCount}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Missing:</span>
+                    <span className="text-gray-600">
+                      {t("audits.complete.missing")}
+                    </span>
                     <span className="font-medium text-error-600">
                       {stats.missingCount}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Unexpected:</span>
+                    <span className="text-gray-600">
+                      {t("audits.complete.unexpected")}
+                    </span>
                     <span className="font-medium text-warning-600">
                       {stats.unexpectedCount}
                     </span>
@@ -170,16 +186,16 @@ export default function CompleteAuditDialog({
                   htmlFor="completion-note"
                   className="text-sm font-medium text-gray-700"
                 >
-                  Completion Note (Optional)
+                  {t("audits.complete.noteLabel")}
                 </label>
                 <p className="text-sm text-gray-500">
-                  Add any final observations or notes about this audit.
+                  {t("audits.complete.noteHelp")}
                 </p>
                 <textarea
                   ref={textareaRef}
                   id="completion-note"
                   name="note"
-                  placeholder="Add completion notes here..."
+                  placeholder={t("audits.complete.notePlaceholder")}
                   className="min-h-[120px] w-full rounded-md border border-gray-300 px-3 py-2 text-sm placeholder:text-gray-400 focus:border-primary-300 focus:outline-none focus:ring-2 focus:ring-primary-300/20"
                   rows={5}
                 />
@@ -206,7 +222,7 @@ export default function CompleteAuditDialog({
           <AlertDialogFooter className="mt-4">
             <AlertDialogCancel asChild>
               <Button variant="secondary" type="button">
-                Cancel
+                {t("audits.common.cancel")}
               </Button>
             </AlertDialogCancel>
             {/* The gate applies inside an open dialog too: it can close while
@@ -217,7 +233,9 @@ export default function CompleteAuditDialog({
               variant="primary"
               disabled={disabled || formDisabled}
             >
-              {formDisabled ? "Completing..." : "Complete Audit"}
+              {formDisabled
+                ? t("audits.complete.completing")
+                : t("audits.complete.button")}
             </Button>
           </AlertDialogFooter>
         </Form>

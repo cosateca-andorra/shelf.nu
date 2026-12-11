@@ -6,6 +6,7 @@ import {
   PopoverPortal,
   PopoverTrigger,
 } from "@radix-ui/react-popover";
+import { useTranslation } from "react-i18next";
 import { useActionData, useLoaderData } from "react-router";
 import { useHydrated } from "remix-utils/use-hydrated";
 import { ChevronRight } from "~/components/icons/library";
@@ -55,6 +56,7 @@ function dialogReducer(
 }
 
 const ConditionalActionsDropdown = () => {
+  const { t } = useTranslation();
   const { session, canManageOthersAudits, teamMembers } =
     useLoaderData<typeof loader>();
   const actionData = useActionData<typeof action>();
@@ -144,7 +146,7 @@ const ConditionalActionsDropdown = () => {
             className="actions-dropdown hidden md:flex"
           >
             <span className="flex items-center gap-2">
-              Actions <ChevronRight className="chev" />
+              {t("audits.actions.actions")} <ChevronRight className="chev" />
             </span>
           </Button>
         </PopoverTrigger>
@@ -158,7 +160,7 @@ const ConditionalActionsDropdown = () => {
           onClick={() => setOpen(true)}
         >
           <span className="flex items-center gap-2">
-            Actions <ChevronRight className="chev" />
+            {t("audits.actions.actions")} <ChevronRight className="chev" />
           </span>
         </Button>
 
@@ -191,7 +193,7 @@ const ConditionalActionsDropdown = () => {
                     }}
                   >
                     <span className="flex items-center gap-2">
-                      Edit details
+                      {t("audits.actions.edit")}
                     </span>
                   </Button>
                 </div>
@@ -210,7 +212,7 @@ const ConditionalActionsDropdown = () => {
                     }}
                   >
                     <span className="flex items-center gap-2">
-                      Cancel audit
+                      {t("audits.actions.cancel")}
                     </span>
                   </Button>
                 </div>
@@ -228,7 +230,7 @@ const ConditionalActionsDropdown = () => {
                       dispatchDialog({ type: "open", dialog: "archive" });
                     }}
                   >
-                    Archive
+                    {t("audits.actions.archive")}
                   </Button>
                 </div>
               </When>
@@ -243,7 +245,7 @@ const ConditionalActionsDropdown = () => {
                     onClick={handleMenuClose}
                   >
                     <span className="flex items-center gap-2">
-                      Duplicate audit
+                      {t("audits.actions.duplicate")}
                     </span>
                   </Button>
                 </div>
@@ -261,7 +263,7 @@ const ConditionalActionsDropdown = () => {
                       dispatchDialog({ type: "open", dialog: "delete" });
                     }}
                   >
-                    Delete
+                    {t("audits.actions.delete")}
                   </Button>
                 </div>
               </When>
@@ -279,7 +281,7 @@ const ConditionalActionsDropdown = () => {
                   }}
                 >
                   <span className="flex items-center gap-2">
-                    Download Receipt
+                    {t("audits.actions.receipt")}
                   </span>
                 </Button>
               </div>
@@ -293,7 +295,7 @@ const ConditionalActionsDropdown = () => {
                   width="full"
                   onClick={handleMenuClose}
                 >
-                  Close
+                  {t("audits.actions.close")}
                 </Button>
               </div>
             </div>
@@ -345,13 +347,15 @@ const ConditionalActionsDropdown = () => {
 };
 
 export const ActionsDropdown = () => {
+  const { t } = useTranslation();
   const isHydrated = useHydrated();
 
   if (!isHydrated)
     return (
       <Button variant="secondary" to="#" data-test-id="auditActionsButton">
         <span className="flex items-center gap-2">
-          Actions <ChevronRight className="chev rotate-90" />
+          {t("audits.actions.actions")}{" "}
+          <ChevronRight className="chev rotate-90" />
         </span>
       </Button>
     );
