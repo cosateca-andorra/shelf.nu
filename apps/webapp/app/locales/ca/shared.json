@@ -1,0 +1,284 @@
+{
+  "shared": {
+    "gate": {
+      "browserOutdated": {
+        "title": "El teu navegador està desactualitzat",
+        "content": "Shelf necessita un navegador actual. Actualitza el navegador o canvia a l'última versió de Chrome, Firefox, Edge o Safari."
+      },
+      "loadFailed": {
+        "title": "Shelf no s'ha pogut acabar de carregar",
+        "content": "Una part de l'aplicació no s'ha descarregat. Sol ser un problema breu de xarxa, o un tallafoc o servidor intermediari que bloqueja fitxers d'aquest lloc. Normalment es resol recarregant."
+      },
+      "reload": "Recarrega",
+      "noJs": {
+        "title": "El JavaScript està desactivat",
+        "content": "Aquest lloc web necessita el JavaScript activat per funcionar correctament. Activa'l o canvia de navegador i torna-ho a provar."
+      },
+      "noCookies": {
+        "title": "Les galetes estan desactivades",
+        "content": "Aquest lloc web necessita les galetes activades per funcionar correctament. Activa-les i torna-ho a provar."
+      },
+      "maintenance": {
+        "title": "S'està fent manteniment",
+        "content": "Disculpa, estem aturats per un manteniment programat. Torna-ho a provar més tard.",
+        "learnMore": "Més informació"
+      }
+    },
+    "errors": {
+      "defaultTitle": "Ui, alguna cosa ha anat malament",
+      "defaultMessage": "S'ha produït un error inesperat. Actualitza la pàgina per tornar-ho a provar. Si el problema persisteix, contacta amb el suport.",
+      "traceId": "(Id de traça: {{id}})",
+      "errorId": "(Id d'error: {{id}})",
+      "backHome": "Torna a l'inici",
+      "reload": "Recarrega la pàgina",
+      "report": "Informa d'aquesta incidència",
+      "notFoundTitle": "No s'ha trobat",
+      "notFoundMessage": "La pàgina o l'element que cerques no existeix.",
+      "rateLimitTitle": "Massa sol·licituds",
+      "rateLimitMessage": "Ho estàs fent massa de pressa. Espera un moment i actualitza la pàgina.",
+      "otherWorkspace": {
+        "title": "Aquest element pertany a un altre espai de treball.",
+        "body": "L'element que intentes veure pertany a un altre espai de treball del qual formes part. Vols canviar a l'espai de treball <b>«{{workspace}}»</b> per veure'l?",
+        "switch": "Canvia d'espai de treball",
+        "memberTitle": "Aquest membre de l'equip pertany a un altre espai de treball.",
+        "memberBody": "El membre de l'equip que intentes veure pertany a un o diversos espais de treball dels quals formes part. Vols canviar d'espai de treball per veure'l?",
+        "selectPlaceholder": "Selecciona l'espai de treball al qual canviar"
+      }
+    },
+    "reload": {
+      "button": "Recarrega",
+      "unsavedHint": "Desa primer els canvis. Si recarregues, es perdran."
+    },
+    "characterCount": {
+      "over": "S'ha superat el límit de {{max}} caràcters"
+    },
+    "disabledReason": {
+      "defaultTitle": "Acció desactivada"
+    },
+    "copyLink": {
+      "idle": "Copia l'enllaç a aquesta secció",
+      "copied": "Enllaç copiat",
+      "failed": "No s'ha pogut copiar. L'enllaç és a la barra d'adreces.",
+      "ariaLabel": "Copia l'enllaç a {{section}}"
+    },
+    "emptyValue": {
+      "noData": "Sense dades"
+    },
+    "time": {
+      "openUnspecified": "Obert (horaris no especificats)"
+    },
+    "importErrors": {
+      "row": "Fila",
+      "check": "Revisa",
+      "problem": "Problema",
+      "file": "Fitxer",
+      "showingFirst": "Es mostren els primers {{shown}} de {{total}} problemes. Corregeix-los i torna a pujar el fitxer per veure la resta."
+    },
+    "reorder": {
+      "ariaLabel": "Reordena {{label}}",
+      "title": "Arrossega per reordenar o fes servir Alt+fletxes"
+    },
+    "typeToConfirm": {
+      "instruction": "Per confirmar, escriu <b>{{target}}</b> a sota.",
+      "label": "Confirmació"
+    },
+    "toast": {
+      "close": "Tanca la notificació"
+    },
+    "sheet": {
+      "close": "Tanca"
+    },
+    "inlineEdit": {
+      "save": "Desa",
+      "saving": "S'està desant...",
+      "cancel": "Cancel·la",
+      "edit": "Edita {{label}}"
+    },
+    "dropzone": {
+      "clickToUpload": "Fes clic per pujar",
+      "orDrag": "o arrossega i deixa anar",
+      "formats": "PNG, JPG, JPEG o WebP (màx. {{size}})"
+    },
+    "dialog": {
+      "close": "Tanca el diàleg"
+    },
+    "skipLinks": {
+      "label": "Enllaços de salt",
+      "main": "Salta al contingut principal",
+      "nav": "Salta a la navegació"
+    },
+    "newVersion": {
+      "title": "Nova versió disponible",
+      "hint": "Recarrega per obtenir l'última versió de Shelf."
+    },
+    "palette": {
+      "openLabel": "Obre la paleta d'ordres",
+      "quickFind": "Cerca ràpida",
+      "quickFindEllipsis": "Cerca ràpida...",
+      "placeholder": "Cerca actius, auditories, kits, reserves, ubicacions, membres de l'equip...",
+      "searching": "S'està cercant...",
+      "error": "Alguna cosa ha anat malament",
+      "noResults": "No s'ha trobat cap resultat",
+      "groups": {
+        "assets": "Actius",
+        "audits": "Auditories",
+        "kits": "Kits",
+        "bookings": "Reserves",
+        "locations": "Ubicacions",
+        "team": "Membres de l'equip",
+        "navigation": "Navegació",
+        "actions": "Accions ràpides"
+      },
+      "footerPersonal": "Cerca entre tots els actius, auditories, kits i ubicacions",
+      "footerTeam": "Cerca entre tots els actius, auditories, kits, reserves, ubicacions i membres de l'equip",
+      "tips": "<b>Dreceres de teclat:</b> ↑↓ per navegar • ↵ per seleccionar • esc per tancar",
+      "nav": {
+        "assets": {
+          "label": "Actius",
+          "description": "Consulta i gestiona tots els actius"
+        },
+        "kits": {
+          "label": "Kits",
+          "description": "Consulta i gestiona els kits d'actius"
+        },
+        "bookings": {
+          "label": "Reserves",
+          "description": "Consulta les reserves properes i passades"
+        },
+        "audits": {
+          "label": "Auditories",
+          "description": "Consulta i gestiona les auditories d'inventari"
+        },
+        "team": {
+          "label": "Equip",
+          "description": "Gestiona els membres de l'equip i els rols"
+        },
+        "settings": {
+          "label": "Configuració",
+          "description": "Ajusta les preferències de l'organització"
+        },
+        "home": {
+          "label": "Inici",
+          "description": "Consulta les analítiques i les mètriques clau"
+        }
+      },
+      "action": {
+        "createAsset": {
+          "label": "Crea un actiu",
+          "description": "Afegeix un actiu nou a l'inventari"
+        },
+        "createKit": {
+          "label": "Crea un kit",
+          "description": "Agrupa actius en un kit nou"
+        },
+        "createBooking": {
+          "label": "Crea una reserva",
+          "description": "Reserva actius en una reserva nova"
+        },
+        "inviteUser": {
+          "label": "Convida un usuari",
+          "description": "Envia una invitació a un company d'equip"
+        }
+      }
+    },
+    "validation": {
+      "required": "Obligatori",
+      "invalid": "Valor no vàlid",
+      "exactChars": "Ha de tenir exactament {{n}} caràcters",
+      "minChars": "Ha de tenir almenys {{n}} caràcters",
+      "maxChars": "Ha de tenir com a màxim {{n}} caràcters",
+      "selectOne": "Selecciona'n almenys un",
+      "selectAtLeast": "Selecciona'n almenys {{n}}",
+      "dateTooEarly": "La data és massa primerenca",
+      "dateTooLate": "La data és massa tardana",
+      "fileTooSmall": "El fitxer és massa petit",
+      "fileTooLarge": "El fitxer és massa gran",
+      "greaterThan": "Ha de ser més gran que {{value}}",
+      "atLeast": "Ha de ser com a mínim {{value}}",
+      "lessThan": "Ha de ser menor que {{value}}",
+      "atMost": "Ha de ser com a màxim {{value}}",
+      "tooManyItems": "Hi ha massa elements. El límit és {{n}}.",
+      "wholeNumber": "Ha de ser un nombre enter",
+      "number": "Ha de ser un nombre",
+      "validDate": "Ha de ser una data vàlida",
+      "email": "Introdueix un correu electrònic vàlid",
+      "url": "Introdueix una URL vàlida",
+      "dateInput": "Introdueix una data vàlida",
+      "time": "Introdueix una hora vàlida",
+      "format": "Format no vàlid",
+      "multipleOf": "Ha de ser un múltiple de {{value}}",
+      "option": "Selecciona una opció vàlida"
+    },
+    "feedback": {
+      "type": {
+        "issue": "Incidència",
+        "idea": "Idea",
+        "legend": "Tipus"
+      },
+      "screenshot": {
+        "label": "Captura de pantalla <opt>(opcional)</opt>",
+        "previewAlt": "Previsualització de la captura",
+        "remove": "Elimina la captura",
+        "attach": "Adjunta una captura de pantalla",
+        "upload": "Puja una captura de pantalla",
+        "tooLarge": "El fitxer supera el límit de {{max}} MB"
+      },
+      "titleReport": "Informa d'aquesta incidència",
+      "titleShare": "Comparteix els teus comentaris",
+      "subtitleReport": "Explica'ns què ha passat. Els detalls tècnics s'inclouen automàticament.",
+      "subtitleShare": "Què vols compartir?",
+      "thanks": "Gràcies!",
+      "submitted": "Els teus comentaris s'han enviat.",
+      "errorDetailsTrace": "Els detalls de l'error (id de traça {{id}}) s'adjunten automàticament a l'informe.",
+      "errorDetailsEvent": "Els detalls de l'error (id d'error {{id}}) s'adjunten automàticament a l'informe.",
+      "errorDetails": "Els detalls de l'error s'adjunten automàticament a l'informe.",
+      "message": "Missatge",
+      "placeholderError": "Què intentaves fer quan s'ha produït aquest error?",
+      "placeholderIssue": "Explica'ns la incidència que tens...",
+      "placeholderIdea": "Comparteix la teva idea per millorar Shelf...",
+      "autoIncluded": "La pàgina actual i les dades del navegador s'inclouen automàticament per ajudar-nos a depurar.",
+      "chat": "Xateja amb nosaltres",
+      "sending": "S'està enviant...",
+      "send": "Envia els comentaris"
+    },
+    "importCard": {
+      "complete": "Importació completada",
+      "stopped": "Importació aturada",
+      "importing": "S'estan important actius",
+      "imported_one": "{{formatted}} actiu importat",
+      "imported_other": "{{formatted}} actius importats",
+      "stoppedDefault": "La importació s'ha aturat.",
+      "section": "Progrés de la importació d'actius",
+      "expand": "Amplia el progrés de la importació",
+      "collapse": "Redueix el progrés de la importació",
+      "close": "Tanca el progrés de la importació",
+      "warnings_one": "{{formatted}} avís",
+      "warnings_other": "{{formatted}} avisos",
+      "progressLabel": "Progrés de la importació",
+      "processed": "{{done}} de {{total}}",
+      "view": "Mostra el progrés"
+    },
+    "notes": {
+      "tooLong": "La nota ha de tenir {{max}} caràcters o menys",
+      "contentRequired": "El contingut és obligatori",
+      "placeholder": "Deixa una nota",
+      "submit": "Crea la nota",
+      "cancel": "Cancel·la",
+      "editorLabel": "nota"
+    },
+    "unsavedBar": {
+      "saving": "S'està desant...",
+      "title": "Canvis sense desar",
+      "discard": "Descarta",
+      "save": "Desa",
+      "leave": "Surt de la pàgina",
+      "stay": "Queda't",
+      "body": "Tens canvis sense desar. Vols sortir d'aquesta pàgina i perdre'ls?"
+    },
+    "unsavedAlert": {
+      "title": "Canvis sense desar",
+      "cancel": "No, descarta els canvis",
+      "confirm": "Sí, confirma el canvi"
+    }
+  }
+}

@@ -2,17 +2,20 @@ import { useEffect } from "react";
 import * as Toast from "@radix-ui/react-toast";
 
 import { useAtom } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useEventSource } from "remix-utils/sse/react";
 import {
   clearNotificationAtom,
   showNotificationAtom,
 } from "~/atoms/notifications";
 import { useTabId } from "~/hooks/use-tab-id";
+import { translateMessage } from "~/i18n";
 import { tw } from "~/utils/tw";
 import { iconsMap } from "./icons-map";
 import When from "../when/when";
 
 export const Toaster = () => {
+  const { t } = useTranslation();
   const [, clearNotification] = useAtom(clearNotificationAtom);
   const [notification, showNotification] = useAtom(showNotificationAtom);
 
@@ -70,7 +73,7 @@ export const Toaster = () => {
 
           <When truthy={!!message}>
             <Toast.Description className="text-gray-600">
-              {message}
+              {message ? translateMessage(t, message) : message}
             </Toast.Description>
           </When>
         </div>
@@ -79,7 +82,7 @@ export const Toaster = () => {
           className="flex"
           onClick={clearNotification}
           data-test-id="closeToast"
-          aria-label="Close notification"
+          aria-label={t("shared.toast.close")}
         >
           {iconsMap["x"]}
         </Toast.Close>

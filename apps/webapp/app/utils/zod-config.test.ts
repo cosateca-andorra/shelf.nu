@@ -10,6 +10,7 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 
+import { createI18n, translateMessage } from "~/i18n";
 import { INVALID_VALUE_MESSAGE, REQUIRED_MESSAGE } from "./zod-config";
 
 /** A two-member enum, standing in for a Prisma enum. */
@@ -188,8 +189,32 @@ const CASES: Array<[string, z.ZodType, unknown, string]> = [
 ];
 
 describe("default validation messages", () => {
+  const en = createI18n("en").t;
+  const ca = createI18n("ca").t;
+
   it.each(CASES)("words %s", (_label, schema, input, expected) => {
-    expect(firstMessage(schema, input)).toBe(expected);
+    // The schema yields a translation key; the form translates it on display.
+    expect(translateMessage(en, firstMessage(schema, input))).toBe(
+      translateMessage(en, expected)
+    );
+  });
+
+  it.each(CASES)(
+    "is a key with a Catalan text for %s",
+    (_label, schema, input) => {
+      const message = firstMessage(schema, input);
+      expect(message).toMatch(/^shared\.validation\./);
+      const translated = translateMessage(ca, message);
+      expect(translated).not.toMatch(/^shared\.validation\./);
+      expect(translated).not.toBe(translateMessage(en, message));
+    }
+  );
+
+  it("carries the limit into the translated text", () => {
+    const message = firstMessage(z.string().min(4), "ab");
+    expect(translateMessage(ca, message)).toBe(
+      "Ha de tenir almenys 4 caràcters"
+    );
   });
 
   it("never falls back to zod's own wording", () => {

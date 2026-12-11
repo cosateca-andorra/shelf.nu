@@ -24,12 +24,13 @@
  * @see {@link file://./zod-config.test.ts} pins the wording for each failure
  */
 import { z } from "zod";
+import { withParams } from "~/i18n";
 
 /** Shown when a field receives no value, or only an empty one. */
-export const REQUIRED_MESSAGE = "Required";
+export const REQUIRED_MESSAGE = "shared.validation.required";
 
 /** Shown when nothing more specific can be said about a rejected value. */
-export const INVALID_VALUE_MESSAGE = "Invalid value";
+export const INVALID_VALUE_MESSAGE = "shared.validation.invalid";
 
 /** A failure as zod describes it to an error map, before it has a message. */
 type RawIssue = z.core.$ZodRawIssue;
@@ -70,21 +71,21 @@ function tooSmallMessage(
         return REQUIRED_MESSAGE;
       }
       return issue.exact
-        ? `Must be exactly ${min} characters`
-        : `Must be at least ${min} characters`;
+        ? withParams("shared.validation.exactChars", { n: min })
+        : withParams("shared.validation.minChars", { n: min });
     case "array":
     case "set":
       return issue.minimum === 1 && issue.inclusive !== false
-        ? "Select at least one"
-        : `Select at least ${min}`;
+        ? "shared.validation.selectOne"
+        : withParams("shared.validation.selectAtLeast", { n: min });
     case "date":
-      return "Date is too early";
+      return "shared.validation.dateTooEarly";
     case "file":
-      return "File is too small";
+      return "shared.validation.fileTooSmall";
     default:
       return issue.inclusive === false
-        ? `Must be greater than ${min}`
-        : `Must be at least ${min}`;
+        ? withParams("shared.validation.greaterThan", { value: min })
+        : withParams("shared.validation.atLeast", { value: min });
   }
 }
 
@@ -100,19 +101,19 @@ function tooBigMessage(issue: Extract<RawIssue, { code: "too_big" }>): string {
   switch (issue.origin) {
     case "string":
       return issue.exact
-        ? `Must be exactly ${max} characters`
-        : `Must be at most ${max} characters`;
+        ? withParams("shared.validation.exactChars", { n: max })
+        : withParams("shared.validation.maxChars", { n: max });
     case "array":
     case "set":
-      return `Too many items. The limit is ${max}.`;
+      return withParams("shared.validation.tooManyItems", { n: max });
     case "date":
-      return "Date is too late";
+      return "shared.validation.dateTooLate";
     case "file":
-      return "File is too large";
+      return "shared.validation.fileTooLarge";
     default:
       return issue.inclusive === false
-        ? `Must be less than ${max}`
-        : `Must be at most ${max}`;
+        ? withParams("shared.validation.lessThan", { value: max })
+        : withParams("shared.validation.atMost", { value: max });
   }
 }
 
@@ -135,13 +136,13 @@ function invalidTypeMessage(
     case "int":
       // `.int()` on a value that is a number but not a whole one.
       return typeof issue.input === "number" && !Number.isNaN(issue.input)
-        ? "Must be a whole number"
-        : "Must be a number";
+        ? "shared.validation.wholeNumber"
+        : "shared.validation.number";
     case "number":
     case "bigint":
-      return "Must be a number";
+      return "shared.validation.number";
     case "date":
-      return "Must be a valid date";
+      return "shared.validation.validDate";
     default:
       return INVALID_VALUE_MESSAGE;
   }
@@ -158,16 +159,16 @@ function invalidFormatMessage(
 ): string {
   switch (issue.format) {
     case "email":
-      return "Please enter a valid email";
+      return "shared.validation.email";
     case "url":
-      return "Please enter a valid URL";
+      return "shared.validation.url";
     case "date":
     case "datetime":
-      return "Please enter a valid date";
+      return "shared.validation.dateInput";
     case "time":
-      return "Please enter a valid time";
+      return "shared.validation.time";
     default:
-      return "Invalid format";
+      return "shared.validation.format";
   }
 }
 
@@ -191,12 +192,14 @@ export function defaultValidationMessage(issue: RawIssue): string {
     case "invalid_format":
       return invalidFormatMessage(issue);
     case "not_multiple_of":
-      return `Must be a multiple of ${formatBound(issue.divisor)}`;
+      return withParams("shared.validation.multipleOf", {
+        value: formatBound(issue.divisor),
+      });
     case "invalid_value":
       // One allowed value is a literal (a checkbox that must be "on"); several
       // are a choice between options.
       return issue.values.length > 1
-        ? "Please select a valid option"
+        ? "shared.validation.option"
         : INVALID_VALUE_MESSAGE;
     default:
       // unrecognized_keys, invalid_union, invalid_key, invalid_element and a

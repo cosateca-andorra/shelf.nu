@@ -2,6 +2,7 @@ import { z } from "zod";
 import type { ShelfError } from "./error";
 import { getValidationErrors } from "./http";
 import { parseData } from "./http.server";
+import { REQUIRED_MESSAGE } from "./zod-config";
 
 // @vitest-environment node
 // 👋 see https://vitest.dev/guide/environment.html#environments-for-specific-files
@@ -18,7 +19,7 @@ describe(getValidationErrors.name, () => {
 
       // we explicitly use validationErrors?.id to test that inference works
       expect(validationErrors?.id).toEqual({
-        message: "Required",
+        message: REQUIRED_MESSAGE,
       });
     }
   });
@@ -34,7 +35,7 @@ describe(getValidationErrors.name, () => {
 
       // we explicitly use validationErrors?.id to test that inference works
       expect(validationErrors?.id).toEqual({
-        message: "Required",
+        message: REQUIRED_MESSAGE,
       });
     }
   });

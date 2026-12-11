@@ -33,8 +33,9 @@ import {
   Loader2Icon,
   XIcon,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router";
-import { formatAssetCount, formatCount } from "~/modules/asset-import/format";
+import { formatCount } from "~/modules/asset-import/format";
 import type { AssetImportStatusPayload } from "~/modules/asset-import/types";
 import { tw } from "~/utils/tw";
 import { useAssetImportStatus } from "../assets/import-content/import-progress";
@@ -187,6 +188,7 @@ const ICON_BUTTON_CLASS = tw(
  * @param props - See {@link ImportCardBodyProps}
  */
 function ImportCardBody({ initial, onDismiss }: ImportCardBodyProps) {
+  const { t } = useTranslation();
   const status = useAssetImportStatus(initial.id, initial);
   const cardRef = useToastOffset<HTMLElement>();
   const [collapsed, setCollapsed] = useState(false);
@@ -226,18 +228,21 @@ function ImportCardBody({ initial, onDismiss }: ImportCardBodyProps) {
 
   const title =
     status.status === "COMPLETED"
-      ? "Import complete"
+      ? t("shared.importCard.complete")
       : status.status === "FAILED"
-      ? "Import stopped"
-      : "Importing assets";
+      ? t("shared.importCard.stopped")
+      : t("shared.importCard.importing");
 
   // Only the status-dependent text sits in the live region, so screen readers
   // hear status changes and not every row count.
   const outcome =
     status.status === "COMPLETED"
-      ? `${formatAssetCount(status.totalRows)} imported`
+      ? t("shared.importCard.imported", {
+          count: status.totalRows,
+          formatted: formatCount(status.totalRows),
+        })
       : status.status === "FAILED"
-      ? status.errorMessage ?? "The import stopped."
+      ? status.errorMessage ?? t("shared.importCard.stoppedDefault")
       : null;
 
   // Plain lucide icons on the card's white background, sized to the title.
@@ -274,7 +279,7 @@ function ImportCardBody({ initial, onDismiss }: ImportCardBodyProps) {
   return (
     <section
       ref={cardRef}
-      aria-label="Asset import progress"
+      aria-label={t("shared.importCard.section")}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setFocusWithin(true)}
@@ -311,8 +316,8 @@ function ImportCardBody({ initial, onDismiss }: ImportCardBodyProps) {
               aria-expanded={!collapsed}
               aria-label={
                 collapsed
-                  ? "Expand import progress"
-                  : "Collapse import progress"
+                  ? t("shared.importCard.expand")
+                  : t("shared.importCard.collapse")
               }
               className={ICON_BUTTON_CLASS}
             >
@@ -325,7 +330,7 @@ function ImportCardBody({ initial, onDismiss }: ImportCardBodyProps) {
             <button
               type="button"
               onClick={onDismiss}
-              aria-label="Close import progress"
+              aria-label={t("shared.importCard.close")}
               className={ICON_BUTTON_CLASS}
             >
               <XIcon className="size-4" aria-hidden="true" />
@@ -338,16 +343,23 @@ function ImportCardBody({ initial, onDismiss }: ImportCardBodyProps) {
             {finished ? (
               status.warningCount > 0 ? (
                 <p className="text-sm text-gray-600">
-                  {formatCount(status.warningCount)}{" "}
-                  {status.warningCount === 1 ? "warning" : "warnings"}
+                  {t("shared.importCard.warnings", {
+                    count: status.warningCount,
+                    formatted: formatCount(status.warningCount),
+                  })}
                 </p>
               ) : null
             ) : (
               <>
-                <Progress value={percent} aria-label="Import progress" />
+                <Progress
+                  value={percent}
+                  aria-label={t("shared.importCard.progressLabel")}
+                />
                 <p className="mt-2 text-sm text-gray-600">
-                  {formatCount(status.processedRows)} of{" "}
-                  {formatCount(status.totalRows)}
+                  {t("shared.importCard.processed", {
+                    done: formatCount(status.processedRows),
+                    total: formatCount(status.totalRows),
+                  })}
                 </p>
               </>
             )}
@@ -357,7 +369,7 @@ function ImportCardBody({ initial, onDismiss }: ImportCardBodyProps) {
               size="xs"
               className="mt-3"
             >
-              View progress
+              {t("shared.importCard.view")}
             </Button>
           </div>
         ) : null}

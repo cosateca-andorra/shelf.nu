@@ -87,5 +87,49 @@ export function translateModelName(t: TFunction, name: string): string {
  * @returns The message in the current language
  */
 export function translateMessage(t: TFunction, message: string): string {
-  return t(message, { defaultValue: message });
+  const { key, params } = parseMessageParams(message);
+  return t(key, { ...params, defaultValue: message });
+}
+
+/** Separates a translation key from its JSON-encoded parameters. */
+const PARAMS_SEPARATOR = "|";
+
+/**
+ * Builds a message that is a translation key carrying interpolation values,
+ * for validation messages that mention a limit (`"Must be at least 4
+ * characters"`). The result is a plain string, so it travels through zod
+ * issues and `ShelfError` messages; {@link translateMessage} unpacks it.
+ *
+ * @param key - The translation key
+ * @param params - Values to interpolate; numbers are sent as given
+ * @returns A message string for {@link translateMessage}
+ */
+export function withParams(
+  key: string,
+  params: Record<string, string | number | bigint>
+): string {
+  const safe = Object.fromEntries(
+    Object.entries(params).map(([name, value]) => [name, String(value)])
+  );
+  return `${key}${PARAMS_SEPARATOR}${JSON.stringify(safe)}`;
+}
+
+/**
+ * Splits a message made by {@link withParams} back into key and values. Any
+ * other string is returned as the key with no values.
+ */
+function parseMessageParams(message: string): {
+  key: string;
+  params: Record<string, string>;
+} {
+  const at = message.indexOf(`${PARAMS_SEPARATOR}{`);
+  if (at === -1) return { key: message, params: {} };
+  try {
+    return {
+      key: message.slice(0, at),
+      params: JSON.parse(message.slice(at + 1)) as Record<string, string>,
+    };
+  } catch {
+    return { key: message, params: {} };
+  }
 }
