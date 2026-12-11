@@ -21,6 +21,7 @@ import {
   WorkspaceEditForms,
 } from "~/components/workspace/edit-form";
 import { db } from "~/database/db.server";
+import { getT } from "~/i18n.server";
 import {
   getOrganizationAdmins,
   updateOrganization,
@@ -56,6 +57,7 @@ import {
 import { canHideShelfBranding } from "~/utils/subscription.server";
 
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
   const { workspaceId: id } = getParams(
@@ -95,7 +97,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       .catch((cause) => {
         throw new ShelfError({
           cause,
-          message: "Your are not the owner of this organization.",
+          message: t("settings.workspaces.notOwner"),
           additionalData: {
             userId,
             id,
@@ -176,6 +178,7 @@ export const handle = {
 };
 
 export async function action({ context, request, params }: ActionFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
   /** Get the id of the organization from the params */
@@ -219,7 +222,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
       .catch((cause) => {
         throw new ShelfError({
           cause,
-          message: "Your are not the owner of this organization.",
+          message: t("settings.workspaces.notOwner"),
           additionalData: {
             userId,
             id,
@@ -298,9 +301,9 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
           if (isMaxFileSizeError(parseError)) {
             const reason = new ShelfError({
               cause: parseError,
-              message: `Image size exceeds maximum allowed size of ${
-                DEFAULT_MAX_IMAGE_UPLOAD_SIZE / (1024 * 1024)
-              }MB`,
+              message: t("settings.general.imageTooBig", {
+                size: DEFAULT_MAX_IMAGE_UPLOAD_SIZE / (1024 * 1024),
+              }),
               status: 400,
               label: "Organization",
               additionalData: { userId, id, field: "image" },
@@ -329,8 +332,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Workspace updated",
-          message: "Your workspace  has been updated successfully",
+          title: t("settings.general.updatedTitle"),
+          message: t("settings.general.updatedMessage"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -362,8 +365,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Workspace updated",
-          message: "Your workspace  has been updated successfully",
+          title: t("settings.general.updatedTitle"),
+          message: t("settings.general.updatedMessage"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -380,8 +383,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         if (!isOrganizationOwner({ userOrganizations, organizationId: id })) {
           throw new ShelfError({
             cause: null,
-            title: "Permission denied",
-            message: "You are not allowed to edit SSO settings.",
+            title: t("settings.general.permissionDenied"),
+            message: t("settings.general.cantEditSso"),
             label: "Settings",
             status: 403,
             shouldBeCaptured: false,
@@ -392,7 +395,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         if (!enabledSso) {
           throw new ShelfError({
             cause: null,
-            message: "SSO is not enabled for this organization.",
+            message: t("settings.workspaces.ssoNotEnabled"),
             additionalData: { userId, id },
             label: "Organization",
             status: 400,
@@ -436,8 +439,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Workspace updated",
-          message: "Your workspace has been updated successfully",
+          title: t("settings.general.updatedTitle"),
+          message: t("settings.general.updatedMessage"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });

@@ -16,6 +16,7 @@ import {
 } from "~/components/custom-fields/form";
 import Header from "~/components/layout/header";
 import type { HeaderData } from "~/components/layout/header/types";
+import { getT } from "~/i18n.server";
 import { getCategoriesForCreateAndEdit } from "~/modules/asset/service.server";
 import {
   getCustomField,
@@ -98,6 +99,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
 }
 
 export async function action({ context, request, params }: ActionFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
   const { fieldId: id } = getParams(params, z.object({ fieldId: z.string() }), {
@@ -174,8 +176,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: "Custom field updated",
-      message: "Your custom field  has been updated successfully",
+      title: t("settings.customFields.updatedTitle"),
+      message: t("settings.customFields.updated"),
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });

@@ -25,18 +25,18 @@ type Option = {
 const OPTIONS: Option[] = [
   {
     value: "MONDAY",
-    label: "Monday",
-    description: "Weeks start on Monday",
+    label: "settings.langRegion.monday",
+    description: "settings.langRegion.startsMonday",
   },
   {
     value: "SUNDAY",
-    label: "Sunday",
-    description: "Weeks start on Sunday",
+    label: "settings.langRegion.sunday",
+    description: "settings.langRegion.startsSunday",
   },
   {
     value: "SATURDAY",
-    label: "Saturday",
-    description: "Weeks start on Saturday",
+    label: "settings.langRegion.saturday",
+    description: "settings.langRegion.startsSaturday",
   },
 ];
 
@@ -66,7 +66,7 @@ export function WeekStartSelect(props: WeekStartSelectProps) {
     <EnumPreferenceSelect
       {...props}
       options={OPTIONS}
-      ariaLabel="Week start options"
+      ariaLabel="settings.langRegion.weekStartOptions"
     />
   );
 }

@@ -11,6 +11,7 @@
  * @see {@link file://./me.note.tsx} for the create/delete action route
  * @see {@link file://./../../components/user/notes/index.tsx} for the UserNotes container component
  */
+import { useTranslation } from "react-i18next";
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
 import { data, useLoaderData } from "react-router";
 import { NoPermissionsIcon } from "~/components/icons/library";
@@ -19,6 +20,7 @@ import TextualDivider from "~/components/shared/textual-divider";
 import { UserNotes } from "~/components/user/notes";
 import { db } from "~/database/db.server";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
+import { getT } from "~/i18n.server";
 import { getLinkTitles } from "~/modules/link-preview/service.server";
 import { getTeamMemberNotes } from "~/modules/team-member-note/service.server";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
@@ -36,6 +38,7 @@ import { requirePermission } from "~/utils/roles.server";
  * Resolves the user's TeamMember, then fetches workspace-scoped notes.
  */
 export async function loader({ context, request }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -76,7 +79,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     });
 
     const header: HeaderData = {
-      title: "Notes",
+      title: t("settings.me.notes"),
     };
 
     return payload({
@@ -103,6 +106,7 @@ export const handle = {
  * Shows notes on the current user's own profile, with permission-gated actions.
  */
 export default function MyNotesPage() {
+  const { t } = useTranslation();
   const { notes, linkTitles } = useLoaderData<typeof loader>();
   const roles = useOrganizationRoles();
   const canReadNotes = userHasPermission({
@@ -125,7 +129,10 @@ export default function MyNotesPage() {
     <div className="mt-4 w-full">
       {canReadNotes ? (
         <>
-          <TextualDivider text="Notes" className="mb-8 lg:hidden" />
+          <TextualDivider
+            text={t("settings.me.notes")}
+            className="mb-8 lg:hidden"
+          />
           <UserNotes
             notes={notes}
             linkTitles={linkTitles}

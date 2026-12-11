@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import type { InviteStatuses } from "@prisma/client";
 import { MailIcon } from "lucide-react";
+import { Trans, useTranslation } from "react-i18next";
 import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
@@ -26,6 +27,7 @@ import { Td, Th } from "~/components/table";
 import { TeamUsersActionsDropdown } from "~/components/workspace/users-actions-dropdown";
 import { db } from "~/database/db.server";
 
+import { getT } from "~/i18n.server";
 import { getPaginatedAndFilterableSettingInvites } from "~/modules/invite/service.server";
 import type { TeamMembersWithUserOrInvite } from "~/modules/settings/service.server";
 import type { RouteHandleWithName } from "~/modules/types";
@@ -42,6 +44,7 @@ import { requirePermission } from "~/utils/roles.server";
 import { tw } from "~/utils/tw";
 
 export async function loader({ request, context }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -89,7 +92,7 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
       });
 
     const header: HeaderData = {
-      title: `Settings - ${organization.name}`,
+      title: t("settings.users.headerTitle", { name: organization.name }),
     };
 
     const modelName = {
@@ -143,6 +146,7 @@ export const handle = {
 };
 
 export default function UserInvitesSetting() {
+  const { t } = useTranslation();
   /**
    * We have 4 cases when we should render index:
    * 1. When we are on the index route
@@ -164,12 +168,14 @@ export default function UserInvitesSetting() {
       <ContextualModal />
 
       <p className="mb-6 text-xs text-gray-600">
-        Users by default have a mail registered in shelf and can get reminders,
-        log in or perform other actions. Read more about our{" "}
-        <Link to={ROLES_HELP_URL} target="_blank" className="underline">
-          permissions here
-        </Link>
-        .
+        <Trans
+          i18nKey="settings.users.intro"
+          components={{
+            link: (
+              <Link to={ROLES_HELP_URL} target="_blank" className="underline" />
+            ),
+          }}
+        />
       </p>
 
       <ListContentWrapper>
@@ -181,7 +187,9 @@ export default function UserInvitesSetting() {
                 variant="primary"
                 className="mt-2 w-full md:mt-0 md:w-max"
               >
-                <span className=" whitespace-nowrap">Invite a user</span>
+                <span className=" whitespace-nowrap">
+                  {t("settings.users.invite")}
+                </span>
               </Button>
             }
           />
@@ -194,14 +202,14 @@ export default function UserInvitesSetting() {
             <>
               <Th>
                 <div className="flex items-center gap-1 [&_svg]:size-[15px]">
-                  Custodies{" "}
-                  <InfoTooltip content="Custodies count includes only direct asset custodies and doesn't count any assets assigned via bookings." />
+                  {t("settings.users.custodies")}{" "}
+                  <InfoTooltip content={t("settings.users.custodiesTip")} />
                 </div>
               </Th>
-              <Th>Role</Th>
-              <Th>Message</Th>
-              <Th>Status</Th>
-              <Th>Actions</Th>
+              <Th>{t("settings.users.role")}</Th>
+              <Th>{t("settings.invites.message")}</Th>
+              <Th>{t("settings.users.status")}</Th>
+              <Th>{t("settings.users.actionsHeader")}</Th>
             </>
           }
         />
@@ -245,6 +253,7 @@ function UserRow({ item }: { item: TeamMembersWithUserOrInvite }) {
 }
 
 function InviteMessageCell({ message }: { message?: string | null }) {
+  const { t } = useTranslation();
   if (!message) {
     return <span className="text-gray-400">-</span>;
   }
@@ -256,7 +265,7 @@ function InviteMessageCell({ message }: { message?: string | null }) {
           <MailIcon className="size-4" />
         </TooltipTrigger>
         <TooltipContent side="top" className="max-w-[300px]">
-          <h5 className="mb-1">Invite message</h5>
+          <h5 className="mb-1">{t("settings.invites.inviteMessage")}</h5>
           <p className="whitespace-pre-wrap text-sm text-gray-600">{message}</p>
         </TooltipContent>
       </Tooltip>
@@ -265,6 +274,7 @@ function InviteMessageCell({ message }: { message?: string | null }) {
 }
 
 const InviteStatusBadge = ({ status }: { status: InviteStatuses }) => {
+  const { t } = useTranslation();
   const colorClasses = useMemo(() => {
     switch (status) {
       case "PENDING":
@@ -285,7 +295,9 @@ const InviteStatusBadge = ({ status }: { status: InviteStatuses }) => {
         colorClasses
       )}
     >
-      <span>{status}</span>
+      <span>
+        {t(`settings.users.status${status}`, { defaultValue: status })}
+      </span>
     </span>
   );
 };

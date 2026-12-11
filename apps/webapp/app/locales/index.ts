@@ -14,6 +14,7 @@ import caBookings from "./ca/bookings.json";
 import caCommon from "./ca/common.json";
 import caList from "./ca/list.json";
 import caNav from "./ca/nav.json";
+import caSettings from "./ca/settings.json";
 import caShared from "./ca/shared.json";
 import enAssets from "./en/assets.json";
 import enAuth from "./en/auth.json";
@@ -21,6 +22,7 @@ import enBookings from "./en/bookings.json";
 import enCommon from "./en/common.json";
 import enList from "./en/list.json";
 import enNav from "./en/nav.json";
+import enSettings from "./en/settings.json";
 import enShared from "./en/shared.json";
 
 /** All translations, keyed by language, in i18next's resource shape. */
@@ -34,6 +36,7 @@ export const resources = {
       ...enShared,
       ...enAssets,
       ...enBookings,
+      ...enSettings,
     },
   },
   ca: {
@@ -45,6 +48,7 @@ export const resources = {
       ...caShared,
       ...caAssets,
       ...caBookings,
+      ...caSettings,
     },
   },
 };

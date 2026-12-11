@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { selectedBulkItemsAtom } from "~/atoms/list";
 import { useSearchParams } from "~/hooks/search-params";
 import { ALL_SELECTED_KEY, isSelectingAllItems } from "~/utils/list";
@@ -9,6 +10,7 @@ import { Spinner } from "../shared/spinner";
 export const NRM_ID_PARAM = "nrmIds";
 
 export function ExportNrmButton() {
+  const { t } = useTranslation();
   const selectedNRMs = useAtomValue(selectedBulkItemsAtom);
   const disabled = selectedNRMs.length === 0;
 
@@ -59,7 +61,7 @@ export function ExportNrmButton() {
       className="w-max"
       disabled={
         disabled
-          ? { reason: "You must select at least one NRM to export" }
+          ? { reason: t("settings.nrm.exportNeedsSelection") }
           : isDownloading
       }
       onClick={handleExport}
@@ -71,8 +73,12 @@ export function ExportNrmButton() {
           </span>
         ) : null}{" "}
         <span>
-          Export Selection
-          {allSelected ? "(All)" : disabled ? "" : `(${selectedNRMs.length})`}
+          {t("settings.nrm.exportSelection")}
+          {allSelected
+            ? t("settings.nrm.exportAll")
+            : disabled
+            ? ""
+            : `(${selectedNRMs.length})`}
         </span>
       </div>
     </Button>

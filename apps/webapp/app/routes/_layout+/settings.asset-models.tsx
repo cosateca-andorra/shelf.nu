@@ -14,6 +14,7 @@ import { data, Link, Outlet } from "react-router";
 import { z } from "zod";
 import { BulkDeleteAssetModelSchema } from "~/components/asset-model/bulk-delete-dialog";
 import { ErrorContent } from "~/components/errors";
+import { getT } from "~/i18n.server";
 import {
   assertAssetModelDeleteConfirmed,
   bulkDeleteAssetModels,
@@ -57,6 +58,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
 }
 
 export async function action({ context, request }: ActionFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -89,8 +91,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
       });
 
       sendNotification({
-        title: "Asset models deleted",
-        message: "Selected asset models have been deleted successfully",
+        title: t("settings.assetModels.bulkDeletedTitle"),
+        message: t("settings.assetModels.bulkDeleted"),
         icon: { name: "trash", variant: "error" },
         senderId: userId,
       });
@@ -117,8 +119,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
     await deleteAssetModel({ id, organizationId, userId });
 
     sendNotification({
-      title: "Asset model deleted",
-      message: "Your asset model has been deleted successfully",
+      title: t("settings.assetModels.deletedTitle"),
+      message: t("settings.assetModels.deleted"),
       icon: { name: "trash", variant: "error" },
       senderId: userId,
     });

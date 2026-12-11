@@ -8,11 +8,10 @@
  * @see {@link file://./import-users-dialog.tsx}
  */
 import type { CSSProperties } from "react";
+import { useTranslation } from "react-i18next";
 import type { z } from "zod";
-import {
-  ROLE_LABELS,
-  isOrganizationRole,
-} from "~/utils/permissions/role-access";
+import { roleLabel } from "~/modules/user/role-labels";
+import { isOrganizationRole } from "~/utils/permissions/role-access";
 import { tw } from "~/utils/tw";
 import type { InviteUserFormSchema } from "../invite-user-dialog";
 
@@ -35,6 +34,7 @@ export default function ImportUsersTable({
   title,
   users,
 }: ImportUsersTableProps) {
+  const { t } = useTranslation();
   return (
     <div
       className={tw(
@@ -49,10 +49,10 @@ export default function ImportUsersTable({
         <thead className="bg-gray-50 text-xs uppercase">
           <tr>
             <th scope="col" className="px-6 py-3">
-              Email
+              {t("settings.importUsers.email")}
             </th>
             <th scope="col" className="px-6 py-3">
-              Role
+              {t("settings.common.role")}
             </th>
           </tr>
         </thead>
@@ -62,7 +62,7 @@ export default function ImportUsersTable({
               <td className="px-6 py-4">{user.email}</td>
               <td className="px-6 py-4">
                 {isOrganizationRole(user.role)
-                  ? ROLE_LABELS[user.role]
+                  ? roleLabel(t, user.role)
                   : user.role}
               </td>
             </tr>

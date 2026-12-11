@@ -1,4 +1,5 @@
 import type { User } from "@prisma/client";
+import { Trans, useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { useDisabled } from "~/hooks/use-disabled";
 import { Button } from "../shared/button";
@@ -45,6 +46,7 @@ export function RevokeAccessDialog({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
+  const { t } = useTranslation();
   const fetcher = useFetcher<{ error?: { message: string } }>();
   const disabled = useDisabled(fetcher);
 
@@ -52,13 +54,13 @@ export function RevokeAccessDialog({
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent aria-describedby="revoke-access-description">
         <AlertDialogHeader>
-          <AlertDialogTitle>Revoke access</AlertDialogTitle>
+          <AlertDialogTitle>{t("settings.revoke.title")}</AlertDialogTitle>
           <AlertDialogDescription id="revoke-access-description">
-            You are about to revoke{" "}
-            <strong>{name ? `${name} (${email})` : email}</strong>&apos;s access
-            to this workspace. They can no longer open it and are notified by
-            email. Their team member record and history are kept, and you can
-            invite them again later.
+            <Trans
+              i18nKey="settings.revoke.description"
+              values={{ who: name ? `${name} (${email})` : email }}
+              components={{ b: <strong /> }}
+            />
           </AlertDialogDescription>
         </AlertDialogHeader>
 
@@ -69,10 +71,7 @@ export function RevokeAccessDialog({
           {isSSO ? (
             <div className="mt-3 rounded-md border border-warning-200 bg-warning-25 p-3">
               <p className="text-sm text-warning-700">
-                This user signs in via SSO. If workspace membership is assigned
-                from SSO groups, they regain access on their next sign-in unless
-                they are also removed from the mapped group in your identity
-                provider.
+                {t("settings.revoke.sso")}
               </p>
             </div>
           ) : null}
@@ -91,7 +90,7 @@ export function RevokeAccessDialog({
               disabled={disabled}
               onClick={() => onOpenChange(false)}
             >
-              Cancel
+              {t("settings.common.cancel")}
             </Button>
             <Button
               type="submit"
@@ -99,7 +98,9 @@ export function RevokeAccessDialog({
               className="flex-1"
               disabled={disabled}
             >
-              {disabled ? "Revoking..." : "Revoke access"}
+              {disabled
+                ? t("settings.revoke.revoking")
+                : t("settings.revoke.title")}
             </Button>
           </AlertDialogFooter>
         </fetcher.Form>
