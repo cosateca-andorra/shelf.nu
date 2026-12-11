@@ -296,6 +296,64 @@
       "tryAgain": "Try again",
       "loadMore": "Load more ({{count}} left)",
       "photoOf": "Photo of {{name}}"
+    },
+    "drawer": {
+      "close": "Close",
+      "title": "Audit: {{name}} • {{found}}/{{expected}} found",
+      "titleUnexpected": " • {{count}} unexpected",
+      "unitsCounted": "Units counted:",
+      "notCounted": " • {{count}} not counted",
+      "notOnList": "{{count}} not on the list",
+      "savingScans": "Saving scans: {{count}} remaining",
+      "progress": "Audit progress: {{found}} of {{expected}} assets found",
+      "emptyExpanded": "No assets scanned yet. Start scanning to audit this {{context}}.",
+      "emptyCollapsed": "Scan assets to audit this {{context}}...",
+      "auditName": "Audit: <b>{{name}}</b>",
+      "summary": "Expected: {{expected}} • Found: {{found}} • Unexpected: {{unexpected}}",
+      "pending": "Pending",
+      "refused": "The server refused to remove a scan: {{reason}} Reload to see the audit as it is before you complete it.",
+      "refusedTitle": "The server refused to remove a scan.",
+      "refusedBody": "{{message}} The list may be out of date until you reload.",
+      "unsaved": "Some scans or counts are not saved yet: wait for them, or a reload now drops them.",
+      "reload": "Reload"
+    },
+    "contextTypes": {
+      "location": "location",
+      "kit": "kit",
+      "user": "custody",
+      "selection": "selection"
+    },
+    "expectedList": {
+      "auditing": "Auditing: <b>{{name}}</b>",
+      "summary": "Expected: {{expected}} • Found: {{found}} • Missing: {{missing}}",
+      "unexpected": " • Unexpected: {{count}}",
+      "start": "Start scanning assets to begin auditing this {{context}}.",
+      "keepGoing_one": "Keep scanning! {{count}} asset remaining.",
+      "keepGoing_other": "Keep scanning! {{count}} assets remaining.",
+      "heading": "Expected Assets ({{count}})",
+      "none": "No expected assets for this audit.",
+      "unexpectedScanned_one": "⚠️ {{count}} unexpected asset scanned",
+      "unexpectedScanned_other": "⚠️ {{count}} unexpected assets scanned",
+      "unexpectedNote": "These assets were not expected in this audit but were scanned."
+    },
+    "itemRow": {
+      "expected": "Expected",
+      "expectedTitle": "Expected asset",
+      "expectedText": "This asset belongs to this audit according to records.",
+      "unexpected": "Unexpected",
+      "unexpectedTitle": "Unexpected asset",
+      "unexpectedText": "This asset was not expected in this audit context.",
+      "asset": "asset",
+      "kit": "kit",
+      "pending": "Pending",
+      "pendingTitle": "Pending scan",
+      "pendingText": "This asset is expected but has not been scanned yet.",
+      "editCount": "Edit count"
+    },
+    "scan": {
+      "alreadyScanned": "Already scanned",
+      "alreadyScannedText": "Asset \"{{title}}\" has already been scanned",
+      "back": "Audit"
     }
   }
 }

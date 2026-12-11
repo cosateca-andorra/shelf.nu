@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { useAtomValue, useSetAtom } from "jotai";
+import { Trans, useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { z } from "zod";
 import {
@@ -131,6 +132,7 @@ function AuditDrawerFooter({
   units: AuditUnitTotals | null;
   expanded: boolean;
 }) {
+  const { t } = useTranslation();
   return (
     <div
       className={tw(
@@ -140,7 +142,7 @@ function AuditDrawerFooter({
     >
       {/* Close button */}
       <Button type="button" variant="secondary" to=".." className="ml-auto">
-        Close
+        {t("audits.drawer.close")}
       </Button>
       {/* Complete Audit dialog trigger */}
       <CompleteAuditDialog
@@ -189,34 +191,45 @@ function AuditDrawerTitle({
   pendingScanCount,
   units,
 }: AuditDrawerTitleProps) {
+  const { t } = useTranslation();
   return (
     <div className="text-right">
       <span className="block text-gray-600">
-        Audit: {contextName} • {foundCount}/{totalExpected} found
-        {unexpectedCount > 0 && ` • ${unexpectedCount} unexpected`}
+        {t("audits.drawer.title", {
+          name: contextName,
+          found: foundCount,
+          expected: totalExpected,
+        })}
+        {unexpectedCount > 0 &&
+          t("audits.drawer.titleUnexpected", { count: unexpectedCount })}
       </span>
       {units ? (
         <span className="block text-xs text-gray-500">
-          Units counted:{" "}
+          {t("audits.drawer.unitsCounted")}{" "}
           {units.quantityRows > 0
             ? `${units.foundUnits}/${units.expectedUnits}`
             : null}
-          {units.uncountedRows > 0 && ` • ${units.uncountedRows} not counted`}
+          {units.uncountedRows > 0 &&
+            t("audits.drawer.notCounted", { count: units.uncountedRows })}
           {units.unexpectedRows > 0 &&
-            `${units.quantityRows > 0 ? " • " : ""}${
-              units.unexpectedUnits
-            } not on the list`}
+            `${units.quantityRows > 0 ? " • " : ""}${t(
+              "audits.drawer.notOnList",
+              { count: units.unexpectedUnits }
+            )}`}
         </span>
       ) : null}
       {pendingScanCount > 0 ? (
         <span className="flex items-center gap-1.5 text-xs text-gray-500">
-          Saving scans: {pendingScanCount} remaining
+          {t("audits.drawer.savingScans", { count: pendingScanCount })}
           <Spinner className="size-3" />
         </span>
       ) : (
         <span className="flex h-5 flex-col justify-center font-medium text-gray-900">
           <Progress
-            aria-label={`Audit progress: ${foundCount} of ${totalExpected} assets found`}
+            aria-label={t("audits.drawer.progress", {
+              found: foundCount,
+              expected: totalExpected,
+            })}
             value={totalExpected > 0 ? (foundCount / totalExpected) * 100 : 0}
           />
         </span>
@@ -260,6 +273,7 @@ function AuditDrawerEmptyState({
   contextLabel,
   contextName,
 }: AuditDrawerEmptyStateProps) {
+  const { t } = useTranslation();
   if (customEmptyState) {
     return customEmptyState({
       expanded,
@@ -274,17 +288,28 @@ function AuditDrawerEmptyState({
     <div className="py-8 text-center">
       <p className="text-gray-500">
         {expanded
-          ? `No assets scanned yet. Start scanning to audit this ${contextLabel.toLowerCase()}.`
-          : `Scan assets to audit this ${contextLabel.toLowerCase()}...`}
+          ? t("audits.drawer.emptyExpanded", {
+              context: contextLabel.toLowerCase(),
+            })
+          : t("audits.drawer.emptyCollapsed", {
+              context: contextLabel.toLowerCase(),
+            })}
       </p>
       {auditSession && expanded && (
         <div className="mt-4 rounded-lg bg-blue-50 p-3">
           <p className="text-sm text-blue-700">
-            Audit: <strong>{contextName}</strong>
+            <Trans
+              i18nKey="audits.drawer.auditName"
+              values={{ name: contextName }}
+              components={{ b: <strong /> }}
+            />
           </p>
           <p className="mt-1 text-xs text-blue-600">
-            Expected: {stats.totalExpected} • Found: {stats.foundCount} •
-            Unexpected: {stats.unexpectedCount}
+            {t("audits.drawer.summary", {
+              expected: stats.totalExpected,
+              found: stats.foundCount,
+              unexpected: stats.unexpectedCount,
+            })}
           </p>
         </div>
       )}
@@ -339,6 +364,7 @@ export default function AuditDrawer({
   getAdditionalBlockers,
   emptyStateContent,
 }: AuditDrawerProps) {
+  const { t } = useTranslation();
   const items = useAtomValue(scannedItemsAtom);
   const auditSession = useAtomValue(auditSessionAtom);
   const duplicateScan = useAtomValue(lastDuplicateScanAtom);
@@ -697,7 +723,7 @@ export default function AuditDrawer({
       <>
         {scannedCount > 0 ? (
           <ScanItemGroup
-            label="Scanned this session"
+            label={t("scanner.drawer.scannedThisSession")}
             count={scannedCount}
             tone="active"
             openWhenCountGrows
@@ -706,7 +732,11 @@ export default function AuditDrawer({
           </ScanItemGroup>
         ) : null}
         {pendingCount > 0 ? (
-          <ScanItemGroup label="Pending" count={pendingCount} tone="muted">
+          <ScanItemGroup
+            label={t("audits.drawer.pending")}
+            count={pendingCount}
+            tone="muted"
+          >
             {renderAuditPendingRows(rowArgs)}
           </ScanItemGroup>
         ) : null}
@@ -777,7 +807,7 @@ export default function AuditDrawer({
             disabled={shouldDisableSubmit}
             disabledReason={
               removeRefusal
-                ? `The server refused to remove a scan: ${removeRefusal} Reload to see the audit as it is before you complete it.`
+                ? t("audits.drawer.refused", { reason: removeRefusal })
                 : null
             }
             auditName={auditSession?.name || ""}
@@ -814,24 +844,23 @@ function RemoveRefusalNotice({
   message: string;
   unsavedWork: boolean;
 }) {
+  const { t } = useTranslation();
   return (
     <div
       role="alert"
       className="mx-3 mt-2 rounded border border-warning-300 bg-warning-25 px-3 py-2 text-[13px] text-warning-800"
     >
-      <p className="font-semibold">The server refused to remove a scan.</p>
+      <p className="font-semibold">{t("audits.drawer.refusedTitle")}</p>
       <p>
-        {message} The list may be out of date until you reload.
-        {unsavedWork
-          ? " Some scans or counts are not saved yet: wait for them, or a reload now drops them."
-          : null}{" "}
+        {t("audits.drawer.refusedBody", { message })}
+        {unsavedWork ? ` ${t("audits.drawer.unsaved")}` : null}{" "}
         <Button
           type="button"
           variant="link"
           onClick={() => window.location.reload()}
           className="inline text-[13px] font-semibold text-warning-800 underline"
         >
-          Reload
+          {t("audits.drawer.reload")}
         </Button>
       </p>
     </div>

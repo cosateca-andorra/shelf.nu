@@ -296,6 +296,64 @@
       "tryAgain": "Torna-ho a provar",
       "loadMore": "Carrega'n més (en queden {{count}})",
       "photoOf": "Foto de {{name}}"
+    },
+    "drawer": {
+      "close": "Tanca",
+      "title": "Auditoria: {{name}} • {{found}}/{{expected}} trobats",
+      "titleUnexpected": " • {{count}} inesperats",
+      "unitsCounted": "Unitats comptades:",
+      "notCounted": " • {{count}} sense comptar",
+      "notOnList": "{{count}} fora de la llista",
+      "savingScans": "Desant escanejos: en queden {{count}}",
+      "progress": "Progrés de l'auditoria: {{found}} de {{expected}} actius trobats",
+      "emptyExpanded": "Encara no s'ha escanejat cap actiu. Comença a escanejar per auditar ({{context}}).",
+      "emptyCollapsed": "Escaneja actius per auditar ({{context}})...",
+      "auditName": "Auditoria: <b>{{name}}</b>",
+      "summary": "Esperats: {{expected}} • Trobats: {{found}} • Inesperats: {{unexpected}}",
+      "pending": "Pendents",
+      "refused": "El servidor ha rebutjat eliminar un escaneig: {{reason}} Recarrega per veure l'auditoria tal com és abans de completar-la.",
+      "refusedTitle": "El servidor ha rebutjat eliminar un escaneig.",
+      "refusedBody": "{{message}} La llista pot estar desactualitzada fins que recarreguis.",
+      "unsaved": "Alguns escanejos o recomptes encara no s'han desat: espera'ls, o si recarregues ara es perdran.",
+      "reload": "Recarrega"
+    },
+    "contextTypes": {
+      "location": "ubicació",
+      "kit": "kit",
+      "user": "custòdia",
+      "selection": "selecció"
+    },
+    "expectedList": {
+      "auditing": "Auditant: <b>{{name}}</b>",
+      "summary": "Esperats: {{expected}} • Trobats: {{found}} • Que falten: {{missing}}",
+      "unexpected": " • Inesperats: {{count}}",
+      "start": "Comença a escanejar actius per iniciar l'auditoria ({{context}}).",
+      "keepGoing_one": "Continua escanejant! Queda {{count}} actiu.",
+      "keepGoing_other": "Continua escanejant! Queden {{count}} actius.",
+      "heading": "Actius esperats ({{count}})",
+      "none": "Aquesta auditoria no té actius esperats.",
+      "unexpectedScanned_one": "⚠️ S'ha escanejat {{count}} actiu inesperat",
+      "unexpectedScanned_other": "⚠️ S'han escanejat {{count}} actius inesperats",
+      "unexpectedNote": "Aquests actius no s'esperaven en aquesta auditoria, però s'han escanejat."
+    },
+    "itemRow": {
+      "expected": "Esperat",
+      "expectedTitle": "Actiu esperat",
+      "expectedText": "Segons els registres, aquest actiu pertany a aquesta auditoria.",
+      "unexpected": "Inesperat",
+      "unexpectedTitle": "Actiu inesperat",
+      "unexpectedText": "Aquest actiu no s'esperava en el context d'aquesta auditoria.",
+      "asset": "actiu",
+      "kit": "kit",
+      "pending": "Pendent",
+      "pendingTitle": "Escaneig pendent",
+      "pendingText": "S'espera aquest actiu però encara no s'ha escanejat.",
+      "editCount": "Edita el recompte"
+    },
+    "scan": {
+      "alreadyScanned": "Ja escanejat",
+      "alreadyScannedText": "L'actiu «{{title}}» ja s'ha escanejat",
+      "back": "Auditoria"
     }
   }
 }
