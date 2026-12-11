@@ -1,4 +1,5 @@
 import type { Prisma } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import type {
   MetaFunction,
   LoaderFunctionArgs,
@@ -19,6 +20,7 @@ import { Td, Th } from "~/components/table";
 import { ImportNrmButton } from "~/components/workspace/import-nrm-button";
 import { TeamMembersActionsDropdown } from "~/components/workspace/nrm-actions-dropdown";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
+import { getT } from "~/i18n.server";
 import { getPaginatedAndFilterableSettingTeamMembers } from "~/modules/settings/service.server";
 import { getHeldCustodyCount } from "~/modules/team-member/custody-count";
 import { deleteNRM } from "~/modules/team-member/service.server";
@@ -36,6 +38,7 @@ import { requirePermission } from "~/utils/roles.server";
 import { canImportNRM } from "~/utils/subscription.server";
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -63,7 +66,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     ]);
 
     const header: HeaderData = {
-      title: `Settings - Manage Team Members`,
+      title: t("settings.nrm.header"),
     };
 
     const modelName = {
@@ -161,6 +164,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
  * performs. The routes behind them keep their own gates.
  */
 export default function NrmSettings() {
+  const { t } = useTranslation();
   const { canImportNRM } = useLoaderData<typeof loader>();
   const roles = useOrganizationRoles();
   const can = (action: PermissionAction) =>
@@ -182,10 +186,7 @@ export default function NrmSettings() {
 
   return (
     <div>
-      <p className="mb-6 text-xs text-gray-600">
-        Non-registered members can be given custody of an asset. If you want
-        them to get reminders, invite them via email.
-      </p>
+      <p className="mb-6 text-xs text-gray-600">{t("settings.nrm.intro")}</p>
 
       <ListContentWrapper>
         <Filters>
@@ -201,7 +202,9 @@ export default function NrmSettings() {
                 to="add-member"
                 className="mt-2 w-full md:mt-0 md:w-max"
               >
-                <span className=" whitespace-nowrap">Add NRM</span>
+                <span className=" whitespace-nowrap">
+                  {t("settings.nrm.add")}
+                </span>
               </Button>
             ) : null}
           </div>
@@ -215,18 +218,18 @@ export default function NrmSettings() {
           ItemComponent={TeamMemberRow}
           extraItemComponentProps={rowPermissions}
           customEmptyStateContent={{
-            title: "No non-registered members yet",
-            text: "Non-registered members are name-only records for assigning custody. They can't log in.",
+            title: t("settings.nrm.emptyTitle"),
+            text: t("settings.nrm.emptyText"),
             newButtonRoute: "add-member",
-            newButtonContent: "Add NRM",
+            newButtonContent: t("settings.nrm.add"),
           }}
           hideFirstHeaderColumn
           headerChildren={
             <>
-              <Th>ID</Th>
-              <Th>Name</Th>
-              <Th>Custodies</Th>
-              <Th>Actions</Th>
+              <Th>{t("settings.nrm.colId")}</Th>
+              <Th>{t("settings.nrm.colName")}</Th>
+              <Th>{t("settings.nrm.colCustodies")}</Th>
+              <Th>{t("settings.common.actions")}</Th>
             </>
           }
         />

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import {
   data,
@@ -14,6 +15,7 @@ import Input from "~/components/forms/input";
 import { UserIcon } from "~/components/icons/library";
 import { Button } from "~/components/shared/button";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
+import { getT } from "~/i18n.server";
 import { getNrmForEdit, renameNrm } from "~/modules/team-member/service.server";
 import styles from "~/styles/layout/custom-modal.css?url";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
@@ -67,6 +69,7 @@ export const meta = () => [{ title: appendToMetaTitle("Edit team member") }];
  * the loader) and writes through the scoped rename.
  */
 export async function action({ context, request, params }: ActionFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -89,10 +92,10 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     await renameNrm({ nrmId, organizationId, name: name.trim() });
 
     sendNotification({
-      title: "Success",
+      title: t("settings.nrm.editedTitle"),
       icon: { name: "success", variant: "success" },
       senderId: userId,
-      message: "Name of team member is edited successfully",
+      message: t("settings.nrm.editedMessage"),
     });
 
     return redirect("/settings/team/nrm");
@@ -107,6 +110,7 @@ export function links() {
 }
 
 export default function EditNrm() {
+  const { t } = useTranslation();
   const zo = useZorm("EditMember", NewOrEditMemberSchema);
 
   const { teamMember } = useLoaderData<typeof loader>();
@@ -123,7 +127,7 @@ export default function EditNrm() {
         <UserIcon />
       </div>
 
-      <h4 className="mb-5">Edit team member</h4>
+      <h4 className="mb-5">{t("settings.nrm.editTitle")}</h4>
 
       <Form method="post" ref={zo.ref}>
         <Input
@@ -131,9 +135,9 @@ export default function EditNrm() {
           defaultValue={teamMember.name}
           name={zo.fields.name()}
           type="text"
-          label="Name"
+          label={t("settings.nrm.colName")}
           className="mb-8"
-          placeholder="Enter team member’s name"
+          placeholder={t("settings.nrm.namePlaceholder")}
           required
           error={zo.errors.name()?.message}
           disabled={disabled}
@@ -144,7 +148,7 @@ export default function EditNrm() {
           type="submit"
           disabled={disabled}
         >
-          Save
+          {t("settings.common.save")}
         </Button>
       </Form>
       {actionData?.error && (
