@@ -55,6 +55,8 @@ export function createI18n(language: Language) {
     supportedLngs: SUPPORTED_LANGUAGES,
     resources,
     initAsync: false,
+    // Keys never name a namespace, and messages may contain ":".
+    nsSeparator: false,
     // React already escapes rendered strings.
     interpolation: { escapeValue: false },
   });
@@ -78,9 +80,12 @@ export function translateModelName(t: TFunction, name: string): string {
 /**
  * Translates a message that may be a translation key.
  *
- * Validation and error messages are written as keys (`"validation.email"`)
- * where they have been translated, and as English sentences where they have
- * not. A key is translated; anything else is returned unchanged.
+ * Validation and error messages are either keys (`"validation.email"`) or
+ * English sentences, such as the `ShelfError` messages services throw. A key
+ * is translated from the `translation` namespace. A sentence is looked up as
+ * is in the `messages` namespace (`locales/<lng>/messages/*.json`), so a server
+ * message is translated by adding one catalog entry, without changing the
+ * service or what the mobile API returns. Anything else is returned unchanged.
  *
  * @param t - The translation function from `useTranslation()`
  * @param message - A translation key or a ready-to-show message
@@ -88,7 +93,12 @@ export function translateModelName(t: TFunction, name: string): string {
  */
 export function translateMessage(t: TFunction, message: string): string {
   const { key, params } = parseMessageParams(message);
-  return t(key, { ...params, defaultValue: message });
+  const sentence = t(message, {
+    ns: "messages",
+    keySeparator: false,
+    defaultValue: message,
+  });
+  return t(key, { ...params, defaultValue: sentence });
 }
 
 /** Separates a translation key from its JSON-encoded parameters. */

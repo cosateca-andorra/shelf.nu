@@ -6,6 +6,11 @@
  * read as `t("assets.list.title")`. Add a new area by importing its file for
  * every language below.
  *
+ * The `messages` namespace translates English sentences that arrive as
+ * messages (server errors, notifications). Its keys are the English text
+ * itself, so English needs no file; `messages.test.ts` fails when a key no
+ * longer appears in the source.
+ *
  * @see {@link file://./../i18n.ts} where these resources are loaded
  */
 import caAssets from "./ca/assets.json";
@@ -16,6 +21,7 @@ import caCommon from "./ca/common.json";
 import caKits from "./ca/kits.json";
 import caList from "./ca/list.json";
 import caLocations from "./ca/locations.json";
+import caMessagesCommon from "./ca/messages/common.json";
 import caNav from "./ca/nav.json";
 import caPages from "./ca/pages.json";
 import caScanner from "./ca/scanner.json";
@@ -70,5 +76,6 @@ export const resources = {
       ...caAudits,
       ...caScanner,
     },
+    messages: { ...caMessagesCommon },
   },
 };
