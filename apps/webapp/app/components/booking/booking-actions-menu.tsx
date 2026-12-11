@@ -30,6 +30,7 @@ import {
   PopoverPortal,
   PopoverTrigger,
 } from "@radix-ui/react-popover";
+import { useTranslation } from "react-i18next";
 import { useHydrated } from "remix-utils/use-hydrated";
 import { ChevronRight, VerticalDotsIcon } from "~/components/icons/library";
 import { Button } from "~/components/shared/button";
@@ -118,12 +119,13 @@ type MenuTriggerProps = ButtonHTMLAttributes<HTMLButtonElement> & {
  */
 const MenuTrigger = forwardRef<HTMLButtonElement, MenuTriggerProps>(
   function MenuTrigger({ look, className, testId, ...props }, ref) {
+    const { t } = useTranslation();
     if (look === "icon") {
       return (
         <button
           ref={ref}
           type="button"
-          aria-label="More actions"
+          aria-label={t("bookings.menu.more")}
           {...props}
           className={tw(
             "flex rounded outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
@@ -159,7 +161,7 @@ const MenuTrigger = forwardRef<HTMLButtonElement, MenuTriggerProps>(
           className="flex"
         >
           <span className="flex items-center gap-2">
-            Actions{" "}
+            {t("bookings.menu.actions")}{" "}
             <ChevronRight className="chev rotate-90" aria-hidden="true" />
           </span>
         </Button>
@@ -218,6 +220,7 @@ function InteractiveBookingActionsMenu({
   align,
   triggerClassName,
 }: BookingActionsMenuProps) {
+  const { t } = useTranslation();
   /**
    * `skipDefault: true`: a QR scan opens the item's own page menu, never a
    * booking's actions.
@@ -430,7 +433,7 @@ function InteractiveBookingActionsMenu({
                   width="full"
                   onClick={() => setOpen(false)}
                 >
-                  Close
+                  {t("bookings.menu.close")}
                 </Button>
               </div>
             </div>

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { BookingStatus, type Booking } from "@prisma/client";
+import { Trans, useTranslation } from "react-i18next";
 import { useActionData } from "react-router";
 import { z } from "zod";
 import { useDisabled } from "~/hooks/use-disabled";
@@ -18,7 +19,7 @@ export const RevertToDraftSchema = z.object({
   revertReason: z
     .string()
     .trim()
-    .max(500, "Keep the reason under 500 characters")
+    .max(500, "bookings.revert.reasonTooLong")
     .optional()
     .transform((value) => (value ? value : undefined)),
 });
@@ -28,6 +29,7 @@ type RevertToDraftProps = {
 };
 
 export default function RevertToDraftDialog({ booking }: RevertToDraftProps) {
+  const { t } = useTranslation();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const disabled = useDisabled();
   const actionData = useActionData<DataOrErrorResponse>();
@@ -61,7 +63,7 @@ export default function RevertToDraftDialog({ booking }: RevertToDraftProps) {
         onClick={handleOpenDialog}
         disabled={booking.status !== BookingStatus.RESERVED}
       >
-        Revert to Draft
+        {t("bookings.revert.button")}
       </Button>
       <DialogPortal>
         <Dialog
@@ -70,24 +72,26 @@ export default function RevertToDraftDialog({ booking }: RevertToDraftProps) {
           onClose={handleCloseDialog}
           title={
             <div>
-              <h3>Reverting to draft state</h3>
+              <h3>{t("bookings.revert.title")}</h3>
             </div>
           }
         >
           <div className="px-6 pb-4">
             <p className="mb-4">
-              Are you sure you want to revert{" "}
-              <span className="font-bold">{booking.name}</span> booking back to
-              draft?
+              <Trans
+                i18nKey="bookings.revert.confirmText"
+                values={{ name: booking.name }}
+                components={{ b: <span className="font-bold" /> }}
+              />
             </p>
 
             <form method="post" className="flex w-full flex-col gap-4">
               <input type="hidden" name="intent" value="revert-to-draft" />
               <Input
-                label="Reason (optional)"
+                label={t("bookings.revert.reason")}
                 name="revertReason"
                 inputType="textarea"
-                placeholder="Tell the custodian what to change before they submit it again"
+                placeholder={t("bookings.revert.reasonPlaceholder")}
                 maxLength={500}
                 rows={3}
                 error={validationErrors?.revertReason?.message}
@@ -99,10 +103,10 @@ export default function RevertToDraftDialog({ booking }: RevertToDraftProps) {
                   type="button"
                   onClick={handleCloseDialog}
                 >
-                  Cancel
+                  {t("bookings.revert.cancel")}
                 </Button>
                 <Button className="flex-1" type="submit" disabled={disabled}>
-                  Confirm
+                  {t("bookings.revert.confirm")}
                 </Button>
               </div>
             </form>
@@ -119,7 +123,7 @@ export default function RevertToDraftDialog({ booking }: RevertToDraftProps) {
         onClick={handleOpenDialog}
         disabled={booking.status !== BookingStatus.RESERVED}
       >
-        Revert to Draft
+        {t("bookings.revert.button")}
       </Button>
     </>
   );

@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
 import { BookingStatus } from "@prisma/client";
-import { BOOKING_PSEUDO_STATUS_LABELS } from "@shelf/labels";
+import { useTranslation } from "react-i18next";
 import { useRerenderAt } from "~/hooks/use-rerender-at";
 import { useReservationIsRequest } from "~/hooks/use-reservation-is-request";
 import { useUserData } from "~/hooks/use-user-data";
 import { isReservationExpired } from "~/modules/booking/helpers";
 import { BADGE_COLORS } from "~/utils/badge-colors";
 import { bookingStatusColorMap } from "~/utils/bookings";
+import { bookingStatusLabel } from "./status-label";
 import { Badge } from "../shared/badge";
 import {
   Tooltip,
@@ -45,6 +46,7 @@ export function BookingStatusBadge({
    */
   isPendingApproval?: boolean;
 }) {
+  const { t } = useTranslation();
   const reservationIsRequest = useReservationIsRequest();
   const user = useUserData();
   // The Expired label reads the clock, so a page left open re-renders at the
@@ -68,13 +70,13 @@ export function BookingStatusBadge({
     custodianUserId === user?.id;
 
   const colors = isExpired ? BADGE_COLORS.gray : bookingStatusColorMap[status];
-  const label = isExpired ? "EXPIRED" : status;
+  const label = bookingStatusLabel(t, isExpired ? "EXPIRED" : status);
   const statusBadge = (
     <Badge color={colors.bg} textColor={colors.text} withDot={false}>
       {shouldShowExtraInfo ? (
         <ExtraInfoTooltip>
           <span className="block whitespace-nowrap lowercase first-letter:uppercase">
-            {label} - subject to review
+            {t("bookings.status.subjectToReview", { label })}
           </span>
         </ExtraInfoTooltip>
       ) : (
@@ -96,11 +98,7 @@ export function BookingStatusBadge({
             <PendingApprovalChip />
           </TooltipTrigger>
           <TooltipContent side="top" className="max-w-72">
-            <p>
-              This booking request is waiting for approval by an administrator
-              or manager. The items are held for the booking period, but they
-              cannot be checked out until the request is approved.
-            </p>
+            <p>{t("bookings.status.pendingApprovalTooltip")}</p>
           </TooltipContent>
         </Tooltip>
       </TooltipProvider>
@@ -114,6 +112,7 @@ export function BookingStatusBadge({
  * it bare, as the state the booking was in when the note was written.
  */
 export function PendingApprovalChip() {
+  const { t } = useTranslation();
   return (
     <Badge
       color={BADGE_COLORS.orange.bg}
@@ -121,23 +120,20 @@ export function PendingApprovalChip() {
       withDot={false}
     >
       <span className="block whitespace-nowrap">
-        {BOOKING_PSEUDO_STATUS_LABELS.PENDING_APPROVAL}
+        {t("bookings.status.pendingApprovalChip")}
       </span>
     </Badge>
   );
 }
 
 function ExtraInfoTooltip({ children }: { children: ReactNode }) {
+  const { t } = useTranslation();
   return (
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger>{children}</TooltipTrigger>
         <TooltipContent side="top" className="max-w-72">
-          <p>
-            Your booking is currently reserved, however an administrator or
-            manager can choose to reject or close it at any point of time, if
-            there are conflicts with other bookings.
-          </p>
+          <p>{t("bookings.status.subjectToReviewTooltip")}</p>
         </TooltipContent>
       </Tooltip>
     </TooltipProvider>

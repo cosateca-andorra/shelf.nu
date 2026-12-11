@@ -15,6 +15,7 @@
  * @see {@link file://./../../modules/booking/bulk-check-in-out.server.ts}
  */
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
@@ -36,6 +37,7 @@ export const BulkCheckoutBookingsSchema = z.object({
  * `checkout` bulk dialog is opened from the Actions menu.
  */
 export default function BulkCheckoutDialog() {
+  const { t } = useTranslation();
   const { totalItems } = useLoaderData<BookingsIndexLoaderData>();
 
   const bookingsSelected = useAtomValue(selectedBulkItemsAtom);
@@ -51,8 +53,8 @@ export default function BulkCheckoutDialog() {
       type="checkout"
       arrayFieldId="bookingIds"
       actionUrl="/api/bookings/bulk-actions"
-      title={`Check out (${totalSelected}) bookings`}
-      description="This checks out every asset of the selected bookings and starts them. Start dates are kept. Bookings are processed one by one: if one cannot be checked out, the ones before it stay checked out and the rest are left as they are."
+      title={t("bookings.bulk.checkoutTitle", { count: totalSelected })}
+      description={t("bookings.bulk.checkoutText")}
     >
       {({ disabled, fetcherError, handleCloseDialog }) => (
         <>
@@ -71,7 +73,7 @@ export default function BulkCheckoutDialog() {
               disabled={disabled}
               onClick={handleCloseDialog}
             >
-              Cancel
+              {t("bookings.bulk.dialogCancel")}
             </Button>
             <Button
               type="submit"
@@ -79,7 +81,9 @@ export default function BulkCheckoutDialog() {
               width="full"
               disabled={disabled}
             >
-              {disabled ? "Checking out..." : "Check out"}
+              {disabled
+                ? t("bookings.bulk.checkingOut")
+                : t("bookings.bulk.checkOut")}
             </Button>
           </div>
         </>

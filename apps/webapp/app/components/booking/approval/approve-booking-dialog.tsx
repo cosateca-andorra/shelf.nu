@@ -9,6 +9,7 @@
  */
 import { useReducer, type ReactNode } from "react";
 import { BookingStatus, type Booking } from "@prisma/client";
+import { Trans, useTranslation } from "react-i18next";
 import { z } from "zod";
 import { useDisabled } from "~/hooks/use-disabled";
 import { Dialog, DialogPortal } from "../../layout/dialog";
@@ -85,6 +86,7 @@ export default function ApproveBookingDialog({
   booking,
   trigger,
 }: ApproveBookingDialogProps) {
+  const { t } = useTranslation();
   const [{ isDialogOpen, isSubmitting }, dispatch] = useReducer(
     dialogReducer,
     CLOSED
@@ -118,7 +120,7 @@ export default function ApproveBookingDialog({
           size="sm"
           className="grow"
         >
-          Approve
+          {t("bookings.approve.button")}
         </Button>
       )}
       <DialogPortal>
@@ -128,15 +130,17 @@ export default function ApproveBookingDialog({
           onClose={handleCloseDialog}
           title={
             <div>
-              <h3>Approve booking request</h3>
+              <h3>{t("bookings.approve.title")}</h3>
             </div>
           }
         >
           <div className="px-6 pb-4">
             <p className="mb-4">
-              Approve <span className="font-bold">{booking.name}</span>? The
-              custodian will be notified by email and the booking can then be
-              checked out.
+              <Trans
+                i18nKey="bookings.approve.text"
+                values={{ name: booking.name }}
+                components={{ b: <span className="font-bold" /> }}
+              />
             </p>
 
             <form
@@ -158,10 +162,10 @@ export default function ApproveBookingDialog({
                 type="button"
                 onClick={handleCloseDialog}
               >
-                Cancel
+                {t("bookings.approve.cancel")}
               </Button>
               <Button className="flex-1" type="submit" disabled={disabled}>
-                Approve
+                {t("bookings.approve.button")}
               </Button>
             </form>
           </div>

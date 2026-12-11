@@ -17,6 +17,7 @@
 import { forwardRef } from "react";
 import type { HTMLAttributes } from "react";
 import { ArchiveIcon, ArchiveXIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { useDisabled } from "~/hooks/use-disabled";
 import type { DataOrErrorResponse } from "~/utils/http.server";
@@ -49,6 +50,7 @@ export const ArchiveBookingAction = forwardRef<
   { booking, trigger = "menu-item", discardDraft = false, ...rest },
   ref
 ) {
+  const { t } = useTranslation();
   const intent = discardDraft ? "discard-draft" : "archive";
   const fetcher = useFetcher<DataOrErrorResponse>({
     key: `${intent}-booking-${booking.id}`,
@@ -60,7 +62,11 @@ export const ArchiveBookingAction = forwardRef<
       {...rest}
       ref={ref}
       variant={trigger}
-      label={discardDraft ? "Discard draft" : "Archive"}
+      label={
+        discardDraft
+          ? t("bookings.menu.discardDraft")
+          : t("bookings.menu.archive")
+      }
       icon={
         discardDraft ? (
           <ArchiveXIcon className="size-4" />
@@ -70,7 +76,11 @@ export const ArchiveBookingAction = forwardRef<
       }
       disabled={
         busy
-          ? { reason: discardDraft ? "Discarding..." : "Archiving..." }
+          ? {
+              reason: discardDraft
+                ? t("bookings.menu.discarding")
+                : t("bookings.menu.archiving"),
+            }
           : false
       }
       onClick={(event) => {

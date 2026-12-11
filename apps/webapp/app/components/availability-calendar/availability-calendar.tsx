@@ -11,6 +11,7 @@ import type {
   ResourceLabelContentArg,
 } from "@fullcalendar/resource/index.js";
 import resourceTimelinePlugin from "@fullcalendar/resource-timeline";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { ClientOnly } from "remix-utils/client-only";
 import { CalendarNavigation } from "~/components/calendar/calendar-navigation";
@@ -46,6 +47,7 @@ export default function AvailabilityCalendar({
   events: EventInput[];
   resourceLabelContent: CustomContentGenerator<ResourceLabelContentArg>;
 }) {
+  const { t } = useTranslation();
   const { items, modelName, totalItems, perPage, timeZone } =
     useLoaderData<AssetIndexLoaderData>();
   const { singular, plural } = modelName;
@@ -124,9 +126,18 @@ export default function AvailabilityCalendar({
 
           <ViewButtonGroup
             views={[
-              { label: "Month", value: "resourceTimelineMonth" },
-              { label: "Week", value: "resourceTimelineWeek" },
-              { label: "Day", value: "resourceTimelineDay" },
+              {
+                label: t("bookings.calendar.month"),
+                value: "resourceTimelineMonth",
+              },
+              {
+                label: t("bookings.calendar.week"),
+                value: "resourceTimelineWeek",
+              },
+              {
+                label: t("bookings.calendar.day"),
+                value: "resourceTimelineDay",
+              },
             ]}
             currentView={calendarView}
             onViewChange={handleViewChange}

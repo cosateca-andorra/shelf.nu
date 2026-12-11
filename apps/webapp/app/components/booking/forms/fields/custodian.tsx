@@ -1,9 +1,11 @@
+import { useTranslation } from "react-i18next";
 import type { useLoaderData } from "react-router";
 import DynamicSelect from "~/components/dynamic-select/dynamic-select";
 import FormRow from "~/components/forms/form-row";
 import type { ModelFilterItem } from "~/hooks/use-model-filters";
 import type { NewBookingLoaderReturnType } from "~/routes/_layout+/bookings.new";
 import { resolveTeamMemberName } from "~/utils/user";
+import { translateBookingValidation } from "../validation-messages";
 
 // Extract the team member type from the loader return type
 export type TeamMemberType = ReturnType<
@@ -23,16 +25,19 @@ export function CustodianField({
   isNewBooking?: boolean;
   error?: string;
 }) {
+  const { t } = useTranslation();
   return (
     <FormRow
-      rowLabel="Description"
+      rowLabel={t("bookings.form.description")}
       className="mobile-styling-only border-b-0 p-0"
     >
       <label
         className="mb-2.5 block font-medium text-gray-700"
         htmlFor="custodian"
       >
-        <span className="required-input-label">Custodian</span>
+        <span className="required-input-label">
+          {t("bookings.form.custodian")}
+        </span>
       </label>
       <DynamicSelect
         defaultValue={
@@ -57,10 +62,10 @@ export function CustodianField({
           custodyPurpose: "booking-custodian",
         }}
         fieldName="custodian"
-        contentLabel="Team members"
+        contentLabel={t("bookings.form.teamMembers")}
         initialDataKey="teamMembersForForm"
         countKey="totalTeamMembers"
-        placeholder="Select a team member"
+        placeholder={t("bookings.form.selectTeamMember")}
         allowClear
         closeOnSelect
         transformItem={(item: ModelFilterItem & { userId?: string }) => ({
@@ -75,14 +80,17 @@ export function CustodianField({
         renderItem={(item) =>
           userCanSeeCustodian || isNewBooking
             ? resolveTeamMemberName(item, true)
-            : "Private"
+            : t("bookings.form.private")
         }
       />
 
-      {error ? <div className="text-sm text-error-500">{error}</div> : null}
+      {error ? (
+        <div className="text-sm text-error-500">
+          {translateBookingValidation(t, error)}
+        </div>
+      ) : null}
       <p className="mt-2 text-[14px] text-gray-600">
-        The person that will be in custody of or responsible for the assets
-        during the duration of the booking period.
+        {t("bookings.form.custodianHint")}
       </p>
     </FormRow>
   );

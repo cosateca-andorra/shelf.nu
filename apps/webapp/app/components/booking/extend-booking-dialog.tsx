@@ -19,7 +19,9 @@
  * @see {@link file://../../routes/_layout+/bookings.$bookingId.overview.tsx} the action
  */
 import { useEffect, useMemo, useState } from "react";
+import type { TFunction } from "i18next";
 import { CalendarIcon } from "lucide-react";
+import { Trans, useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { useZorm } from "react-zorm";
 import { useBookingSettings } from "~/hooks/use-booking-settings";
@@ -91,6 +93,7 @@ export default function ExtendBookingDialog({
   trigger = "menu-item",
   className,
 }: ExtendBookingDialogProps) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   // The picker is uncontrolled; a suggested end re-seeds it through its key.
   // `seq` grows on every seeding, so taking the same suggestion again resets
@@ -183,7 +186,7 @@ export default function ExtendBookingDialog({
     <>
       <BookingActionTrigger
         variant={trigger}
-        label="Change end date"
+        label={t("bookings.extend.changeEndDate")}
         icon={<CalendarIcon className="size-4" />}
         onClick={handleOpen}
       />
@@ -202,12 +205,8 @@ export default function ExtendBookingDialog({
           }
         >
           <div className="px-6 pb-4">
-            <h3 className="mb-1">Change end date</h3>
-            <p className="mb-4">
-              Pick a new end date for this booking. Items stay checked out until
-              they are checked in; if they come back after the new end, the
-              booking becomes overdue.
-            </p>
+            <h3 className="mb-1">{t("bookings.extend.changeEndDate")}</h3>
+            <p className="mb-4">{t("bookings.extend.text")}</p>
 
             {horizon ? (
               <HorizonNotice
@@ -231,14 +230,14 @@ export default function ExtendBookingDialog({
               action={`/bookings/${booking.id}/overview`}
             >
               <div className="required-input-label mb-1 text-text-sm font-medium text-gray-700">
-                New end date
+                {t("bookings.extend.newEndDate")}
               </div>
 
               <DateTimePicker
                 key={`${pickerValue}-${seeded?.seq ?? 0}`}
                 mode="datetime"
                 defaultValue={pickerValue}
-                label="End Date"
+                label={t("bookings.extend.endDate")}
                 hideLabel
                 name={zo.fields.endDate()}
                 disabled={disabled || workingHoursDisabled}
@@ -269,7 +268,7 @@ export default function ExtendBookingDialog({
               />
               {error && (
                 <p className="mt-1 text-sm text-orange-600">
-                  Working hours validation unavailable: {error}
+                  {t("bookings.extend.workingHoursUnavailable", { error })}
                 </p>
               )}
               <input type="hidden" name="intent" value="extend-booking" />
@@ -287,10 +286,10 @@ export default function ExtendBookingDialog({
                   className="flex-1"
                   onClick={handleClose}
                 >
-                  Cancel
+                  {t("bookings.extend.cancel")}
                 </Button>
                 <Button type="submit" className="flex-1" disabled={disabled}>
-                  Submit
+                  {t("bookings.extend.submit")}
                 </Button>
               </div>
             </fetcher.Form>
@@ -321,6 +320,7 @@ function HorizonNotice({
   onUseSuggested: (wire: string) => void;
   timeZone: string;
 }) {
+  const { t } = useTranslation();
   const { formatDateTime } = useDateFormatter();
   const { blockedBy } = horizon;
   const from = formatDateTime(horizon.freeUntil);
@@ -343,19 +343,26 @@ function HorizonNotice({
     <div className="mb-4 rounded-md border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-700">
       {alreadyStarted ? (
         <span className="font-medium text-gray-900">
-          Already reserved from {from}: {blocker} needs {namedItems(blockedBy)}.
+          <Trans
+            i18nKey="bookings.extend.alreadyReserved"
+            values={{ from, items: namedItems(t, blockedBy) }}
+            components={{ blocker: <span>{blocker}</span> }}
+          />
         </span>
       ) : (
         <>
           <span className="font-medium text-gray-900">
-            No other booking has these items reserved until {from}.
+            {t("bookings.extend.noOtherBooking", { from })}
           </span>{" "}
-          After that, {blocker} needs {namedItems(blockedBy)}.
+          <Trans
+            i18nKey="bookings.extend.afterThat"
+            values={{ items: namedItems(t, blockedBy) }}
+            components={{ blocker: <span>{blocker}</span> }}
+          />
         </>
       )}
       <div className="mt-1 text-xs text-gray-500">
-        Reservations by model and the stock of quantity items are checked when
-        you submit.
+        {t("bookings.extend.checkedOnSubmit")}
       </div>
       {suggestedEnd ? (
         <div className="mt-2">
@@ -368,7 +375,9 @@ function HorizonNotice({
               onUseSuggested(wallClockWireInZone(suggestedEnd, timeZone))
             }
           >
-            Use {formatDateTime(suggestedEnd)}
+            {t("bookings.extend.use", {
+              date: formatDateTime(suggestedEnd),
+            })}
           </Button>
         </div>
       ) : null}
@@ -384,6 +393,7 @@ function ClashList({
   bookings: ClashingBooking[];
   freeUntil: string | null;
 }) {
+  const { t } = useTranslation();
   const { formatDate, formatDateTime } = useDateFormatter();
   const listed = bookings.slice(0, MAX_BOOKINGS_LISTED);
   const rest = bookings.length - listed.length;
@@ -409,25 +419,27 @@ function ClashList({
                 <span className="font-medium text-gray-900">{b.name}</span>
               )}
               {b.items.length > 0 ? (
-                <div className="text-gray-600">{namedItems(b)}</div>
+                <div className="text-gray-600">{namedItems(t, b)}</div>
               ) : null}
             </div>
             {b.from ? (
               <span className="shrink-0 text-gray-500">
-                from {formatDate(b.from)}
+                {t("bookings.extend.from", { date: formatDate(b.from) })}
               </span>
             ) : null}
           </li>
         ))}
         {rest > 0 ? (
           <li className="px-3 py-2 text-gray-500">
-            +{rest} more {rest === 1 ? "booking" : "bookings"}
+            {t("bookings.extend.moreBookings", { count: rest })}
           </li>
         ) : null}
       </ul>
       {freeUntil ? (
         <p className="mt-2 text-sm text-gray-600">
-          Free until {formatDateTime(freeUntil)}.
+          {t("bookings.extend.freeUntil", {
+            date: formatDateTime(freeUntil),
+          })}
         </p>
       ) : null}
     </div>
@@ -440,11 +452,15 @@ function ClashList({
  * @param booking - A clashing booking with its shared items
  * @returns "Cam 1, Cam 2, Kit A (kit) +4 more"
  */
-function namedItems(booking: ClashingBooking): string {
+function namedItems(t: TFunction, booking: ClashingBooking): string {
   const names = booking.items.map((item) =>
-    item.kind === "kit" ? `${item.name} (kit)` : item.name
+    item.kind === "kit"
+      ? t("bookings.extend.kitSuffix", { name: item.name })
+      : item.name
   );
   const shown = names.slice(0, MAX_ITEMS_NAMED);
   const rest = names.length - shown.length;
-  return rest > 0 ? `${shown.join(", ")} +${rest} more` : shown.join(", ");
+  return rest > 0
+    ? t("bookings.extend.moreItems", { items: shown.join(", "), count: rest })
+    : shown.join(", ");
 }

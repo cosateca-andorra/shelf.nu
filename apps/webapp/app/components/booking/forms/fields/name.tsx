@@ -1,7 +1,9 @@
 import type { ChangeEventHandler } from "react";
+import { useTranslation } from "react-i18next";
 import FormRow from "~/components/forms/form-row";
 import Input from "~/components/forms/input";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
+import { translateBookingValidation } from "../validation-messages";
 
 export function NameField({
   name,
@@ -25,24 +27,25 @@ export function NameField({
    */
   focusOnMount?: boolean;
 }) {
+  const { t } = useTranslation();
   const inputRef = useAutoFocus<HTMLInputElement>({ when: focusOnMount });
   return (
     <FormRow
-      rowLabel={"Name"}
+      rowLabel={t("bookings.form.name")}
       className="mobile-styling-only border-b-0 p-0"
       required
     >
       <Input
         ref={inputRef}
-        label="Name"
+        label={t("bookings.form.name")}
         hideLabel
         name={fieldName}
         disabled={disabled}
-        error={error}
+        error={error ? translateBookingValidation(t, error) : error}
         onChange={onChange}
         className="mobile-styling-only w-full p-0"
         defaultValue={name}
-        placeholder="Booking"
+        placeholder={t("bookings.form.namePlaceholder")}
         required
       />
     </FormRow>

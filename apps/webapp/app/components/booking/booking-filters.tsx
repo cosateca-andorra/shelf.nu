@@ -1,5 +1,6 @@
 import { BookingStatus } from "@prisma/client";
 import { ChevronRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useMatches } from "react-router";
 import { useBookingSettings } from "~/hooks/use-booking-settings";
 import { useCurrentOrganization } from "~/hooks/use-current-organization";
@@ -54,6 +55,7 @@ export default function BookingFilters({
   className,
   hideSortBy = false,
 }: BookingFiltersProps) {
+  const { t } = useTranslation();
   const roles = useOrganizationRoles();
   const organization = useCurrentOrganization();
   const requireBookingApproval = isBookingApprovalEnabled(useBookingSettings());
@@ -93,7 +95,8 @@ export default function BookingFilters({
         <DynamicDropdown
           trigger={
             <div className="my-2 flex cursor-pointer items-center gap-2 md:my-0">
-              Custodian <ChevronRight className="hidden rotate-90 md:inline" />
+              {t("bookings.filters.custodian")}{" "}
+              <ChevronRight className="hidden rotate-90 md:inline" />
             </div>
           }
           model={{
@@ -106,8 +109,8 @@ export default function BookingFilters({
             custodyPurpose: "custody-filter",
           }}
           renderItem={(item) => resolveTeamMemberName(item, true)}
-          label="Filter by custodian"
-          placeholder="Search team members"
+          label={t("bookings.filters.filterByCustodian")}
+          placeholder={t("bookings.filters.searchTeamMembers")}
           initialDataKey="teamMembers"
           countKey="totalTeamMembers"
         />
@@ -116,16 +119,17 @@ export default function BookingFilters({
       <DynamicDropdown
         trigger={
           <div className="flex cursor-pointer items-center gap-2">
-            Tags <ChevronRight className="hidden rotate-90 md:inline" />
+            {t("bookings.filters.tags")}{" "}
+            <ChevronRight className="hidden rotate-90 md:inline" />
           </div>
         }
         model={{ name: "tag", queryKey: "name" }}
-        label="Filter by tag"
+        label={t("bookings.filters.filterByTag")}
         initialDataKey="tags"
         countKey="totalTags"
         withoutValueItem={{
           id: "untagged",
-          name: "Without tag",
+          name: t("bookings.filters.withoutTag"),
         }}
       />
     </Filters>

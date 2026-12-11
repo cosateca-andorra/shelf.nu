@@ -16,6 +16,7 @@
  * @see {@link file://./../../modules/booking/bulk-check-in-out.server.ts}
  */
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
@@ -37,6 +38,7 @@ export const BulkCheckinBookingsSchema = z.object({
  * `checkin` bulk dialog is opened from the Actions menu.
  */
 export default function BulkCheckinDialog() {
+  const { t } = useTranslation();
   const { totalItems } = useLoaderData<BookingsIndexLoaderData>();
 
   const bookingsSelected = useAtomValue(selectedBulkItemsAtom);
@@ -52,8 +54,8 @@ export default function BulkCheckinDialog() {
       type="checkin"
       arrayFieldId="bookingIds"
       actionUrl="/api/bookings/bulk-actions"
-      title={`Check in (${totalSelected}) bookings`}
-      description="This checks in every asset of the selected bookings and completes them. End dates are not moved earlier, and an overdue booking's end date is set to when it is checked in. Bookings are processed one by one: if one cannot be checked in, the ones before it stay checked in and the rest are left as they are."
+      title={t("bookings.bulk.checkinTitle", { count: totalSelected })}
+      description={t("bookings.bulk.checkinText")}
     >
       {({ disabled, fetcherError, handleCloseDialog }) => (
         <>
@@ -72,7 +74,7 @@ export default function BulkCheckinDialog() {
               disabled={disabled}
               onClick={handleCloseDialog}
             >
-              Cancel
+              {t("bookings.bulk.dialogCancel")}
             </Button>
             <Button
               type="submit"
@@ -80,7 +82,9 @@ export default function BulkCheckinDialog() {
               width="full"
               disabled={disabled}
             >
-              {disabled ? "Checking in..." : "Check in"}
+              {disabled
+                ? t("bookings.bulk.checkingIn")
+                : t("bookings.bulk.checkIn")}
             </Button>
           </div>
         </>

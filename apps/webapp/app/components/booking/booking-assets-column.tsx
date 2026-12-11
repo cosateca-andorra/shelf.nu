@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import { BookingStatus } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { useBookingBulkActions } from "~/hooks/use-booking-bulk-actions";
 import { useBookingStatusHelpers } from "~/hooks/use-booking-status";
@@ -67,6 +68,7 @@ function asEnrichedAsset<T extends AssetWithResolvableImage>(
 }
 
 export function BookingAssetsColumn() {
+  const { t } = useTranslation();
   const {
     userId,
     booking,
@@ -169,17 +171,17 @@ export function BookingAssetsColumn() {
       isCompleted || isArchived || isCancelled || cantManageItems
         ? {
             reason: isCompleted
-              ? "Booking is completed. You cannot change the assets anymore"
+              ? t("bookings.assets.blockedCompleted")
               : isArchived
-              ? "Booking is archived. You cannot change the assets anymore"
+              ? t("bookings.assets.blockedArchived")
               : isCancelled
-              ? "Booking is cancelled. You cannot change the assets anymore"
+              ? t("bookings.assets.blockedCancelled")
               : cantManageItems
-              ? "You are unable to add assets at this point because the booking is already reserved. Cancel this booking and create another one if you need to make changes."
-              : "You need to select a start and end date and save your booking before you can add assets to your booking",
+              ? t("bookings.assets.blockedReserved")
+              : t("bookings.assets.blockedNoDates"),
           }
         : false,
-    [isCompleted, isArchived, isCancelled, cantManageItems]
+    [isCompleted, isArchived, isCancelled, cantManageItems, t]
   );
 
   /**
@@ -214,7 +216,10 @@ export function BookingAssetsColumn() {
   return (
     <div className="flex-1">
       <div className="w-full">
-        <TextualDivider text="Assets & Kits" className="mb-8 lg:hidden" />
+        <TextualDivider
+          text={t("bookings.assets.title")}
+          className="mb-8 lg:hidden"
+        />
         <div className="mb-3 flex gap-4 lg:hidden"></div>
 
         <div className="flex flex-col">
@@ -254,7 +259,7 @@ export function BookingAssetsColumn() {
                   disabled={manageAssetsButtonDisabled}
                   className="whitespace-nowrap"
                 >
-                  Scan to assign
+                  {t("bookings.assets.scanToAssign")}
                 </Button>
               ) : null
             }
@@ -304,11 +309,11 @@ export function BookingAssetsColumn() {
                   // has reservations above but nothing in this table.
                   title:
                     booking.from && booking.to
-                      ? "No assets added yet"
-                      : "Start by defining a booking period",
-                  text: "Assets added to your booking will show up here. Scan tags or search for assets to add to your booking.",
+                      ? t("bookings.assets.emptyTitle")
+                      : t("bookings.assets.emptyNoPeriod"),
+                  text: t("bookings.assets.emptyText"),
                   newButtonRoute: manageAssetsUrl,
-                  newButtonContent: "Add assets",
+                  newButtonContent: t("bookings.assets.add"),
                   buttonProps: {
                     disabled: manageAssetsButtonDisabled,
                   },
@@ -328,35 +333,29 @@ export function BookingAssetsColumn() {
                     >
                       <BulkListHeader itemsGetter={itemsGetter} />
                     </When>
-                    <Th>Name</Th>
-                    <Th>Qty</Th>
+                    <Th>{t("bookings.assets.name")}</Th>
+                    <Th>{t("bookings.assets.qty")}</Th>
                     <Th> </Th>
-                    <Th>Category</Th>
-                    <Th>Tags</Th>
-                    <Th>Location</Th>
+                    <Th>{t("bookings.assets.category")}</Th>
+                    <Th>{t("bookings.assets.tags")}</Th>
+                    <Th>{t("bookings.assets.location")}</Th>
                     {shouldShowCheckoutColumns && (
                       <>
                         <Th className="whitespace-nowrap">
-                          Checked out on{" "}
+                          {t("bookings.assets.checkedOutOn")}{" "}
                           <InfoTooltip
                             iconClassName="size-4"
                             content={
-                              <p>
-                                Shows the date when the asset was checked out
-                                via a partial check-out.
-                              </p>
+                              <p>{t("bookings.assets.checkedOutOnTip")}</p>
                             }
                           />
                         </Th>
                         <Th className="whitespace-nowrap">
-                          Checked out by{" "}
+                          {t("bookings.assets.checkedOutBy")}{" "}
                           <InfoTooltip
                             iconClassName="size-4"
                             content={
-                              <p>
-                                Shows the user who checked out the asset via a
-                                partial check-out.
-                              </p>
+                              <p>{t("bookings.assets.checkedOutByTip")}</p>
                             }
                           />
                         </Th>
@@ -365,26 +364,20 @@ export function BookingAssetsColumn() {
                     {shouldShowCheckinColumns && (
                       <>
                         <Th className="whitespace-nowrap">
-                          Checked in on{" "}
+                          {t("bookings.assets.checkedInOn")}{" "}
                           <InfoTooltip
                             iconClassName="size-4"
                             content={
-                              <p>
-                                Shows the date when the asset was checked in via
-                                a partial check-in.
-                              </p>
+                              <p>{t("bookings.assets.checkedInOnTip")}</p>
                             }
                           />
                         </Th>
                         <Th className="whitespace-nowrap">
-                          Checked in by{" "}
+                          {t("bookings.assets.checkedInBy")}{" "}
                           <InfoTooltip
                             iconClassName="size-4"
                             content={
-                              <p>
-                                Shows the user who checked in the asset via a
-                                partial check-in.
-                              </p>
+                              <p>{t("bookings.assets.checkedInByTip")}</p>
                             }
                           />
                         </Th>
@@ -466,6 +459,7 @@ function BookingAssetsHeader({
   manageAssetsUrl,
   manageAssetsButtonDisabled,
 }: BookingAssetsHeaderProps) {
+  const { t } = useTranslation();
   const { items } = useLoaderData<BookingPageLoaderData>();
   const rowsLabel = useCallback(() => describeBookingRows(items), [items]);
 
@@ -489,7 +483,7 @@ function BookingAssetsHeader({
     return (
       <div className="flex justify-between">
         <ListTitle
-          title={"Assets & Kits"}
+          title={t("bookings.assets.title")}
           titleClassName="text-transform normal-case"
           hasBulkActions
           itemsGetter={itemsGetter}
@@ -506,14 +500,14 @@ function BookingAssetsHeader({
               to="scan-assets"
               disabled={manageAssetsButtonDisabled}
             >
-              Scan to add
+              {t("bookings.assets.scanToAdd")}
             </Button>
             <Button
               to={manageAssetsUrl}
               className="whitespace-nowrap"
               disabled={manageAssetsButtonDisabled}
             >
-              Add assets
+              {t("bookings.assets.add")}
             </Button>
           </div>
         </When>
@@ -527,7 +521,7 @@ function BookingAssetsHeader({
       {/* First row: ListTitle and ListBulkActionsDropdown */}
       <div className="flex items-start justify-between">
         <ListTitle
-          title="Assets & Kits"
+          title={t("bookings.assets.title")}
           hasBulkActions
           itemsGetter={itemsGetter}
           disableSelectAllItems
@@ -548,14 +542,14 @@ function BookingAssetsHeader({
             disabled={manageAssetsButtonDisabled}
             className="flex-1"
           >
-            Scan
+            {t("bookings.assets.scan")}
           </Button>
           <Button
             to={manageAssetsUrl}
             className="flex-1 whitespace-nowrap"
             disabled={manageAssetsButtonDisabled}
           >
-            Add assets
+            {t("bookings.assets.add")}
           </Button>
         </div>
       </When>

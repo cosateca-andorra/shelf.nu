@@ -10,12 +10,14 @@
  */
 import caAssets from "./ca/assets.json";
 import caAuth from "./ca/auth.json";
+import caBookings from "./ca/bookings.json";
 import caCommon from "./ca/common.json";
 import caList from "./ca/list.json";
 import caNav from "./ca/nav.json";
 import caShared from "./ca/shared.json";
 import enAssets from "./en/assets.json";
 import enAuth from "./en/auth.json";
+import enBookings from "./en/bookings.json";
 import enCommon from "./en/common.json";
 import enList from "./en/list.json";
 import enNav from "./en/nav.json";
@@ -31,6 +33,7 @@ export const resources = {
       ...enAuth,
       ...enShared,
       ...enAssets,
+      ...enBookings,
     },
   },
   ca: {
@@ -41,6 +44,7 @@ export const resources = {
       ...caAuth,
       ...caShared,
       ...caAssets,
+      ...caBookings,
     },
   },
 };

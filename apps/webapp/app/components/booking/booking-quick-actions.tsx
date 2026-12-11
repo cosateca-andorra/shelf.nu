@@ -49,6 +49,7 @@
  */
 import type { ReactNode } from "react";
 import { ArrowRightFromLineIcon, LogInIcon, LogOutIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { useDisabled } from "~/hooks/use-disabled";
 import type { DataOrErrorResponse } from "~/utils/http.server";
@@ -79,18 +80,21 @@ type BookingQuickActionsProps = {
   booking: BookingQuickActionsBooking;
 };
 
-/** Each action's tooltip and accessible name, and its icon. */
+/** Each action's tooltip and accessible name (a translation key), and its icon. */
 const ACTIONS = {
-  checkOut: { label: "Check out", icon: <LogOutIcon className="size-4" /> },
+  checkOut: {
+    labelKey: "bookings.actions.checkOut",
+    icon: <LogOutIcon className="size-4" />,
+  },
   checkOutRemaining: {
-    label: "Check out remaining",
+    labelKey: "bookings.actions.checkOutRemaining",
     icon: <ArrowRightFromLineIcon className="size-4" />,
   },
-  checkIn: { label: "Check in", icon: <LogInIcon className="size-4" /> },
-} satisfies Record<string, { label: string; icon: ReactNode }>;
-
-/** Why a row's icon buttons are disabled while its request runs. */
-const BUSY_REASON = "Updating this booking...";
+  checkIn: {
+    labelKey: "bookings.actions.checkIn",
+    icon: <LogInIcon className="size-4" />,
+  },
+} satisfies Record<string, { labelKey: string; icon: ReactNode }>;
 
 /**
  * Stands in for an action's dialog trigger while the row's request runs: the
@@ -101,12 +105,13 @@ const BUSY_REASON = "Updating this booking...";
  * @param props.icon - The action's icon
  */
 function BusyActionButton({ label, icon }: { label: string; icon: ReactNode }) {
+  const { t } = useTranslation();
   return (
     <BookingActionTrigger
       variant="icon"
       label={label}
       icon={icon}
-      disabled={{ reason: BUSY_REASON }}
+      disabled={{ reason: t("bookings.actions.updating") }}
     />
   );
 }
@@ -118,6 +123,7 @@ function BusyActionButton({ label, icon }: { label: string; icon: ReactNode }) {
  * @param props.booking - The row, see {@link BookingQuickActionsBooking}
  */
 export function BookingQuickActions({ booking }: BookingQuickActionsProps) {
+  const { t } = useTranslation();
   const actions = useBookingActions(booking);
 
   const fetcher = useFetcher<DataOrErrorResponse>();
@@ -189,14 +195,18 @@ export function BookingQuickActions({ booking }: BookingQuickActionsProps) {
       <div className="flex items-center justify-end gap-2">
         {checkOut.visible ? (
           busy ? (
-            <BusyActionButton {...ACTIONS.checkOut} />
+            <BusyActionButton
+              label={t(ACTIONS.checkOut.labelKey)}
+              icon={ACTIONS.checkOut.icon}
+            />
           ) : (
             <CheckoutDialog
               booking={dialogBooking}
               formId={formId}
               intent="checkOut"
               variant="icon"
-              {...ACTIONS.checkOut}
+              label={t(ACTIONS.checkOut.labelKey)}
+              icon={ACTIONS.checkOut.icon}
               disabled={checkOut.disabled}
             />
           )
@@ -204,14 +214,18 @@ export function BookingQuickActions({ booking }: BookingQuickActionsProps) {
 
         {checkOutRemaining.visible ? (
           busy ? (
-            <BusyActionButton {...ACTIONS.checkOutRemaining} />
+            <BusyActionButton
+              label={t(ACTIONS.checkOutRemaining.labelKey)}
+              icon={ACTIONS.checkOutRemaining.icon}
+            />
           ) : (
             <CheckoutDialog
               booking={dialogBooking}
               formId={formId}
               intent="checkOutRemaining"
               variant="icon"
-              {...ACTIONS.checkOutRemaining}
+              label={t(ACTIONS.checkOutRemaining.labelKey)}
+              icon={ACTIONS.checkOutRemaining.icon}
               // The booking has started: adjusting the start date no longer
               // applies, the same as the header's "Check out remaining".
               suppressEarlyCheckoutPrompt
@@ -221,13 +235,17 @@ export function BookingQuickActions({ booking }: BookingQuickActionsProps) {
 
         {checkIn.visible ? (
           busy ? (
-            <BusyActionButton {...ACTIONS.checkIn} />
+            <BusyActionButton
+              label={t(ACTIONS.checkIn.labelKey)}
+              icon={ACTIONS.checkIn.icon}
+            />
           ) : (
             <CheckinDialog
               booking={dialogBooking}
               formId={formId}
               variant="icon"
-              {...ACTIONS.checkIn}
+              label={t(ACTIONS.checkIn.labelKey)}
+              icon={ACTIONS.checkIn.icon}
             />
           )
         ) : null}
