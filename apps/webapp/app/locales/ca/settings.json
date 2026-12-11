@@ -639,7 +639,11 @@
       "noAssetsTitle": "Cap actiu en custòdia",
       "noAssetsText": "Ara mateix aquest usuari no té cap actiu en custòdia.",
       "bookingsHeader": "Reserves del membre de l'equip",
-      "notFound": "No s'ha trobat l'usuari en aquest espai de treball"
+      "notFound": "No s'ha trobat l'usuari en aquest espai de treball",
+      "noAddress": "Cap adreça proporcionada",
+      "profileAlt": "Perfil del membre de l'equip",
+      "viewBookingsOf": "Mostra les reserves de {{name}}",
+      "viewAssetsHeldBy": "Mostra els actius en custòdia de {{name}}"
     },
     "emails": {
       "notAllowed": "No permès",
@@ -709,6 +713,32 @@
       "timeHelp": "Controla les restriccions de temps de les reserves, com l'antelació mínima i la durada màxima.",
       "hoursTitle": "Horari laboral",
       "hoursHelp": "Gestiona l'horari laboral del teu espai de treball. Això et permetrà limitar quan poden començar i acabar les reserves."
+    },
+    "importUsers": {
+      "button": "Importa usuaris",
+      "invalidType": "Tipus de fitxer no vàlid. Selecciona un fitxer CSV.",
+      "title": "Convida usuaris pujant un CSV",
+      "intro": "Convida diversos usuaris a la teva organització pujant un fitxer CSV. Per començar, <template>descarrega la nostra plantilla CSV.</template>",
+      "important": "<b>IMPORTANT</b>: fes servir la plantilla proporcionada per garantir el format correcte. Pujar fitxers amb un format incorrecte pot causar errors.",
+      "rules": "Normes bàsiques i limitacions",
+      "ruleDelimiter": "Has d'utilitzar <b>, (coma)</b> com a delimitador al fitxer CSV.",
+      "ruleRoles": "Els únics rols vàlids són <b>{{roles}}</b>.",
+      "ruleRows": "Cada fila representa un usuari nou que s'ha de convidar. Cada correu ha de ser una adreça vàlida i aparèixer només una vegada.",
+      "ruleEmail": "Els usuaris convidats rebran un correu amb un enllaç per unir-se a l'organització.",
+      "ruleOptional": "<b>Opcional</b>: pots omplir la columna <b>teamMemberId</b> si vols que l'usuari quedi vinculat a un membre no registrat existent.",
+      "extra": "Consideracions addicionals",
+      "extraHeader": "La primera fila del full s'ignorarà. Fes-la servir per als encapçalaments de columna, com a la plantilla proporcionada.",
+      "extraAll": "Tot el fitxer es comprova abans de convidar ningú. Si alguna fila té un problema, no s'importa res i es llisten totes les files amb problemes perquè puguis corregir el fitxer i tornar-lo a pujar.",
+      "summary": "Quan hagis pujat el fitxer, es mostrarà un resum de les invitacions processades, juntament amb els errors trobats.",
+      "message": "Escriu el teu missatge per a l'usuari",
+      "selectCsv": "Selecciona un fitxer csv",
+      "now": "Importa ara",
+      "done": "Importació completada",
+      "doneText": "S'han convidat els usuaris del fitxer csv. A continuació trobaràs un resum dels usuaris convidats.",
+      "invited": "Usuaris convidats",
+      "skipped": "Usuaris omesos",
+      "viewInvites": "Mostra les invitacions",
+      "email": "Correu electrònic"
     }
   }
 }

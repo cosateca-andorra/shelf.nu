@@ -639,7 +639,11 @@
       "noAssetsTitle": "No assets in custody",
       "noAssetsText": "This user currently has no assets in their custody.",
       "bookingsHeader": "Team member bookings",
-      "notFound": "User not found in this workspace"
+      "notFound": "User not found in this workspace",
+      "noAddress": "No address provided",
+      "profileAlt": "Team member profile",
+      "viewBookingsOf": "View bookings of {{name}}",
+      "viewAssetsHeldBy": "View assets held by {{name}}"
     },
     "emails": {
       "notAllowed": "Not allowed",
@@ -709,6 +713,32 @@
       "timeHelp": "Control booking timing constraints including minimum advance notice and maximum booking duration.",
       "hoursTitle": "Working hours",
       "hoursHelp": "Manage your workspace's working hours. This will allow you to limit when bookings' start and end times and dates."
+    },
+    "importUsers": {
+      "button": "Import Users",
+      "invalidType": "Invalid file type. Please select a CSV file.",
+      "title": "Invite Users via CSV Upload",
+      "intro": "Invite multiple users to your organization by uploading a CSV file. To get started, <template>download our CSV template.</template>",
+      "important": "<b>IMPORTANT</b>: Use the provided template to ensure proper formatting. Uploading incorrectly formatted files may cause errors.",
+      "rules": "Base Rules and Limitations",
+      "ruleDelimiter": "You must use <b>, (comma)</b> as a delimiter in your CSV file.",
+      "ruleRoles": "Only valid roles are <b>{{roles}}</b>.",
+      "ruleRows": "Each row represents a new user to be invited. Every email must be a valid address and appear only once.",
+      "ruleEmail": "Invited users will receive an email with a link to join the organization.",
+      "ruleOptional": "<b>Optional</b>: You can populate the <b>teamMemberId</b> column if you want the user to get linked to an existing NRM.",
+      "extra": "Extra Considerations",
+      "extraHeader": "The first row of the sheet will be ignored. Use it for column headers as in the provided template.",
+      "extraAll": "The whole file is checked before anyone is invited. If any row has a problem, nothing is imported and every problem row is listed so you can fix the file and upload it again.",
+      "summary": "Once you've uploaded your file, a summary of the processed invitations will be displayed, along with any errors encountered.",
+      "message": "Enter your message to user",
+      "selectCsv": "Select a csv file",
+      "now": "Import now",
+      "done": "Import completed",
+      "doneText": "Users from the csv file has been invited. Below you can find a summary of the invited users.",
+      "invited": "Invited users",
+      "skipped": "Skipped users",
+      "viewInvites": "View Invites",
+      "email": "Email"
     }
   }
 }
