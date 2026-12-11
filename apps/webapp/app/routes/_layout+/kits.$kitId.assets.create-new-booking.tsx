@@ -3,6 +3,7 @@ import { data } from "react-router";
 import { z } from "zod";
 import { newBookingHeader } from "~/components/booking/new-booking-header";
 import { hasGetAllValue } from "~/hooks/use-model-filters";
+import { getT } from "~/i18n.server";
 import { getKit } from "~/modules/kit/service.server";
 import { getTagsForBookingTagsFilter } from "~/modules/tag/service.server";
 import { getTeamMemberForForm } from "~/modules/team-member/service.server";
@@ -30,6 +31,7 @@ export const meta = () => [{ title: appendToMetaTitle("Create kit booking") }];
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
   const searchParams = getCurrentSearchParams(request);
   const authSession = context.getSession();
+  const t = getT(request);
   const userId = authSession.userId;
 
   const { kitId } = getParams(params, z.object({ kitId: z.string() }), {
@@ -48,9 +50,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     if (isPersonalOrg(currentOrganization)) {
       throw new ShelfError({
         cause: null,
-        title: "Not allowed",
-        message:
-          "You can't create bookings for personal workspaces. Please create a Team workspace to create bookings.",
+        title: t("kits.newBooking.notAllowedTitle"),
+        message: t("kits.newBooking.personalWorkspace"),
         label: "Booking",
         shouldBeCaptured: false,
       });
@@ -95,8 +96,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     ) {
       throw new ShelfError({
         cause: null,
-        message:
-          "Seems like something is wrong with your user. Please contact support to get this resolved. Make sure to include the trace id seen below.",
+        message: t("kits.newBooking.userProblem"),
         label: "Booking",
       });
     }

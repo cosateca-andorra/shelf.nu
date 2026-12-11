@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { useMemo } from "react";
 import type { Prisma } from "@prisma/client";
 import { KitStatus } from "@prisma/client";
+import { Trans, useTranslation } from "react-i18next";
 import type {
   MetaFunction,
   LoaderFunctionArgs,
@@ -42,6 +43,7 @@ import {
   useListContextLinkState,
 } from "~/hooks/use-list-context";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
+import { getT } from "~/i18n.server";
 import { LOCATION_WITH_HIERARCHY } from "~/modules/asset/fields";
 import { getLocationsForCreateAndEdit } from "~/modules/asset/service.server";
 import type { EntityForCodeResolution } from "~/modules/barcode/display";
@@ -84,6 +86,7 @@ export const links: LinksFunction = () => [
 export async function loader({ context, request }: LoaderFunctionArgs) {
   const authSession = context.getSession();
   const { userId } = authSession;
+  const t = getT(request);
 
   try {
     const { organizationId, access } = await requirePermission({
@@ -244,8 +247,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
         .catch((cause) => {
           throw new ShelfError({
             cause,
-            message:
-              "Something went wrong while fetching team members. Please try again or contact support.",
+            message: t("kits.list.teamMembersError"),
             additionalData: { userId, organizationId },
             label: "Assets",
           });
@@ -272,7 +274,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     kits = await updateKitsWithBookingCustodians(kits);
 
     const header = {
-      title: "Kits",
+      title: t("kits.list.title"),
     };
 
     const modelName = {
@@ -298,13 +300,13 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
         modelName,
         search,
         hasActiveFilters,
-        searchFieldLabel: "Search kits",
+        searchFieldLabel: t("kits.list.searchLabel"),
         teamMembers,
         totalTeamMembers,
         currentUserTeamMember,
         searchFieldTooltip: {
-          title: "Search your kits database",
-          text: "Search kits based on name or description.",
+          title: t("kits.list.searchTooltipTitle"),
+          text: t("kits.list.searchTooltipText"),
         },
         locations,
         totalLocations,
@@ -328,6 +330,7 @@ export const handle = {
 };
 
 export default function KitsIndexPage() {
+  const { t } = useTranslation();
   const { items, perPage } = useLoaderData<typeof loader>();
   const linkState = useListContextLinkState("kit", perPage);
   const listItemProps = useMemo(() => ({ linkState }), [linkState]);
@@ -365,8 +368,8 @@ export default function KitsIndexPage() {
     <>
       <Header>
         {canCreateKit && (
-          <Button to="new" role="link" aria-label="new kit">
-            New kit
+          <Button to="new" role="link" aria-label={t("kits.list.newKitAria")}>
+            {t("kits.list.newKit")}
           </Button>
         )}
       </Header>
@@ -389,7 +392,7 @@ export default function KitsIndexPage() {
             <DynamicDropdown
               trigger={
                 <div className="my-2 flex cursor-pointer items-center gap-2 md:my-0">
-                  Custodian{" "}
+                  {t("kits.list.custodian")}{" "}
                   <ChevronRight className="hidden rotate-90 md:inline" />
                 </div>
               }
@@ -400,8 +403,8 @@ export default function KitsIndexPage() {
                 // A read FILTER — the workspace custody override governs.
                 custodyPurpose: "custody-filter",
               }}
-              label="Filter by custodian"
-              placeholder="Search team members"
+              label={t("kits.list.filterByCustodian")}
+              placeholder={t("kits.list.searchTeamMembers")}
               countKey="totalTeamMembers"
               initialDataKey="teamMembers"
               /*
@@ -474,36 +477,35 @@ export default function KitsIndexPage() {
             extraItemComponentProps={listItemProps}
             bulkActions={canBulkAct ? <BulkActionsDropdown /> : undefined}
             customEmptyStateContent={{
-              title: "No kits yet",
-              text: "Kits let you group related assets together. Create a kit to bundle equipment that's typically used as a set.",
+              title: t("kits.list.empty.title"),
+              text: t("kits.list.empty.text"),
               newButtonRoute: "/kits/new",
-              newButtonContent: "Create your first kit",
+              newButtonContent: t("kits.list.empty.create"),
             }}
             headerChildren={
               <>
-                <Th>Category</Th>
-                <Th>Location</Th>
-                <Th>Description</Th>
-                <Th>Assets</Th>
+                <Th>{t("kits.list.columns.category")}</Th>
+                <Th>{t("kits.list.columns.location")}</Th>
+                <Th>{t("kits.list.columns.description")}</Th>
+                <Th>{t("kits.list.columns.assets")}</Th>
                 <Th className="flex items-center gap-1 whitespace-nowrap">
-                  Custodian{" "}
+                  {t("kits.list.columns.custodian")}{" "}
                   <InfoTooltip
                     iconClassName="size-4"
                     content={
                       <>
-                        <h6>Asset custody</h6>
+                        <h6>{t("kits.list.custodyTooltip.title")}</h6>
                         <p>
-                          This column shows if a user has custody of the asset
-                          either via direct assignment or via a booking. If you
-                          see <GrayBadge>private</GrayBadge> that means you
-                          don't have the permissions to see who has custody of
-                          the asset.
+                          <Trans
+                            i18nKey="kits.list.custodyTooltip.text"
+                            components={{ badge: <GrayBadge /> }}
+                          />
                         </p>
                       </>
                     }
                   />
                 </Th>
-                <Th>Actions</Th>
+                <Th>{t("kits.list.columns.actions")}</Th>
               </>
             }
           />

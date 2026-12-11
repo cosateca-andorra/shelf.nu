@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import {
   data,
   useLoaderData,
@@ -35,6 +36,7 @@ import { db } from "~/database/db.server";
 import { useCanViewArchivedAssets } from "~/hooks/use-can-view-archived-assets";
 import { useCurrentOrganization } from "~/hooks/use-current-organization";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
+import { getT } from "~/i18n.server";
 import { resolveArchivedViewForMember } from "~/modules/asset/data.server";
 import { ASSET_SORTING_OPTIONS } from "~/modules/asset/sort-options";
 import { getPrimaryLocation, isQuantityTracked } from "~/modules/asset/utils";
@@ -66,6 +68,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
   const { userId } = context.getSession();
+  const t = getT(request);
   const { kitId } = getParams(params, z.object({ kitId: z.string() }));
 
   try {
@@ -179,7 +182,9 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     }
 
     const header: HeaderData = {
-      title: kit ? `${kit.name}'s assets` : "Kit assets",
+      title: kit
+        ? t("kits.assets.title", { name: kit.name })
+        : t("kits.assets.titleFallback"),
     };
 
     const modelName = {
@@ -201,6 +206,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
 }
 
 export default function KitAssets() {
+  const { t } = useTranslation();
   const roles = useOrganizationRoles();
   const canViewArchivedAssets = useCanViewArchivedAssets();
   const archivedView = useArchivedView(canViewArchivedAssets);
@@ -248,7 +254,7 @@ export default function KitAssets() {
                 to="../scan-assets"
                 width={"full"}
               >
-                Scan
+                {t("kits.assets.scan")}
               </Button>
               <Button
                 to="manage-assets?status=AVAILABLE"
@@ -256,7 +262,7 @@ export default function KitAssets() {
                 width="full"
                 className="whitespace-nowrap"
               >
-                Add assets
+                {t("kits.assets.add")}
               </Button>
             </div>
           </When>
@@ -271,16 +277,15 @@ export default function KitAssets() {
           }
           customEmptyStateContent={
             archivedView === "archived"
-              ? { title: "No archived assets in this kit", text: "" }
+              ? { title: t("kits.assets.noArchived"), text: "" }
               : {
-                  title: archivedHiddenState?.title ?? "No assets in this kit",
+                  title:
+                    archivedHiddenState?.title ?? t("kits.assets.noAssets"),
                   text:
                     archivedHiddenState?.text ??
-                    (userRoleCanManageAssets
-                      ? "Start by adding your first asset."
-                      : ""),
+                    (userRoleCanManageAssets ? t("kits.assets.addFirst") : ""),
                   newButtonContent: userRoleCanManageAssets
-                    ? "Add assets"
+                    ? t("kits.assets.add")
                     : undefined,
                   newButtonRoute: userRoleCanManageAssets
                     ? "manage-assets?status=AVAILABLE"
@@ -289,9 +294,9 @@ export default function KitAssets() {
           }
           headerChildren={
             <>
-              <Th>Category</Th>
-              <Th>Location</Th>
-              <Th>Tags</Th>
+              <Th>{t("kits.assets.columns.category")}</Th>
+              <Th>{t("kits.assets.columns.location")}</Th>
+              <Th>{t("kits.assets.columns.tags")}</Th>
             </>
           }
         />
