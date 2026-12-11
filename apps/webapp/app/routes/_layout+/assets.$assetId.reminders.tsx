@@ -3,6 +3,7 @@ import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { z } from "zod";
 import RemindersTable from "~/components/asset-reminder/reminders-table";
 import type { HeaderData } from "~/components/layout/header/types";
+import { getT } from "~/i18n.server";
 import { getPaginatedAndFilterableReminders } from "~/modules/asset-reminder/service.server";
 import {
   REMINDER_INTENT_PERMISSION,
@@ -25,6 +26,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const userId = authSession.userId;
 
@@ -52,7 +54,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       getOrganizationTierLimit({ organizationId, organizations }),
     ]);
 
-    const header: HeaderData = { title: "Reminders" };
+    const header: HeaderData = { title: t("assets.tabs.reminders") };
     const modelName = {
       singular: "reminder",
       plural: "reminders",

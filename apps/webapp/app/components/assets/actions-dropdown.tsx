@@ -22,6 +22,7 @@ import {
   MessageSquareWarningIcon,
   WrenchIcon,
 } from "lucide-react";
+import { Trans, useTranslation } from "react-i18next";
 import { useFetcher, useLoaderData } from "react-router";
 import { useHydrated } from "remix-utils/use-hydrated";
 import { ChevronRight } from "~/components/icons/library";
@@ -86,6 +87,7 @@ type ActionsMenuDialog =
 
 // react-doctor:no-giant-component — deferred for follow-up refactor
 const ConditionalActionsDropdown = () => {
+  const { t } = useTranslation();
   const { asset, custodySources } = useLoaderData<typeof loader>();
   /** The menu's dialogs open one at a time; `null` when none is open. */
   const [openDialog, setOpenDialog] = useState<ActionsMenuDialog | null>(null);
@@ -215,14 +217,13 @@ const ConditionalActionsDropdown = () => {
    * guard in `archiveAsset` so the UI explains the disabled state up-front.
    */
   const archiveDisabledReason: { reason: string } | false = isQtyTracked
-    ? { reason: "Quantity-tracked assets can't be archived yet." }
+    ? { reason: t("assets.actionsMenu.qtyNoArchive") }
     : assetIsCheckedOut || assetCanBeReleased
     ? {
-        reason:
-          "Check the asset in and release any custody before archiving it.",
+        reason: t("assets.actionsMenu.checkInFirst"),
       }
     : assetIsPartOfUnavailableKit
-    ? { reason: "This asset is part of a kit that's currently in use." }
+    ? { reason: t("assets.actionsMenu.kitInUse") }
     : false;
 
   /**
@@ -280,7 +281,8 @@ const ConditionalActionsDropdown = () => {
             className="asset-actions hidden md:flex"
           >
             <span className="flex items-center gap-2">
-              Actions <ChevronRight className="chev" />
+              {t("assets.actionsMenu.actions")}{" "}
+              <ChevronRight className="chev" />
             </span>
           </Button>
         </PopoverTrigger>
@@ -295,7 +297,7 @@ const ConditionalActionsDropdown = () => {
           onClick={() => setOpen(true)}
         >
           <span className="flex items-center gap-2">
-            Actions <ChevronRight className="chev" />
+            {t("assets.actionsMenu.actions")} <ChevronRight className="chev" />
           </span>
         </Button>
 
@@ -328,7 +330,8 @@ const ConditionalActionsDropdown = () => {
                     }}
                   >
                     <span className="flex items-center gap-2">
-                      <ArrowUpDownIcon className="size-5" /> Adjust quantity
+                      <ArrowUpDownIcon className="size-5" />{" "}
+                      {t("assets.actionsMenu.adjustQuantity")}
                     </span>
                   </Button>
                 </div>
@@ -352,8 +355,7 @@ const ConditionalActionsDropdown = () => {
                           : false) ||
                         (noneAvailable
                           ? {
-                              reason:
-                                "All units are currently in custody. Release some before assigning more.",
+                              reason: t("assets.actionsMenu.allUnitsInCustody"),
                             }
                           : false)
                       }
@@ -364,7 +366,9 @@ const ConditionalActionsDropdown = () => {
                     >
                       <span className="flex items-center gap-2">
                         <Icon icon="assign-custody" />{" "}
-                        {assignsSelfOnly ? "Take" : "Assign"} custody
+                        {assignsSelfOnly
+                          ? t("assets.actionsMenu.takeCustody")
+                          : t("assets.actionsMenu.assignCustody")}
                       </span>
                     </Button>
                   ) : assetCanBeReleased ? (
@@ -383,7 +387,8 @@ const ConditionalActionsDropdown = () => {
                       }
                     >
                       <span className="flex items-center gap-1">
-                        <Icon icon="release-custody" /> Release custody
+                        <Icon icon="release-custody" />{" "}
+                        {t("assets.actionsMenu.releaseCustody")}
                       </span>
                     </Button>
                   ) : (
@@ -407,7 +412,9 @@ const ConditionalActionsDropdown = () => {
                     >
                       <span className="flex items-center gap-2">
                         <Icon icon="assign-custody" />{" "}
-                        {assignsSelfOnly ? "Take" : "Assign"} custody
+                        {assignsSelfOnly
+                          ? t("assets.actionsMenu.takeCustody")
+                          : t("assets.actionsMenu.assignCustody")}
                       </span>
                     </Button>
                   )}
@@ -444,12 +451,11 @@ const ConditionalActionsDropdown = () => {
                         : assetIsPartOfKit
                         ? {
                             reason: (
-                              <>
-                                This asset's location is managed by its parent
-                                kit{" "}
-                                <strong>"{assetKitMembership?.name}"</strong>.
-                                Update the kit's location instead.
-                              </>
+                              <Trans
+                                i18nKey="assets.actionsMenu.locationManagedByKit"
+                                values={{ name: assetKitMembership?.name }}
+                                components={{ b: <strong /> }}
+                              />
                             ),
                           }
                         : undefined
@@ -457,7 +463,9 @@ const ConditionalActionsDropdown = () => {
                   >
                     <span className="flex items-center gap-2">
                       <Icon icon="location" />{" "}
-                      {isQtyTracked ? "Manage placements" : "Update location"}
+                      {isQtyTracked
+                        ? t("assets.overview.managePlacements")
+                        : t("assets.actionsMenu.updateLocation")}
                     </span>
                   </Button>
                 </div>
@@ -484,7 +492,7 @@ const ConditionalActionsDropdown = () => {
                   >
                     <span className="flex items-center gap-2">
                       <Icon icon="barcode" />
-                      Relink QR Code
+                      {t("assets.actionsMenu.relinkQr")}
                     </span>
                   </Button>
                 </div>
@@ -507,7 +515,7 @@ const ConditionalActionsDropdown = () => {
                   >
                     <span className="flex items-center gap-2">
                       <AlarmClockIcon className="size-5" />
-                      Set reminder
+                      {t("assets.actionsMenu.setReminder")}
                     </span>
                   </Button>
                 </div>
@@ -559,7 +567,7 @@ const ConditionalActionsDropdown = () => {
                     disabled={archivedActionDisabled}
                   >
                     <span className="flex items-center gap-2">
-                      <Icon icon="pen" /> Edit
+                      <Icon icon="pen" /> {t("assets.edit.label")}
                     </span>
                   </Button>
                 </div>
@@ -574,7 +582,8 @@ const ConditionalActionsDropdown = () => {
                     disabled={archivedActionDisabled}
                   >
                     <span className="flex items-center gap-2">
-                      <Icon icon="duplicate" /> Duplicate
+                      <Icon icon="duplicate" />{" "}
+                      {t("assets.actionsMenu.duplicate")}
                     </span>
                   </Button>
                 </div>
@@ -614,7 +623,9 @@ const ConditionalActionsDropdown = () => {
                         ) : (
                           <ArchiveIcon className="size-5" />
                         )}
-                        {isArchived ? "Reinstate" : "Archive"}
+                        {isArchived
+                          ? t("assets.actionsMenu.reinstate")
+                          : t("assets.actionsMenu.archive")}
                       </span>
                     </Button>
                   </div>
@@ -642,7 +653,7 @@ const ConditionalActionsDropdown = () => {
                             assetIsCheckedOut || assetIsPartOfUnavailableKit
                           }
                         >
-                          Delete
+                          {t("assets.delete.confirm")}
                         </Button>
                       }
                     />
@@ -665,7 +676,7 @@ const ConditionalActionsDropdown = () => {
                   >
                     <span className="flex items-center gap-2">
                       <MessageSquareWarningIcon className="size-5" />
-                      Report an issue
+                      {t("assets.actionsMenu.reportIssue")}
                     </span>
                   </Button>
                 </div>
@@ -682,19 +693,18 @@ const ConditionalActionsDropdown = () => {
                   width="full"
                   onClick={handleMenuClose}
                 >
-                  Close
+                  {t("assets.close")}
                 </Button>
               </div>
               {assetIsCheckedOut && (canUpdateAsset || canAssignCustody) ? (
                 <div className=" border-t p-2 text-left text-xs">
-                  Some actions are disabled due to the asset being checked out.
+                  {t("assets.actionsMenu.disabledCheckedOut")}
                 </div>
               ) : null}
               {assetIsPartOfUnavailableKit &&
               (canUpdateAsset || canAssignCustody) ? (
                 <div className=" border-t p-2 text-left text-xs">
-                  Some actions are disabled due to the asset being part of a
-                  kit.
+                  {t("assets.actionsMenu.disabledInKit")}
                 </div>
               ) : null}
             </div>
@@ -710,7 +720,9 @@ const ConditionalActionsDropdown = () => {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Model reservations affected</AlertDialogTitle>
+            <AlertDialogTitle>
+              {t("assets.actionsMenu.shortfallTitle")}
+            </AlertDialogTitle>
             <AlertDialogDescription>{shortfallWarning}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -721,7 +733,7 @@ const ConditionalActionsDropdown = () => {
                   variant="secondary"
                   disabled={isArchiveSubmitting}
                 >
-                  Cancel
+                  {t("assets.cancel")}
                 </Button>
               </AlertDialogCancel>
               <Button
@@ -737,7 +749,7 @@ const ConditionalActionsDropdown = () => {
                   );
                 }}
               >
-                Archive anyway
+                {t("assets.actionsMenu.archiveAnyway")}
               </Button>
             </div>
           </AlertDialogFooter>
@@ -826,13 +838,15 @@ const ConditionalActionsDropdown = () => {
 };
 
 const ActionsDropdown = () => {
+  const { t } = useTranslation();
   const isHydrated = useHydrated();
 
   if (!isHydrated)
     return (
       <Button variant="secondary" to="#" data-test-id="assetActionsButton">
         <span className="flex items-center gap-2">
-          Actions <ChevronRight className="chev rotate-90" />
+          {t("assets.actionsMenu.actions")}{" "}
+          <ChevronRight className="chev rotate-90" />
         </span>
       </Button>
     );

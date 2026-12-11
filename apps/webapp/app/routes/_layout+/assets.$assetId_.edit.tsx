@@ -16,6 +16,7 @@ import Header from "~/components/layout/header";
 import type { HeaderData } from "~/components/layout/header/types";
 import { Button } from "~/components/shared/button";
 import { db } from "~/database/db.server";
+import { getT } from "~/i18n.server";
 import {
   commitAssetMainImage,
   getAllEntriesForCreateAndEdit,
@@ -65,6 +66,7 @@ import { requirePermission } from "~/utils/roles.server";
 export type AssetEditLoaderData = typeof loader;
 
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
   const { assetId: id } = getParams(params, z.object({ assetId: z.string() }), {
@@ -131,7 +133,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     // Say so before the form is filled in, and send the user back to the asset.
     if (asset.archivedAt) {
       sendNotification({
-        title: "Asset is archived",
+        title: t("assets.edit.archivedTitle"),
         message: archivedAssetBlockedReason({
           canReinstate: await userCanReinstateAssets({
             userId,
@@ -209,6 +211,7 @@ export const handle = {
 };
 
 export async function action({ context, request, params }: ActionFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
   const { assetId: id } = getParams(params, z.object({ assetId: z.string() }), {
@@ -411,8 +414,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: "Asset updated",
-      message: "Your asset has been updated successfully",
+      title: t("assets.overview.updatedTitle"),
+      message: t("assets.overview.updatedMessage"),
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });
