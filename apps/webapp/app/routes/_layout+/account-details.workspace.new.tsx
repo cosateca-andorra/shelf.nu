@@ -19,6 +19,7 @@ import {
 } from "~/components/workspace/form";
 
 import { sendEmail } from "~/emails/mail.server";
+import { getT } from "~/i18n.server";
 import { linkAuditAddonToOrganization } from "~/modules/audit/addon.server";
 import { linkBarcodeAddonToOrganization } from "~/modules/barcode/addon.server";
 import {
@@ -45,6 +46,7 @@ import { getOrCreateCustomerId } from "~/utils/stripe.server";
 import { assertUserCanCreateMoreOrganizations } from "~/utils/subscription.server";
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -57,7 +59,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     await assertUserCanCreateMoreOrganizations(userId);
 
     const header: HeaderData = {
-      title: `New workspace`,
+      title: t("settings.workspaces.newTitle"),
     };
 
     return payload({
@@ -76,6 +78,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export async function action({ context, request }: ActionFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -110,9 +113,9 @@ export async function action({ context, request }: ActionFunctionArgs) {
       if (isMaxFileSizeError(parseError)) {
         const reason = new ShelfError({
           cause: parseError,
-          message: `Image size exceeds maximum allowed size of ${
-            DEFAULT_MAX_IMAGE_UPLOAD_SIZE / (1024 * 1024)
-          }MB`,
+          message: t("settings.general.imageTooBig", {
+            size: DEFAULT_MAX_IMAGE_UPLOAD_SIZE / (1024 * 1024),
+          }),
           status: 400,
           label: "Organization",
           additionalData: { userId, field: "image" },
@@ -133,9 +136,9 @@ export async function action({ context, request }: ActionFunctionArgs) {
     if (file && file.size > DEFAULT_MAX_IMAGE_UPLOAD_SIZE) {
       throw new ShelfError({
         cause: null,
-        message: `Image size exceeds maximum allowed size of ${
-          DEFAULT_MAX_IMAGE_UPLOAD_SIZE / (1024 * 1024)
-        }MB`,
+        message: t("settings.general.imageTooBig", {
+          size: DEFAULT_MAX_IMAGE_UPLOAD_SIZE / (1024 * 1024),
+        }),
         status: 400,
         label: "Organization",
         additionalData: { userId, field: "image" },
@@ -297,10 +300,10 @@ export async function action({ context, request }: ActionFunctionArgs) {
     const addonLinkFailed = auditLinkFailed || barcodeLinkFailed;
 
     sendNotification({
-      title: "Workspace created",
+      title: t("settings.workspaces.createdTitle"),
       message: addonLinkFailed
-        ? "Your workspace was created, but we couldn't activate some add-ons. An admin will contact you shortly to resolve this."
-        : "Your workspace has been created successfully",
+        ? t("settings.workspaces.createdAddonFail")
+        : t("settings.workspaces.createdMessage"),
       icon: addonLinkFailed
         ? { name: "trash", variant: "error" }
         : { name: "success", variant: "success" },

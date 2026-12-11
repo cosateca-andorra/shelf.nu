@@ -578,6 +578,57 @@
       "noteDeletedTitle": "Note deleted",
       "noteDeletedMessage": "Your note has been deleted successfully",
       "notMember": "You are not a member of this workspace"
+    },
+    "workspaces": {
+      "title": "Workspace",
+      "userNotFound": "User not found",
+      "userNotFoundMsg": "The user you are trying to access does not exist or you do not have permission to access it.",
+      "maxReached": "You are currently able to have a maximum of {{max}} workspaces. If you want to create more than {{teamMax}} Team workspaces, please get in touch with <sales>sales</sales>.",
+      "cannotCreate": "You cannot create a workspace on a {{tier}} subscription.",
+      "heading": "Workspaces",
+      "ariaNew": "new workspace",
+      "new": "New workspace",
+      "owner": "Owner",
+      "type": "Type",
+      "assets": "Assets",
+      "locations": "Locations",
+      "members": "Team members",
+      "actions": "Actions",
+      "personalName": "{{name}}'s workspace",
+      "current": "current",
+      "sso": "SSO enabled",
+      "edit": "Edit",
+      "nameHelp": "Choose a name that represents your Organization. Make it easily recognizable for your team members.",
+      "imageHelp": "Used to place your organization's logo or symbol. For best results, use a square image.",
+      "chooseCurrency": "Choose a currency",
+      "logoAlt": "Workspace logo",
+      "mainImage": "Main image",
+      "notOwner": "You are not the owner of this organization.",
+      "ssoNotEnabled": "SSO is not enabled for this organization.",
+      "newTitle": "New workspace",
+      "createdTitle": "Workspace created",
+      "createdMessage": "Your workspace has been created successfully",
+      "createdAddonFail": "Your workspace was created, but we couldn't activate some add-ons. An admin will contact you shortly to resolve this."
+    },
+    "currencySelector": {
+      "search": "Search currency code or name...",
+      "none": "No currency found"
+    },
+    "qrSelector": {
+      "qrId": "QR Code ID",
+      "qrIdDesc": "Shelf-generated: every asset has one (e.g., abc123xyz)",
+      "samId": "SAM ID",
+      "samIdDesc": "Sequential Asset Marker: short, human-readable (e.g., SAM-0001)",
+      "code128Desc": "Most flexible: letters + numbers + symbols (e.g., ABC-123)",
+      "code39Desc": "Letters and numbers only, no symbols (e.g., ABC123)",
+      "dataMatrixDesc": "2D matrix code, supports any characters (e.g., ABC-123)",
+      "externalQr": "External QR",
+      "externalQrDesc": "Third-party QR codes: URLs or text (e.g., https://example.com)",
+      "ean13Desc": "Retail barcodes, exactly 13 digits (e.g., 9780201379624)",
+      "search": "Search options...",
+      "searchAria": "Search display code preferences",
+      "none": "No options found",
+      "preview": "List rows will look like:"
     }
   }
 }

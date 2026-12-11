@@ -578,6 +578,57 @@
       "noteDeletedTitle": "Nota eliminada",
       "noteDeletedMessage": "La teva nota s'ha eliminat correctament",
       "notMember": "No ets membre d'aquest espai de treball"
+    },
+    "workspaces": {
+      "title": "Espai de treball",
+      "userNotFound": "No s'ha trobat l'usuari",
+      "userNotFoundMsg": "L'usuari al qual intentes accedir no existeix o no tens permís per accedir-hi.",
+      "maxReached": "Actualment pots tenir un màxim de {{max}} espais de treball. Si en vols crear més de {{teamMax}} d'equip, contacta amb <sales>vendes</sales>.",
+      "cannotCreate": "No pots crear un espai de treball amb una subscripció {{tier}}.",
+      "heading": "Espais de treball",
+      "ariaNew": "nou espai de treball",
+      "new": "Nou espai de treball",
+      "owner": "Propietari",
+      "type": "Tipus",
+      "assets": "Actius",
+      "locations": "Ubicacions",
+      "members": "Membres de l'equip",
+      "actions": "Accions",
+      "personalName": "Espai de treball de {{name}}",
+      "current": "actual",
+      "sso": "SSO activat",
+      "edit": "Edita",
+      "nameHelp": "Tria un nom que representi la teva organització. Fes que els membres de l'equip el reconeguin fàcilment.",
+      "imageHelp": "S'utilitza per posar el logotip o el símbol de la teva organització. Per a millors resultats, fes servir una imatge quadrada.",
+      "chooseCurrency": "Tria una moneda",
+      "logoAlt": "Logotip de l'espai de treball",
+      "mainImage": "Imatge principal",
+      "notOwner": "No ets el propietari d'aquesta organització.",
+      "ssoNotEnabled": "L'SSO no està activat per a aquesta organització.",
+      "newTitle": "Nou espai de treball",
+      "createdTitle": "Espai de treball creat",
+      "createdMessage": "El teu espai de treball s'ha creat correctament",
+      "createdAddonFail": "El teu espai de treball s'ha creat, però no hem pogut activar alguns complements. Un administrador contactarà amb tu aviat per resoldre-ho."
+    },
+    "currencySelector": {
+      "search": "Cerca per codi o nom de moneda...",
+      "none": "No s'ha trobat cap moneda"
+    },
+    "qrSelector": {
+      "qrId": "ID del codi QR",
+      "qrIdDesc": "Generat per Shelf: tots els actius en tenen un (p. ex., abc123xyz)",
+      "samId": "ID SAM",
+      "samIdDesc": "Marcador seqüencial d'actiu: curt i llegible (p. ex., SAM-0001)",
+      "code128Desc": "El més flexible: lletres, números i símbols (p. ex., ABC-123)",
+      "code39Desc": "Només lletres i números, sense símbols (p. ex., ABC123)",
+      "dataMatrixDesc": "Codi de matriu 2D, admet qualsevol caràcter (p. ex., ABC-123)",
+      "externalQr": "QR extern",
+      "externalQrDesc": "Codis QR de tercers: URL o text (p. ex., https://example.com)",
+      "ean13Desc": "Codis de barres comercials, exactament 13 dígits (p. ex., 9780201379624)",
+      "search": "Cerca opcions...",
+      "searchAria": "Cerca preferències de codi per mostrar",
+      "none": "No s'ha trobat cap opció",
+      "preview": "Les files de la llista es veuran així:"
     }
   }
 }
