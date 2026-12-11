@@ -44,6 +44,72 @@
         "memberBody": "The team member you are trying to view belongs to one/some of your different workspace you are part of. Would you like to switch to workspace to view the team member?",
         "selectPlaceholder": "Select workspace to switch"
       }
+    },
+    "reload": {
+      "button": "Reload",
+      "unsavedHint": "Save your changes first. Reloading discards them."
+    },
+    "characterCount": {
+      "over": "Over the {{max}} character limit"
+    },
+    "disabledReason": {
+      "defaultTitle": "Action disabled"
+    },
+    "copyLink": {
+      "idle": "Copy link to this section",
+      "copied": "Link copied",
+      "failed": "Couldn't copy. The link is in the address bar.",
+      "ariaLabel": "Copy link to {{section}}"
+    },
+    "emptyValue": {
+      "noData": "No data"
+    },
+    "time": {
+      "openUnspecified": "Open (times not specified)"
+    },
+    "importErrors": {
+      "row": "Row",
+      "check": "Check",
+      "problem": "Problem",
+      "file": "File",
+      "showingFirst": "Showing the first {{shown}} of {{total}} problems. Fix these and upload again to see the rest."
+    },
+    "reorder": {
+      "ariaLabel": "Reorder {{label}}",
+      "title": "Drag to reorder or use Alt+Arrow keys"
+    },
+    "typeToConfirm": {
+      "instruction": "To confirm, type <b>{{target}}</b> below.",
+      "label": "Confirmation"
+    },
+    "toast": {
+      "close": "Close notification"
+    },
+    "sheet": {
+      "close": "Close"
+    },
+    "inlineEdit": {
+      "save": "Save",
+      "saving": "Saving...",
+      "cancel": "Cancel",
+      "edit": "Edit {{label}}"
+    },
+    "dropzone": {
+      "clickToUpload": "Click to upload",
+      "orDrag": "or drag and drop",
+      "formats": "PNG, JPG, JPEG, or WebP (max. {{size}})"
+    },
+    "dialog": {
+      "close": "Close dialog"
+    },
+    "skipLinks": {
+      "label": "Skip links",
+      "main": "Skip to main content",
+      "nav": "Skip to navigation"
+    },
+    "newVersion": {
+      "title": "New version available",
+      "hint": "Reload to get the latest version of Shelf."
     }
   }
 }

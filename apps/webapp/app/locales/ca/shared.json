@@ -44,6 +44,72 @@
         "memberBody": "El membre de l'equip que intentes veure pertany a un o diversos espais de treball dels quals formes part. Vols canviar d'espai de treball per veure'l?",
         "selectPlaceholder": "Selecciona l'espai de treball al qual canviar"
       }
+    },
+    "reload": {
+      "button": "Recarrega",
+      "unsavedHint": "Desa primer els canvis. Si recarregues, es perdran."
+    },
+    "characterCount": {
+      "over": "S'ha superat el límit de {{max}} caràcters"
+    },
+    "disabledReason": {
+      "defaultTitle": "Acció desactivada"
+    },
+    "copyLink": {
+      "idle": "Copia l'enllaç a aquesta secció",
+      "copied": "Enllaç copiat",
+      "failed": "No s'ha pogut copiar. L'enllaç és a la barra d'adreces.",
+      "ariaLabel": "Copia l'enllaç a {{section}}"
+    },
+    "emptyValue": {
+      "noData": "Sense dades"
+    },
+    "time": {
+      "openUnspecified": "Obert (horaris no especificats)"
+    },
+    "importErrors": {
+      "row": "Fila",
+      "check": "Revisa",
+      "problem": "Problema",
+      "file": "Fitxer",
+      "showingFirst": "Es mostren els primers {{shown}} de {{total}} problemes. Corregeix-los i torna a pujar el fitxer per veure la resta."
+    },
+    "reorder": {
+      "ariaLabel": "Reordena {{label}}",
+      "title": "Arrossega per reordenar o fes servir Alt+fletxes"
+    },
+    "typeToConfirm": {
+      "instruction": "Per confirmar, escriu <b>{{target}}</b> a sota.",
+      "label": "Confirmació"
+    },
+    "toast": {
+      "close": "Tanca la notificació"
+    },
+    "sheet": {
+      "close": "Tanca"
+    },
+    "inlineEdit": {
+      "save": "Desa",
+      "saving": "S'està desant...",
+      "cancel": "Cancel·la",
+      "edit": "Edita {{label}}"
+    },
+    "dropzone": {
+      "clickToUpload": "Fes clic per pujar",
+      "orDrag": "o arrossega i deixa anar",
+      "formats": "PNG, JPG, JPEG o WebP (màx. {{size}})"
+    },
+    "dialog": {
+      "close": "Tanca el diàleg"
+    },
+    "skipLinks": {
+      "label": "Enllaços de salt",
+      "main": "Salta al contingut principal",
+      "nav": "Salta a la navegació"
+    },
+    "newVersion": {
+      "title": "Nova versió disponible",
+      "hint": "Recarrega per obtenir l'última versió de Shelf."
     }
   }
 }

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo } from "react";
 import { useAtom } from "jotai";
 import type { DropzoneOptions, FileRejection } from "react-dropzone";
 import { useDropzone } from "react-dropzone";
+import { useTranslation } from "react-i18next";
 import type { Fetcher } from "react-router";
 
 import { FileUploadIcon } from "~/components/icons/library";
@@ -27,6 +28,7 @@ export function FileDropzone({
   dropzoneOptions?: DropzoneOptions;
   className?: string;
 }) {
+  const { t } = useTranslation();
   const [fileInfo, updateAllFileInfo] = useAtom(derivedFileInfoAtom);
   const { filename, message, error } = fileInfo;
 
@@ -113,12 +115,15 @@ export function FileDropzone({
         <input {...getInputProps()} disabled={isPending} name={fileInputName} />
         <FileUploadIcon />
         <p>
-          <span className={fakeLinkStyles}>Click to upload</span> or drag and
-          drop
+          <span className={fakeLinkStyles}>
+            {t("shared.dropzone.clickToUpload")}
+          </span>{" "}
+          {t("shared.dropzone.orDrag")}
         </p>
         <p>
-          PNG, JPG, JPEG, or WebP (max.{" "}
-          {formatBytes(mergedDropzoneOptions?.maxSize as number)})
+          {t("shared.dropzone.formats", {
+            size: formatBytes(mergedDropzoneOptions?.maxSize as number),
+          })}
         </p>
       </div>
       <StatusMessage

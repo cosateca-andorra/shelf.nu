@@ -18,6 +18,7 @@
  * @see {@link file://./../../routes/_layout+/_layout.tsx} - where it is mounted
  */
 import { RefreshCwIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useBuildVersionChecks, useNewVersion } from "~/hooks/use-new-version";
 import {
   ReloadAppButton,
@@ -31,6 +32,7 @@ import {
  * current build, which includes the server render.
  */
 export function NewVersionPrompt() {
+  const { t } = useTranslation();
   useBuildVersionChecks();
   const version = useNewVersion();
   const hasUnsavedForms = useHasUnsavedForms();
@@ -52,11 +54,13 @@ export function NewVersionPrompt() {
           <RefreshCwIcon className="size-4" />
         </span>
         <div className="min-w-0 flex-1 text-sm md:flex md:items-baseline md:gap-2">
-          <p className="font-semibold text-gray-900">New version available</p>
+          <p className="font-semibold text-gray-900">
+            {t("shared.newVersion.title")}
+          </p>
           <p className="text-gray-600">
             {hasUnsavedForms
-              ? UNSAVED_CHANGES_RELOAD_HINT
-              : "Reload to get the latest version of Shelf."}
+              ? t(UNSAVED_CHANGES_RELOAD_HINT)
+              : t("shared.newVersion.hint")}
           </p>
         </div>
         <ReloadAppButton size="xs" className="shrink-0" />

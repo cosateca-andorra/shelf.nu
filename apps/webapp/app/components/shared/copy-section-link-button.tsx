@@ -10,6 +10,7 @@
  */
 import { useEffect, useState } from "react";
 import { AlertCircle, Check, Link as LinkIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { replaceUrlHash, sectionUrl } from "~/utils/section-anchor";
 import { tw } from "~/utils/tw";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
@@ -22,9 +23,9 @@ type CopyResult = "idle" | "copied" | "failed";
 
 /** Tooltip and screen-reader text for each result. */
 const RESULT_TEXT: Record<CopyResult, string> = {
-  idle: "Copy link to this section",
-  copied: "Link copied",
-  failed: "Couldn't copy. The link is in the address bar.",
+  idle: "shared.copyLink.idle",
+  copied: "shared.copyLink.copied",
+  failed: "shared.copyLink.failed",
 };
 
 /**
@@ -41,6 +42,7 @@ export function CopySectionLinkButton({
   anchorId: string;
   sectionTitle: string;
 }) {
+  const { t } = useTranslation();
   const [result, setResult] = useState<CopyResult>("idle");
 
   useEffect(() => {
@@ -71,7 +73,7 @@ export function CopySectionLinkButton({
         <button
           type="button"
           onClick={copyLink}
-          aria-label={`Copy link to ${sectionTitle}`}
+          aria-label={t("shared.copyLink.ariaLabel", { section: sectionTitle })}
           className={tw(
             "inline-flex size-7 shrink-0 items-center justify-center rounded-md transition-colors",
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
@@ -92,10 +94,10 @@ export function CopySectionLinkButton({
       </TooltipTrigger>
       {/* Announces the result; the button keeps the same name throughout. */}
       <span className="sr-only" aria-live="polite">
-        {result === "idle" ? "" : RESULT_TEXT[result]}
+        {result === "idle" ? "" : t(RESULT_TEXT[result])}
       </span>
       <TooltipContent side="top" className="px-2 py-1 text-xs">
-        {RESULT_TEXT[result]}
+        {t(RESULT_TEXT[result])}
       </TooltipContent>
     </Tooltip>
   );

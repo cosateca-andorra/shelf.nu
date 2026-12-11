@@ -24,6 +24,7 @@ import {
   deleteConfirmationMatches,
   deleteConfirmationTarget,
 } from "@shelf/labels";
+import { Trans, useTranslation } from "react-i18next";
 import Input from "~/components/forms/input";
 
 /**
@@ -75,19 +76,22 @@ export function TypeToConfirm({
   disabled,
   error,
 }: TypeToConfirmProps) {
+  const { t } = useTranslation();
   const hintId = useId();
 
   return (
     <div className="space-y-2">
       <p id={hintId} className="text-sm text-gray-600">
-        To confirm, type{" "}
-        <span className="break-all font-semibold text-gray-900">
-          {deleteConfirmationTarget(expected)}
-        </span>{" "}
-        below.
+        <Trans
+          i18nKey="shared.typeToConfirm.instruction"
+          values={{ target: deleteConfirmationTarget(expected) }}
+          components={{
+            b: <span className="break-all font-semibold text-gray-900" />,
+          }}
+        />
       </p>
       <Input
-        label="Confirmation"
+        label={t("shared.typeToConfirm.label")}
         name={DELETE_CONFIRMATION_FIELD}
         form={form}
         value={value}

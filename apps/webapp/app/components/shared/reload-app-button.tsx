@@ -17,14 +17,14 @@
  * @see {@link file://./../../atoms/unsaved-changes.ts}
  */
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { dirtyFormCountAtom } from "~/atoms/unsaved-changes";
 import { tw } from "~/utils/tw";
 import type { ButtonSize } from "./button";
 import { Button } from "./button";
 
-/** Shown while a tracked form holds unsaved changes. */
-export const UNSAVED_CHANGES_RELOAD_HINT =
-  "Save your changes first. Reloading discards them.";
+/** Translation key of the hint shown while a tracked form holds unsaved changes. */
+export const UNSAVED_CHANGES_RELOAD_HINT = "shared.reload.unsavedHint";
 
 /**
  * Whether any form that tracks its changes holds unsaved ones right now.
@@ -51,6 +51,7 @@ export function ReloadAppButton({
   size = "sm",
   className,
 }: ReloadAppButtonProps) {
+  const { t } = useTranslation();
   return (
     <Button
       type="button"
@@ -59,7 +60,7 @@ export function ReloadAppButton({
       className={className}
       onClick={() => window.location.reload()}
     >
-      Reload
+      {t("shared.reload.button")}
     </Button>
   );
 }
@@ -74,11 +75,12 @@ export function UnsavedChangesReloadHint({
 }: {
   className?: string;
 }) {
+  const { t } = useTranslation();
   const hasUnsavedForms = useHasUnsavedForms();
   if (!hasUnsavedForms) return null;
   return (
     <p className={tw("text-xs text-gray-600", className)}>
-      {UNSAVED_CHANGES_RELOAD_HINT}
+      {t(UNSAVED_CHANGES_RELOAD_HINT)}
     </p>
   );
 }

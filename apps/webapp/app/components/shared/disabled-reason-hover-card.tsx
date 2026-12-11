@@ -17,6 +17,7 @@
  */
 import type { ReactNode } from "react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "./hover-card";
 
 /** Props for {@link DisabledReasonHoverCard} */
@@ -52,13 +53,15 @@ type DisabledReasonHoverCardProps = {
  * @returns The control, wired to reveal its reason on hover, tap and to AT
  */
 export function DisabledReasonHoverCard({
-  title = "Action disabled",
+  title,
   reason,
   descriptionId,
   asChild,
   triggerClassName,
   children,
 }: DisabledReasonHoverCardProps) {
+  const { t } = useTranslation();
+  const resolvedTitle = title ?? t("shared.disabledReason.defaultTitle");
   const [open, setOpen] = useState(false);
 
   return (
@@ -105,7 +108,7 @@ export function DisabledReasonHoverCard({
       so both copies wrap it in a div: a list inside a `p` or a `span` is
       invalid markup the browser silently reflows. */}
       <HoverCardContent collisionPadding={8} aria-hidden>
-        <h5 className="text-left text-[14px]">{title}</h5>
+        <h5 className="text-left text-[14px]">{resolvedTitle}</h5>
         <div className="text-left text-[14px]">{reason}</div>
       </HoverCardContent>
     </HoverCard>

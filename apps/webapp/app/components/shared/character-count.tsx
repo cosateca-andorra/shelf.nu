@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { tw } from "~/utils/tw";
 
 /**
@@ -29,6 +30,7 @@ export function CharacterCount({
   /** Lets the field point at the counter with `aria-describedby`. */
   id?: string;
 }) {
+  const { t } = useTranslation();
   const isOver = count > max;
   const maxLabel = max.toLocaleString("en-US");
   return (
@@ -45,7 +47,7 @@ export function CharacterCount({
         {count.toLocaleString("en-US")} / {maxLabel}
       </span>
       <span className="sr-only" aria-live="polite">
-        {isOver ? `Over the ${maxLabel} character limit` : ""}
+        {isOver ? t("shared.characterCount.over", { max: maxLabel }) : ""}
       </span>
     </>
   );
