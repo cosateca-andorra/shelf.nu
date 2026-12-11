@@ -14,6 +14,8 @@
 import type { ReactNode } from "react";
 import { useId } from "react";
 import type { Category } from "@prisma/client";
+import type { TFunction } from "i18next";
+import { useTranslation } from "react-i18next";
 import { Button } from "~/components/shared/button";
 
 import {
@@ -40,21 +42,38 @@ import { TrashIcon } from "../icons/library";
  * Names, in plain words, what uses a category, e.g. "3 assets and 1 kit".
  *
  * @param usage - The category's relation counts
+ * @param t - The translation function
  * @returns The phrase, or null when nothing uses it
  */
-export function describeCategoryUsage(usage: CategoryUsage): string | null {
+export function describeCategoryUsage(
+  usage: CategoryUsage,
+  t: TFunction
+): string | null {
   const parts = [
-    [usage.assets, "asset", "assets"],
-    [usage.kits, "kit", "kits"],
-    [usage.customFields, "custom field", "custom fields"],
-    [usage.assetModelDefaults, "asset model", "asset models"],
-  ]
-    .filter(([count]) => (count as number) > 0)
-    .map(([count, one, many]) => `${count} ${count === 1 ? one : many}`);
+    usage.assets > 0
+      ? t("pages.categories.delete.usageAssets", { count: usage.assets })
+      : null,
+    usage.kits > 0
+      ? t("pages.categories.delete.usageKits", { count: usage.kits })
+      : null,
+    usage.customFields > 0
+      ? t("pages.categories.delete.usageCustomFields", {
+          count: usage.customFields,
+        })
+      : null,
+    usage.assetModelDefaults > 0
+      ? t("pages.categories.delete.usageAssetModels", {
+          count: usage.assetModelDefaults,
+        })
+      : null,
+  ].filter((part): part is string => part !== null);
 
   if (parts.length === 0) return null;
   if (parts.length === 1) return parts[0];
-  return `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
+  return t("pages.categories.delete.usageJoin", {
+    list: parts.slice(0, -1).join(", "),
+    last: parts[parts.length - 1],
+  });
 }
 
 /**
@@ -70,6 +89,7 @@ export const DeleteCategory = ({
   category: Pick<Category, "name" | "id">;
   trigger?: ReactNode;
 }) => {
+  const { t } = useTranslation();
   const disabled = useDisabled();
 
   const defaultTrigger = (
@@ -80,7 +100,7 @@ export const DeleteCategory = ({
       type="button"
       className="text-[12px]"
       icon={"trash"}
-      title={"Delete"}
+      title={t("pages.shared.delete")}
       data-test-id="deleteCategoryButton"
     />
   );
@@ -111,6 +131,7 @@ function DeleteCategoryContent({
 }: {
   category: Pick<Category, "name" | "id">;
 }) {
+  const { t } = useTranslation();
   const disabled = useDisabled();
   const confirm = useTypeToConfirm(category.name);
   // The field sits outside the form that submits; this links the two.
@@ -119,7 +140,7 @@ function DeleteCategoryContent({
     api: `/api/categories/${category.id}/usage`,
   });
   const counts = data?.usage;
-  const usage = counts ? describeCategoryUsage(counts) : null;
+  const usage = counts ? describeCategoryUsage(counts, t) : null;
   const needsTypedConfirm = !counts || usage !== null;
 
   return (
@@ -128,15 +149,18 @@ function DeleteCategoryContent({
         <span className="flex size-12 items-center justify-center rounded-full bg-error-50 p-2 text-error-600">
           <TrashIcon />
         </span>
-        <AlertDialogTitle>Delete {category.name}</AlertDialogTitle>
+        <AlertDialogTitle>
+          {t("pages.categories.delete.title", { name: category.name })}
+        </AlertDialogTitle>
         <AlertDialogDescription>
           {usage
-            ? `This category is used by ${usage}. They are kept, without this category.${
-                counts?.customFields
-                  ? " A custom field limited to only this category will then show on every asset."
-                  : ""
-              } This cannot be undone.`
-            : "This permanently deletes the category. This cannot be undone."}
+            ? t("pages.categories.delete.usedBy", {
+                usage,
+                note: counts?.customFields
+                  ? ` ${t("pages.categories.delete.customFieldNote")}`
+                  : "",
+              })
+            : t("pages.categories.delete.unused")}
         </AlertDialogDescription>
       </AlertDialogHeader>
 
@@ -153,7 +177,7 @@ function DeleteCategoryContent({
       <AlertDialogFooter>
         <AlertDialogCancel asChild>
           <Button type="button" variant="secondary" disabled={disabled}>
-            Cancel
+            {t("pages.shared.cancel")}
           </Button>
         </AlertDialogCancel>
         <Form id={formId} method="delete" action="/categories">
@@ -164,7 +188,7 @@ function DeleteCategoryContent({
             data-test-id="confirmDeleteCategoryButton"
             disabled={disabled || (needsTypedConfirm && !confirm.isConfirmed)}
           >
-            {disabled ? "Deleting..." : "Delete"}
+            {disabled ? t("pages.shared.deleting") : t("pages.shared.delete")}
           </Button>
         </Form>
       </AlertDialogFooter>

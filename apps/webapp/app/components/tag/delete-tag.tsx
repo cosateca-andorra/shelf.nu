@@ -13,6 +13,8 @@
 import type { ReactNode } from "react";
 import { useId } from "react";
 import type { Tag } from "@prisma/client";
+import type { TFunction } from "i18next";
+import { useTranslation } from "react-i18next";
 import { Button } from "~/components/shared/button";
 
 import {
@@ -39,17 +41,24 @@ import { TrashIcon } from "../icons/library";
  * Names, in plain words, what carries a tag, e.g. "4 assets and 1 booking".
  *
  * @param usage - The tag's relation counts
+ * @param t - The translation function
+ * @param t - The translation function
  * @returns The phrase, or null when nothing carries it
  */
-export function describeTagUsage(usage: TagUsage): string | null {
+export function describeTagUsage(usage: TagUsage, t: TFunction): string | null {
   const parts = [
-    [usage.assets, "asset", "assets"],
-    [usage.bookings, "booking", "bookings"],
-  ]
-    .filter(([count]) => (count as number) > 0)
-    .map(([count, one, many]) => `${count} ${count === 1 ? one : many}`);
+    usage.assets > 0
+      ? t("pages.tags.delete.usageAssets", { count: usage.assets })
+      : null,
+    usage.bookings > 0
+      ? t("pages.tags.delete.usageBookings", { count: usage.bookings })
+      : null,
+  ].filter((part): part is string => part !== null);
 
-  return parts.length > 0 ? parts.join(" and ") : null;
+  if (parts.length === 0) return null;
+  return parts.length === 2
+    ? t("pages.tags.delete.usageJoin", { first: parts[0], last: parts[1] })
+    : parts[0];
 }
 
 /**
@@ -65,6 +74,7 @@ export const DeleteTag = ({
   tag: Pick<Tag, "name" | "id">;
   trigger?: ReactNode;
 }) => {
+  const { t } = useTranslation();
   const disabled = useDisabled();
 
   const defaultTrigger = (
@@ -75,7 +85,7 @@ export const DeleteTag = ({
       type="button"
       className="text-[12px]"
       icon={"trash"}
-      title={"Delete"}
+      title={t("pages.shared.delete")}
       data-test-id="deleteCategoryButton"
     />
   );
@@ -102,6 +112,7 @@ export const DeleteTag = ({
  * @param props.tag - The tag to delete
  */
 function DeleteTagContent({ tag }: { tag: Pick<Tag, "name" | "id"> }) {
+  const { t } = useTranslation();
   const disabled = useDisabled();
   const confirm = useTypeToConfirm(tag.name);
   // The field sits outside the form that submits; this links the two.
@@ -110,7 +121,7 @@ function DeleteTagContent({ tag }: { tag: Pick<Tag, "name" | "id"> }) {
     api: `/api/tags/${tag.id}/usage`,
   });
   const counts = data?.usage;
-  const usage = counts ? describeTagUsage(counts) : null;
+  const usage = counts ? describeTagUsage(counts, t) : null;
   const needsTypedConfirm = !counts || usage !== null;
 
   return (
@@ -119,11 +130,13 @@ function DeleteTagContent({ tag }: { tag: Pick<Tag, "name" | "id"> }) {
         <span className="flex size-12 items-center justify-center rounded-full bg-error-50 p-2 text-error-600">
           <TrashIcon />
         </span>
-        <AlertDialogTitle>Delete {tag.name}</AlertDialogTitle>
+        <AlertDialogTitle>
+          {t("pages.tags.delete.title", { name: tag.name })}
+        </AlertDialogTitle>
         <AlertDialogDescription>
           {usage
-            ? `This tag is on ${usage}. It is removed from them; they are kept. This cannot be undone.`
-            : "This permanently deletes the tag. This cannot be undone."}
+            ? t("pages.tags.delete.usedBy", { usage })
+            : t("pages.tags.delete.unused")}
         </AlertDialogDescription>
       </AlertDialogHeader>
 
@@ -140,7 +153,7 @@ function DeleteTagContent({ tag }: { tag: Pick<Tag, "name" | "id"> }) {
       <AlertDialogFooter>
         <AlertDialogCancel asChild>
           <Button type="button" variant="secondary" disabled={disabled}>
-            Cancel
+            {t("pages.shared.cancel")}
           </Button>
         </AlertDialogCancel>
         <Form id={formId} method="delete" action="/tags">
@@ -151,7 +164,7 @@ function DeleteTagContent({ tag }: { tag: Pick<Tag, "name" | "id"> }) {
             data-test-id="confirmDeleteCategoryButton"
             disabled={disabled || (needsTypedConfirm && !confirm.isConfirmed)}
           >
-            {disabled ? "Deleting..." : "Delete"}
+            {disabled ? t("pages.shared.deleting") : t("pages.shared.delete")}
           </Button>
         </Form>
       </AlertDialogFooter>

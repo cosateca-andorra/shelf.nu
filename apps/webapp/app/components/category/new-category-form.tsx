@@ -1,10 +1,12 @@
 import { useEffect, useId, useMemo } from "react";
 import type { Category } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import { useZorm } from "react-zorm";
 import z from "zod";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
 import { useDisabled } from "~/hooks/use-disabled";
 import useFetcherWithReset from "~/hooks/use-fetcher-with-reset";
+import { translateMessage } from "~/i18n";
 import type { action } from "~/routes/_layout+/categories.new";
 import { getRandomColor } from "~/utils/get-random-color";
 import { getValidationErrors } from "~/utils/http";
@@ -48,6 +50,7 @@ export default function NewCategoryForm({
   onCancel,
   onSuccess,
 }: NewCategoryFormProps) {
+  const { t } = useTranslation();
   const zo = useZorm("NewQuestionWizardScreen", NewCategoryFormSchema);
   const fetcher = useFetcherWithReset<typeof action>();
   const disabled = useDisabled(fetcher);
@@ -117,8 +120,8 @@ export default function NewCategoryForm({
         <div className={tw("gap-4 md:flex md:items-center", className)}>
           <Input
             ref={nameInputRef}
-            label="Name"
-            placeholder="Category name"
+            label={t("pages.shared.name")}
+            placeholder={t("pages.categories.form.namePlaceholder")}
             className={tw("mb-4 lg:mb-0 lg:max-w-[180px]", inputClassName)}
             name={zo.fields.name()}
             onChange={(e) => setPreviewName(e.target.value)}
@@ -129,8 +132,8 @@ export default function NewCategoryForm({
             required={zodFieldIsRequired(NewCategoryFormSchema.shape.name)}
           />
           <Input
-            label="Description"
-            placeholder="Description (optional)"
+            label={t("pages.shared.description")}
+            placeholder={t("pages.shared.descriptionOptional")}
             name={zo.fields.description()}
             disabled={disabled}
             data-test-id="categoryDescription"
@@ -170,7 +173,7 @@ export default function NewCategoryForm({
               className="flex-1"
               disabled={disabled}
             >
-              Cancel
+              {t("pages.shared.cancel")}
             </Button>
           ) : (
             <Button
@@ -180,7 +183,7 @@ export default function NewCategoryForm({
               className="flex-1"
               disabled={disabled}
             >
-              Cancel
+              {t("pages.shared.cancel")}
             </Button>
           )}
           <Button
@@ -189,7 +192,7 @@ export default function NewCategoryForm({
             className="flex-1"
             disabled={disabled}
           >
-            {disabled ? "Creating..." : "Create"}
+            {disabled ? t("pages.shared.creating") : t("pages.shared.create")}
           </Button>
         </div>
 
@@ -201,7 +204,9 @@ export default function NewCategoryForm({
           />
         ) : (
           <div className="mt-3 self-end text-sm text-error-500">
-            {fetcher?.data?.error ? fetcher.data.error.message : " "}
+            {fetcher?.data?.error
+              ? translateMessage(t, fetcher.data.error.message)
+              : " "}
           </div>
         )}
       </div>

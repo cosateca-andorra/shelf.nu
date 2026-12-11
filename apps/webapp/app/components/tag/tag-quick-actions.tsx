@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Tag } from "@prisma/client";
 import { PencilIcon, Trash2Icon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "~/components/shared/button";
 import When from "~/components/when/when";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
@@ -24,6 +25,7 @@ export default function TagQuickActions({
   tag,
 }: TagQuickActionsProps) {
   const roles = useOrganizationRoles();
+  const { t } = useTranslation();
 
   return (
     <div className={tw("flex items-center gap-2", className)} style={style}>
@@ -39,8 +41,8 @@ export default function TagQuickActions({
           variant="secondary"
           className={"p-2"}
           to={`${tag.id}/edit`}
-          aria-label="Edit tag"
-          tooltip="Edit tag"
+          aria-label={t("pages.tags.quick.edit")}
+          tooltip={t("pages.tags.quick.edit")}
         >
           <PencilIcon className="size-4" />
         </Button>
@@ -61,8 +63,8 @@ export default function TagQuickActions({
               size="sm"
               variant="secondary"
               className={"p-2"}
-              aria-label="Delete tag"
-              tooltip="Delete tag"
+              aria-label={t("pages.tags.quick.delete")}
+              tooltip={t("pages.tags.quick.delete")}
             >
               <Trash2Icon className="size-4" />
             </Button>
