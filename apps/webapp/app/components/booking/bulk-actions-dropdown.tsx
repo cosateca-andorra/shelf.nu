@@ -1,5 +1,6 @@
 import { BookingStatus } from "@prisma/client";
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useLoaderData, useNavigation } from "react-router";
 import { useHydrated } from "remix-utils/use-hydrated";
 import { selectedBulkItemsAtom } from "~/atoms/list";
@@ -39,13 +40,15 @@ import {
 import { MobileDropdownStyles } from "../shared/mobile-dropdown-styles";
 
 export default function BulkActionsDropdown() {
+  const { t } = useTranslation();
   const isHydrated = useHydrated();
 
   if (!isHydrated) {
     return (
       <Button variant="secondary" to="#">
         <span className="flex items-center gap-2">
-          Actions <ChevronRight className="chev rotate-90" />
+          {t("bookings.bulk.actions")}{" "}
+          <ChevronRight className="chev rotate-90" />
         </span>
       </Button>
     );
@@ -59,6 +62,7 @@ export default function BulkActionsDropdown() {
 }
 
 function ConditionalDropdown() {
+  const { t } = useTranslation();
   const selectedBookings = useAtomValue(selectedBulkItemsAtom);
 
   /**
@@ -104,7 +108,9 @@ function ConditionalDropdown() {
     ? totalItems
     : selectedBookings.length;
   const overBulkCheckInOutCap = selectedCount > MAX_BULK_CHECK_IN_OUT_BOOKINGS;
-  const overCapReason = `You can select at most ${MAX_BULK_CHECK_IN_OUT_BOOKINGS} bookings at once. Narrow the selection and try again.`;
+  const overCapReason = t("bookings.bulk.overCap", {
+    max: MAX_BULK_CHECK_IN_OUT_BOOKINGS,
+  });
   const everyBookingReserved =
     selectedBookings.length > 0 &&
     selectedRows.every((b) => b.status === BookingStatus.RESERVED);
@@ -142,22 +148,22 @@ function ConditionalDropdown() {
   });
 
   const checkoutDisabledReason = !canCheckOutBooking
-    ? "You don't have permission to check out bookings."
+    ? t("bookings.bulk.noCheckoutPermission")
     : explicitCheckoutRequired
-    ? "This workspace requires explicit check-out for your role. Open each booking and scan or select its assets."
+    ? t("bookings.bulk.explicitCheckout")
     : !everyBookingReserved
-    ? "Some of the selected bookings are not reserved. You can only check out reserved bookings."
+    ? t("bookings.bulk.notReserved")
     : someReservationExpired
-    ? "Some of the selected reservations have passed their dates. Open each one to check it out."
+    ? t("bookings.bulk.expiredReservations")
     : overBulkCheckInOutCap
     ? overCapReason
     : null;
   const checkinDisabledReason = !canCheckInBooking
-    ? "You don't have permission to check in bookings."
+    ? t("bookings.bulk.noCheckinPermission")
     : explicitCheckinRequired
-    ? "This workspace requires explicit check-in for your role. Open each booking and scan or select its assets."
+    ? t("bookings.bulk.explicitCheckin")
     : !everyBookingInProgress
-    ? "Some of the selected bookings are not in progress. You can only check in ongoing or overdue bookings."
+    ? t("bookings.bulk.notInProgress")
     : overBulkCheckInOutCap
     ? overCapReason
     : null;
@@ -215,7 +221,9 @@ function ConditionalDropdown() {
           disabled={disabled}
         >
           <Button type="button" variant="secondary">
-            <span className="flex items-center gap-2">Actions</span>
+            <span className="flex items-center gap-2">
+              {t("bookings.bulk.actions")}
+            </span>
           </Button>
         </DropdownMenuTrigger>
 
@@ -227,7 +235,9 @@ function ConditionalDropdown() {
           disabled={disabled}
           type="button"
         >
-          <span className="flex items-center gap-2">Actions</span>
+          <span className="flex items-center gap-2">
+            {t("bookings.bulk.actions")}
+          </span>
         </Button>
 
         <MobileDropdownStyles open={open} />
@@ -248,7 +258,7 @@ function ConditionalDropdown() {
             >
               <BulkUpdateDialogTrigger
                 type="checkout"
-                label="Check out"
+                label={t("bookings.bulk.checkOut")}
                 onClick={closeMenu}
                 disabled={
                   checkoutDisabledReason
@@ -266,7 +276,7 @@ function ConditionalDropdown() {
             >
               <BulkUpdateDialogTrigger
                 type="checkin"
-                label="Check in"
+                label={t("bookings.bulk.checkIn")}
                 onClick={closeMenu}
                 disabled={
                   checkinDisabledReason
@@ -284,13 +294,12 @@ function ConditionalDropdown() {
             >
               <BulkUpdateDialogTrigger
                 type="cancel"
-                label="Cancel"
+                label={t("bookings.bulk.cancel")}
                 onClick={closeMenu}
                 disabled={
                   cancelIsDisabled
                     ? {
-                        reason:
-                          "Some of the selected bookings are not reserved or in progress. You can only cancel bookings that are reserved or in progress.",
+                        reason: t("bookings.bulk.cannotCancel"),
                       }
                     : isLoading
                 }
@@ -305,12 +314,11 @@ function ConditionalDropdown() {
             >
               <BulkUpdateDialogTrigger
                 type="archive"
-                label="Archive"
+                label={t("bookings.bulk.archive")}
                 disabled={
                   archiveDisabled
                     ? {
-                        reason:
-                          "Some selected bookings can't be archived. You can only archive completed bookings, or reserved bookings whose end date has passed.",
+                        reason: t("bookings.bulk.cannotArchive"),
                       }
                     : isLoading
                 }
@@ -326,7 +334,7 @@ function ConditionalDropdown() {
             >
               <BulkUpdateDialogTrigger
                 type="trash"
-                label="Delete"
+                label={t("bookings.bulk.delete")}
                 onClick={closeMenu}
                 disabled={isLoading}
               />
