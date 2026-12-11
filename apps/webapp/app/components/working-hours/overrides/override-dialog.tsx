@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { format } from "date-fns";
+import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { useZorm } from "react-zorm";
 import FormRow from "~/components/forms/form-row";
@@ -13,11 +14,13 @@ import { Spinner } from "~/components/shared/spinner";
 import When from "~/components/when/when";
 import { useDateFormatter } from "~/hooks/use-date-formatter";
 import { useDisabled } from "~/hooks/use-disabled";
+import { translateMessage } from "~/i18n";
 import { CreateOverrideFormSchema } from "~/modules/working-hours/zod-utils";
 import type { BookingSettingsActionData } from "~/routes/_layout+/settings.bookings";
 import { parseDateOnlyString } from "~/utils/client-hints";
 
 export function NewOverrideDialog() {
+  const { t } = useTranslation();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const disabled = useDisabled();
 
@@ -42,7 +45,7 @@ export function NewOverrideDialog() {
         disabled={disabled}
         icon="plus"
       >
-        Add override
+        {t("bookings.hours.addOverride")}
       </Button>
       <DialogPortal>
         <Dialog
@@ -51,9 +54,9 @@ export function NewOverrideDialog() {
           headerClassName="border-b"
           title={
             <div className="-mb-3 w-full pb-6">
-              <h3>Create new override</h3>
+              <h3>{t("bookings.hours.createOverride")}</h3>
               <p className="text-gray-600">
-                Create a new date override for your working hours.
+                {t("bookings.hours.createOverrideText")}
               </p>
             </div>
           }
@@ -79,6 +82,7 @@ export const WorkingHoursOverrideForm = ({
   onSuccess,
   onCancel,
 }: WorkingHoursOverrideFormProps) => {
+  const { t } = useTranslation();
   const fetcher = useFetcher<BookingSettingsActionData>({
     key: "workingHoursOverride",
   });
@@ -114,8 +118,8 @@ export const WorkingHoursOverrideForm = ({
 
         {/* Override Open/Closed Toggle */}
         <FormRow
-          rowLabel="Override Status"
-          subHeading="Choose whether this date should be open or closed"
+          rowLabel={t("bookings.hours.statusLabel")}
+          subHeading={t("bookings.hours.statusHelp")}
           className="border-b pb-4"
         >
           <div className="flex items-center gap-3">
@@ -125,10 +129,10 @@ export const WorkingHoursOverrideForm = ({
               disabled={disabled}
               defaultChecked={isOpen}
               onCheckedChange={handleIsOpenChange}
-              title="Toggle override status"
+              title={t("bookings.hours.toggleStatus")}
             />
             <label htmlFor="override-is-open" className="text-sm font-medium">
-              Open
+              {t("bookings.hours.open")}
             </label>
           </div>
           {zo.errors.isOpen()?.message && (
@@ -140,13 +144,13 @@ export const WorkingHoursOverrideForm = ({
 
         {/* Date Field */}
         <FormRow
-          rowLabel="Date"
-          subHeading="Select the date for this override"
+          rowLabel={t("bookings.hours.date")}
+          subHeading={t("bookings.hours.dateHelp")}
           className="border-b pb-4"
           required
         >
           <DateTimePicker
-            label="Override Date"
+            label={t("bookings.hours.dateLabel")}
             hideLabel
             mode="date"
             name={zo.fields.date()}
@@ -161,8 +165,8 @@ export const WorkingHoursOverrideForm = ({
         {/* Time Fields - Only show when isOpen is true */}
         {isOpen && (
           <FormRow
-            rowLabel="Operating Hours"
-            subHeading="Set the open and close times for this date"
+            rowLabel={t("bookings.hours.operatingHours")}
+            subHeading={t("bookings.hours.operatingHoursHelp")}
             className="border-b pb-4"
             required
           >
@@ -171,8 +175,8 @@ export const WorkingHoursOverrideForm = ({
                 <TimeSelect
                   name="openTime"
                   disabled={disabled}
-                  placeholder="Select opening time"
-                  aria-label="Override opening time"
+                  placeholder={t("bookings.hours.selectOpening")}
+                  aria-label={t("bookings.hours.overrideOpening")}
                   required={isOpen}
                   defaultValue="09:00"
                   timeFormat={prefs.timeFormat}
@@ -181,8 +185,8 @@ export const WorkingHoursOverrideForm = ({
                 <TimeSelect
                   name="closeTime"
                   disabled={disabled}
-                  placeholder="Select closing time"
-                  aria-label="Override closing time"
+                  placeholder={t("bookings.hours.selectClosing")}
+                  aria-label={t("bookings.hours.overrideClosing")}
                   required={isOpen}
                   defaultValue="17:00"
                   timeFormat={prefs.timeFormat}
@@ -201,19 +205,19 @@ export const WorkingHoursOverrideForm = ({
 
         {/* Reason Field */}
         <FormRow
-          rowLabel="Reason"
-          subHeading="Provide a reason for this override (e.g., Holiday, Maintenance, etc.)"
+          rowLabel={t("bookings.hours.reason")}
+          subHeading={t("bookings.hours.reasonHelp")}
           className="border-b pb-4"
           required
         >
           <Input
-            label="Reason for Override"
+            label={t("bookings.hours.reasonLabel")}
             hideLabel
             type="text"
             name={zo.fields.reason()}
             disabled={disabled}
             required
-            placeholder="e.g., Public Holiday, Staff Training, etc."
+            placeholder={t("bookings.hours.reasonPlaceholder")}
             maxLength={500}
             error={zo.errors.reason()?.message}
             className="w-full"
@@ -224,7 +228,7 @@ export const WorkingHoursOverrideForm = ({
         <div className="mt-4 flex justify-between gap-3">
           <When truthy={!!fetcher?.data?.error}>
             <p className="text-sm text-error-500">
-              {fetcher.data?.error?.message}
+              {translateMessage(t, fetcher.data?.error?.message ?? "")}
             </p>
           </When>
           <div className="ml-auto flex items-center gap-2">
@@ -235,7 +239,7 @@ export const WorkingHoursOverrideForm = ({
                 onClick={onCancel}
                 disabled={disabled}
               >
-                Cancel
+                {t("bookings.hours.cancel")}
               </Button>
             )}
             <Button
@@ -243,7 +247,7 @@ export const WorkingHoursOverrideForm = ({
               disabled={disabled}
               className={"whitespace-nowrap"}
             >
-              {disabled ? <Spinner /> : "Create Override"}
+              {disabled ? <Spinner /> : t("bookings.hours.createButton")}
             </Button>
           </div>
         </div>
