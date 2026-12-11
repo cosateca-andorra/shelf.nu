@@ -180,6 +180,34 @@
           "description": "Envia una invitació a un company d'equip"
         }
       }
+    },
+    "validation": {
+      "required": "Obligatori",
+      "invalid": "Valor no vàlid",
+      "exactChars": "Ha de tenir exactament {{n}} caràcters",
+      "minChars": "Ha de tenir almenys {{n}} caràcters",
+      "maxChars": "Ha de tenir com a màxim {{n}} caràcters",
+      "selectOne": "Selecciona'n almenys un",
+      "selectAtLeast": "Selecciona'n almenys {{n}}",
+      "dateTooEarly": "La data és massa primerenca",
+      "dateTooLate": "La data és massa tardana",
+      "fileTooSmall": "El fitxer és massa petit",
+      "fileTooLarge": "El fitxer és massa gran",
+      "greaterThan": "Ha de ser més gran que {{value}}",
+      "atLeast": "Ha de ser com a mínim {{value}}",
+      "lessThan": "Ha de ser menor que {{value}}",
+      "atMost": "Ha de ser com a màxim {{value}}",
+      "tooManyItems": "Hi ha massa elements. El límit és {{n}}.",
+      "wholeNumber": "Ha de ser un nombre enter",
+      "number": "Ha de ser un nombre",
+      "validDate": "Ha de ser una data vàlida",
+      "email": "Introdueix un correu electrònic vàlid",
+      "url": "Introdueix una URL vàlida",
+      "dateInput": "Introdueix una data vàlida",
+      "time": "Introdueix una hora vàlida",
+      "format": "Format no vàlid",
+      "multipleOf": "Ha de ser un múltiple de {{value}}",
+      "option": "Selecciona una opció vàlida"
     }
   }
 }

@@ -180,6 +180,34 @@
           "description": "Send an invite to a teammate"
         }
       }
+    },
+    "validation": {
+      "required": "Required",
+      "invalid": "Invalid value",
+      "exactChars": "Must be exactly {{n}} characters",
+      "minChars": "Must be at least {{n}} characters",
+      "maxChars": "Must be at most {{n}} characters",
+      "selectOne": "Select at least one",
+      "selectAtLeast": "Select at least {{n}}",
+      "dateTooEarly": "Date is too early",
+      "dateTooLate": "Date is too late",
+      "fileTooSmall": "File is too small",
+      "fileTooLarge": "File is too large",
+      "greaterThan": "Must be greater than {{value}}",
+      "atLeast": "Must be at least {{value}}",
+      "lessThan": "Must be less than {{value}}",
+      "atMost": "Must be at most {{value}}",
+      "tooManyItems": "Too many items. The limit is {{n}}.",
+      "wholeNumber": "Must be a whole number",
+      "number": "Must be a number",
+      "validDate": "Must be a valid date",
+      "email": "Please enter a valid email",
+      "url": "Please enter a valid URL",
+      "dateInput": "Please enter a valid date",
+      "time": "Please enter a valid time",
+      "format": "Invalid format",
+      "multipleOf": "Must be a multiple of {{value}}",
+      "option": "Please select a valid option"
     }
   }
 }

@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { isRouteErrorResponse, useLocation, useRouteError } from "react-router";
 
 import { useUserData } from "~/hooks/use-user-data";
+import { translateMessage } from "~/i18n";
 import { isRouteError } from "~/utils/http";
 import { isExpectedErrorBoundaryStatus } from "~/utils/sentry-filters";
 import { tw } from "~/utils/tw";
@@ -125,7 +126,9 @@ function ErrorScreenLayout({
   // visual output as the previous dangerouslySetInnerHTML approach while
   // avoiding any raw HTML injection. Uses cumulative-offset ids so keys are
   // stable when the message text changes (not derived from the array index).
-  const messageLines = splitIntoStableLines(message);
+  const { t } = useTranslation();
+  // A validation failure arrives as a translation key (see `zod-config.ts`).
+  const messageLines = splitIntoStableLines(translateMessage(t, message));
 
   return (
     <div

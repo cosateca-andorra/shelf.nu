@@ -9,6 +9,7 @@ import {
   showNotificationAtom,
 } from "~/atoms/notifications";
 import { useTabId } from "~/hooks/use-tab-id";
+import { translateMessage } from "~/i18n";
 import { tw } from "~/utils/tw";
 import { iconsMap } from "./icons-map";
 import When from "../when/when";
@@ -72,7 +73,7 @@ export const Toaster = () => {
 
           <When truthy={!!message}>
             <Toast.Description className="text-gray-600">
-              {message}
+              {message ? translateMessage(t, message) : message}
             </Toast.Description>
           </When>
         </div>

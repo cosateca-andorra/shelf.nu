@@ -132,7 +132,7 @@ describe("MAX_LIST_ITEMS", () => {
     expect(result.success).toBe(false);
     expect(result.error?.issues).toHaveLength(1);
     expect(result.error?.issues[0].message).toBe(
-      "Too many items. The limit is 10,000."
+      'shared.validation.tooManyItems|{"n":"10,000"}'
     );
   });
 });
