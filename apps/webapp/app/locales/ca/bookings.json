@@ -128,6 +128,32 @@
       "anyway": "Lliura igualment",
       "confirm": "Lliura"
     },
+    "extend": {
+      "changeEndDate": "Canvia la data de final",
+      "text": "Tria una data de final nova per a aquesta reserva. Els elements continuen lliurats fins que es retornen; si tornen després de la nova data de final, la reserva queda endarrerida.",
+      "newEndDate": "Data de final nova",
+      "endDate": "Data de final",
+      "cancel": "Cancel·la",
+      "submit": "Envia",
+      "workingHoursUnavailable": "La validació de l'horari laboral no està disponible: {{error}}",
+      "alreadyReserved": "Ja reservat a partir de {{from}}: <blocker/> necessita {{items}}.",
+      "noOtherBooking": "Cap altra reserva té aquests elements reservats fins al {{from}}.",
+      "afterThat": "Després, <blocker/> necessita {{items}}.",
+      "checkedOnSubmit": "Les reserves per model i l'estoc dels elements amb quantitat es comproven en enviar.",
+      "use": "Fes servir {{date}}",
+      "from": "des del {{date}}",
+      "moreBookings_one": "+{{count}} reserva més",
+      "moreBookings_other": "+{{count}} reserves més",
+      "freeUntil": "Lliure fins al {{date}}.",
+      "kitSuffix": "{{name}} (kit)",
+      "moreItems": "{{items}} +{{count}} més"
+    },
+    "approve": {
+      "button": "Aprova",
+      "title": "Aprova la sol·licitud de reserva",
+      "text": "Vols aprovar <b>{{name}}</b>? El custodi rebrà una notificació per correu electrònic i després la reserva es podrà lliurar.",
+      "cancel": "Cancel·la"
+    },
     "detail": {
       "tabOverview": "Resum",
       "tabActivity": "Activitat",
@@ -138,7 +164,10 @@
       "calendarDownload": "Descarrega aquesta reserva com a esdeveniment de calendari",
       "cancellationReason": "Motiu de la cancel·lació",
       "holdsArchived": "Aquesta reserva conté actius arxivats",
-      "untilThen": "Fins aleshores no es pot reservar ni lliurar."
+      "untilThen": "Fins aleshores no es pot reservar ni lliurar.",
+      "searchAssetsLabel": "Cerca actius i kits",
+      "searchItemsTitle": "Cerca elements de la reserva",
+      "searchItemsText": "Cerca els actius i kits d'aquesta reserva. Separa les paraules clau amb una coma (,) per cercar amb condició O. Camps compatibles:\n- Nom\n- ID de l'actiu (SAM-id, només actius)\n- Categoria\n- Etiquetes (només actius)\n- Ubicació\n- Valor del codi QR\n- Valor del codi de barres"
     },
     "time": {
       "startsIn": "Comença d'aquí a: {{value}}",
@@ -323,6 +352,56 @@
     "create": {
       "title": "Crea una reserva nova",
       "text": "Tria un nom per a la reserva, selecciona l'hora d'inici i de final i tria el custodi. Segons la informació seleccionada, es determinarà la disponibilitat dels actius."
+    },
+    "toast": {
+      "deletedTitle": "Reserva eliminada",
+      "deletedMessage": "La reserva s'ha eliminat correctament",
+      "savedTitle": "Reserva desada",
+      "savedMessage": "La reserva s'ha desat correctament",
+      "requestSentTitle": "Sol·licitud enviada",
+      "reservedTitle": "Reserva feta",
+      "requestSentMessage": "La teva sol·licitud de reserva espera ser aprovada. Rebràs un correu electrònic quan s'hagi revisat.",
+      "reservedMessage": "La reserva s'ha fet correctament",
+      "checkedOutTitle": "Reserva lliurada",
+      "checkedOutMessage": "La reserva s'ha lliurat correctament",
+      "checkedInTitle": "Reserva retornada",
+      "checkedInMessage": "La reserva s'ha retornat correctament",
+      "assetRemovedTitle": "Actiu eliminat",
+      "assetRemovedMessage": "L'actiu s'ha eliminat de la reserva",
+      "archivedTitle": "Reserva arxivada",
+      "archivedMessage": "La reserva s'ha arxivat correctament",
+      "draftDiscardedTitle": "Esborrany descartat",
+      "draftDiscardedMessage": "L'esborrany s'ha arxivat. Encara el pots trobar a les reserves arxivades.",
+      "canceledTitle": "Reserva cancel·lada",
+      "canceledMessage": "La reserva s'ha cancel·lat correctament",
+      "kitRemovedTitle": "Kit eliminat",
+      "kitRemovedMessage": "El kit s'ha eliminat de la reserva",
+      "approvedTitle": "Reserva aprovada",
+      "approvedMessage": "La sol·licitud de reserva s'ha aprovat correctament",
+      "changedSinceOpened": "Aquesta sol·licitud de reserva ha canviat des que l'has oberta. Recarrega-la i revisa-la de nou abans d'aprovar-la.",
+      "revertedTitle": "Reserva revertida",
+      "revertedMessage": "La reserva ha tornat a esborrany correctament",
+      "endDateChangedTitle": "Data de final canviada",
+      "endDateChangedMessage": "La reserva ara acaba a la nova data de final.",
+      "notificationsUpdatedTitle": "Notificacions actualitzades",
+      "notificationsUpdatedMessage": "Els destinataris de notificacions de la reserva s'han actualitzat.",
+      "noRecipientsPermission": "No tens permís per gestionar els destinataris de notificacions.",
+      "itemRemovedTitle": "Element eliminat",
+      "itemsRemovedTitle": "Elements eliminats",
+      "itemRemovedMessage": "L'element seleccionat s'ha eliminat de la reserva",
+      "itemsRemovedMessage": "{{count}} elements s'han eliminat de la reserva",
+      "removeNotAllowed": "No es permet eliminar elements amb l'estat actual de la reserva.",
+      "pickAnotherEndDate": "Tria una altra data de final"
+    },
+    "new": {
+      "notAllowed": "No pots crear reserves en espais de treball personals. Crea un espai de treball d'equip per crear reserves.",
+      "datesRequired": "Cal indicar les dates d'inici i de final de la reserva.",
+      "kitNotFoundTitle": "No s'ha trobat el kit",
+      "kitNotFound": "No s'ha pogut resoldre el kit seleccionat. Recarrega la pàgina i torna-ho a provar.",
+      "draftCreatedMessage": "La reserva s'ha desat com a esborrany i encara no reté res. Reserva-la, o sol·licita'n la reserva, des de la pàgina de la reserva quan estiguis a punt.",
+      "title": "Crea una reserva nova",
+      "subHeading": "Tria un nom per a la reserva, selecciona l'hora d'inici i de final i tria el custodi. Segons la informació seleccionada, es determinarà la disponibilitat dels actius.",
+      "draftCreatedTitle": "Esborrany creat"
     }
   }
 }

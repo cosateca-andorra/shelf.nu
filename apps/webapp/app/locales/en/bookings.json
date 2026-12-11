@@ -128,6 +128,32 @@
       "anyway": "Check out anyway",
       "confirm": "Check out"
     },
+    "extend": {
+      "changeEndDate": "Change end date",
+      "text": "Pick a new end date for this booking. Items stay checked out until they are checked in; if they come back after the new end, the booking becomes overdue.",
+      "newEndDate": "New end date",
+      "endDate": "End Date",
+      "cancel": "Cancel",
+      "submit": "Submit",
+      "workingHoursUnavailable": "Working hours validation unavailable: {{error}}",
+      "alreadyReserved": "Already reserved from {{from}}: <blocker/> needs {{items}}.",
+      "noOtherBooking": "No other booking has these items reserved until {{from}}.",
+      "afterThat": "After that, <blocker/> needs {{items}}.",
+      "checkedOnSubmit": "Reservations by model and the stock of quantity items are checked when you submit.",
+      "use": "Use {{date}}",
+      "from": "from {{date}}",
+      "moreBookings_one": "+{{count}} more booking",
+      "moreBookings_other": "+{{count}} more bookings",
+      "freeUntil": "Free until {{date}}.",
+      "kitSuffix": "{{name}} (kit)",
+      "moreItems": "{{items}} +{{count}} more"
+    },
+    "approve": {
+      "button": "Approve",
+      "title": "Approve booking request",
+      "text": "Approve <b>{{name}}</b>? The custodian will be notified by email and the booking can then be checked out.",
+      "cancel": "Cancel"
+    },
     "detail": {
       "tabOverview": "Overview",
       "tabActivity": "Activity",
@@ -138,7 +164,10 @@
       "calendarDownload": "Download this booking as a calendar event",
       "cancellationReason": "Cancellation reason",
       "holdsArchived": "This booking holds archived assets",
-      "untilThen": "Until then it can't be reserved or checked out."
+      "untilThen": "Until then it can't be reserved or checked out.",
+      "searchAssetsLabel": "Search assets & kits",
+      "searchItemsTitle": "Search booking items",
+      "searchItemsText": "Search the assets and kits in this booking. Separate keywords with a comma (,) to search with OR. Supported fields:\n- Name\n- Asset ID (SAM-id, assets only)\n- Category\n- Tags (assets only)\n- Location\n- QR code value\n- Barcode value"
     },
     "time": {
       "startsIn": "Starts in: {{value}}",
@@ -323,6 +352,56 @@
     "create": {
       "title": "Create new booking",
       "text": "Choose a name for your booking, select a start and end time and choose the custodian. Based on the selected information, asset availability will be determined."
+    },
+    "toast": {
+      "deletedTitle": "Booking deleted",
+      "deletedMessage": "Your booking has been deleted successfully",
+      "savedTitle": "Booking saved",
+      "savedMessage": "Your booking has been saved successfully",
+      "requestSentTitle": "Request sent",
+      "reservedTitle": "Booking reserved",
+      "requestSentMessage": "Your booking request is waiting for approval. You will receive an email once it has been reviewed.",
+      "reservedMessage": "Your booking has been reserved successfully",
+      "checkedOutTitle": "Booking checked-out",
+      "checkedOutMessage": "Your booking has been checked-out successfully",
+      "checkedInTitle": "Booking checked-in",
+      "checkedInMessage": "Your booking has been checked-in successfully",
+      "assetRemovedTitle": "Asset removed",
+      "assetRemovedMessage": "Your asset has been removed from the booking",
+      "archivedTitle": "Booking archived",
+      "archivedMessage": "Your booking has been archived successfully",
+      "draftDiscardedTitle": "Draft discarded",
+      "draftDiscardedMessage": "Your draft has been archived. You can still find it under archived bookings.",
+      "canceledTitle": "Booking canceled",
+      "canceledMessage": "Your booking has been canceled successfully",
+      "kitRemovedTitle": "Kit removed",
+      "kitRemovedMessage": "Your kit has been removed from the booking",
+      "approvedTitle": "Booking approved",
+      "approvedMessage": "The booking request has been approved successfully",
+      "changedSinceOpened": "This booking request changed since you opened it. Reload it and review it again before approving.",
+      "revertedTitle": "Booking reverted",
+      "revertedMessage": "Your booking has been reverted back to draft successfully",
+      "endDateChangedTitle": "End date changed",
+      "endDateChangedMessage": "The booking now ends on the new end date.",
+      "notificationsUpdatedTitle": "Notifications updated",
+      "notificationsUpdatedMessage": "Booking notification recipients have been updated.",
+      "noRecipientsPermission": "You do not have permission to manage notification recipients.",
+      "itemRemovedTitle": "Item removed",
+      "itemsRemovedTitle": "Items removed",
+      "itemRemovedMessage": "The selected item has been removed from the booking",
+      "itemsRemovedMessage": "{{count}} items have been removed from the booking",
+      "removeNotAllowed": "Removing items is not allowed for the current status of the booking.",
+      "pickAnotherEndDate": "Pick another end date"
+    },
+    "new": {
+      "notAllowed": "You can't create bookings for personal workspaces. Please create a Team workspace to create bookings.",
+      "datesRequired": "Booking start and end dates are required.",
+      "kitNotFoundTitle": "Kit not found",
+      "kitNotFound": "The selected kit could not be resolved. Please reload and try again.",
+      "draftCreatedMessage": "Your booking is saved as a draft and holds nothing yet. Reserve it, or request a reservation, from the booking page when you are ready.",
+      "title": "Create new booking",
+      "subHeading": "Choose a name for your booking, select a start and end time and choose the custodian. Based on the selected information, asset availability will be determined.",
+      "draftCreatedTitle": "Draft created"
     }
   }
 }

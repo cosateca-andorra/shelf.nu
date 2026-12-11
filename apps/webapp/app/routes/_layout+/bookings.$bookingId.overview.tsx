@@ -32,6 +32,7 @@ import type { HeaderData } from "~/components/layout/header/types";
 
 import { db } from "~/database/db.server";
 import { hasGetAllValue } from "~/hooks/use-model-filters";
+import { getT } from "~/i18n.server";
 import { LOCATION_WITH_HIERARCHY } from "~/modules/asset/fields";
 import { ASSET_MODEL_IMAGE_SELECT } from "~/modules/asset/image-select";
 import { getPrimaryLocation } from "~/modules/asset/utils";
@@ -167,6 +168,7 @@ import type { Route } from "./+types/bookings.$bookingId.overview";
 export type BookingPageLoaderData = typeof loader;
 
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
   const { bookingId } = getParams(params, z.object({ bookingId: z.string() }), {
@@ -321,7 +323,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     ) {
       throw new ShelfError({
         cause: null,
-        message: "You are not authorized to view this booking",
+        message: t("bookings.detail.notAuthorized"),
         status: 403,
         label: "Booking",
         shouldBeCaptured: false,
@@ -1442,10 +1444,10 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
         // hard refresh (SearchForm reads `search` from loader data).
         search,
         // Asset search label + tooltip listing searchable fields
-        searchFieldLabel: "Search assets & kits",
+        searchFieldLabel: t("bookings.detail.searchAssetsLabel"),
         searchFieldTooltip: {
-          title: "Search booking items",
-          text: "Search the assets and kits in this booking. Separate keywords with a comma (,) to search with OR. Supported fields:\n- Name\n- Asset ID (SAM-id, assets only)\n- Category\n- Tags (assets only)\n- Location\n- QR code value\n- Barcode value",
+          title: t("bookings.detail.searchItemsTitle"),
+          text: t("bookings.detail.searchItemsText"),
         },
         ...notifyData,
       }),
@@ -1570,6 +1572,7 @@ const INTENT_VERB = {
 } as const;
 
 export async function action({ context, request, params }: ActionFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
   const { bookingId: id } = getParams(
@@ -1728,8 +1731,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
       });
 
       sendNotification({
-        title: "Booking deleted",
-        message: "Your booking has been deleted successfully",
+        title: t("bookings.toast.deletedTitle"),
+        message: t("bookings.toast.deletedMessage"),
         icon: { name: "trash", variant: "error" },
         senderId: userId,
       });
@@ -1790,8 +1793,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     ) {
       throw new ShelfError({
         cause: null,
-        message:
-          "Removing items is not allowed for the current status of the booking.",
+        message: t("bookings.toast.removeNotAllowed"),
         additionalData: {
           userId,
           id,
@@ -1888,8 +1890,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Booking saved",
-          message: "Your booking has been saved successfully",
+          title: t("bookings.toast.savedTitle"),
+          message: t("bookings.toast.savedMessage"),
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -1962,10 +1964,12 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         // from earlier in this action could be out of date.
         const isPendingRequest = booking.approvedAt === null;
         sendNotification({
-          title: isPendingRequest ? "Request sent" : "Booking reserved",
+          title: isPendingRequest
+            ? t("bookings.toast.requestSentTitle")
+            : t("bookings.toast.reservedTitle"),
           message: isPendingRequest
-            ? "Your booking request is waiting for approval. You will receive an email once it has been reviewed."
-            : "Your booking has been reserved successfully",
+            ? t("bookings.toast.requestSentMessage")
+            : t("bookings.toast.reservedMessage"),
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -2051,8 +2055,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Booking checked-out",
-          message: "Your booking has been checked-out successfully",
+          title: t("bookings.toast.checkedOutTitle"),
+          message: t("bookings.toast.checkedOutMessage"),
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -2114,8 +2118,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Booking checked-in",
-          message: "Your booking has been checked-in successfully",
+          title: t("bookings.toast.checkedInTitle"),
+          message: t("bookings.toast.checkedInMessage"),
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -2191,8 +2195,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Asset removed",
-          message: "Your asset has been removed from the booking",
+          title: t("bookings.toast.assetRemovedTitle"),
+          message: t("bookings.toast.assetRemovedMessage"),
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -2205,8 +2209,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         await archiveBooking({ id, organizationId, userId: user.id });
 
         sendNotification({
-          title: "Booking archived",
-          message: "Your booking has been archived successfully",
+          title: t("bookings.toast.archivedTitle"),
+          message: t("bookings.toast.archivedMessage"),
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -2222,9 +2226,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Draft discarded",
-          message:
-            "Your draft has been archived. You can still find it under archived bookings.",
+          title: t("bookings.toast.draftDiscardedTitle"),
+          message: t("bookings.toast.draftDiscardedMessage"),
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -2269,8 +2272,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Booking canceled",
-          message: "Your booking has been canceled successfully",
+          title: t("bookings.toast.canceledTitle"),
+          message: t("bookings.toast.canceledMessage"),
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -2321,8 +2324,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Kit removed",
-          message: "Your kit has been removed from the booking",
+          title: t("bookings.toast.kitRemovedTitle"),
+          message: t("bookings.toast.kitRemovedMessage"),
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -2344,8 +2347,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
             label: "Booking",
             status: 400,
             shouldBeCaptured: false,
-            message:
-              "This booking request changed since you opened it. Reload it and review it again before approving.",
+            message: t("bookings.toast.changedSinceOpened"),
           });
         }
         await approveBooking({
@@ -2357,8 +2359,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Booking approved",
-          message: "The booking request has been approved successfully",
+          title: t("bookings.toast.approvedTitle"),
+          message: t("bookings.toast.approvedMessage"),
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -2379,8 +2381,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Booking reverted",
-          message: "Your booking has been reverted back to draft successfully",
+          title: t("bookings.toast.revertedTitle"),
+          message: t("bookings.toast.revertedMessage"),
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -2426,8 +2428,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         sendNotification(
           jobsRescheduled
             ? {
-                title: "End date changed",
-                message: "The booking now ends on the new end date.",
+                title: t("bookings.toast.endDateChangedTitle"),
+                message: t("bookings.toast.endDateChangedMessage"),
                 icon: { name: "success", variant: "success" },
                 senderId: userId,
               }
@@ -2446,8 +2448,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         if (!access.policy.notifications.manageBookingRecipients) {
           throw new ShelfError({
             cause: null,
-            message:
-              "You do not have permission to manage notification recipients.",
+            message: t("bookings.toast.noRecipientsPermission"),
             label: "Booking",
             shouldBeCaptured: false,
             status: 403,
@@ -2468,8 +2469,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Notifications updated",
-          message: "Booking notification recipients have been updated.",
+          title: t("bookings.toast.notificationsUpdatedTitle"),
+          message: t("bookings.toast.notificationsUpdatedMessage"),
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -2573,11 +2574,16 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         // lone kit, which read as "the assets weren't removed".
         const removedCount = standaloneAssets.length + kits.length;
         sendNotification({
-          title: removedCount === 1 ? "Item removed" : "Items removed",
+          title:
+            removedCount === 1
+              ? t("bookings.toast.itemRemovedTitle")
+              : t("bookings.toast.itemsRemovedTitle"),
           message:
             removedCount === 1
-              ? "The selected item has been removed from the booking"
-              : `${removedCount} items have been removed from the booking`,
+              ? t("bookings.toast.itemRemovedMessage")
+              : t("bookings.toast.itemsRemovedMessage", {
+                  count: removedCount,
+                }),
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });

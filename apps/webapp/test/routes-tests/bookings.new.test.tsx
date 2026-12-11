@@ -127,7 +127,8 @@ vi.mock("~/utils/client-hints", () => ({
 }));
 
 // why: preventing actual cookie operations during route tests
-vi.mock("~/utils/cookies.server", () => ({
+vi.mock("~/utils/cookies.server", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("~/utils/cookies.server")>()),
   setCookie: vi.fn(),
 }));
 

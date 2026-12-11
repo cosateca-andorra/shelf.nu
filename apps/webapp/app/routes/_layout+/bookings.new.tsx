@@ -1,5 +1,6 @@
 import { archivedAssetsLeftOut } from "@shelf/labels";
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import type {
   ActionFunctionArgs,
   LinksFunction,
@@ -10,15 +11,18 @@ import { data, redirect, useLoaderData } from "react-router";
 import { dynamicTitleAtom } from "~/atoms/dynamic-title-atom";
 import { BookingFormSchema } from "~/components/booking/forms/forms-schema";
 import { NewBookingForm } from "~/components/booking/forms/new-booking-form";
-import { newBookingHeader } from "~/components/booking/new-booking-header";
+import {
+  getNewBookingHeader,
+  newBookingHeader,
+} from "~/components/booking/new-booking-header";
 import Header from "~/components/layout/header";
 import { db } from "~/database/db.server";
 import { hasGetAllValue } from "~/hooks/use-model-filters";
 import { useRoleAccess } from "~/hooks/use-role-access";
 import { useUserData } from "~/hooks/use-user-data";
+import { getT } from "~/i18n.server";
 import { isQuantityTracked } from "~/modules/asset/utils";
 import { resolveBookingCustodian } from "~/modules/booking/booking-custodian.server";
-import { DRAFT_CREATED_MESSAGE } from "~/modules/booking/constants";
 import type { KitSliceSpec } from "~/modules/booking/service.server";
 import {
   buildKitSlicesForBooking,
@@ -61,6 +65,7 @@ import { requirePermission } from "~/utils/roles.server";
 export type NewBookingLoaderReturnType = typeof loader;
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
+  const t = getT(request);
   const searchParams = getCurrentSearchParams(request);
   const assetIds = searchParams.getAll("assetId");
   const authSession = context.getSession();
@@ -78,9 +83,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     if (isPersonalOrg(currentOrganization)) {
       throw new ShelfError({
         cause: null,
-        title: "Not allowed",
-        message:
-          "You can't create bookings for personal workspaces. Please create a Team workspace to create bookings.",
+        title: t("bookings.list.notAllowedTitle"),
+        message: t("bookings.new.notAllowed"),
         label: "Booking",
         status: 403,
         shouldBeCaptured: false,
@@ -109,7 +113,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       payload({
         userId,
         currentOrganization,
-        header: newBookingHeader,
+        header: getNewBookingHeader(t),
         showModal: false,
         ...teamMembersData,
         // For consistency, also provide teamMembersForForm
@@ -143,6 +147,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 export type NewBookingActionReturnType = typeof action;
 
 export async function action({ context, request }: ActionFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -161,9 +166,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
     if (isPersonalOrg(currentOrganization)) {
       throw new ShelfError({
         cause: null,
-        title: "Not allowed",
-        message:
-          "You can't create bookings for personal workspaces. Please create a Team workspace to create bookings.",
+        title: t("bookings.list.notAllowedTitle"),
+        message: t("bookings.new.notAllowed"),
         label: "Booking",
         status: 403,
         shouldBeCaptured: false,
@@ -235,7 +239,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
     if (!from || !to) {
       throw new ShelfError({
         cause: null,
-        message: "Booking start and end dates are required.",
+        message: t("bookings.new.datesRequired"),
         additionalData: { userId, organizationId },
         label: "Booking",
         status: 400,
@@ -283,9 +287,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
       if (kitSlices.length === 0) {
         throw new ShelfError({
           cause: null,
-          title: "Kit not found",
-          message:
-            "The selected kit could not be resolved. Please reload and try again.",
+          title: t("bookings.new.kitNotFoundTitle"),
+          message: t("bookings.new.kitNotFound"),
           label: "Booking",
           status: 409,
           shouldBeCaptured: false,
@@ -348,8 +351,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
     }
 
     sendNotification({
-      title: "Draft created",
-      message: `${DRAFT_CREATED_MESSAGE}${
+      title: t("bookings.new.draftCreatedTitle"),
+      message: `${t("bookings.new.draftCreatedMessage")}${
         archivedMembersLeftOut > 0
           ? ` ${archivedAssetsLeftOut(archivedMembersLeftOut)}`
           : ""
@@ -418,6 +421,7 @@ export const handle = {
 };
 
 export default function NewBooking() {
+  const { t } = useTranslation();
   const { header, teamMembers, assetIds, kitId, showModal } =
     useLoaderData<typeof loader>();
   const user = useUserData();
@@ -431,7 +435,7 @@ export default function NewBooking() {
 
   const pageTitle = dynamicTitle?.trim().length
     ? dynamicTitle
-    : header?.title ?? newBookingHeader.title;
+    : header?.title ?? getNewBookingHeader(t).title;
 
   return (
     <div className="relative">
