@@ -211,6 +211,91 @@
       "allGone": "Cap dels actius originals existeix ja. No es pot duplicar aquesta auditoria.",
       "duplicating": "Duplicant...",
       "confirm": "Confirma"
+    },
+    "context": {
+      "nameRequired": "El nom de l'auditoria és obligatori",
+      "descriptionTooLong": "La descripció ha de tenir 1000 caràcters o menys",
+      "dueDateFuture": "La data límit ha de ser futura",
+      "assets_one": "1 actiu",
+      "assets_other": "{{count}} actius",
+      "startLocation": "Inicia una auditoria per a {{assets}} a «{{name}}».",
+      "startKit": "Inicia una auditoria per a {{assets}} al kit «{{name}}».",
+      "startUser": "Inicia una auditoria per a {{assets}} en custòdia de {{name}}.",
+      "start": "Inicia una auditoria per a {{assets}}.",
+      "createAudit": "Crea una auditoria",
+      "includeChildren": "Inclou els actius de les ubicacions filles",
+      "creating": "Creant..."
+    },
+    "bulkArchive": {
+      "title": "Arxiva ({{count}}) auditories",
+      "text": "Segur que vols arxivar totes ({{count}}) les auditories? Les auditories arxivades s'amaguen de la llista per defecte, però es poden trobar amb el filtre d'estat. Aquesta acció no es pot desfer.",
+      "confirm": "Confirma"
+    },
+    "bulkDelete": {
+      "title_one": "Elimina {{count}} auditoria",
+      "title_other": "Elimina {{count}} auditories",
+      "text_one": "Això elimina definitivament {{count}} auditoria arxivada amb tots els seus escanejos, notes i imatges. No es pot desfer.",
+      "text_other": "Això elimina definitivament {{count}} auditories arxivades amb tots els seus escanejos, notes i imatges. No es pot desfer."
+    },
+    "bulkRemove": {
+      "title_one": "Elimina {{count}} actiu de l'auditoria",
+      "title_other": "Elimina {{count}} actius de l'auditoria",
+      "text_one": "Segur que vols eliminar {{count}} actiu seleccionat de l'auditoria? Aquesta acció no es pot desfer.",
+      "text_other": "Segur que vols eliminar {{count}} actius seleccionats de l'auditoria? Aquesta acció no es pot desfer."
+    },
+    "removeAsset": {
+      "button": "Elimina de l'auditoria",
+      "title": "Elimina {{title}} de l'auditoria",
+      "text": "Segur que vols eliminar aquest actiu de l'auditoria? Aquesta acció no es pot desfer.",
+      "confirm": "Elimina"
+    },
+    "row": {
+      "addComment": "Afegeix un comentari",
+      "addImage": "Afegeix una imatge",
+      "actionsTrigger": "Obre les accions"
+    },
+    "count": {
+      "update": "Actualitza el recompte",
+      "howMany": "Quants n'has trobat?",
+      "expected": "{{title}} es fa un seguiment per quantitat. Se n'esperen {{quantity}}.",
+      "noneExpected": "{{title}} es fa un seguiment per quantitat. Aquí no se n'espera cap. Compta les unitats que has trobat.",
+      "notOnList": "{{title}} es fa un seguiment per quantitat i no és a la llista d'aquesta auditoria. Compta les unitats que has trobat.",
+      "soFar": "Comptades fins ara: {{count}}.",
+      "unitsFound": "Unitats trobades",
+      "invalid": "Introdueix un nombre enter, 0 o més.",
+      "discard": "Descarta l'escaneig",
+      "allHere": "Hi són totes ({{count}})",
+      "save": "Desa el recompte"
+    },
+    "selector": {
+      "placeholder": "Selecciona una auditoria",
+      "search": "Cerca auditories...",
+      "unassigned": "Sense assignar",
+      "createdBy": "Creada per: {{name}}",
+      "assignee_one": "Assignat: {{names}}",
+      "assignee_other": "Assignats: {{names}}",
+      "expectedAssets": "Actius esperats: {{count}}",
+      "loading": "Carregant auditories...",
+      "noneFound": "No s'ha trobat cap auditoria",
+      "nonePending": "No hi ha cap auditoria pendent"
+    },
+    "findings": {
+      "title": "Troballes",
+      "tip": "Les notes d'estat i les fotos que s'han registrat durant l'auditoria, agrupades per l'actiu al qual es refereixen. Les notes sobre l'auditoria en si, com la nota de finalització, apareixen primer. L'activitat del sistema és a la pestanya Activitat.",
+      "assets_one": "{{count}} actiu",
+      "assets_other": "{{count}} actius",
+      "empty": "No s'ha registrat res durant aquesta auditoria",
+      "expandAria": "Amplia les troballes",
+      "expand": "Amplia",
+      "sheetWith": "{{assets}} amb notes o fotos d'aquesta auditoria",
+      "sheetNone": "Notes i fotos sobre aquesta auditoria",
+      "aboutAudit": "Sobre aquesta auditoria",
+      "generalImage": "Imatge general de l'auditoria",
+      "loadingMore": "Carregant més troballes",
+      "loadFailed": "No s'han pogut carregar més troballes.",
+      "tryAgain": "Torna-ho a provar",
+      "loadMore": "Carrega'n més (en queden {{count}})",
+      "photoOf": "Foto de {{name}}"
     }
   }
 }

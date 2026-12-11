@@ -211,6 +211,91 @@
       "allGone": "None of the original assets exist anymore. Cannot duplicate this audit.",
       "duplicating": "Duplicating...",
       "confirm": "Confirm"
+    },
+    "context": {
+      "nameRequired": "Audit name is required",
+      "descriptionTooLong": "Description must be 1000 characters or fewer",
+      "dueDateFuture": "Due date must be in the future",
+      "assets_one": "1 asset",
+      "assets_other": "{{count}} assets",
+      "startLocation": "Start an audit for {{assets}} in \"{{name}}\".",
+      "startKit": "Start an audit for {{assets}} in kit \"{{name}}\".",
+      "startUser": "Start an audit for {{assets}} in custody of {{name}}.",
+      "start": "Start an audit for {{assets}}.",
+      "createAudit": "Create audit",
+      "includeChildren": "Include assets from child locations",
+      "creating": "Creating..."
+    },
+    "bulkArchive": {
+      "title": "Archive ({{count}}) audits",
+      "text": "Are you sure you want to archive all ({{count}}) audits? Archived audits are hidden from the default list view but can still be found using the status filter. This action cannot be undone.",
+      "confirm": "Confirm"
+    },
+    "bulkDelete": {
+      "title_one": "Delete {{count}} audit",
+      "title_other": "Delete {{count}} audits",
+      "text_one": "This permanently deletes {{count}} archived audit with all their scans, notes and images. This cannot be undone.",
+      "text_other": "This permanently deletes {{count}} archived audits with all their scans, notes and images. This cannot be undone."
+    },
+    "bulkRemove": {
+      "title_one": "Remove {{count}} asset from audit",
+      "title_other": "Remove {{count}} assets from audit",
+      "text_one": "Are you sure you want to remove {{count}} selected asset from the audit? This action cannot be undone.",
+      "text_other": "Are you sure you want to remove {{count}} selected assets from the audit? This action cannot be undone."
+    },
+    "removeAsset": {
+      "button": "Remove from audit",
+      "title": "Remove {{title}} from audit",
+      "text": "Are you sure you want to remove this asset from the audit? This action cannot be undone.",
+      "confirm": "Remove"
+    },
+    "row": {
+      "addComment": "Add comment",
+      "addImage": "Add image",
+      "actionsTrigger": "Actions Trigger"
+    },
+    "count": {
+      "update": "Update count",
+      "howMany": "How many did you find?",
+      "expected": "{{title}} is tracked by quantity. {{quantity}} expected.",
+      "noneExpected": "{{title}} is tracked by quantity. None expected here. Count the units you found.",
+      "notOnList": "{{title}} is tracked by quantity and is not on this audit's list. Count the units you found.",
+      "soFar": "Counted so far: {{count}}.",
+      "unitsFound": "Units found",
+      "invalid": "Enter a whole number, 0 or more.",
+      "discard": "Discard scan",
+      "allHere": "All here ({{count}})",
+      "save": "Save count"
+    },
+    "selector": {
+      "placeholder": "Select an audit",
+      "search": "Search audits...",
+      "unassigned": "Unassigned",
+      "createdBy": "Created by: {{name}}",
+      "assignee_one": "Assignee: {{names}}",
+      "assignee_other": "Assignees: {{names}}",
+      "expectedAssets": "Expected assets: {{count}}",
+      "loading": "Loading audits...",
+      "noneFound": "No audits found",
+      "nonePending": "No pending audits found"
+    },
+    "findings": {
+      "title": "Findings",
+      "tip": "The condition notes and photos people recorded while auditing, grouped by the asset they were recorded against. Notes about the audit itself, such as a completion note, appear first. System activity lives on the Activity tab.",
+      "assets_one": "{{count}} asset",
+      "assets_other": "{{count}} assets",
+      "empty": "Nothing was recorded during this audit",
+      "expandAria": "Expand findings",
+      "expand": "Expand",
+      "sheetWith": "{{assets}} with notes or photos from this audit",
+      "sheetNone": "Notes and photos about this audit",
+      "aboutAudit": "About this audit",
+      "generalImage": "General audit image",
+      "loadingMore": "Loading more findings",
+      "loadFailed": "Could not load more findings.",
+      "tryAgain": "Try again",
+      "loadMore": "Load more ({{count}} left)",
+      "photoOf": "Photo of {{name}}"
     }
   }
 }
