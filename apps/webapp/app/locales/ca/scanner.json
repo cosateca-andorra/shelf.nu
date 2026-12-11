@@ -120,6 +120,63 @@
         "contentRequired": "El missatge és obligatori",
         "tooLong": "Mantén el missatge per sota de {{max}} caràcters"
       }
+    },
+    "uses": {
+      "itemsScanned": "Elements escanejats",
+      "asset": "actiu",
+      "kit": "kit",
+      "assetsCount_one": "({{count}} actiu)",
+      "assetsCount_other": "({{count}} actius)",
+      "done": "Fet",
+      "error": "Error:",
+      "update": {
+        "heading": "Actualitza la ubicació:",
+        "select": "Selecciona una ubicació",
+        "submit": "Actualitza la ubicació",
+        "nothingSelected": "No hi ha cap actiu ni kit seleccionat per actualitzar la ubicació",
+        "currentlyIn": "Actualment a: {{name}}",
+        "currentTitle": "Ubicació actual",
+        "currentText": "L'actiu és actualment a {{name}}",
+        "dialogTitle": "Afegint a la ubicació",
+        "processing": "Afegint actius o kits a la ubicació",
+        "success": "Els actius o kits s'han afegit a la ubicació",
+        "failed": "No s'han pogut afegir els actius o kits a la ubicació"
+      },
+      "assign": {
+        "submit": "Assigna la custòdia",
+        "teamMembers": "Membres de l'equip",
+        "selectMember": "Selecciona un membre de l'equip",
+        "fromLocation": "Des de la ubicació",
+        "units": "unitats",
+        "noneLeft": "No en queda cap aquí",
+        "dialogTitle": "Assignant la custòdia",
+        "processingAssets": "Assignant la custòdia dels actius",
+        "processingKits": "Assignant la custòdia dels kits",
+        "successAssets": "Els actius ara són en custòdia de {{name}}",
+        "successKits": "Els kits ara són en custòdia de {{name}}",
+        "failedAssets": "No s'ha pogut assignar la custòdia dels actius.",
+        "failedKits": "No s'ha pogut assignar la custòdia dels kits."
+      },
+      "release": {
+        "submit": "Allibera la custòdia",
+        "inCustodyOf": "En custòdia de: {{name}}",
+        "assetInCustody": "L'actiu és en custòdia",
+        "assetInCustodyText": "Aquest actiu és en custòdia de {{name}}.",
+        "notInCustody": "No és en custòdia",
+        "assetNotTitle": "L'actiu no és en custòdia",
+        "assetNotText": "Aquest actiu no és en custòdia i no es pot alliberar.",
+        "kitInCustody": "El kit és en custòdia",
+        "kitInCustodyText": "Aquest kit és en custòdia de {{name}}.",
+        "kitNotTitle": "El kit no és en custòdia",
+        "kitNotText": "Aquest kit no és en custòdia i no es pot alliberar.",
+        "dialogTitle": "Alliberant la custòdia",
+        "processingAssets": "Alliberant la custòdia dels actius",
+        "processingKits": "Alliberant la custòdia dels kits",
+        "successAssets": "Els actius s'han alliberat de la custòdia",
+        "successKits": "Els kits s'han alliberat de la custòdia",
+        "failedAssets": "No s'ha pogut alliberar la custòdia dels actius.",
+        "failedKits": "No s'ha pogut alliberar la custòdia dels kits."
+      }
     }
   }
 }

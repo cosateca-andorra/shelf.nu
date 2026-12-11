@@ -120,6 +120,63 @@
         "contentRequired": "Content is required",
         "tooLong": "Please keep your message under {{max}} characters"
       }
+    },
+    "uses": {
+      "itemsScanned": "Items scanned",
+      "asset": "asset",
+      "kit": "kit",
+      "assetsCount_one": "({{count}} asset)",
+      "assetsCount_other": "({{count}} assets)",
+      "done": "Done",
+      "error": "Error:",
+      "update": {
+        "heading": "Update location:",
+        "select": "Select location",
+        "submit": "Update location",
+        "nothingSelected": "No assets or kits selected to update location",
+        "currentlyIn": "Currently in: {{name}}",
+        "currentTitle": "Current Location",
+        "currentText": "Asset is currently located in {{name}}",
+        "dialogTitle": "Adding to location",
+        "processing": "Adding assets/kit to location",
+        "success": "Assets/kit successfully added to location",
+        "failed": "Failed to add assets/kit to location"
+      },
+      "assign": {
+        "submit": "Assign custody",
+        "teamMembers": "Team members",
+        "selectMember": "Select a team member",
+        "fromLocation": "From location",
+        "units": "units",
+        "noneLeft": "None left here",
+        "dialogTitle": "Assigning custody",
+        "processingAssets": "Assigning custody to assets",
+        "processingKits": "Assigning custody to kits",
+        "successAssets": "Assets are now in custody of {{name}}",
+        "successKits": "Kits are now in custody of {{name}}",
+        "failedAssets": "Failed to assign custody to assets.",
+        "failedKits": "Failed to assign custody to kits."
+      },
+      "release": {
+        "submit": "Release custody",
+        "inCustodyOf": "In custody of: {{name}}",
+        "assetInCustody": "Asset is in custody",
+        "assetInCustodyText": "This asset is in custody of {{name}}.",
+        "notInCustody": "Not in custody",
+        "assetNotTitle": "Asset is not in custody",
+        "assetNotText": "This asset is not in custody and cannot be released.",
+        "kitInCustody": "Kit is in custody",
+        "kitInCustodyText": "This kit is in custody of {{name}}.",
+        "kitNotTitle": "Kit is not in custody",
+        "kitNotText": "This kit is not in custody and cannot be released.",
+        "dialogTitle": "Releasing custody",
+        "processingAssets": "Releasing custody from assets",
+        "processingKits": "Releasing custody from kits",
+        "successAssets": "Assets have been released from custody",
+        "successKits": "Kits have been released from custody",
+        "failedAssets": "Failed to release custody from assets.",
+        "failedKits": "Failed to release custody from kits."
+      }
     }
   }
 }
