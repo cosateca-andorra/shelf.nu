@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import type { Location } from "@prisma/client";
 import { useAtom, useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useActionData } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
@@ -37,7 +38,7 @@ import {
 import When from "../when/when";
 
 export const NewLocationFormSchema = z.object({
-  name: z.string().min(2, "Name is required"),
+  name: z.string().min(2, "locations.form.nameRequired"),
   description: z.string(),
   address: z.string(),
   parentId: z
@@ -125,6 +126,7 @@ const LocationFormInner = ({
   /** Focus the Name field on mount; false after a Discard. */
   autoFocusName?: boolean;
 }) => {
+  const { t } = useTranslation();
   const zo = useZorm("NewQuestionWizardScreen", NewLocationFormSchema);
 
   /** The form element, shared by Zorm and the unsaved-changes tracking. */
@@ -226,13 +228,13 @@ const LocationFormInner = ({
           truthy={hasOnSuccessFunc}
           fallback={
             <FormRow
-              rowLabel={"Name"}
+              rowLabel={t("locations.form.name")}
               className="border-b-0 pb-[10px] pt-0"
               required={zodFieldIsRequired(NewLocationFormSchema.shape.name)}
             >
               <Input
                 ref={nameInputRef}
-                label="Name"
+                label={t("locations.form.name")}
                 hideLabel
                 name={zo.fields.name()}
                 disabled={disabled}
@@ -241,7 +243,7 @@ const LocationFormInner = ({
                 onChange={hasOnSuccessFunc ? undefined : updateName}
                 className="w-full"
                 defaultValue={name || undefined}
-                placeholder="Storage room"
+                placeholder={t("locations.form.namePlaceholder")}
                 required={zodFieldIsRequired(NewLocationFormSchema.shape.name)}
               />
             </FormRow>
@@ -249,7 +251,7 @@ const LocationFormInner = ({
         >
           <Input
             ref={nameInputRef}
-            label="Name"
+            label={t("locations.form.name")}
             hideLabel
             name={zo.fields.name()}
             disabled={disabled}
@@ -258,27 +260,21 @@ const LocationFormInner = ({
             onChange={hasOnSuccessFunc ? undefined : updateName}
             className="w-full"
             defaultValue={name || undefined}
-            placeholder="Storage room"
+            placeholder={t("locations.form.namePlaceholder")}
             required={zodFieldIsRequired(NewLocationFormSchema.shape.name)}
           />
         </When>
 
         <FormRow
-          rowLabel={"Parent location"}
-          subHeading={
-            <p>
-              Optional. Nest this location under an existing one to build
-              breadcrumbs.
-            </p>
-          }
+          rowLabel={t("locations.form.parent")}
+          subHeading={<p>{t("locations.form.parentHelp")}</p>}
         >
           <div className="mb-2 block lg:hidden">
             <div className="text-sm font-medium text-gray-700">
-              Parent location
+              {t("locations.form.parent")}
             </div>
             <p className="text-xs text-gray-600">
-              Optional. Nest this location under an existing one to build
-              breadcrumbs.
+              {t("locations.form.parentHelp")}
             </p>
           </div>
           <LocationSelect
@@ -287,7 +283,7 @@ const LocationFormInner = ({
             popoverZIndexClassName={hasOnSuccessFunc ? "z-[10000]" : undefined}
             hideExtraContent={hasOnSuccessFunc}
             fieldName={zo.fields.parentId()}
-            placeholder="No parent"
+            placeholder={t("locations.form.noParent")}
             defaultValue={parentId ?? undefined}
             hideCurrentLocationInput
             excludeIds={excludeLocationId ? [excludeLocationId] : undefined}
@@ -297,7 +293,7 @@ const LocationFormInner = ({
         <When
           truthy={hasOnSuccessFunc}
           fallback={
-            <FormRow rowLabel={"Main image"}>
+            <FormRow rowLabel={t("locations.form.mainImage")}>
               <LocationImageField
                 imageUrl={imageUrl}
                 thumbnailUrl={thumbnailUrl}
@@ -313,33 +309,25 @@ const LocationFormInner = ({
             name="image"
             type="file"
             onChange={validateFile}
-            label={"Main image"}
+            label={t("locations.form.mainImage")}
             error={imageError}
             className="mt-2"
             inputClassName="border-0 shadow-none p-0 rounded-none"
           />
-          <p className="hidden lg:block">
-            Accepts PNG, JPG, JPEG, or WebP (max.4 MB)
-          </p>
+          <p className="hidden lg:block">{t("locations.form.imageHint")}</p>
         </When>
 
         <When
           truthy={hasOnSuccessFunc}
           fallback={
             <FormRow
-              rowLabel={"Address"}
-              subHeading={
-                <p>
-                  Will set location’s geo position to address. Make sure to add
-                  an accurate address, to ensure the map location is as accurate
-                  as possible
-                </p>
-              }
+              rowLabel={t("locations.form.address")}
+              subHeading={<p>{t("locations.form.addressHelp")}</p>}
               className="pt-[10px]"
               required={zodFieldIsRequired(NewLocationFormSchema.shape.address)}
             >
               <Input
-                label="Address"
+                label={t("locations.form.address")}
                 hideLabel
                 name={zo.fields.address()}
                 disabled={disabled}
@@ -354,7 +342,7 @@ const LocationFormInner = ({
           }
         >
           <Input
-            label="Address"
+            label={t("locations.form.address")}
             name={zo.fields.address()}
             disabled={disabled}
             error={zo.errors.address()?.message}
@@ -368,24 +356,19 @@ const LocationFormInner = ({
           truthy={hasOnSuccessFunc}
           fallback={
             <FormRow
-              rowLabel="Description"
-              subHeading={
-                <p>
-                  This is the initial object description. It will be shown on
-                  the location page. You can always change it.
-                </p>
-              }
+              rowLabel={t("locations.form.description")}
+              subHeading={<p>{t("locations.form.descriptionHelp")}</p>}
               required={zodFieldIsRequired(
                 NewLocationFormSchema.shape.description
               )}
             >
               <Input
                 inputType="textarea"
-                label="Description"
+                label={t("locations.form.description")}
                 hideLabel
                 name={zo.fields.description()}
                 defaultValue={description || ""}
-                placeholder="Add a description for your location."
+                placeholder={t("locations.form.descriptionPlaceholder")}
                 disabled={disabled}
                 data-test-id="locationDescription"
                 className="w-full"
@@ -398,10 +381,10 @@ const LocationFormInner = ({
         >
           <Input
             inputType="textarea"
-            label="Description"
+            label={t("locations.form.description")}
             name={zo.fields.description()}
             defaultValue={description || ""}
-            placeholder="Add a description for your location."
+            placeholder={t("locations.form.descriptionPlaceholder")}
             disabled={disabled}
             data-test-id="locationDescription"
             className="w-full"
@@ -418,7 +401,7 @@ const LocationFormInner = ({
         <FormRow className="border-y-0 py-2" rowLabel="">
           <div className="ml-auto">
             <Button type="submit" disabled={disabled}>
-              {disabled ? <Spinner /> : "Save"}
+              {disabled ? <Spinner /> : t("locations.form.save")}
             </Button>
           </div>
         </FormRow>
@@ -435,50 +418,56 @@ const Actions = ({
   disabled: boolean;
   referer?: string | null;
   onCancel?: () => void;
-}) => (
-  <>
-    <ButtonGroup>
-      {/* When onCancel is provided (inline mode), use onClick instead of navigation */}
-      {onCancel ? (
-        <Button
-          type="button"
-          onClick={onCancel}
-          variant="secondary"
-          disabled={disabled}
-        >
-          Cancel
-        </Button>
-      ) : (
-        <Button to={referer ?? ".."} variant="secondary" disabled={disabled}>
-          Cancel
-        </Button>
-      )}
-      <AddAnother disabled={disabled} />
-    </ButtonGroup>
+}) => {
+  const { t } = useTranslation();
+  return (
+    <>
+      <ButtonGroup>
+        {/* When onCancel is provided (inline mode), use onClick instead of navigation */}
+        {onCancel ? (
+          <Button
+            type="button"
+            onClick={onCancel}
+            variant="secondary"
+            disabled={disabled}
+          >
+            {t("locations.form.cancel")}
+          </Button>
+        ) : (
+          <Button to={referer ?? ".."} variant="secondary" disabled={disabled}>
+            {t("locations.form.cancel")}
+          </Button>
+        )}
+        <AddAnother disabled={disabled} />
+      </ButtonGroup>
 
-    <Button type="submit" disabled={disabled}>
-      Save
-    </Button>
-  </>
-);
+      <Button type="submit" disabled={disabled}>
+        {t("locations.form.save")}
+      </Button>
+    </>
+  );
+};
 
-const AddAnother = ({ disabled }: { disabled: boolean }) => (
-  <TooltipProvider delayDuration={100}>
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <Button
-          type="submit"
-          variant="secondary"
-          disabled={disabled}
-          name="addAnother"
-          value="true"
-        >
-          Add another
-        </Button>
-      </TooltipTrigger>
-      <TooltipContent side="bottom">
-        <p className="text-sm">Save the location and add a new one</p>
-      </TooltipContent>
-    </Tooltip>
-  </TooltipProvider>
-);
+const AddAnother = ({ disabled }: { disabled: boolean }) => {
+  const { t } = useTranslation();
+  return (
+    <TooltipProvider delayDuration={100}>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            type="submit"
+            variant="secondary"
+            disabled={disabled}
+            name="addAnother"
+            value="true"
+          >
+            {t("locations.form.addAnother")}
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent side="bottom">
+          <p className="text-sm">{t("locations.form.addAnotherHint")}</p>
+        </TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
+  );
+};

@@ -14,6 +14,7 @@ import {
   NewLocationFormSchema,
 } from "~/components/location/form";
 import { Button } from "~/components/shared/button";
+import { getT } from "~/i18n.server";
 import { getLocationsForCreateAndEdit } from "~/modules/asset/service.server";
 import {
   getLocation,
@@ -148,8 +149,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: "Location updated",
-      message: "Your location has been updated successfully",
+      title: getT(request)("locations.edit.updatedTitle"),
+      message: getT(request)("locations.edit.updatedMessage"),
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });
