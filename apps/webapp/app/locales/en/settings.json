@@ -640,6 +640,31 @@
       "noAssetsText": "This user currently has no assets in their custody.",
       "bookingsHeader": "Team member bookings",
       "notFound": "User not found in this workspace"
+    },
+    "emails": {
+      "notAllowed": "Not allowed",
+      "personal": "Email settings are not available for personal workspaces.",
+      "header": "Email settings",
+      "updatedTitle": "Settings updated",
+      "updatedMessage": "Email footer has been updated successfully",
+      "title": "Custom email footer",
+      "subtitle": "Add a custom message that appears at the bottom of all workspace emails sent to team members.",
+      "appearsOn": "This footer will appear on the following emails:",
+      "bookings": "<b>Bookings:</b> Reserved, checkout reminder, check-in reminder, overdue, completed, extended, cancelled, updated, deleted",
+      "reminders": "<b>Asset reminders:</b> Reminder notifications",
+      "invitations": "<b>Invitations:</b> Workspace invite emails",
+      "access": "<b>Access:</b> Access revocation notices",
+      "audits": "<b>Audits:</b> Assignment, cancelled, completed, reminder, overdue notifications",
+      "roles": "<b>Role changes:</b> Role change notifications",
+      "footerMessage": "Footer message",
+      "placeholder": "e.g., ACME Corp - support@acme.com - (555) 123-4567",
+      "noLinks": "Links are not allowed. Email addresses and phone numbers are permitted.",
+      "characters": "{{count}} / {{max}} characters",
+      "note": "Note: Custom footers with certain content may affect email deliverability and spam scores.",
+      "saving": "Saving...",
+      "preview": "Preview",
+      "desktop": "Desktop",
+      "mobile": "Mobile"
     }
   }
 }

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { OrganizationType } from "@prisma/client";
+import { Trans, useTranslation } from "react-i18next";
 import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
@@ -14,6 +15,8 @@ import type { HeaderData } from "~/components/layout/header/types";
 import { Button } from "~/components/shared/button";
 import { CardTitle } from "~/components/shared/card";
 import { useDisabled } from "~/hooks/use-disabled";
+import { translateMessage } from "~/i18n";
+import { getT } from "~/i18n.server";
 import { EMAIL_FOOTER_MAX_LENGTH } from "~/modules/email-footer/constants";
 import { processEmailFooter } from "~/modules/email-footer/email-footer-validator.server";
 import { updateOrganization } from "~/modules/organization/service.server";
@@ -36,6 +39,7 @@ export const emailFooterSchema = z.object({
 });
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -50,8 +54,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     if (currentOrganization.type === OrganizationType.PERSONAL) {
       throw new ShelfError({
         cause: null,
-        title: "Not allowed",
-        message: "Email settings are not available for personal workspaces.",
+        title: t("settings.emails.notAllowed"),
+        message: t("settings.emails.personal"),
         label: "Settings",
         shouldBeCaptured: false,
         status: 403,
@@ -59,7 +63,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     }
 
     const header: HeaderData = {
-      title: "Email settings",
+      title: t("settings.emails.header"),
     };
 
     return payload({
@@ -83,6 +87,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 export const ErrorBoundary = () => <ErrorContent />;
 
 export async function action({ context, request }: ActionFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -128,8 +133,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: "Settings updated",
-      message: "Email footer has been updated successfully",
+      title: t("settings.emails.updatedTitle"),
+      message: t("settings.emails.updatedMessage"),
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });
@@ -142,6 +147,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
 }
 
 export default function EmailSettingsPage() {
+  const { t } = useTranslation();
   const { organization } = useLoaderData<typeof loader>();
   const zo = useZorm("emailFooter", emailFooterSchema);
   const disabled = useDisabled();
@@ -168,43 +174,53 @@ export default function EmailSettingsPage() {
       >
         <div>
           <CardTitle anchorId={EMAIL_SETTINGS_ANCHORS.customEmailFooter}>
-            Custom email footer
+            {t("settings.emails.title")}
           </CardTitle>
           <p className="text-sm text-gray-600">
-            Add a custom message that appears at the bottom of all workspace
-            emails sent to team members.
+            {t("settings.emails.subtitle")}
           </p>
         </div>
 
         <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
           <p className="mb-2 text-sm font-medium text-gray-700">
-            This footer will appear on the following emails:
+            {t("settings.emails.appearsOn")}
           </p>
           <ul className="space-y-1 text-sm text-gray-600">
             <li>
-              <span className="font-medium">Bookings:</span> Reserved, checkout
-              reminder, check-in reminder, overdue, completed, extended,
-              cancelled, updated, deleted
+              <Trans
+                i18nKey="settings.emails.bookings"
+                components={{ b: <span className="font-medium" /> }}
+              />
             </li>
             <li>
-              <span className="font-medium">Asset reminders:</span> Reminder
-              notifications
+              <Trans
+                i18nKey="settings.emails.reminders"
+                components={{ b: <span className="font-medium" /> }}
+              />
             </li>
             <li>
-              <span className="font-medium">Invitations:</span> Workspace invite
-              emails
+              <Trans
+                i18nKey="settings.emails.invitations"
+                components={{ b: <span className="font-medium" /> }}
+              />
             </li>
             <li>
-              <span className="font-medium">Access:</span> Access revocation
-              notices
+              <Trans
+                i18nKey="settings.emails.access"
+                components={{ b: <span className="font-medium" /> }}
+              />
             </li>
             <li>
-              <span className="font-medium">Audits:</span> Assignment,
-              cancelled, completed, reminder, overdue notifications
+              <Trans
+                i18nKey="settings.emails.audits"
+                components={{ b: <span className="font-medium" /> }}
+              />
             </li>
             <li>
-              <span className="font-medium">Role changes:</span> Role change
-              notifications
+              <Trans
+                i18nKey="settings.emails.roles"
+                components={{ b: <span className="font-medium" /> }}
+              />
             </li>
           </ul>
         </div>
@@ -215,7 +231,7 @@ export default function EmailSettingsPage() {
               htmlFor={zo.fields.customEmailFooter()}
               className="mb-1.5 block text-sm font-medium text-gray-700"
             >
-              Footer message
+              {t("settings.emails.footerMessage")}
             </label>
             <textarea
               id={zo.fields.customEmailFooter()}
@@ -225,7 +241,7 @@ export default function EmailSettingsPage() {
               maxLength={EMAIL_FOOTER_MAX_LENGTH}
               rows={10}
               className="w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-500 focus:border-primary-300 focus:outline-none focus:ring-2 focus:ring-primary-25 disabled:opacity-50"
-              placeholder="e.g., ACME Corp - support@acme.com - (555) 123-4567"
+              placeholder={t("settings.emails.placeholder")}
               onChange={(e) => {
                 setCharCount(e.target.value.length);
                 setFooterPreview(e.target.value);
@@ -234,29 +250,34 @@ export default function EmailSettingsPage() {
             {(validationErrors?.customEmailFooter?.message ||
               zo.errors.customEmailFooter()?.message) && (
               <p className="mt-1 text-sm text-error-500">
-                {validationErrors?.customEmailFooter?.message ||
-                  zo.errors.customEmailFooter()?.message}
+                {translateMessage(
+                  t,
+                  validationErrors?.customEmailFooter?.message ||
+                    zo.errors.customEmailFooter()?.message ||
+                    ""
+                )}
               </p>
             )}
             <div className="mt-1 flex items-center justify-between">
               <p className="text-xs text-gray-500">
-                Links are not allowed. Email addresses and phone numbers are
-                permitted.
+                {t("settings.emails.noLinks")}
               </p>
               <span className="text-xs text-gray-500">
-                {charCount} / {EMAIL_FOOTER_MAX_LENGTH} characters
+                {t("settings.emails.characters", {
+                  count: charCount,
+                  max: EMAIL_FOOTER_MAX_LENGTH,
+                })}
               </span>
             </div>
           </div>
 
-          <p className="text-xs text-gray-500">
-            Note: Custom footers with certain content may affect email
-            deliverability and spam scores.
-          </p>
+          <p className="text-xs text-gray-500">{t("settings.emails.note")}</p>
 
           <div>
             <Button type="submit" disabled={disabled}>
-              {disabled ? "Saving..." : "Save"}
+              {disabled
+                ? t("settings.emails.saving")
+                : t("settings.common.save")}
             </Button>
           </div>
         </Form>
@@ -265,11 +286,13 @@ export default function EmailSettingsPage() {
       {/* Right column: Email preview */}
       <div className="flex-1">
         <div className="mb-2 flex items-center justify-between">
-          <p className="text-sm font-medium text-gray-700">Preview</p>
+          <p className="text-sm font-medium text-gray-700">
+            {t("settings.emails.preview")}
+          </p>
           <ViewButtonGroup
             views={[
-              { label: "Desktop", value: "desktop" },
-              { label: "Mobile", value: "mobile" },
+              { label: t("settings.emails.desktop"), value: "desktop" },
+              { label: t("settings.emails.mobile"), value: "mobile" },
             ]}
             currentView={previewMode}
             onViewChange={(v) => setPreviewMode(v as "desktop" | "mobile")}

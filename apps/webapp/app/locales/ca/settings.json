@@ -640,6 +640,31 @@
       "noAssetsText": "Ara mateix aquest usuari no té cap actiu en custòdia.",
       "bookingsHeader": "Reserves del membre de l'equip",
       "notFound": "No s'ha trobat l'usuari en aquest espai de treball"
+    },
+    "emails": {
+      "notAllowed": "No permès",
+      "personal": "La configuració de correus no està disponible als espais de treball personals.",
+      "header": "Configuració de correus",
+      "updatedTitle": "Configuració actualitzada",
+      "updatedMessage": "El peu del correu s'ha actualitzat correctament",
+      "title": "Peu de correu personalitzat",
+      "subtitle": "Afegeix un missatge personalitzat que apareix al final de tots els correus de l'espai de treball enviats als membres de l'equip.",
+      "appearsOn": "Aquest peu apareixerà als correus següents:",
+      "bookings": "<b>Reserves:</b> reservada, recordatori de lliurament, recordatori de retorn, endarrerida, completada, ampliada, cancel·lada, actualitzada, eliminada",
+      "reminders": "<b>Recordatoris d'actius:</b> notificacions de recordatori",
+      "invitations": "<b>Invitacions:</b> correus d'invitació a l'espai de treball",
+      "access": "<b>Accés:</b> avisos de revocació d'accés",
+      "audits": "<b>Auditories:</b> notificacions d'assignació, cancel·lació, finalització, recordatori i endarreriment",
+      "roles": "<b>Canvis de rol:</b> notificacions de canvi de rol",
+      "footerMessage": "Missatge del peu",
+      "placeholder": "p. ex., ACME Corp - suport@acme.com - (555) 123-4567",
+      "noLinks": "No es permeten enllaços. Es permeten adreces electròniques i números de telèfon.",
+      "characters": "{{count}} / {{max}} caràcters",
+      "note": "Nota: els peus personalitzats amb determinat contingut poden afectar la capacitat de lliurament dels correus i les puntuacions de correu brossa.",
+      "saving": "Desant...",
+      "preview": "Previsualització",
+      "desktop": "Ordinador",
+      "mobile": "Mòbil"
     }
   }
 }
