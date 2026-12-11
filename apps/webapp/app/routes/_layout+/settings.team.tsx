@@ -1,10 +1,12 @@
 import type { Prisma } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import type { LoaderFunctionArgs } from "react-router";
 import { data, Outlet, useLoaderData, useParams } from "react-router";
 import { ErrorContent } from "~/components/errors";
 import HorizontalTabs from "~/components/layout/horizontal-tabs";
 import { TeamUpgradeBanner } from "~/components/settings/team-upgrade-banner";
 import When from "~/components/when/when";
+import { getT } from "~/i18n.server";
 import { getUserTierLimit } from "~/modules/tier/service.server";
 import { getUserByID } from "~/modules/user/service.server";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
@@ -22,6 +24,7 @@ import { resolveTeamUpgradeCta } from "~/utils/team-upgrade-cta";
 export const meta = () => [{ title: appendToMetaTitle("Team settings") }];
 
 export const loader = async ({ request, context }: LoaderFunctionArgs) => {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
   try {
@@ -41,7 +44,7 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
      */
     let upgradeCta = {
       to: "/account-details/subscription",
-      label: "Start a Team trial",
+      label: t("settings.team.startTrial"),
     };
     if (isPersonalOrg) {
       const [user, tierLimit] = await Promise.all([
@@ -93,6 +96,7 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
 };
 
 export default function TeamSettings() {
+  const { t } = useTranslation();
   const {
     isPersonalOrg,
     orgName,
@@ -109,7 +113,9 @@ export default function TeamSettings() {
       <When truthy={!params.userId}>
         <div className="rounded border bg-white p-4 md:px-10 md:py-8">
           <h1 className="text-[18px] font-semibold">
-            {isPersonalOrg ? "Team" : `${orgName}’s team`}
+            {isPersonalOrg
+              ? t("settings.team.title")
+              : t("settings.team.titleOrg", { name: orgName })}
           </h1>
           {/*
             A Personal workspace has no team to manage, so the standard line
@@ -118,8 +124,8 @@ export default function TeamSettings() {
           */}
           <p className="mb-6 text-sm text-gray-600">
             {isPersonalOrg
-              ? "Track who has custody of your assets."
-              : "Manage your existing team and give team members custody to certain assets."}
+              ? t("settings.team.personalSubtitle")
+              : t("settings.team.subtitle")}
           </p>
           {isPersonalOrg ? (
             <TeamUpgradeBanner

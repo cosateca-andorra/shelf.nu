@@ -5,12 +5,16 @@
       "cancel": "Cancel",
       "delete": "Delete",
       "allow": "Allow",
-      "name": "Name"
+      "name": "Name",
+      "close": "Close",
+      "role": "Role"
     },
     "validation": {
       "nameRequired": "Name is required",
       "mapOneGroup": "Map at least one group to a role. Only the roles you use need a group.",
-      "labelRequired": "Label is required"
+      "labelRequired": "Label is required",
+      "validEmail": "Please enter a valid email",
+      "selectRole": "Please select a role"
     },
     "general": {
       "title": "General",
@@ -145,6 +149,151 @@
       "submit": "Transfer ownership",
       "newOwnerRequired": "New owner is required",
       "mustAgree": "You must agree to changing the owner of the workspace"
+    },
+    "roles": {
+      "OWNER": {
+        "label": "Owner",
+        "plural": "Owners",
+        "description": "Everything an Administrator can do, plus billing, add-ons and ownership of the workspace."
+      },
+      "ADMIN": {
+        "label": "Administrator",
+        "plural": "Administrators",
+        "description": "Manages everything in the workspace: assets, bookings, custody, audits, settings and the team."
+      },
+      "MANAGER": {
+        "label": "Manager",
+        "plural": "Managers",
+        "description": "Runs bookings, custody and audits for everyone, takes assets out of service and puts them back, adds and edits assets and kits only when the workspace owner allows it, and never deletes assets or kits or changes workspace settings or registered team members."
+      },
+      "SELF_SERVICE": {
+        "label": "Self service",
+        "plural": "Self service users",
+        "description": "Books assets and checks them out and in for themselves, and by default sees only their own bookings and custody."
+      },
+      "BASE": {
+        "label": "Base",
+        "plural": "Base users",
+        "description": "Requests assets through bookings that an Administrator or Manager checks out, and by default sees only their own bookings."
+      }
+    },
+    "users": {
+      "actions": "Actions Trigger",
+      "resend": "Resend invite",
+      "cancelInvite": "Cancel invite",
+      "changeRole": "Change role",
+      "revokeAccess": "Revoke access",
+      "logout": "Log out of Shelf",
+      "onlyOwnerGrant": "Only the workspace owner can grant the {{role}} role.",
+      "cannotChangeOwnRole": "You cannot change your own role",
+      "managedViaSso": "This user is managed via SSO. Role changes must be made through your identity provider.",
+      "onlyOwnerChange": "Only the workspace owner can change the role of a member with the {{role}} role.",
+      "cannotRevokeOwn": "You cannot revoke your own access",
+      "onlyOwnerRevoke": "Only the workspace owner can revoke access for a member with the {{role}} role.",
+      "cannotLogoutSelf": "You cannot log yourself out from here",
+      "ownerNoLogout": "The workspace owner cannot be logged out",
+      "intro": "Users by default have a mail registered in shelf and can get reminders, log in or perform other actions. Read more about our <link>permissions here</link>.",
+      "invite": "Invite a user",
+      "emptyTitle": "No team members yet",
+      "emptyText": "Invite team members to collaborate on asset management within your workspace.",
+      "custodies": "Custodies",
+      "custodiesTip": "Custodies count includes only direct asset custodies and doesn't count any assets assigned via bookings.",
+      "role": "Role",
+      "status": "Status",
+      "actionsHeader": "Actions",
+      "statusPENDING": "PENDING",
+      "statusACCEPTED": "ACCEPTED",
+      "statusREJECTED": "REJECTED",
+      "headerTitle": "Settings - {{name}}",
+      "searchLabel": "Search by name or email",
+      "searchTipTitle": "Search team members",
+      "searchTipText": "Search team members by first name, last name, or email address."
+    },
+    "team": {
+      "title": "Team",
+      "titleOrg": "{{name}}’s team",
+      "personalSubtitle": "Track who has custody of your assets.",
+      "subtitle": "Manage your existing team and give team members custody to certain assets.",
+      "startTrial": "Start a Team trial"
+    },
+    "changeRole": {
+      "successTitle": "Role updated successfully",
+      "successText": "The user's role has been changed. The change takes effect immediately.",
+      "title": "Change user role",
+      "description": "Change this user's role in the workspace. This takes effect immediately.",
+      "selectRole": "Select role",
+      "demotion": "Demotion: entities will be transferred",
+      "loadingCounts": "Loading entity counts...",
+      "owns": "This user owns <b>{{count}} entities</b> that will be transferred to the selected recipient:",
+      "assets_one": "{{count}} assets",
+      "assets_other": "{{count}} assets",
+      "categories_one": "{{count}} categories",
+      "categories_other": "{{count}} categories",
+      "tags_one": "{{count}} tags",
+      "tags_other": "{{count}} tags",
+      "locations_one": "{{count}} locations",
+      "locations_other": "{{count}} locations",
+      "customFields_one": "{{count}} custom fields",
+      "customFields_other": "{{count}} custom fields",
+      "kits_one": "{{count}} kits",
+      "kits_other": "{{count}} kits",
+      "assetReminders_one": "{{count}} asset reminders",
+      "assetReminders_other": "{{count}} asset reminders",
+      "images_one": "{{count}} images",
+      "images_other": "{{count}} images",
+      "bookings_one": "{{count}} bookings created for others",
+      "bookings_other": "{{count}} bookings created for others",
+      "transferTo": "Transfer entities to",
+      "owner": " (Owner)",
+      "selectRecipient": "Select recipient",
+      "noEntities": "This user has no entities to transfer.",
+      "changing": "Changing..."
+    },
+    "revoke": {
+      "title": "Revoke access",
+      "description": "You are about to revoke <b>{{who}}</b>'s access to this workspace. They can no longer open it and are notified by email. Their team member record and history are kept, and you can invite them again later.",
+      "sso": "This user signs in via SSO. If workspace membership is assigned from SSO groups, they regain access on their next sign-in unless they are also removed from the mapped group in your identity provider.",
+      "revoking": "Revoking..."
+    },
+    "logout": {
+      "title": "Log out of Shelf",
+      "description": "You are about to log out <b>{{who}}</b>. They are signed out of Shelf on every device, including the mobile app, and must sign in again through your identity provider. Their role is refreshed from your identity provider when they do.",
+      "button": "Log out",
+      "loggingOut": "Logging out..."
+    },
+    "invites": {
+      "message": "Message",
+      "inviteMessage": "Invite message"
+    },
+    "invite": {
+      "title": "Invite team members",
+      "description": "Invite a user to this workspace. Make sure to give them the proper role.",
+      "workspace": "Workspace",
+      "selectRole": "Select user role",
+      "email": "Email address",
+      "personalMessage": "Personal Message (Optional)",
+      "messagePlaceholder": "Add a personal note to help them understand why you're inviting them to this workspace...",
+      "characters": "{{count}} / 1000 characters",
+      "send": "Send Invite"
+    },
+    "rolesHelp": {
+      "learnMore": "Learn more about roles",
+      "newTab": " (opens in a new tab)"
+    },
+    "transferButton": {
+      "label": "Transfer ownership",
+      "onlyOwner": "Only the workspace owner{{email}} can transfer ownership of this workspace."
+    },
+    "teamUpgrade": {
+      "title": "Inviting people needs a Team workspace",
+      "show": "Show why inviting people needs a Team workspace",
+      "hide": "Hide why inviting people needs a Team workspace",
+      "body": "Personal workspaces are for one person. Team workspaces add teammates, shared custody, and bookings.",
+      "cta": {
+        "Create a Team workspace": "Create a Team workspace",
+        "Upgrade to Team": "Upgrade to Team",
+        "Start a Team trial": "Start a Team trial"
+      }
     }
   }
 }

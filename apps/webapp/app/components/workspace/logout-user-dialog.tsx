@@ -16,6 +16,7 @@
  */
 import { useEffect } from "react";
 import type { User } from "@prisma/client";
+import { Trans, useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { useDisabled } from "~/hooks/use-disabled";
 import { useFetcherOutcomeSinceOpen } from "~/hooks/use-fetcher-error-since-open";
@@ -51,6 +52,7 @@ export function LogoutUserDialog({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
+  const { t } = useTranslation();
   /** Keyed per member: the list and the member page can mount this dialog for several people. */
   const fetcher = useFetcher({ key: `logout-user-${userId}` });
   const disabled = useDisabled(fetcher);
@@ -66,13 +68,13 @@ export function LogoutUserDialog({
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent aria-describedby="logout-user-description">
         <AlertDialogHeader>
-          <AlertDialogTitle>Log out of Shelf</AlertDialogTitle>
+          <AlertDialogTitle>{t("settings.logout.title")}</AlertDialogTitle>
           <AlertDialogDescription id="logout-user-description">
-            You are about to log out{" "}
-            <strong>{name ? `${name} (${email})` : email}</strong>. They are
-            signed out of Shelf on every device, including the mobile app, and
-            must sign in again through your identity provider. Their role is
-            refreshed from your identity provider when they do.
+            <Trans
+              i18nKey="settings.logout.description"
+              values={{ who: name ? `${name} (${email})` : email }}
+              components={{ b: <strong /> }}
+            />
           </AlertDialogDescription>
         </AlertDialogHeader>
 
@@ -94,7 +96,7 @@ export function LogoutUserDialog({
               disabled={disabled}
               onClick={() => onOpenChange(false)}
             >
-              Cancel
+              {t("settings.common.cancel")}
             </Button>
             <Button
               type="submit"
@@ -102,7 +104,9 @@ export function LogoutUserDialog({
               className="flex-1"
               disabled={disabled}
             >
-              {disabled ? "Logging out..." : "Log out"}
+              {disabled
+                ? t("settings.logout.loggingOut")
+                : t("settings.logout.button")}
             </Button>
           </AlertDialogFooter>
         </fetcher.Form>

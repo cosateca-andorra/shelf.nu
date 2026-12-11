@@ -10,6 +10,8 @@
  * @see {@link file://./../workspace/change-role-dialog.tsx}
  */
 
+import { useTranslation } from "react-i18next";
+
 /** The knowledge-base article that explains what every role may do. */
 export const ROLES_HELP_URL =
   "https://www.shelf.nu/knowledge-base/user-roles-and-their-permissions";
@@ -19,6 +21,7 @@ export const ROLES_HELP_URL =
  * new tab, since nothing else on the link says so.
  */
 export function RolesHelpLink() {
+  const { t } = useTranslation();
   return (
     <a
       href={ROLES_HELP_URL}
@@ -26,8 +29,8 @@ export function RolesHelpLink() {
       rel="noopener noreferrer"
       className="mt-1 inline-block text-sm font-semibold text-primary-700 hover:text-primary-800"
     >
-      Learn more about roles
-      <span className="sr-only"> (opens in a new tab)</span>
+      {t("settings.rolesHelp.learnMore")}
+      <span className="sr-only">{t("settings.rolesHelp.newTab")}</span>
     </a>
   );
 }
