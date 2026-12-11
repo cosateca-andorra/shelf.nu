@@ -1,3 +1,4 @@
+import { Trans, useTranslation } from "react-i18next";
 import type { MetaFunction, LoaderFunctionArgs } from "react-router";
 import { data, useLoaderData } from "react-router";
 import { z } from "zod";
@@ -8,6 +9,7 @@ import { LinkIcon } from "~/components/icons/library";
 import { Button } from "~/components/shared/button";
 
 import { db } from "~/database/db.server";
+import { getT } from "~/i18n.server";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
 import { makeShelfError, ShelfError } from "~/utils/error";
 import { payload, error, getParams } from "~/utils/http.server";
@@ -25,6 +27,7 @@ export const loader = async ({
 }: LoaderFunctionArgs) => {
   const authSession = context.getSession();
   const { userId } = authSession;
+  const t = getT(request);
   const { qrId } = getParams(params, z.object({ qrId: z.string() }));
 
   try {
@@ -63,8 +66,8 @@ export const loader = async ({
     if (!qr) {
       throw new ShelfError({
         cause: null,
-        message: "The QR you are trying to access does not exist.",
-        title: "QR not found",
+        message: t("scanner.qr.notFoundText"),
+        title: t("scanner.qr.notFoundTitle"),
         label: "QR",
         status: 404,
       });
@@ -72,7 +75,7 @@ export const loader = async ({
 
     return payload({
       header: {
-        title: "Successfully linked asset to QR code",
+        title: t("scanner.qr.success.title"),
       },
       qr,
     });
@@ -87,6 +90,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export default function QrSuccessfullLink() {
+  const { t } = useTranslation();
   const { qr } = useLoaderData<typeof loader>();
   const { item, type, normalizedName } = normalizeQrData(qr);
 
@@ -100,9 +104,16 @@ export default function QrSuccessfullLink() {
         <span className="mb-2.5 flex size-12 items-center justify-center rounded-full bg-success-50 p-2 text-success-600">
           <LinkIcon />
         </span>
-        <h3>Succesfully linked</h3>
+        <h3>{t("scanner.qr.success.heading")}</h3>
         <p>
-          Your {type} <b>{normalizedName}</b> has been linked with this QR code.
+          <Trans
+            i18nKey="scanner.qr.success.text"
+            values={{
+              type: t(`scanner.qr.type.${type}`),
+              name: normalizedName,
+            }}
+            components={{ b: <b /> }}
+          />
         </p>
         <div className="mt-8 flex w-full flex-col gap-3">
           <Button
@@ -110,10 +121,12 @@ export default function QrSuccessfullLink() {
             width="full"
             variant="secondary"
           >
-            View {type}
+            {type === "asset"
+              ? t("scanner.qr.success.viewAsset")
+              : t("scanner.qr.success.viewKit")}
           </Button>
           <Button to={`/scanner`} width="full">
-            Go to scanner
+            {t("scanner.qr.success.scanner")}
           </Button>
         </div>
       </div>

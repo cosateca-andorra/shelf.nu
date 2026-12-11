@@ -59,6 +59,67 @@
       "scanned": "Escanejat",
       "qty": "Qt.",
       "quantity": "Quantitat"
+    },
+    "qr": {
+      "success": {
+        "title": "L'actiu s'ha enllaçat al codi QR",
+        "heading": "Enllaçat correctament",
+        "text": "El teu element <b>{{name}}</b> ({{type}}) s'ha enllaçat amb aquest codi QR.",
+        "viewAsset": "Mostra l'actiu",
+        "viewKit": "Mostra el kit",
+        "scanner": "Ves a l'escàner"
+      },
+      "type": {
+        "asset": "actiu",
+        "kit": "kit"
+      },
+      "notFoundTitle": "Codi QR no trobat",
+      "notFoundText": "El codi QR al qual vols accedir no existeix.",
+      "link": {
+        "title": "Enllaça el codi QR amb un actiu",
+        "notYours": "Aquest codi QR no pertany a l'organització actual.",
+        "notAllowed": "No permès",
+        "heading": "Codi QR sense enllaçar",
+        "fromClaim": "Gràcies per reclamar el codi. Ara toca enllaçar-lo amb un kit o un actiu.",
+        "unlinked": "Aquest codi forma part del teu entorn de Shelf, però no està enllaçat amb cap actiu. El vols enllaçar?",
+        "newAsset": "Crea un actiu nou i enllaça'l",
+        "newKit": "Crea un kit nou i enllaça'l",
+        "existing": "Enllaça amb un actiu o kit existent",
+        "cancel": "Cancel·la",
+        "tabAssets": "Actius",
+        "tabKits": "Kits"
+      },
+      "public": {
+        "title": "QR sense sessió",
+        "thanks": "Gràcies per escanejar",
+        "canContact": "Inicia la sessió si aquest element és teu. Si s'ha perdut, contacta amb el propietari per informar que l'has trobat.",
+        "unclaimed": "Inicia la sessió si aquest element és teu. Aquest codi encara no s'ha reclamat.",
+        "login": "Inicia la sessió",
+        "contactOwner": "Contacta amb el propietari",
+        "noAccount": "No tens cap compte?",
+        "signUp": "Registra't"
+      },
+      "claim": {
+        "title": "Reclama el codi QR per a la teva organització",
+        "notFoundTitle": "Codi no trobat",
+        "notFoundText": "El codi que vols reclamar no es pot reclamar.",
+        "notAllowed": "No pots reclamar aquest codi QR en aquest espai de treball.",
+        "heading": "Codi QR sense reclamar",
+        "select": "Selecciona l'espai de treball per al qual vols reclamar el codi QR.",
+        "confirm": "Confirma"
+      },
+      "contact": {
+        "heading": "Contacta amb el propietari",
+        "help": "Ajuda el propietari compartint les teves dades de contacte.",
+        "email": "Correu electrònic",
+        "message": "Missatge",
+        "consent": "En deixar les teves dades de contacte acceptes que el propietari de l'actiu pugui contactar amb tu.",
+        "send": "Envia",
+        "sent": "El teu missatge s'ha enviat",
+        "invalidEmail": "Introdueix una adreça de correu vàlida",
+        "contentRequired": "El missatge és obligatori",
+        "tooLong": "Mantén el missatge per sota de {{max}} caràcters"
+      }
     }
   }
 }
