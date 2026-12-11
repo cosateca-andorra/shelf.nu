@@ -13,6 +13,7 @@
  * @see {@link file://./status-button.tsx}
  */
 import { useCallback, useId, useMemo, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { useLoaderData, useLocation } from "react-router";
 import { ArchivedBadge } from "~/components/assets/archived-badge";
 import { List } from "~/components/list";
@@ -35,21 +36,11 @@ import { ProblemReportStatusRegion } from "./status-region";
 import { useProblemReportStatusRequest } from "./status-request";
 
 /** What the list says when a view has no reports and no search is active. */
-const EMPTY_STATES: Record<StatusFilterValue, { title: string; text: string }> =
-  {
-    open: {
-      title: "No open issues",
-      text: "When a member uses Report an issue on an asset, the issue shows up here until someone marks it resolved.",
-    },
-    resolved: {
-      title: "No resolved issues",
-      text: "Issues you mark resolved are kept here.",
-    },
-    all: {
-      title: "No issues yet",
-      text: "Members report an issue from an asset's Actions menu. Their issues are listed here.",
-    },
-  };
+const EMPTY_STATE_KEYS: Record<StatusFilterValue, string> = {
+  open: "pages.issues.empty.open",
+  resolved: "pages.issues.empty.resolved",
+  all: "pages.issues.empty.all",
+};
 
 /**
  * How the row adapts to the room it has, so the status and the action are on
@@ -82,6 +73,7 @@ const ACTION_CELL =
 
 /** The list with its filters. Reads the route's loader data. */
 export function ProblemReportsTable() {
+  const { t } = useTranslation();
   const { status, items } = useLoaderData<typeof loader>();
   // The view is the URL's filters, search and page: what is open and what
   // was just said both end when it changes. The rules are in `list-state`.
@@ -89,7 +81,7 @@ export function ProblemReportsTable() {
   const rowIds = useMemo(() => items.map((item) => item.id), [items]);
   const list = useProblemReportsListState({ scope: search, rowIds });
   const { message, tone, regionRef } = list;
-  const emptyState = EMPTY_STATES[status];
+  const emptyStateKey = EMPTY_STATE_KEYS[status];
 
   return (
     <ListContentWrapper className="mb-4">
@@ -107,18 +99,22 @@ export function ProblemReportsTable() {
         // The first column is the report text, not a name.
         hideFirstHeaderColumn
         customEmptyStateContent={{
-          title: emptyState.title,
-          text: <p>{emptyState.text}</p>,
+          title: t(`${emptyStateKey}.title`),
+          text: <p>{t(`${emptyStateKey}.text`)}</p>,
         }}
         headerChildren={
           <>
-            <Th>Issue</Th>
-            <Th className={WIDE_ONLY}>Asset</Th>
-            <Th className={WIDE_ONLY}>Reported by</Th>
-            <Th className={WIDE_ONLY}>Reported</Th>
-            <Th className={FROM_TABLET}>Status</Th>
+            <Th>{t("pages.issues.columns.issue")}</Th>
+            <Th className={WIDE_ONLY}>{t("pages.issues.columns.asset")}</Th>
+            <Th className={WIDE_ONLY}>
+              {t("pages.issues.columns.reportedBy")}
+            </Th>
+            <Th className={WIDE_ONLY}>{t("pages.issues.columns.reported")}</Th>
+            <Th className={FROM_TABLET}>{t("pages.issues.columns.status")}</Th>
             <Th className={FROM_TABLET}>
-              <span className="sr-only">Action</span>
+              <span className="sr-only">
+                {t("pages.issues.columns.action")}
+              </span>
             </Th>
           </>
         }
@@ -140,6 +136,7 @@ function ReportRow({
   item: ProblemReportListItem;
   extraProps: { list: ProblemReportsListState };
 }) {
+  const { t } = useTranslation();
   const { list } = extraProps;
   /** The text button that opens the full report; focus returns to it. */
   const openerRef = useRef<HTMLElement>(null);
@@ -193,7 +190,7 @@ function ReportRow({
           <span className="line-clamp-2 break-words">{item.content}</span>
         </Button>
         <span id={hintId} className="sr-only">
-          Opens the full issue on {item.asset.title}
+          {t("pages.issues.openHint", { asset: item.asset.title })}
         </span>
         <div
           className={tw(

@@ -7,6 +7,7 @@
  * @see {@link file://./reports-table.tsx}
  * @see {@link file://../assets/asset-problem-reports-card.tsx}
  */
+import { useTranslation } from "react-i18next";
 import { Badge } from "~/components/shared/badge";
 import { UserBadge } from "~/components/shared/user-badge";
 import type { ProblemReportListItem } from "~/modules/problem-report/list.server";
@@ -22,10 +23,11 @@ export function ProblemReportReporter({
 }: {
   reporter: ProblemReportListItem["reporter"];
 }) {
+  const { t } = useTranslation();
   return reporter ? (
     <UserBadge user={reporter} />
   ) : (
-    <span className="text-gray-500">Former member</span>
+    <span className="text-gray-500">{t("pages.issues.formerMember")}</span>
   );
 }
 
@@ -35,10 +37,13 @@ export function ProblemReportReporter({
  * @param props.resolved - Whether the report has a `resolvedAt`
  */
 export function ProblemReportStatusBadge({ resolved }: { resolved: boolean }) {
+  const { t } = useTranslation();
   const tone = resolved ? BADGE_COLORS.green : BADGE_COLORS.amber;
   return (
     <Badge color={tone.bg} textColor={tone.text}>
-      {resolved ? "Resolved" : "Open"}
+      {resolved
+        ? t("pages.issues.filter.resolved")
+        : t("pages.issues.filter.open")}
     </Badge>
   );
 }
