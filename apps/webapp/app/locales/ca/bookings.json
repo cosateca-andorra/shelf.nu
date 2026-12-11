@@ -464,6 +464,68 @@
       "title": "Crea una reserva nova",
       "subHeading": "Tria un nom per a la reserva, selecciona l'hora d'inici i de final i tria el custodi. Segons la informació seleccionada, es determinarà la disponibilitat dels actius.",
       "draftCreatedTitle": "Esborrany creat"
+    },
+    "settings": {
+      "approval": {
+        "baseLabel": "Els usuaris base sol·liciten reserves",
+        "baseHelp": "Un usuari base mai no es lliura els actius ell mateix: un administrador o un gestor li'ls lliura. Desactivat, la seva reserva és definitiva de seguida. Activat, és una sol·licitud que apareix com a «Pendent d'aprovació» fins que un administrador o un gestor l'aprova amb el botó Aprova; després es pot lliurar. Els elements sol·licitats queden retinguts en tots dos casos.",
+        "selfLabel": "Els usuaris d'autoservei sol·liciten reserves",
+        "selfHelp": "Els usuaris d'autoservei lliuren i retornen els actius ells mateixos. Desactivat, la seva reserva és definitiva de seguida. Activat, un administrador o un gestor l'ha d'aprovar primer; després continuen lliurant per compte seu. Si el desactives, les noves reserves són definitives; les sol·licituds que ja esperen continuen pendents mentre algun dels dos interruptors estigui activat, així que aprova-les o desactiva'ls tots dos per alliberar-les."
+      },
+      "autoArchive": {
+        "completedLabel": "Arxiva automàticament les reserves completades",
+        "completedHelp": "Mou automàticament les reserves completades a Arxivades quan fa el nombre de dies indicat que s'han completat.",
+        "reservedLabel": "Arxiva automàticament les reserves reservades després de la data de fi",
+        "reservedHelp": "Mou automàticament les reserves reservades a Arxivades quan ha passat la data de fi sense haver-se lliurat mai. Pensat per als equips que fan servir les reserves com a calendari de reserves.",
+        "daysLabel": "Dies abans d'arxivar automàticament",
+        "daysHelp": "Nombre de dies d'espera després que una reserva es completi (o que n'hagi passat la data de fi) abans d'arxivar-la automàticament.",
+        "wholeNumber": "Ha de ser un nombre enter",
+        "min": "Ha de ser com a mínim 1 dia",
+        "max": "No pot superar els 365 dies"
+      },
+      "saveSettings": "Desa la configuració",
+      "explicit": {
+        "ownerOnly": "Només el propietari de l'espai de treball pot canviar aquesta configuració."
+      },
+      "notify": {
+        "title": "Destinataris de les notificacions per correu",
+        "intro": "El custodi de la reserva rep sempre totes les notificacions. Aquesta configuració controla qui més n'és notificat. També pots afegir destinataris per a cada reserva quan en crees o n'edites una.",
+        "creatorLabel": "Notifica el creador de la reserva",
+        "creatorHelp": "Quan algú crea una reserva en nom d'una altra persona, el creador rep totes les actualitzacions per correu d'aquesta reserva.",
+        "adminsLabel": "Notifica tots els rols següents de les noves sol·licituds de reserva: {{audience}}",
+        "adminsHelp": "Quan es reserva una reserva, tots els rols següents de l'espai de treball reben una notificació perquè algú pugui revisar i gestionar la sol·licitud: {{audience}}. No rebran les actualitzacions posteriors (lliurament, retorn, etc.) tret que s'afegeixin com a destinataris de la notificació a la reserva.",
+        "alwaysLabel": "Notifica sempre aquests usuaris",
+        "alwaysHelp": "Aquests usuaris reben totes les notificacions per correu de totes les reserves d'aquest espai de treball. Fes-ho servir per a persones que necessiten visibilitat completa, com un responsable d'oficina o d'operacions.",
+        "usersSelected_one": "{{count}} usuari seleccionat",
+        "usersSelected_other": "{{count}} usuaris seleccionats",
+        "selectUsers": "Selecciona usuaris...",
+        "always": "Notifica sempre",
+        "searchMembers": "Cerca membres de l'equip...",
+        "onlyCanBeAdded": "Només es poden afegir {{audience}}.",
+        "unsaved": "Tens canvis sense desar.",
+        "save": "Desa la configuració de notificacions"
+      },
+      "progressive": {
+        "label": "Compta cada kit com una sola unitat",
+        "help": "En mostrar l'estat d'una reserva, tracta cada kit com una sola unitat en lloc de comptar els actius que conté."
+      },
+      "tags": {
+        "label": "Exigeix etiquetes a les reserves",
+        "help": "Si està activat, els usuaris han d'afegir com a mínim una etiqueta a les seves reserves. Ajuda a categoritzar i organitzar les reserves."
+      },
+      "time": {
+        "advanceLabel": "Antelació mínima (hores)",
+        "advanceHelp": "Els usuaris han de reservar amb aquestes hores com a mínim abans de l'inici de la reserva. Introdueix 0 per permetre reserves immediates. Aquesta limitació només s'aplica als usuaris d'<b>autoservei</b> i <b>base</b>.",
+        "maxLabel": "Durada màxima de la reserva (hores)",
+        "maxHelp": "Defineix la durada màxima d'una reserva. Deixa-ho buit per no tenir límit. Ajuda a evitar reserves excessivament llargues.",
+        "noLimit": "Sense límit",
+        "skipClosed": "Omet els dies tancats",
+        "skipClosedHelp": "Els dies tancats no es tindran en compte als càlculs.",
+        "bufferMin": "L'antelació ha de ser com a mínim 0 hores",
+        "bufferMax": "L'antelació no pot superar les 168 hores (7 dies)",
+        "maxMin": "La durada màxima de la reserva ha de ser com a mínim 1 hora",
+        "maxMax": "La durada màxima de la reserva no pot superar les 8760 hores (1 any)"
+      }
     }
   }
 }

@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { useActionData } from "react-router";
 import { useZorm } from "react-zorm";
 import z from "zod";
@@ -17,12 +18,12 @@ import { BOOKING_SETTINGS_ANCHORS } from "~/utils/settings-card-anchors";
 export const TimeSettingsSchema = z.object({
   bufferStartTime: z.coerce
     .number()
-    .min(0, "Buffer must be at least 0 hours")
-    .max(168, "Buffer cannot exceed 168 hours (7 days)"),
+    .min(0, "bookings.settings.time.bufferMin")
+    .max(168, "bookings.settings.time.bufferMax"),
   maxBookingLength: z.coerce
     .number()
-    .min(1, "Maximum booking length must be at least 1 hour")
-    .max(8760, "Maximum booking length cannot exceed 8760 hours (1 year)")
+    .min(1, "bookings.settings.time.maxMin")
+    .max(8760, "bookings.settings.time.maxMax")
     .optional()
     .or(z.literal("")),
   maxBookingLengthSkipClosedDays: z
@@ -42,6 +43,7 @@ export function TimeSettings({
   defaultMaxLengthValue: number | null;
   defaultMaxBookingLengthSkipClosedDays: boolean;
 }) {
+  const { t } = useTranslation();
   const disabled = useDisabled();
   const zo = useZorm("EnableWorkingHoursForm", TimeSettingsSchema);
   const maxBookingLengthSkipClosedDaysRef = useRef<HTMLInputElement>(null);
@@ -61,27 +63,27 @@ export function TimeSettings({
       <div>
         <Form ref={zo.ref} method="post">
           <FormRow
-            rowLabel={`Minimum advance notice (hours)`}
+            rowLabel={t("bookings.settings.time.advanceLabel")}
             subHeading={
               <div>
-                Users must book at least this many hours ahead of their booking
-                start time. Enter 0 to allow immediate bookings. This limitation
-                is only valid for <strong>Self service</strong> &{" "}
-                <strong>Base</strong> users.
+                <Trans
+                  i18nKey="bookings.settings.time.advanceHelp"
+                  components={{ b: <strong /> }}
+                />
               </div>
             }
             className="border-b-0 pb-[10px] pt-0"
             required
           >
             <Input
-              label="Minimum advance notice (hours)"
+              label={t("bookings.settings.time.advanceLabel")}
               hideLabel
               type="number"
               name={zo.fields.bufferStartTime()}
               disabled={disabled}
               defaultValue={defaultBufferValue}
               required
-              title={"Minimum advance notice (hours)"}
+              title={t("bookings.settings.time.advanceLabel")}
               min={0}
               max={168}
               step={1}
@@ -94,25 +96,20 @@ export function TimeSettings({
           </FormRow>
 
           <FormRow
-            rowLabel={`Maximum booking length (hours)`}
-            subHeading={
-              <div>
-                Set the maximum duration for a single booking. Leave empty for
-                no limit. This helps prevent excessively long bookings.
-              </div>
-            }
+            rowLabel={t("bookings.settings.time.maxLabel")}
+            subHeading={<div>{t("bookings.settings.time.maxHelp")}</div>}
             className="border-b-0 pb-[10px]"
           >
             <div className="flex flex-col">
               <Input
-                label="Maximum booking length (hours)"
+                label={t("bookings.settings.time.maxLabel")}
                 hideLabel
                 type="number"
                 name={zo.fields.maxBookingLength()}
                 disabled={disabled}
                 defaultValue={defaultMaxLengthValue || ""}
-                placeholder="No limit"
-                title={"Maximum booking length (hours)"}
+                placeholder={t("bookings.settings.time.noLimit")}
+                title={t("bookings.settings.time.maxLabel")}
                 min={1}
                 max={8760}
                 step={1}
@@ -125,7 +122,7 @@ export function TimeSettings({
               <div className="mt-2 flex items-center gap-2">
                 <Input
                   id="maxBookingLengthSkipClosedDays"
-                  label="Skip closed days"
+                  label={t("bookings.settings.time.skipClosed")}
                   hideLabel
                   type="checkbox"
                   name={zo.fields.maxBookingLengthSkipClosedDays()}
@@ -133,7 +130,7 @@ export function TimeSettings({
                   defaultChecked={
                     defaultMaxBookingLengthSkipClosedDays || false
                   }
-                  title={"Skip closed days"}
+                  title={t("bookings.settings.time.skipClosed")}
                   error={
                     validationErrors?.maxBookingLengthSkipClosedDays?.message ||
                     zo.errors.maxBookingLengthSkipClosedDays()?.message
@@ -157,11 +154,11 @@ export function TimeSettings({
                   })}
                   className="cursor-default"
                 >
-                  Skip closed days
+                  {t("bookings.settings.time.skipClosed")}
                 </span>
               </div>
               <p className="mt-1 text-sm text-gray-500">
-                Closed days will not be considered for calculations.
+                {t("bookings.settings.time.skipClosedHelp")}
               </p>
             </div>
           </FormRow>
@@ -173,7 +170,7 @@ export function TimeSettings({
               value="updateTimeSettings"
               name="intent"
             >
-              {disabled ? <Spinner /> : "Save settings"}
+              {disabled ? <Spinner /> : t("bookings.settings.saveSettings")}
             </Button>
           </div>
         </Form>

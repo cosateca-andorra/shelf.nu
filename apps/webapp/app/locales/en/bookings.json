@@ -464,6 +464,68 @@
       "title": "Create new booking",
       "subHeading": "Choose a name for your booking, select a start and end time and choose the custodian. Based on the selected information, asset availability will be determined.",
       "draftCreatedTitle": "Draft created"
+    },
+    "settings": {
+      "approval": {
+        "baseLabel": "Base users request bookings",
+        "baseHelp": "A Base user never checks out themself: an administrator or manager hands the gear over. Off, their reservation is final at once. On, it is a request that shows as \"Pending approval\" until an administrator or manager approves it with the Approve button; then it can be checked out. The requested items are held either way.",
+        "selfLabel": "Self service users request bookings",
+        "selfHelp": "Self service users check gear out and back in themselves. Off, their reservation is final at once. On, an administrator or manager must approve it first; after that they still check out on their own. Switching this off makes new reservations final; requests already waiting stay pending while either switch is on, so approve them, or switch both off to release them."
+      },
+      "autoArchive": {
+        "completedLabel": "Auto-archive completed bookings",
+        "completedHelp": "Automatically move completed bookings to Archived after they've been completed for the specified number of days.",
+        "reservedLabel": "Auto-archive reserved bookings after their end date",
+        "reservedHelp": "Automatically move reserved bookings to Archived once their end date has passed without ever being checked out. For teams that use bookings as a reservation calendar.",
+        "daysLabel": "Days before auto-archiving",
+        "daysHelp": "Number of days to wait after a booking is completed (or its reservation's end date has passed) before automatically archiving it.",
+        "wholeNumber": "Must be a whole number",
+        "min": "Must be at least 1 day",
+        "max": "Cannot exceed 365 days"
+      },
+      "saveSettings": "Save settings",
+      "explicit": {
+        "ownerOnly": "Only the workspace owner can change this setting."
+      },
+      "notify": {
+        "title": "Email Notification Recipients",
+        "intro": "The booking custodian always receives all notifications. These settings control who else gets notified. You can also add per-booking recipients when creating or editing a booking.",
+        "creatorLabel": "Notify booking creator",
+        "creatorHelp": "When someone creates a booking on behalf of another person, the creator will receive all email updates for that booking.",
+        "adminsLabel": "Notify all {{audience}} on new booking requests",
+        "adminsHelp": "When a booking is reserved, all workspace {{audience}} receive a notification so someone can review and handle the request. They will not receive subsequent updates (checkout, checkin, etc.) unless they are added as a notification recipient on the booking.",
+        "alwaysLabel": "Always notify these users",
+        "alwaysHelp": "These users receive all booking email notifications for every booking in this workspace. Use this for people who need complete visibility, like an office manager or operations lead.",
+        "usersSelected_one": "{{count}} user selected",
+        "usersSelected_other": "{{count}} users selected",
+        "selectUsers": "Select users...",
+        "always": "Always notify",
+        "searchMembers": "Search team members...",
+        "onlyCanBeAdded": "Only {{audience}} can be added.",
+        "unsaved": "You have unsaved changes.",
+        "save": "Save notification settings"
+      },
+      "progressive": {
+        "label": "Count each kit as a single unit",
+        "help": "When visualising the state of a booking, treat each kit as one unit rather than counting the assets inside it."
+      },
+      "tags": {
+        "label": "Require tags for bookings",
+        "help": "When enabled, users must add at least one tag to their bookings. This helps with categorization and organization of bookings."
+      },
+      "time": {
+        "advanceLabel": "Minimum advance notice (hours)",
+        "advanceHelp": "Users must book at least this many hours ahead of their booking start time. Enter 0 to allow immediate bookings. This limitation is only valid for <b>Self service</b> & <b>Base</b> users.",
+        "maxLabel": "Maximum booking length (hours)",
+        "maxHelp": "Set the maximum duration for a single booking. Leave empty for no limit. This helps prevent excessively long bookings.",
+        "noLimit": "No limit",
+        "skipClosed": "Skip closed days",
+        "skipClosedHelp": "Closed days will not be considered for calculations.",
+        "bufferMin": "Buffer must be at least 0 hours",
+        "bufferMax": "Buffer cannot exceed 168 hours (7 days)",
+        "maxMin": "Maximum booking length must be at least 1 hour",
+        "maxMax": "Maximum booking length cannot exceed 8760 hours (1 year)"
+      }
     }
   }
 }
