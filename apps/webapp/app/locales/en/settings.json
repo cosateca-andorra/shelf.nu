@@ -518,7 +518,11 @@
       "inactive": "Inactive",
       "active": "Active",
       "assets_one": "{{count}} asset",
-      "assets_other": "{{count}} assets"
+      "assets_other": "{{count}} assets",
+      "createdTitle": "Custom Field created",
+      "created": "Your Custom Field has been created successfully",
+      "updatedTitle": "Custom field updated",
+      "updated": "Your custom field has been updated successfully"
     },
     "assetModels": {
       "header": "Asset Models",
@@ -533,7 +537,15 @@
       "rowTitle": "Asset model: {{name}}",
       "imageAlt": "{{name}} image",
       "viewAssets_one": "View {{count}} asset of {{name}}",
-      "viewAssets_other": "View {{count}} assets of {{name}}"
+      "viewAssets_other": "View {{count}} assets of {{name}}",
+      "bulkDeletedTitle": "Asset models deleted",
+      "bulkDeleted": "Selected asset models have been deleted successfully",
+      "deletedTitle": "Asset model deleted",
+      "deleted": "Your asset model has been deleted successfully",
+      "createdTitle": "Asset model created",
+      "created": "Your asset model has been created successfully",
+      "updatedTitle": "Asset model updated",
+      "updated": "Your asset model has been updated successfully"
     },
     "accountTabs": {
       "General": "General",

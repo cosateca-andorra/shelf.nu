@@ -518,7 +518,11 @@
       "inactive": "Inactiu",
       "active": "Actiu",
       "assets_one": "{{count}} actiu",
-      "assets_other": "{{count}} actius"
+      "assets_other": "{{count}} actius",
+      "createdTitle": "Camp personalitzat creat",
+      "created": "El teu camp personalitzat s'ha creat correctament",
+      "updatedTitle": "Camp personalitzat actualitzat",
+      "updated": "El teu camp personalitzat s'ha actualitzat correctament"
     },
     "assetModels": {
       "header": "Models d'actius",
@@ -533,7 +537,15 @@
       "rowTitle": "Model d'actiu: {{name}}",
       "imageAlt": "Imatge de {{name}}",
       "viewAssets_one": "Mostra {{count}} actiu de {{name}}",
-      "viewAssets_other": "Mostra {{count}} actius de {{name}}"
+      "viewAssets_other": "Mostra {{count}} actius de {{name}}",
+      "bulkDeletedTitle": "Models d'actius eliminats",
+      "bulkDeleted": "Els models d'actius seleccionats s'han eliminat correctament",
+      "deletedTitle": "Model d'actiu eliminat",
+      "deleted": "El teu model d'actiu s'ha eliminat correctament",
+      "createdTitle": "Model d'actiu creat",
+      "created": "El teu model d'actiu s'ha creat correctament",
+      "updatedTitle": "Model d'actiu actualitzat",
+      "updated": "El teu model d'actiu s'ha actualitzat correctament"
     },
     "accountTabs": {
       "General": "General",
