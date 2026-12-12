@@ -201,7 +201,7 @@
       "onlyOwnerRevoke": "Only the workspace owner can revoke access for a member with the {{role}} role.",
       "cannotLogoutSelf": "You cannot log yourself out from here",
       "ownerNoLogout": "The workspace owner cannot be logged out",
-      "intro": "Users by default have a mail registered in shelf and can get reminders, log in or perform other actions. Read more about our <link>permissions here</link>.",
+      "intro": "Users by default have a mail registered in shelf and can get reminders, log in or perform other actions. Read more about our <anchor>permissions here</anchor>.",
       "invite": "Invite a user",
       "emptyTitle": "No team members yet",
       "emptyText": "Invite team members to collaborate on asset management within your workspace.",

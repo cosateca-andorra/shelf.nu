@@ -602,7 +602,7 @@ export default function GiveKitCustody() {
             <Trans
               i18nKey="kits.assignCustody.bookingWarning"
               components={{
-                link: (
+                anchor: (
                   <Link
                     to={`/bookings/${kit.assetKits[0]?.asset.bookingAssets[0]?.booking.id}`}
                     className="underline"

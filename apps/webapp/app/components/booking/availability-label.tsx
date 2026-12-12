@@ -174,7 +174,7 @@ export function AvailabilityLabel({
               i18nKey="bookings.availability.alreadyBookedWith"
               values={{ name: conflictingBooking?.name }}
               components={{
-                link: (
+                anchor: (
                   <Button
                     to={`/bookings/${conflictingBooking.id}`}
                     target="_blank"
@@ -234,7 +234,7 @@ export function AvailabilityLabel({
               i18nKey="bookings.availability.checkedOutWith"
               values={{ name: conflictingBooking?.name }}
               components={{
-                link: (
+                anchor: (
                   <Link
                     to={`${SERVER_URL}/bookings/${conflictingBooking.id}`}
                     target="_blank"

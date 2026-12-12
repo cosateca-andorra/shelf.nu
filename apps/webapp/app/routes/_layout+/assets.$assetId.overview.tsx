@@ -1477,7 +1477,7 @@ export default function AssetOverview() {
                                 <Trans
                                   i18nKey="assets.overview.barcodesSupportText"
                                   components={{
-                                    link: (
+                                    anchor: (
                                       <Button
                                         variant="link"
                                         target="_blank"

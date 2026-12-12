@@ -201,7 +201,7 @@
       "onlyOwnerRevoke": "Només el propietari de l'espai de treball pot revocar l'accés d'un membre amb el rol {{role}}.",
       "cannotLogoutSelf": "No pots tancar la teva pròpia sessió des d'aquí",
       "ownerNoLogout": "No es pot tancar la sessió del propietari de l'espai de treball",
-      "intro": "Per defecte, els usuaris tenen un correu registrat a Shelf i poden rebre recordatoris, iniciar sessió o fer altres accions. Més informació sobre els nostres <link>permisos aquí</link>.",
+      "intro": "Per defecte, els usuaris tenen un correu registrat a Shelf i poden rebre recordatoris, iniciar sessió o fer altres accions. Més informació sobre els nostres <anchor>permisos aquí</anchor>.",
       "invite": "Convida un usuari",
       "emptyTitle": "Encara no hi ha membres de l'equip",
       "emptyText": "Convida membres de l'equip perquè col·laborin en la gestió d'actius dins del teu espai de treball.",

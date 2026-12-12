@@ -121,7 +121,7 @@ function ImportContentBody({
             i18nKey="assets.importPage.fork"
             components={{
               b: <b />,
-              link: <Button variant="link" to="/assets/import-update" />,
+              anchor: <Button variant="link" to="/assets/import-update" />,
             }}
           />
         </p>

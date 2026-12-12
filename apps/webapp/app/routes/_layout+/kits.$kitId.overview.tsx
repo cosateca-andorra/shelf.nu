@@ -221,7 +221,7 @@ export default function KitOverview() {
                       <Trans
                         i18nKey="kits.overview.barcodesSupportText"
                         components={{
-                          link: (
+                          anchor: (
                             <Button
                               variant="link"
                               target="_blank"

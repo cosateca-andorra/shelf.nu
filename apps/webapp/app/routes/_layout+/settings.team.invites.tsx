@@ -171,7 +171,7 @@ export default function UserInvitesSetting() {
         <Trans
           i18nKey="settings.users.intro"
           components={{
-            link: (
+            anchor: (
               <Link to={ROLES_HELP_URL} target="_blank" className="underline" />
             ),
           }}

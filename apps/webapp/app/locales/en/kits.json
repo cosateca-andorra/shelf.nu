@@ -89,7 +89,7 @@
       "totalValueTooltip": "A sum of all assets' values in this kit. If no assets are present, this will be zero.",
       "barcodes": "Barcodes ({{count}})",
       "barcodesSupportTitle": "Barcodes support",
-      "barcodesSupportText": "Want to know more about barcodes? Check out our knowledge base article on <link>barcode support</link>"
+      "barcodesSupportText": "Want to know more about barcodes? Check out our knowledge base article on <anchor>barcode support</anchor>"
     },
     "assets": {
       "title": "{{name}}'s assets",
@@ -177,7 +177,7 @@
       "aboutToMember": "You're about to assign custody to one of your team members. All the assets in this kit will also be assigned the same custody.",
       "teamMembers": "Team members",
       "selectMemberPlaceholder": "Select a team member",
-      "bookingWarning": "Kit is part of an <link>upcoming booking</link>. You will not be able to check-out your booking if this kit has custody.",
+      "bookingWarning": "Kit is part of an <anchor>upcoming booking</anchor>. You will not be able to check-out your booking if this kit has custody.",
       "cancel": "Cancel",
       "confirm": "Confirm"
     },

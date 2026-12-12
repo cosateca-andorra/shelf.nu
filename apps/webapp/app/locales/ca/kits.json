@@ -89,7 +89,7 @@
       "totalValueTooltip": "Suma dels valors de tots els actius d'aquest kit. Si no hi ha cap actiu, serà zero.",
       "barcodes": "Codis de barres ({{count}})",
       "barcodesSupportTitle": "Suport de codis de barres",
-      "barcodesSupportText": "Vols saber més sobre els codis de barres? Consulta el nostre article de la base de coneixement sobre el <link>suport de codis de barres</link>"
+      "barcodesSupportText": "Vols saber més sobre els codis de barres? Consulta el nostre article de la base de coneixement sobre el <anchor>suport de codis de barres</anchor>"
     },
     "assets": {
       "title": "Actius de {{name}}",
@@ -177,7 +177,7 @@
       "aboutToMember": "Estàs a punt d'assignar la custòdia a un dels membres de l'equip. Tots els actius d'aquest kit també rebran la mateixa custòdia.",
       "teamMembers": "Membres de l'equip",
       "selectMemberPlaceholder": "Selecciona un membre de l'equip",
-      "bookingWarning": "El kit forma part d'una <link>reserva propera</link>. No podràs lliurar la reserva si aquest kit té custòdia.",
+      "bookingWarning": "El kit forma part d'una <anchor>reserva propera</anchor>. No podràs lliurar la reserva si aquest kit té custòdia.",
       "cancel": "Cancel·la",
       "confirm": "Confirma"
     },
