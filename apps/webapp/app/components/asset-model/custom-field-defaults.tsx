@@ -11,6 +11,7 @@
  * @see {@link file://./../../modules/asset-model/defaults.server.ts}
  */
 import type { Currency } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import type { ICustomFieldValueJson } from "~/modules/asset/types";
 import type { ModelDefaultFieldOption } from "~/modules/asset-model/defaults.server";
 import { OptionSelect } from "../assets/custom-fields-inputs";
@@ -43,6 +44,7 @@ export function AssetModelCustomFieldDefaults({
   errors,
   disabled,
 }: Props) {
+  const { t } = useTranslation();
   /** A saved default in the spelling its input expects. */
   const valueFor = (id: string) => {
     const raw = values[id]?.raw;
@@ -52,12 +54,12 @@ export function AssetModelCustomFieldDefaults({
   if (fields.length === 0) {
     return (
       <FormRow
-        rowLabel="Default custom field values"
-        subHeading="Your workspace has no custom fields yet."
+        rowLabel={t("assets.amodel.defaultsTitle")}
+        subHeading={t("assets.amodel.noCf")}
         className="border-b-0 py-[10px]"
       >
         <Button to="/settings/custom-fields/new" variant="secondary">
-          Create a custom field
+          {t("assets.amodel.createCf")}
         </Button>
       </FormRow>
     );
@@ -65,20 +67,22 @@ export function AssetModelCustomFieldDefaults({
 
   return (
     <div className="border-t pt-4">
-      <h3 className="text-[16px] font-semibold">Default custom field values</h3>
+      <h3 className="text-[16px] font-semibold">
+        {t("assets.amodel.defaultsTitle")}
+      </h3>
       <p className="mb-2 text-[14px] text-gray-600">
-        When an asset joins this model, these fill its empty fields. Values the
-        asset already has are never replaced, and the asset can change them
-        afterwards. Yes/no fields can't have a default.
+        {t("assets.amodel.defaultsText")}
       </p>
       {fields.map((field) => {
         const name = `cf-${field.id}`;
         const error = errors[name];
         const scope =
           field.categories.length > 0
-            ? `Only for assets in: ${field.categories
-                .map((category) => category.name)
-                .join(", ")}.`
+            ? t("assets.amodel.onlyFor", {
+                names: field.categories
+                  .map((category) => category.name)
+                  .join(", "),
+              })
             : undefined;
         const subHeading = [field.helpText, scope].filter(Boolean).join(" ");
 

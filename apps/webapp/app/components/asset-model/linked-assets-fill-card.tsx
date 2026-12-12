@@ -9,6 +9,7 @@
  * @see {@link file://./../../routes/_layout+/settings.asset-models.$assetModelId_.edit.tsx}
  * @see {@link file://./../../modules/asset-model/defaults.server.ts}
  */
+import { Trans, useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { useDisabled } from "~/hooks/use-disabled";
 import type { LinkedAssetsFillSummary } from "~/modules/asset-model/defaults.server";
@@ -25,6 +26,7 @@ export function LinkedAssetsFillCard({
 }: {
   summary: LinkedAssetsFillSummary;
 }) {
+  const { t } = useTranslation();
   // Its own fetcher, so saving the model form below never shows this button
   // as busy. The action redirects back here, which reloads the summary.
   const fetcher = useFetcher();
@@ -34,8 +36,7 @@ export function LinkedAssetsFillCard({
     return null;
   }
 
-  const assetsLabel =
-    summary.assetCount === 1 ? "1 asset" : `${summary.assetCount} assets`;
+  const assetsLabel = t("assets.amodel.asset", { count: summary.assetCount });
 
   return (
     <Card className="m-0 w-full lg:max-w-[880px]">
@@ -43,26 +44,34 @@ export function LinkedAssetsFillCard({
         <input type="hidden" name="intent" value="fillLinkedAssets" />
         <div>
           <h3 className="text-[16px] font-semibold">
-            {assetsLabel} in this model{" "}
-            {summary.assetCount === 1 ? "has" : "have"} empty fields its
-            defaults can fill
+            {t("assets.amodel.fillTitle", {
+              count: summary.assetCount,
+              assets: assetsLabel,
+            })}
           </h3>
           <p className="text-[14px] text-gray-600">
-            Defaults only fill assets as they join the model. You can fill the
-            assets already in it now. Values they already have stay as they are.
+            {t("assets.amodel.fillText")}
           </p>
         </div>
         <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[14px] text-gray-700">
           {summary.fields.map((field) => (
             <li key={field.label}>
-              <b>{field.label}</b>: {field.count}{" "}
-              {field.count === 1 ? "asset" : "assets"}
+              <Trans
+                i18nKey="assets.amodel.fieldCount"
+                values={{
+                  label: field.label,
+                  assets: t("assets.amodel.asset", { count: field.count }),
+                }}
+                components={{ b: <b /> }}
+              />
             </li>
           ))}
         </ul>
         <div>
           <Button type="submit" variant="secondary" disabled={disabled}>
-            {disabled ? "Filling..." : `Fill empty fields on ${assetsLabel}`}
+            {disabled
+              ? t("assets.amodel.filling")
+              : t("assets.amodel.fillBtn", { assets: assetsLabel })}
           </Button>
         </div>
       </fetcher.Form>

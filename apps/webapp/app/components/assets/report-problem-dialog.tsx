@@ -11,6 +11,7 @@
  */
 import type { FormEvent } from "react";
 import { useReducer } from "react";
+import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import Input from "~/components/forms/input";
 import { Button } from "~/components/shared/button";
@@ -115,6 +116,7 @@ export function ReportProblemDialog({
   onOpenChange,
   returnFocusTo,
 }: ReportProblemDialogProps) {
+  const { t } = useTranslation();
   const fetcher = useFetcher<ReportProblemResponse>({
     key: `report-problem-${assetId}`,
   });
@@ -199,7 +201,7 @@ export function ReportProblemDialog({
               variant="primary"
               onClick={() => onOpenChange(false)}
             >
-              Close
+              {t("assets.report.close")}
             </Button>
           </AlertDialogFooter>
         ) : (
@@ -212,8 +214,8 @@ export function ReportProblemDialog({
               ref={textareaRef}
               name="content"
               inputType="textarea"
-              label="What is wrong?"
-              placeholder="For example: the battery does not charge."
+              label={t("assets.report.label")}
+              placeholder={t("assets.report.placeholder")}
               rows={4}
               required
               characterLimit={PROBLEM_REPORT_MAX_LENGTH}
@@ -228,10 +230,12 @@ export function ReportProblemDialog({
                 disabled={disabled}
                 onClick={() => onOpenChange(false)}
               >
-                Cancel
+                {t("assets.cancel")}
               </Button>
               <Button type="submit" variant="primary" disabled={disabled}>
-                {disabled ? "Sending..." : "Send"}
+                {disabled
+                  ? t("assets.report.sending")
+                  : t("assets.report.send")}
               </Button>
             </AlertDialogFooter>
           </fetcher.Form>

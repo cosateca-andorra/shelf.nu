@@ -1,4 +1,5 @@
 import { archivedAssetBlockedReason } from "@shelf/labels";
+import { useTranslation } from "react-i18next";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import {
   data,
@@ -21,6 +22,7 @@ import Header from "~/components/layout/header";
 import { Button } from "~/components/shared/button";
 import { Spinner } from "~/components/shared/spinner";
 import { useCanArchiveAssets } from "~/hooks/use-can-archive-assets";
+import { getT } from "~/i18n.server";
 import { ASSET_MODEL_IMAGE_SELECT } from "~/modules/asset/image-select";
 import { duplicateAsset, getAsset } from "~/modules/asset/service.server";
 import { canDuplicateAsset } from "~/modules/asset/utils";
@@ -51,6 +53,7 @@ export const meta = () => [{ title: appendToMetaTitle("Duplicate asset") }];
  *   permission or the asset is not in the active organization
  */
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
   const { assetId } = getParams(params, z.object({ assetId: z.string() }), {
@@ -80,8 +83,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
 
     return payload({
       header: {
-        title: `Duplicate asset`,
-        subHeading: "Choose the amount of duplicates you want to create.",
+        title: t("assets.pages.dupTitle"),
+        subHeading: t("assets.pages.dupSub"),
       },
       showModal: true,
       asset,
@@ -182,6 +185,7 @@ export function links() {
  * action are shown below the buttons.
  */
 export default function DuplicateAsset() {
+  const { t } = useTranslation();
   const zo = useZorm("DuplicateAsset", DuplicateAssetSchema);
   const { asset } = useLoaderData<typeof loader>();
   const navigation = useNavigation();
@@ -237,10 +241,10 @@ export default function DuplicateAsset() {
 
           <Input
             type="number"
-            label="Amount of duplicates"
+            label={t("assets.pages.dupAmount")}
             name={zo.fields.amountOfDuplicates()}
             defaultValue={1}
-            placeholder="How many duplicates assets you want to create for this asset ?"
+            placeholder={t("assets.pages.dupPlaceholder")}
             className="w-full"
             disabled={disabled}
             required
@@ -256,7 +260,7 @@ export default function DuplicateAsset() {
           {/* A copy is a new, working asset: it never inherits the state. */}
           {asset.outOfServiceAt && !isArchived ? (
             <p className="w-full text-sm text-gray-600">
-              This asset is out of service. The copies start in service.
+              {t("assets.pages.dupOutOfService")}
             </p>
           ) : null}
 
@@ -265,7 +269,9 @@ export default function DuplicateAsset() {
               id="duplicate-archived"
               className="w-full rounded border border-warning-300 bg-warning-25 p-4 text-sm text-warning-700"
             >
-              <span className="block font-medium">Asset is archived</span>
+              <span className="block font-medium">
+                {t("assets.pages.dupArchived")}
+              </span>
               {archivedAssetBlockedReason({ canReinstate })}
             </p>
           ) : null}
@@ -275,10 +281,10 @@ export default function DuplicateAsset() {
               id="duplicate-no-units"
               className="w-full rounded border border-warning-300 bg-warning-25 p-4 text-sm text-warning-700"
             >
-              <span className="block font-medium">No units to copy</span>
-              This asset has no units in stock, and a quantity-tracked asset
-              needs at least 1. Add stock with Adjust quantity, then duplicate
-              it.
+              <span className="block font-medium">
+                {t("assets.pages.dupNoUnits")}
+              </span>
+              {t("assets.pages.dupNoUnitsText")}
             </p>
           )}
         </div>
@@ -289,7 +295,7 @@ export default function DuplicateAsset() {
             width="full"
             disabled={isProcessing}
           >
-            Cancel
+            {t("assets.cancel")}
           </Button>
           <Button
             variant="primary"

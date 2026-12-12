@@ -16,6 +16,7 @@
 import { useEffect } from "react";
 import type { AssetModel } from "@prisma/client";
 import { useAtom, useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useZorm } from "react-zorm";
 import {
   assetModelImageErrorAtom,
@@ -24,6 +25,7 @@ import {
 import { useAutoFocus } from "~/hooks/use-auto-focus";
 import { useDisabled } from "~/hooks/use-disabled";
 import useFetcherWithReset from "~/hooks/use-fetcher-with-reset";
+import { translateMessage } from "~/i18n";
 import type { action } from "~/routes/_layout+/settings.asset-models.new";
 import { ACCEPT_SUPPORTED_IMAGES } from "~/utils/constants";
 import { getValidationErrors } from "~/utils/http";
@@ -57,6 +59,7 @@ export default function InlineAssetModelForm({
   onCancel,
   onSuccess,
 }: InlineAssetModelFormProps) {
+  const { t } = useTranslation();
   const zo = useZorm("AssetModelForm", AssetModelFormSchema);
   const fetcher = useFetcherWithReset<typeof action>();
   const nameInputRef = useAutoFocus<HTMLInputElement>();
@@ -104,8 +107,8 @@ export default function InlineAssetModelForm({
     >
       <Input
         ref={nameInputRef}
-        label="Name"
-        placeholder="Asset model name"
+        label={t("assets.amodel.name")}
+        placeholder={t("assets.amodel.namePlaceholder")}
         className="w-full"
         inputClassName="w-full"
         name={zo.fields.name()}
@@ -115,8 +118,8 @@ export default function InlineAssetModelForm({
         required={zodFieldIsRequired(AssetModelFormSchema.shape.name)}
       />
       <Input
-        label="Description"
-        placeholder="Description (optional)"
+        label={t("assets.amodel.description")}
+        placeholder={t("assets.amodel.descOptional")}
         className="w-full"
         inputClassName="w-full"
         name={zo.fields.description()}
@@ -126,7 +129,7 @@ export default function InlineAssetModelForm({
 
       <div>
         <Input
-          label="Image"
+          label={t("assets.amodel.image")}
           // Input spreads unknown props straight onto the <input> and adds no
           // describedby of its own, so this is the only link between the field
           // and its format/size requirements for assistive tech.
@@ -140,8 +143,7 @@ export default function InlineAssetModelForm({
           inputClassName="border-0 shadow-none p-0 rounded-none"
         />
         <p id={IMAGE_HELP_ID} className="mt-1 text-[12px] text-gray-500">
-          Optional. Shown on every asset of this model that has no image of its
-          own. PNG, JPG, JPEG or WebP, max. 8 MB.
+          {t("assets.amodel.imageOptional")}
         </p>
       </div>
 
@@ -155,17 +157,17 @@ export default function InlineAssetModelForm({
               className="flex-1"
               disabled={disabled}
             >
-              Cancel
+              {t("assets.cancel")}
             </Button>
           ) : null}
           <Button type="submit" className="flex-1" disabled={disabled}>
-            {disabled ? "Creating..." : "Create"}
+            {disabled ? t("assets.amodel.creating") : t("assets.amodel.create")}
           </Button>
         </div>
 
         {fetcher.data?.error ? (
           <p className="mt-3 text-sm text-error-500">
-            {fetcher.data.error.message}
+            {translateMessage(t, fetcher.data.error.message)}
           </p>
         ) : null}
       </div>
