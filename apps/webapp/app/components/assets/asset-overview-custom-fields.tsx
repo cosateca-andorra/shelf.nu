@@ -13,6 +13,7 @@ import type { RenderableTreeNode } from "@markdoc/markdoc";
 import type { Currency } from "@prisma/client";
 import { CustomFieldFormat, CustomFieldType } from "@prisma/client";
 import type { LinkTitles } from "@shelf/links";
+import { useTranslation } from "react-i18next";
 import Input from "~/components/forms/input";
 import { Switch } from "~/components/forms/switch";
 import { linkInputProps } from "~/components/links/link-input-props";
@@ -57,13 +58,17 @@ export function CustomFieldsCard({
   rows,
   ...rowProps
 }: CustomFieldRowProps & { rows: OverviewRow[] }) {
+  const { t } = useTranslation();
   const hasRows =
     rows.some((row) => row.storedValue) ||
     (rowProps.canEditAsset && rows.length > 0);
   if (!hasRows) return null;
   return (
     <>
-      <TextualDivider text="Custom fields" className="mb-8 pt-3 lg:hidden" />
+      <TextualDivider
+        text={t("assets.forms.cfTitle")}
+        className="mb-8 pt-3 lg:hidden"
+      />
       <Card className="my-3 px-[-4] py-[-5] md:border">
         <ul className="item-information">
           {rows.map((row) => (
@@ -88,6 +93,7 @@ function CustomFieldRow({
   locale,
   currency,
 }: CustomFieldRowProps & { row: OverviewRow }) {
+  const { t } = useTranslation();
   const { prefs } = useDateFormatter();
   const hasValue = !!storedValue;
   /**
@@ -148,7 +154,7 @@ function CustomFieldRow({
             )}
           </div>
         ) : (
-          <span className="text-gray-400">Not set</span>
+          <span className="text-gray-400">{t("assets.forms.notSet")}</span>
         )
       }
       renderEditor={() => {
@@ -194,7 +200,7 @@ function CustomFieldRow({
                 defaultValue={rawValue}
                 className="w-full rounded border border-gray-300 px-3 py-2 text-sm"
               >
-                <option value="">Select an option</option>
+                <option value="">{t("assets.forms.selectOption")}</option>
                 {(def.options as string[] | null)
                   ?.filter((o: string) => o !== null && o !== "")
                   .map((option: string, index: number) => (
@@ -256,6 +262,7 @@ function BooleanCustomFieldEditor({
   initialChecked: boolean;
   initialIsUnset?: boolean;
 }) {
+  const { t } = useTranslation();
   const [isUnset, setIsUnset] = useState(initialIsUnset);
   const [checked, setChecked] = useState(initialChecked);
   return (
@@ -274,7 +281,7 @@ function BooleanCustomFieldEditor({
         }}
       />
       <span className="text-sm text-gray-600">
-        {isUnset ? `${label} (not set)` : label}
+        {isUnset ? t("assets.forms.notSetLabel", { label }) : label}
       </span>
       {/*
        * Clear is only offered when the field was originally unset
@@ -289,7 +296,7 @@ function BooleanCustomFieldEditor({
           onClick={() => setIsUnset(true)}
           className="text-xs text-gray-400 underline hover:text-gray-600"
         >
-          Clear
+          {t("assets.forms.clear")}
         </button>
       )}
     </div>

@@ -9,6 +9,7 @@ import {
   PopoverContent,
 } from "@radix-ui/react-popover";
 import { Search } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useLoaderData, useNavigation } from "react-router";
 import { linkInputProps } from "~/components/links/link-input-props";
 import { useDateFormatter } from "~/hooks/use-date-formatter";
@@ -54,6 +55,7 @@ export default function AssetCustomFields({
   fieldErrors: Record<string, string | undefined>;
   modelPrefill?: ModelPrefill;
 }) {
+  const { t } = useTranslation();
   const { customFields, asset } = useLoaderData<typeof loader>();
 
   const customFieldsValues =
@@ -231,7 +233,9 @@ export default function AssetCustomFields({
   return (
     <div className="border-b pb-6">
       <div className=" border-t py-5">
-        <h2 className="mb-1 text-[18px] font-semibold">Custom Fields</h2>
+        <h2 className="mb-1 text-[18px] font-semibold">
+          {t("assets.forms.cfHeading")}
+        </h2>
         {canManageCustomFields ? (
           <Button
             to="/settings/custom-fields"
@@ -239,7 +243,7 @@ export default function AssetCustomFields({
             target="_blank"
             variant="link"
           >
-            Manage custom fields
+            {t("assets.forms.manageCf")}
           </Button>
         ) : null}
       </div>
@@ -247,7 +251,7 @@ export default function AssetCustomFields({
         <>
           {requiredFields.length > 0 && (
             <div className="border-t pt-4">
-              <h5>Required Fields</h5>
+              <h5>{t("assets.forms.required")}</h5>
               {requiredFields.map((field, index) => (
                 <FormRow
                   key={field.id + index}
@@ -280,7 +284,7 @@ export default function AssetCustomFields({
           )}
           {optionalFields.length > 0 && (
             <div className="border-t pt-4">
-              <h5>Optional Fields</h5>
+              <h5>{t("assets.forms.optional")}</h5>
               {optionalFields.map((field, index) => (
                 <FormRow
                   key={field.id + index}
@@ -319,10 +323,10 @@ export default function AssetCustomFields({
               <div className="mb-4 inline-flex items-center justify-center rounded-full border-8 border-solid border-gray-50 bg-gray-100 p-2 text-gray-600">
                 <SearchIcon />
               </div>
-              <h4 className="mb-6 text-base">No active custom fields</h4>
+              <h4 className="mb-6 text-base">{t("assets.forms.noCf")}</h4>
               {canManageCustomFields ? (
                 <Button to="/settings/custom-fields/new" variant="primary">
-                  Create custom fields
+                  {t("assets.forms.createCf")}
                 </Button>
               ) : null}
             </div>
@@ -377,6 +381,7 @@ export function OptionSelect({
   /** Disables the trigger, e.g. while the form submits. */
   disabled?: boolean;
 }) {
+  const { t } = useTranslation();
   // State for popover, search, selection
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
   const [value, setValue] = useState(getCustomFieldVal(field.id) || "");
@@ -484,7 +489,9 @@ export function OptionSelect({
               <Search className="ml-4 size-4 text-gray-500" />
               <input
                 ref={searchInputRef}
-                placeholder={`Search ${field.name}...`}
+                placeholder={t("assets.forms.searchField", {
+                  name: field.name,
+                })}
                 className="border-0 px-4 py-2 pl-2 text-[14px] focus:border-0 focus:ring-0"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -494,7 +501,9 @@ export function OptionSelect({
 
             {/* Options list */}
             {filteredOptions.length === 0 ? (
-              <div className="max-w-[400px] p-4">No options found</div>
+              <div className="max-w-[400px] p-4">
+                {t("assets.forms.noOptions")}
+              </div>
             ) : (
               filteredOptions.map((option, index) => {
                 const isSelected = value === option;

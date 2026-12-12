@@ -41,6 +41,8 @@ import {
   shortfallUnits,
   type StockStatus,
 } from "@shelf/quantity-control";
+import type { TFunction } from "i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { Badge } from "~/components/shared/badge";
 import { EmptyTableValue } from "~/components/shared/empty-table-value";
@@ -49,6 +51,7 @@ import {
   HoverCardContent,
   HoverCardTrigger,
 } from "~/components/shared/hover-card";
+import { translateMessage } from "~/i18n";
 import { BADGE_COLORS, type BadgeColorScheme } from "~/utils/badge-colors";
 
 /**
@@ -206,13 +209,20 @@ function DetailRow({
  */
 export function stockStatusText(
   status: Exclude<StockStatus, "NO_THRESHOLD">,
-  breakdown?: StockStatusBreakdown | null
+  breakdown?: StockStatusBreakdown | null,
+  t?: TFunction
 ): string {
+  const label = (key: keyof typeof STOCK_STATUS_LABELS) =>
+    t
+      ? translateMessage(t, STOCK_STATUS_LABELS[key])
+      : STOCK_STATUS_LABELS[key];
   const shortBy =
     status === "SHORT" && breakdown ? shortfallUnits(breakdown) : 0;
   return shortBy > 0
-    ? `${STOCK_STATUS_LABELS.SHORT} by ${shortBy}`
-    : STOCK_STATUS_LABELS[status];
+    ? t
+      ? t("assets.stock.shortBy", { label: label("SHORT"), count: shortBy })
+      : `${STOCK_STATUS_LABELS.SHORT} by ${shortBy}`
+    : label(status);
 }
 
 function StockStatusDetail({
@@ -227,6 +237,7 @@ function StockStatusDetail({
   status: Exclude<StockStatus, "NO_THRESHOLD">;
   breakdown: StockStatusBreakdown;
 }) {
+  const { t } = useTranslation();
   const {
     total,
     available,
@@ -245,9 +256,9 @@ function StockStatusDetail({
 
   /** The claims that actually hold units. Empty ⇒ the box is skipped entirely. */
   const claims = [
-    { label: "In custody", value: inCustody },
-    { label: "In kits", value: inKits },
-    { label: "Checked out", value: checkedOut },
+    { label: t("assets.stock.inCustody"), value: inCustody },
+    { label: t("assets.stock.inKits"), value: inKits },
+    { label: t("assets.stock.checkedOut"), value: checkedOut },
   ].filter((claim) => claim.value > 0);
 
   /**
@@ -258,22 +269,21 @@ function StockStatusDetail({
    */
   const reason =
     status === "SHORT"
-      ? `${withUnit(
-          committedUnits({ inCustody, inKits, peakBooked })
-        )} needed at the busiest point ahead, but you only own ${withUnit(
-          total
-        )}`
+      ? t("assets.stock.reasonShort", {
+          needed: withUnit(committedUnits({ inCustody, inKits, peakBooked })),
+          total: withUnit(total),
+        })
       : status === "NONE_FREE"
-      ? `Nothing free to hand over, out of ${withUnit(total)} owned`
+      ? t("assets.stock.reasonNone", { total: withUnit(total) })
       : status === "LOW"
-      ? `${withUnit(
-          available
-        )} available, at or below your min quantity of ${withUnit(
-          minQuantity ?? 0
-        )}`
-      : `${withUnit(
-          available
-        )} available, above your min quantity of ${withUnit(minQuantity ?? 0)}`;
+      ? t("assets.stock.reasonLow", {
+          available: withUnit(available),
+          min: withUnit(minQuantity ?? 0),
+        })
+      : t("assets.stock.reasonEnough", {
+          available: withUnit(available),
+          min: withUnit(minQuantity ?? 0),
+        });
 
   /**
    * `LOW` and `ENOUGH` are DEFINED against the reorder point, so their reason
@@ -286,13 +296,17 @@ function StockStatusDetail({
   return (
     <div className="flex max-w-xs flex-col gap-2 text-left">
       <p className="text-sm font-medium text-gray-900">
-        {stockStatusText(status, breakdown)}
+        {stockStatusText(status, breakdown, t)}
       </p>
       <p className="text-xs text-gray-600">{reason}</p>
 
       {claims.length > 0 ? (
         <div className="rounded border border-gray-200 bg-gray-50 p-2">
-          <DetailRow label="Total quantity" value={total} unit={unit} />
+          <DetailRow
+            label={translateMessage(t, "Total quantity")}
+            value={total}
+            unit={unit}
+          />
           {claims.map((claim) => (
             <DetailRow
               key={claim.label}
@@ -304,7 +318,7 @@ function StockStatusDetail({
           ))}
           <DetailRow
             op="="
-            label={ASSET_QUANTITY_FIGURE_LABELS.FREE_NOW}
+            label={translateMessage(t, ASSET_QUANTITY_FIGURE_LABELS.FREE_NOW)}
             value={available}
             unit={unit}
             isResult
@@ -316,28 +330,25 @@ function StockStatusDetail({
         <p className="text-xs text-gray-500">
           {/* The peak is what the verdict judged; the biggest booking is named
               when we know it, because "a booking" leaves the reader hunting. */}
-          Bookings need up to{" "}
-          <span className="font-medium text-gray-700">
-            {withUnit(peakBooked)}
-          </span>{" "}
-          at once
-          {topBooking ? (
-            <>
-              ; the biggest upcoming booking,{" "}
-              <span className="font-medium text-gray-700">
-                {topBooking.name}
-              </span>
-              , asks for {withUnit(topBooking.units)}
-            </>
-          ) : null}
-          . Units that have not left yet are still on the shelf, so they are not
-          taken off Free now.
+          <Trans
+            i18nKey={
+              topBooking
+                ? "assets.stock.bookingsNeedBiggest"
+                : "assets.stock.bookingsNeed"
+            }
+            values={{
+              peak: withUnit(peakBooked),
+              name: topBooking?.name,
+              units: topBooking ? withUnit(topBooking.units) : "",
+            }}
+            components={{ b: <span className="font-medium text-gray-700" /> }}
+          />
         </p>
       ) : null}
 
       {showReorderPoint ? (
         <p className="text-xs text-gray-500">
-          Min quantity: {withUnit(minQuantity ?? 0)}
+          {t("assets.stock.minQuantity", { value: withUnit(minQuantity ?? 0) })}
         </p>
       ) : null}
 
@@ -361,7 +372,7 @@ function StockStatusDetail({
           className="mt-1 block truncate border-t border-gray-200 pt-2 text-xs text-gray-700 underline decoration-gray-300 underline-offset-2 hover:text-gray-900 hover:decoration-gray-500"
           title={topBooking.name}
         >
-          Open booking
+          {t("assets.stock.openBooking")}
         </Link>
       ) : null}
     </div>
@@ -376,6 +387,7 @@ function StockStatusDetail({
  *   for quantity assets with no reorder point set.
  */
 export function StockStatusBadge({ status, breakdown }: StockStatusBadgeProps) {
+  const { t } = useTranslation();
   if (!status || status === "NO_THRESHOLD") {
     /**
      * The blank cell earns a hover too, when we have the figures: it is the
@@ -388,7 +400,7 @@ export function StockStatusBadge({ status, breakdown }: StockStatusBadgeProps) {
           <HoverCardTrigger asChild>
             <button
               type="button"
-              aria-label="No min quantity set"
+              aria-label={t("assets.stock.noMinSet")}
               className="cursor-default rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
             >
               <EmptyTableValue />
@@ -398,22 +410,24 @@ export function StockStatusBadge({ status, breakdown }: StockStatusBadgeProps) {
             <HoverCardContent className="w-auto max-w-xs p-3">
               <div className="flex flex-col gap-1.5 text-left">
                 <p className="text-sm font-medium text-gray-900">
-                  No min quantity
+                  {t("assets.stock.noMin")}
                 </p>
                 <p className="text-xs text-gray-600">
-                  {breakdown.available} of {breakdown.total}
-                  {breakdown.unitOfMeasure
-                    ? ` ${breakdown.unitOfMeasure}`
-                    : ""}{" "}
-                  available. Set a min quantity and Shelf will flag this asset
-                  once it drops to that level.
+                  {t("assets.stock.noMinText", {
+                    available: breakdown.available,
+                    total: `${breakdown.total}${
+                      breakdown.unitOfMeasure
+                        ? ` ${breakdown.unitOfMeasure}`
+                        : ""
+                    }`,
+                  })}
                 </p>
                 {breakdown.assetId ? (
                   <Link
                     to={`/assets/${breakdown.assetId}/edit`}
                     className="text-xs text-gray-700 underline decoration-gray-300 underline-offset-2 hover:text-gray-900 hover:decoration-gray-500"
                   >
-                    Set a min quantity
+                    {t("assets.stock.setMin")}
                   </Link>
                 ) : null}
               </div>
@@ -428,7 +442,7 @@ export function StockStatusBadge({ status, breakdown }: StockStatusBadgeProps) {
   const colors = STOCK_STATUS_COLORS[status];
   const badge = (
     <Badge color={colors.bg} textColor={colors.text}>
-      {stockStatusText(status, breakdown)}
+      {stockStatusText(status, breakdown, t)}
     </Badge>
   );
 
@@ -451,7 +465,9 @@ export function StockStatusBadge({ status, breakdown }: StockStatusBadgeProps) {
       <HoverCardTrigger asChild>
         <button
           type="button"
-          aria-label={`${stockStatusText(status, breakdown)}: show levels`}
+          aria-label={t("assets.stock.showLevels", {
+            status: stockStatusText(status, breakdown, t),
+          })}
           className="cursor-default rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
         >
           {badge}

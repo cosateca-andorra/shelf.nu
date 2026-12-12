@@ -105,5 +105,7 @@
   "You must type \"I AGREE\" to confirm the bulk update.": "Has d'escriure \"I AGREE\" per confirmar l'actualització en bloc.",
   "Total quantity": "Quantitat total",
   "Free now": "Lliure ara",
-  "Reserved": "Reservada"
+  "Reserved": "Reservada",
+  "Asset back in service": "Actiu de nou en servei",
+  "Its reason and expected-back date are cleared.": "El motiu i la data de retorn prevista s'esborren."
 }

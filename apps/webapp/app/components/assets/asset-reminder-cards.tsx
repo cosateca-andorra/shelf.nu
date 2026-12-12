@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { RepeatIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { describeRecurrence } from "~/modules/asset-reminder/recurrence";
 import { type loader } from "~/routes/_layout+/assets.$assetId.overview";
@@ -17,6 +18,7 @@ export function AssetReminderCards({
   className,
   style,
 }: AssetReminderCardsProps) {
+  const { t } = useTranslation();
   const { asset, reminders } = useLoaderData<typeof loader>();
 
   if (!reminders.length) {
@@ -26,14 +28,14 @@ export function AssetReminderCards({
   return (
     <div className={tw("rounded border bg-white", className)} style={style}>
       <div className="flex items-center justify-between gap-4 border-b px-4 py-3">
-        <h5>Reminders</h5>
+        <h5>{t("assets.cards.reminders")}</h5>
 
         <Button
           to={`/assets/${asset.id}/reminders`}
           variant="block-link-gray"
           className="!mt-0"
         >
-          View all
+          {t("assets.cards.viewAll")}
         </Button>
       </div>
 
