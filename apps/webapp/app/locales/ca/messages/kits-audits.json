@@ -9,5 +9,15 @@
   "QR code": "Codi QR",
   "Barcode": "Codi de barres",
   "SAM ID": "ID SAM",
-  "Manual GPS update": "Actualització manual del GPS"
+  "Manual GPS update": "Actualització manual del GPS",
+  "Audits": "Auditories",
+  "Add powerful audit capabilities to your workspace.": "Afegeix potents funcions d'auditoria a l'espai de treball.",
+  "Contact your workspace owner to enable the Audits add-on for your organization.": "Contacta amb el propietari de l'espai de treball per activar el complement d'Auditories.",
+  "Create audits and assign auditors to verify your assets": "Crea auditories i assigna auditors per verificar els actius",
+  "Set due dates and track progress in real-time": "Defineix dates límit i segueix el progrés en temps real",
+  "Use QR code scanning for quick asset verification": "Utilitza l'escaneig de codis QR per verificar els actius ràpidament",
+  "Generate detailed audit reports": "Genera informes d'auditoria detallats",
+  "Audits track assets, not kits. Scan the kit's individual assets.": "Les auditories fan el seguiment d'actius, no de kits. Escaneja els actius individuals del kit.",
+  "Audits track assets. Scan the kit's assets instead.": "Les auditories fan el seguiment d'actius. Escaneja'n els actius del kit.",
+  "Earlier": "Anteriors"
 }

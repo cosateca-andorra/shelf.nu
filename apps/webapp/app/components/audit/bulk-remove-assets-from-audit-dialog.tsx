@@ -60,7 +60,7 @@ export default function BulkRemoveAssetsFromAuditDialog() {
               disabled={disabled}
               className="border-error-600 bg-error-600 hover:border-error-800 hover:!bg-error-800"
             >
-              Confirm
+              {t("audits.bulkActions.confirm")}
             </Button>
           </div>
         </>

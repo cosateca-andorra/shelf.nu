@@ -2,6 +2,7 @@ import type React from "react";
 import { useRef, useState, useEffect, useCallback } from "react";
 import { useAtom } from "jotai";
 import { Plus, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { fileErrorAtom } from "~/atoms/file";
 import type { AuditPhotoImage } from "~/components/audit/audit-photo";
 import { AuditPhoto } from "~/components/audit/audit-photo";
@@ -56,9 +57,14 @@ function UploadedImageBox({
   onRemove,
   disabled,
 }: UploadedImageBoxProps) {
+  const { t } = useTranslation();
   return (
     <div className="group relative size-24 shrink-0 overflow-hidden rounded-lg border-2 border-gray-200">
-      <img src={previewUrl} alt="Audit" className="size-full object-cover" />
+      <img
+        src={previewUrl}
+        alt={t("audits.images.altAudit")}
+        className="size-full object-cover"
+      />
       {!disabled && (
         <button
           type="button"
@@ -84,6 +90,7 @@ export function AuditImageUploadBox({
   onExposeFilePicker,
   totalCountFromParent,
 }: AuditImageUploadBoxProps) {
+  const { t } = useTranslation();
   const inputRef = useRef<HTMLInputElement>(null);
   const [, setFileError] = useAtom(fileErrorAtom);
 
@@ -135,11 +142,7 @@ export function AuditImageUploadBox({
     const remainingSlots = maxCount - currentCount;
 
     if (filesArray.length > remainingSlots) {
-      setFileError(
-        `You can only upload ${remainingSlots} more image${
-          remainingSlots === 1 ? "" : "s"
-        }`
-      );
+      setFileError(t("audits.images.tooMany", { count: remainingSlots }));
       e.target.value = "";
       return;
     }
@@ -152,14 +155,14 @@ export function AuditImageUploadBox({
         "image/png,image/jpeg,image/jpg"
       );
       if (!allowedType) {
-        setFileError("Allowed file types are: PNG, JPG or JPEG");
+        setFileError(t("audits.images.badType"));
         return;
       }
 
       // Validate file size (4MB limit)
       const allowedSize = file.size < DEFAULT_MAX_IMAGE_UPLOAD_SIZE;
       if (!allowedSize) {
-        setFileError("Max file size is 4MB");
+        setFileError(t("audits.images.tooBig"));
         return;
       }
 
@@ -246,6 +249,7 @@ export function AuditImageUploadSection({
   currentSelectedInDialog,
   onExposeImageRemoval,
 }: AuditImageUploadSectionProps) {
+  const { t } = useTranslation();
   const [images, setImages] = useState<
     Array<{ file: File; previewUrl: string; id: string }>
   >([]);
@@ -363,19 +367,19 @@ export function AuditImageUploadSection({
           htmlFor="audit-images"
           className="text-sm font-medium text-gray-700"
         >
-          Add Photos (Optional)
+          {t("audits.images.addPhotos")}
         </label>
         <span className="text-xs text-gray-500">
-          {totalCount}/{maxCount} images
+          {t("audits.images.count", { count: totalCount, max: maxCount })}
         </span>
       </div>
       <p className="text-sm text-gray-500">
-        Add up to {maxCount} photos to document this audit completion.
+        {t("audits.images.hint", { max: maxCount })}
       </p>
       {isUploading && (
         <div className="flex items-center gap-2 text-sm text-gray-600">
           <Spinner className="size-4" />
-          Uploading images...
+          {t("audits.images.uploading")}
         </div>
       )}
 
@@ -386,7 +390,7 @@ export function AuditImageUploadSection({
             <AuditPhoto
               image={image}
               images={existingImages}
-              alt="Audit image"
+              alt={t("audits.images.alt")}
               disablePortal
               className="size-24 rounded-lg border-2 border-gray-200"
             />

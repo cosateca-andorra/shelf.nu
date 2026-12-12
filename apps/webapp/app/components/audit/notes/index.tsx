@@ -1,3 +1,4 @@
+import { Trans, useTranslation } from "react-i18next";
 import { useFetcher, useLoaderData } from "react-router";
 import { Note, type NoteWithUser } from "~/components/assets/notes/note";
 import { LinkTitlesProvider } from "~/components/links/link-titles-context";
@@ -13,6 +14,7 @@ import { ActionsDropdown } from "./actions-dropdown";
 import { NewNote } from "./new";
 
 export const AuditNotes = () => {
+  const { t } = useTranslation();
   const { session, linkTitles } = useLoaderData<typeof loader>();
 
   /* Using user data here for the Note component generated for frontend only as per the optimistic UI approach */
@@ -60,7 +62,7 @@ export const AuditNotes = () => {
           download
           reloadDocument
         >
-          Export activity CSV
+          {t("audits.notes.exportCsv")}
         </Button>
       ) : null}
       {auditAcceptsComments(session.status) ? (
@@ -98,13 +100,16 @@ export const AuditNotes = () => {
           <div className="flex flex-col items-center justify-center p-[16px] text-center md:p-[50px]">
             <img
               src="/static/images/no-notes.svg"
-              alt="Graphic for no notes"
+              alt={t("audits.notes.emptyAlt")}
               className="mb-6 w-[172px]"
             />
-            <h4>No Activity</h4>
+            <h4>{t("audits.notes.emptyTitle")}</h4>
             <p>
-              Your audit `{session?.name}` has no activity <br />
-              recorded yet.
+              <Trans
+                i18nKey="audits.notes.emptyText"
+                values={{ name: session?.name }}
+                components={{ br: <br /> }}
+              />
             </p>
           </div>
         </div>

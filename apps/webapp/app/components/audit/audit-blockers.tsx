@@ -11,6 +11,7 @@
  * @see {@link file://../scanner/drawer/blockers-factory.tsx}
  */
 
+import { Trans } from "react-i18next";
 import type { ScanListItems } from "~/atoms/qr-scanner";
 import type { BlockerConfig } from "~/components/scanner/drawer/blockers-factory";
 
@@ -51,10 +52,11 @@ export function buildAuditBlockers({
         condition: kitQrIds.length > 0,
         count: kitQrIds.length,
         message: (count: number) => (
-          <>
-            <strong>{`${count} kit${count > 1 ? "s" : ""}`}</strong>{" "}
-            {count > 1 ? "were" : "was"} scanned.
-          </>
+          <Trans
+            i18nKey="audits.blockers.kitsScanned"
+            count={count}
+            components={{ b: <strong /> }}
+          />
         ),
         description: "Audits track assets. Scan the kit's assets instead.",
         onResolve: () => removeItems(kitQrIds),
@@ -64,10 +66,11 @@ export function buildAuditBlockers({
         condition: invalidQrIds.length > 0,
         count: invalidQrIds.length,
         message: (count: number) => (
-          <>
-            <strong>{`${count} QR code${count > 1 ? "s" : ""}`}</strong>{" "}
-            {count > 1 ? "are" : "is"} invalid.
-          </>
+          <Trans
+            i18nKey="audits.blockers.invalidCodes"
+            count={count}
+            components={{ b: <strong /> }}
+          />
         ),
         onResolve: () => removeItems(invalidQrIds),
       },

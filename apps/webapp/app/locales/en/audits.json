@@ -354,6 +354,91 @@
       "alreadyScanned": "Already scanned",
       "alreadyScannedText": "Asset \"{{title}}\" has already been scanned",
       "back": "Audit"
+    },
+    "history": {
+      "completed": "Completed <date/>",
+      "inProgress": "In progress",
+      "due": "Due <date/>",
+      "scheduled": "Scheduled",
+      "upcoming": "Upcoming",
+      "recent": "Recent",
+      "viewAll": "View all audits"
+    },
+    "blockers": {
+      "kitsScanned_one": "<b>{{count}} kit</b> was scanned.",
+      "kitsScanned_other": "<b>{{count}} kits</b> were scanned.",
+      "invalidCodes_one": "<b>{{count}} QR code</b> is invalid.",
+      "invalidCodes_other": "<b>{{count}} QR codes</b> are invalid."
+    },
+    "images": {
+      "addPhotos": "Add Photos (Optional)",
+      "count": "{{count}}/{{max}} images",
+      "hint": "Add up to {{max}} photos to document this audit completion.",
+      "uploading": "Uploading images...",
+      "alt": "Audit image",
+      "altAudit": "Audit",
+      "tooMany_one": "You can only upload {{count}} more image",
+      "tooMany_other": "You can only upload {{count}} more images",
+      "badType": "Allowed file types are: PNG, JPG or JPEG",
+      "tooBig": "Max file size is 4MB",
+      "attachTitle": "Attach Images to Note",
+      "uploadTitle": "Upload Images",
+      "close": "Close",
+      "selected": "Selected Images ({{count}}/{{max}})",
+      "canAdd_one": "You can add {{count}} more image",
+      "canAdd_other": "You can add {{count}} more images",
+      "selectedAlt": "Selected",
+      "addMore": "Add more images",
+      "maxAllowed": "Maximum {{count}} images allowed",
+      "addMoreShort": "Add more",
+      "noteLabel": "Note (Optional)",
+      "noteHint": "Add a note to accompany these images.",
+      "notePlaceholder": "Add a note about these images...",
+      "existingNote": "Images will be added to the existing note.",
+      "cancel": "Cancel",
+      "submitting": "Uploading..."
+    },
+    "team": {
+      "find": "Find team members",
+      "removeMe": "Remove me",
+      "assignSelf": "Assign to self",
+      "selected": "Selected ({{count}}):",
+      "none": "No team members available"
+    },
+    "bulkActions": {
+      "noItems": "No items selected",
+      "confirm": "Confirm"
+    },
+    "notes": {
+      "deleteNote": "Delete note",
+      "exportCsv": "Export activity CSV",
+      "emptyAlt": "Graphic for no notes",
+      "emptyTitle": "No Activity",
+      "emptyText": "Your audit `{{name}}` has no activity <br />recorded yet."
+    },
+    "unlock": {
+      "title": "Unlock {{label}}",
+      "features": "What you get with Audits",
+      "selectPlan": "Select your pricing plan",
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "billedMonthly": "Billed monthly",
+      "billedAnnually": "Billed annually {{price}}",
+      "save": "Save {{percent}}%",
+      "perMonth": "/mo",
+      "perWorkspace": "per workspace",
+      "trialEnded": "Your Audits trial has ended",
+      "addPaymentText": "Add a payment method to continue using Audits.",
+      "yourPlan": "Your plan:",
+      "billedAnnuallyYear": "(billed annually {{price}}/yr)",
+      "billedMonthlyParen": "(billed monthly)",
+      "addPayment": "Add payment method to continue",
+      "consent": "I understand that after the 7-day free trial, my payment method on file will be automatically charged at the regular subscription rate. I can cancel anytime before the trial ends to avoid being charged.",
+      "enabling": "Enabling...",
+      "enableFree": "Enable for free for 7 days",
+      "redirecting": "Redirecting...",
+      "subscribeYearly": "Subscribe yearly ({{price}}/yr)",
+      "subscribeMonthly": "Subscribe monthly ({{price}}/mo)"
     }
   }
 }
