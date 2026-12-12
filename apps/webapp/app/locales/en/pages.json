@@ -645,7 +645,13 @@
       "exportComplete": "Export complete",
       "downloaded": "Downloaded {{fileName}}",
       "exportFailed": "Export failed",
-      "exportFailedMsg": "Unable to download the report. Please try again."
+      "exportFailedMsg": "Unable to download the report. Please try again.",
+      "noData": "No data available",
+      "teamPerformance": "Team Performance",
+      "belowThreshold": "{{count}} below threshold",
+      "complianceHealthy": "Compliance is healthy",
+      "noAttention": "No team members need attention.",
+      "lateOf": "{{late}} late of {{total}}"
     },
     "welcome": {
       "personal": "Personal",

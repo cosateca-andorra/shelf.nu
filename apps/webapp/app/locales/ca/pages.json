@@ -645,7 +645,13 @@
       "exportComplete": "Exportació completada",
       "downloaded": "S'ha descarregat {{fileName}}",
       "exportFailed": "L'exportació ha fallat",
-      "exportFailedMsg": "No s'ha pogut descarregar l'informe. Torna-ho a provar."
+      "exportFailedMsg": "No s'ha pogut descarregar l'informe. Torna-ho a provar.",
+      "noData": "Sense dades disponibles",
+      "teamPerformance": "Rendiment de l'equip",
+      "belowThreshold": "{{count}} per sota del llindar",
+      "complianceHealthy": "El compliment és bo",
+      "noAttention": "Cap membre de l'equip necessita atenció.",
+      "lateOf": "{{late}} tard de {{total}}"
     },
     "welcome": {
       "personal": "Personal",
