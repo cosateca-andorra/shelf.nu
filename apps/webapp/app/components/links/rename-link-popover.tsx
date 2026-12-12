@@ -20,6 +20,7 @@ import {
 } from "@radix-ui/react-popover";
 import { linkChipText, type LinkTitle, type ParsedLink } from "@shelf/links";
 import { TagIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import Input from "~/components/forms/input";
 import { Button } from "~/components/shared/button";
@@ -48,6 +49,7 @@ export function RenameLinkPopover({
   link: ParsedLink;
   title?: LinkTitle;
 }) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const fetcher = useFetcher();
   const disabled = useDisabled(fetcher);
@@ -72,8 +74,8 @@ export function RenameLinkPopover({
       <PopoverTrigger asChild>
         <button
           type="button"
-          aria-label="Name this link"
-          title="Name this link"
+          aria-label={t("shared.link.name")}
+          title={t("shared.link.name")}
           className="inline-flex shrink-0 rounded p-1 text-gray-500 hover:bg-gray-100 hover:text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
         >
           <TagIcon className="size-3.5" aria-hidden="true" />
@@ -89,10 +91,10 @@ export function RenameLinkPopover({
           <fetcher.Form method="post" action={LINK_TITLES_ACTION}>
             <input type="hidden" name="url" value={value} />
             <h3 id={headingId} className="text-sm font-semibold text-gray-900">
-              Name this link
+              {t("shared.link.name")}
             </h3>
             <Input
-              label="Link name"
+              label={t("shared.link.label")}
               hideLabel
               name="title"
               defaultValue={customTitle ?? ""}
@@ -106,7 +108,7 @@ export function RenameLinkPopover({
               className="mt-2"
             />
             <p id={hintId} className="mt-1 text-xs text-gray-500">
-              Shown everywhere this link appears in your workspace.
+              {t("shared.link.hint")}
             </p>
             {outcome.message ? (
               <p
@@ -130,11 +132,13 @@ export function RenameLinkPopover({
                     )
                   }
                 >
-                  Remove name
+                  {t("shared.link.remove")}
                 </Button>
               ) : null}
               <Button type="submit" variant="primary" disabled={disabled}>
-                {disabled ? "Saving..." : "Save"}
+                {disabled
+                  ? t("shared.inlineEdit.saving")
+                  : t("shared.inlineEdit.save")}
               </Button>
             </div>
           </fetcher.Form>

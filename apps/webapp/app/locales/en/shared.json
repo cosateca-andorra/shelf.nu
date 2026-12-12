@@ -100,7 +100,8 @@
       "formats": "PNG, JPG, JPEG, or WebP (max. {{size}})"
     },
     "dialog": {
-      "close": "Close dialog"
+      "close": "Close dialog",
+      "cancel": "Cancel"
     },
     "skipLinks": {
       "label": "Skip links",
@@ -179,7 +180,9 @@
           "label": "Invite user",
           "description": "Send an invite to a teammate"
         }
-      }
+      },
+      "assetCount_one": "{{count}} assets",
+      "assetCount_other": "{{count}} assets"
     },
     "validation": {
       "required": "Required",
@@ -279,6 +282,199 @@
       "title": "Unsaved changes",
       "cancel": "No, discard changes",
       "confirm": "Yes, confirm change"
+    },
+    "dynamic": {
+      "filter": "Filter",
+      "clearFilter": "Clear filter",
+      "clearSelection": "Clear selection",
+      "search": "Search {{model}}",
+      "searchLabel": "Search {{label}}",
+      "select": "Select {{model}}",
+      "selectAll": "Select all",
+      "showAll": "Show all",
+      "showing": "Showing {{shown}} out of {{total}}, type to search for more",
+      "done": "Done",
+      "noMatch": "No matching results",
+      "noMatchBody": "Your search “{{search}}” did not match any {{model}}."
+    },
+    "editor": {
+      "hint": "{{label}} supports Markdown and Markdoc. Use / to access commands.",
+      "slashMenu": "Slash command menu",
+      "inline": "Inline formatting",
+      "toolbar": "Editor formatting toolbar",
+      "bold": "Bold",
+      "italic": "Italic",
+      "link": "Link",
+      "undo": "Undo",
+      "redo": "Redo",
+      "bulleted": "Bulleted list",
+      "numbered": "Numbered list",
+      "quote": "Quote",
+      "divider": "Divider",
+      "textStyle": "Text style",
+      "paragraph": "Paragraph",
+      "heading1": "Heading 1",
+      "heading2": "Heading 2",
+      "heading3": "Heading 3",
+      "heading4": "Heading 4",
+      "bulletList": "Bullet list",
+      "editLink": "Edit link",
+      "linkHelp": "Enter the URL for the selected text.",
+      "url": "URL",
+      "apply": "Apply",
+      "editRaw": "Edit raw Markdoc block",
+      "rawHelp": "Unsupported Markdoc content is preserved as raw blocks. Updating the source will replace the block contents.",
+      "saveRaw": "Save raw block",
+      "commands": {
+        "paragraph": {
+          "label": "Paragraph",
+          "description": "Normal text"
+        },
+        "heading1": {
+          "label": "Heading 1",
+          "description": "Large section heading"
+        },
+        "heading2": {
+          "label": "Heading 2",
+          "description": "Medium section heading"
+        },
+        "heading3": {
+          "label": "Heading 3",
+          "description": "Small section heading"
+        },
+        "heading4": {
+          "label": "Heading 4",
+          "description": "Tiny section heading"
+        },
+        "bullet_list": {
+          "label": "Bulleted list",
+          "description": "Create a simple bullet list"
+        },
+        "ordered_list": {
+          "label": "Numbered list",
+          "description": "Create a numbered list"
+        },
+        "blockquote": {
+          "label": "Quote",
+          "description": "Highlight supporting text"
+        },
+        "horizontal_rule": {
+          "label": "Divider",
+          "description": "Insert a horizontal divider"
+        }
+      },
+      "urlPlaceholder": "https://example.com"
+    },
+    "forms": {
+      "selectOption": "Select an option",
+      "other": "Other",
+      "chooseColor": "Choose a color",
+      "color": "Color",
+      "randomColor": "Generate random color",
+      "category": "Category",
+      "selectCategory": "Select Category",
+      "createCategory": "Create new category",
+      "addCategory": "Add another category",
+      "preview": "Preview",
+      "untitled": "Untitled",
+      "badgeTint": "Badges use a light tint of your color with darker text, so the name stays readable. Your exact color is still saved.",
+      "barcodes": "Barcodes",
+      "selectBarcodeType": "Select barcode type",
+      "barcodeValue": "Barcode Value",
+      "barcodeValuePlaceholder": "Enter barcode value",
+      "addBarcode": "Add barcode",
+      "addAnotherBarcode": "Add another barcode",
+      "barcodeLimit": "An item can have up to {{max}} barcodes.",
+      "assetCount_one": "{{count}} asset",
+      "assetCount_other": "{{count}} assets",
+      "optionExists": "Option already exists",
+      "newOption": "New option",
+      "optionPlaceholder": "Type an option here and press enter",
+      "reorderHint": "Drag a handle, or focus it and press Alt+↑↓, to reorder",
+      "undoSort": "Undo sort",
+      "sortAz": "Sort A-Z",
+      "duplicates_one": "{{count}} option is a duplicate of another",
+      "duplicates_other": "{{count}} options are duplicates of others",
+      "duplicatesHelp": "They differ only in capital letters or spaces. Merging keeps the first spelling, and their assets move to it when you save.",
+      "mergeDuplicates": "Merge duplicates",
+      "dragInstructions": "Focus a drag handle and press Alt plus arrow up or arrow down to move the option.",
+      "options": "Options",
+      "removeTitle": "Remove \"{{value}}\"?",
+      "removeHelp": "It is used on {{assets}}. Those assets keep their current value, but it will no longer be one of the choices. To update them as well, rename the option instead. Nothing changes until you save the field.",
+      "removeOption": "Remove option",
+      "emptyOption": "Empty option",
+      "rename": "Rename {{label}}",
+      "clickRename": "Click to rename",
+      "usedOn": "Used on {{assets}}",
+      "updatingOnSave": ". {{count}} will be updated on save",
+      "remove": "Remove {{label}}"
+    },
+    "image": {
+      "failed": "Failed to load",
+      "retryTitle": "Retry loading image",
+      "retry": "Retry",
+      "previous": "Previous",
+      "next": "Next",
+      "edit": "Edit image(s)"
+    },
+    "inlineCreate": {
+      "loadFailed": "The form could not be loaded. Reload the page and try again."
+    },
+    "notice": {
+      "title": "Install Shelf for Mobile",
+      "body": "Always available access to shelf, with all features you have on desktop.",
+      "tutorial": "Written Tutorial",
+      "toggleSidebar": "Toggle Sidebar",
+      "imageAlt": "Carlos support shelf.nu"
+    },
+    "list": {
+      "name": "Name",
+      "sortedBy": "Sorted by: {{option}}"
+    },
+    "datePicker": {
+      "example": "e.g. {{date}}",
+      "date": "Date",
+      "openCalendar": "Open calendar",
+      "selectTime": "Select time",
+      "clear": "Clear"
+    },
+    "returned": "Returned",
+    "markdown": {
+      "assets_one": "{{count}} asset",
+      "assets_other": "{{count}} assets",
+      "kits_one": "{{count}} kit",
+      "kits_other": "{{count}} kits",
+      "loadingAssets": "Loading assets...",
+      "assetsFailed": "Failed to load asset details",
+      "noAssets": "No assets found",
+      "loadingKits": "Loading kits...",
+      "kitBadge": "KIT",
+      "kitsFailed": "Failed to load kit details",
+      "noKits": "No kits found",
+      "loadingImages_one": "Loading {{count}} image...",
+      "loadingImages_other": "Loading {{count}} images...",
+      "noImages": "No images attached",
+      "auditImage": "Audit image",
+      "imageDeleted": "Image deleted",
+      "deleted": "Deleted",
+      "fullDescription": "Full Description:",
+      "previousDescription": "Previous Description:",
+      "newDescription": "New Description:",
+      "to": "to",
+      "descriptionUpdated": "Description updated",
+      "kitAssets_one": "{{count}} assets",
+      "kitAssets_other": "{{count}} assets"
+    },
+    "upgrade": {
+      "prefix": "Please consider",
+      "link": "upgrading",
+      "suffix": "your subscription to access this feature."
+    },
+    "link": {
+      "name": "Name this link",
+      "label": "Link name",
+      "hint": "Shown everywhere this link appears in your workspace.",
+      "remove": "Remove name"
     }
   }
 }

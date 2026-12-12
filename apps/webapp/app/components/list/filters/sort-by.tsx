@@ -81,7 +81,9 @@ export function SortBy<T extends Record<string, string>>({
           disabled={disabled}
         >
           <span className="truncate whitespace-nowrap text-[14px]">
-            Sorted by: {sortingOptions[orderBy as keyof T]}
+            {t("shared.list.sortedBy", {
+              option: sortingOptions[orderBy as keyof T],
+            })}
           </span>
           <CaretSortIcon />
         </button>

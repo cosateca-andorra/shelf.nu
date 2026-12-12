@@ -100,7 +100,8 @@
       "formats": "PNG, JPG, JPEG o WebP (màx. {{size}})"
     },
     "dialog": {
-      "close": "Tanca el diàleg"
+      "close": "Tanca el diàleg",
+      "cancel": "Cancel·la"
     },
     "skipLinks": {
       "label": "Enllaços de salt",
@@ -179,7 +180,9 @@
           "label": "Convida un usuari",
           "description": "Envia una invitació a un company d'equip"
         }
-      }
+      },
+      "assetCount_one": "{{count}} actiu",
+      "assetCount_other": "{{count}} actius"
     },
     "validation": {
       "required": "Obligatori",
@@ -279,6 +282,199 @@
       "title": "Canvis sense desar",
       "cancel": "No, descarta els canvis",
       "confirm": "Sí, confirma el canvi"
+    },
+    "dynamic": {
+      "filter": "Filtra",
+      "clearFilter": "Neteja el filtre",
+      "clearSelection": "Neteja la selecció",
+      "search": "Cerca {{model}}",
+      "searchLabel": "Cerca {{label}}",
+      "select": "Selecciona {{model}}",
+      "selectAll": "Selecciona-ho tot",
+      "showAll": "Mostra-ho tot",
+      "showing": "Es mostren {{shown}} de {{total}}, escriu per cercar-ne més",
+      "done": "Fet",
+      "noMatch": "Cap resultat coincident",
+      "noMatchBody": "La cerca «{{search}}» no ha trobat cap {{model}}."
+    },
+    "editor": {
+      "hint": "{{label}} admet Markdown i Markdoc. Escriu / per accedir a les ordres.",
+      "slashMenu": "Menú d'ordres",
+      "inline": "Format en línia",
+      "toolbar": "Barra de format de l'editor",
+      "bold": "Negreta",
+      "italic": "Cursiva",
+      "link": "Enllaç",
+      "undo": "Desfés",
+      "redo": "Refés",
+      "bulleted": "Llista amb punts",
+      "numbered": "Llista numerada",
+      "quote": "Cita",
+      "divider": "Separador",
+      "textStyle": "Estil de text",
+      "paragraph": "Paràgraf",
+      "heading1": "Encapçalament 1",
+      "heading2": "Encapçalament 2",
+      "heading3": "Encapçalament 3",
+      "heading4": "Encapçalament 4",
+      "bulletList": "Llista amb punts",
+      "editLink": "Edita l'enllaç",
+      "linkHelp": "Introdueix l'URL del text seleccionat.",
+      "url": "URL",
+      "apply": "Aplica",
+      "editRaw": "Edita el bloc Markdoc en brut",
+      "rawHelp": "El contingut Markdoc no compatible es conserva com a blocs en brut. Actualitzar el codi font en substituirà el contingut.",
+      "saveRaw": "Desa el bloc en brut",
+      "commands": {
+        "paragraph": {
+          "label": "Paràgraf",
+          "description": "Text normal"
+        },
+        "heading1": {
+          "label": "Encapçalament 1",
+          "description": "Encapçalament de secció gran"
+        },
+        "heading2": {
+          "label": "Encapçalament 2",
+          "description": "Encapçalament de secció mitjà"
+        },
+        "heading3": {
+          "label": "Encapçalament 3",
+          "description": "Encapçalament de secció petit"
+        },
+        "heading4": {
+          "label": "Encapçalament 4",
+          "description": "Encapçalament de secció molt petit"
+        },
+        "bullet_list": {
+          "label": "Llista amb punts",
+          "description": "Crea una llista amb punts"
+        },
+        "ordered_list": {
+          "label": "Llista numerada",
+          "description": "Crea una llista numerada"
+        },
+        "blockquote": {
+          "label": "Cita",
+          "description": "Ressalta un text de suport"
+        },
+        "horizontal_rule": {
+          "label": "Separador",
+          "description": "Insereix un separador horitzontal"
+        }
+      },
+      "urlPlaceholder": "https://exemple.com"
+    },
+    "forms": {
+      "selectOption": "Selecciona una opció",
+      "other": "Altres",
+      "chooseColor": "Tria un color",
+      "color": "Color",
+      "randomColor": "Genera un color aleatori",
+      "category": "Categoria",
+      "selectCategory": "Selecciona una categoria",
+      "createCategory": "Crea una categoria nova",
+      "addCategory": "Afegeix una altra categoria",
+      "preview": "Previsualització",
+      "untitled": "Sense títol",
+      "badgeTint": "Les insígnies fan servir un to clar del teu color amb text més fosc, perquè el nom es llegeixi bé. El color exacte es desa igualment.",
+      "barcodes": "Codis de barres",
+      "selectBarcodeType": "Selecciona el tipus de codi de barres",
+      "barcodeValue": "Valor del codi de barres",
+      "barcodeValuePlaceholder": "Introdueix el valor del codi de barres",
+      "addBarcode": "Afegeix un codi de barres",
+      "addAnotherBarcode": "Afegeix un altre codi de barres",
+      "barcodeLimit": "Un element pot tenir fins a {{max}} codis de barres.",
+      "assetCount_one": "{{count}} actiu",
+      "assetCount_other": "{{count}} actius",
+      "optionExists": "L'opció ja existeix",
+      "newOption": "Opció nova",
+      "optionPlaceholder": "Escriu aquí una opció i prem Retorn",
+      "reorderHint": "Arrossega una nansa, o enfoca-la i prem Alt+↑↓, per reordenar",
+      "undoSort": "Desfés l'ordenació",
+      "sortAz": "Ordena A-Z",
+      "duplicates_one": "{{count}} opció és un duplicat d'una altra",
+      "duplicates_other": "{{count}} opcions són duplicats d'altres",
+      "duplicatesHelp": "Només es diferencien en majúscules o espais. En fusionar-les es conserva la primera grafia i els seus actius hi passen en desar.",
+      "mergeDuplicates": "Fusiona els duplicats",
+      "dragInstructions": "Enfoca una nansa i prem Alt més la fletxa amunt o avall per moure l'opció.",
+      "options": "Opcions",
+      "removeTitle": "Vols eliminar «{{value}}»?",
+      "removeHelp": "S'utilitza en {{assets}}. Aquests actius conserven el valor actual, però ja no serà una de les opcions. Per actualitzar-los també, canvia-li el nom a l'opció. No canvia res fins que desis el camp.",
+      "removeOption": "Elimina l'opció",
+      "emptyOption": "Opció buida",
+      "rename": "Canvia el nom de {{label}}",
+      "clickRename": "Clica per canviar el nom",
+      "usedOn": "Utilitzada en {{assets}}",
+      "updatingOnSave": ". {{count}} s'actualitzaran en desar",
+      "remove": "Elimina {{label}}"
+    },
+    "image": {
+      "failed": "No s'ha pogut carregar",
+      "retryTitle": "Torna a carregar la imatge",
+      "retry": "Reintenta",
+      "previous": "Anterior",
+      "next": "Següent",
+      "edit": "Edita les imatges"
+    },
+    "inlineCreate": {
+      "loadFailed": "No s'ha pogut carregar el formulari. Recarrega la pàgina i torna-ho a provar."
+    },
+    "notice": {
+      "title": "Instal·la Shelf al mòbil",
+      "body": "Accés a Shelf sempre disponible, amb totes les funcions de l'escriptori.",
+      "tutorial": "Tutorial escrit",
+      "toggleSidebar": "Mostra o amaga el menú lateral",
+      "imageAlt": "En Carlos dona suport a shelf.nu"
+    },
+    "list": {
+      "name": "Nom",
+      "sortedBy": "Ordenat per: {{option}}"
+    },
+    "datePicker": {
+      "example": "p. ex. {{date}}",
+      "date": "Data",
+      "openCalendar": "Obre el calendari",
+      "selectTime": "Selecciona l'hora",
+      "clear": "Neteja"
+    },
+    "returned": "Retornat",
+    "markdown": {
+      "assets_one": "{{count}} actiu",
+      "assets_other": "{{count}} actius",
+      "kits_one": "{{count}} kit",
+      "kits_other": "{{count}} kits",
+      "loadingAssets": "Carregant actius...",
+      "assetsFailed": "No s'han pogut carregar els detalls dels actius",
+      "noAssets": "No s'ha trobat cap actiu",
+      "loadingKits": "Carregant kits...",
+      "kitBadge": "KIT",
+      "kitsFailed": "No s'han pogut carregar els detalls dels kits",
+      "noKits": "No s'ha trobat cap kit",
+      "loadingImages_one": "Carregant {{count}} imatge...",
+      "loadingImages_other": "Carregant {{count}} imatges...",
+      "noImages": "Cap imatge adjunta",
+      "auditImage": "Imatge d'auditoria",
+      "imageDeleted": "Imatge eliminada",
+      "deleted": "Eliminada",
+      "fullDescription": "Descripció completa:",
+      "previousDescription": "Descripció anterior:",
+      "newDescription": "Descripció nova:",
+      "to": "a",
+      "descriptionUpdated": "Descripció actualitzada",
+      "kitAssets_one": "{{count}} actiu",
+      "kitAssets_other": "{{count}} actius"
+    },
+    "upgrade": {
+      "prefix": "Considera",
+      "link": "actualitzar",
+      "suffix": "la teva subscripció per accedir a aquesta funció."
+    },
+    "link": {
+      "name": "Posa nom a l'enllaç",
+      "label": "Nom de l'enllaç",
+      "hint": "Es mostra a tot arreu on apareix aquest enllaç a l'espai de treball.",
+      "remove": "Elimina el nom"
     }
   }
 }

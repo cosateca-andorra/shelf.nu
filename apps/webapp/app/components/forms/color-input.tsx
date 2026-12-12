@@ -22,6 +22,7 @@
  */
 import type { ChangeEvent, FocusEvent } from "react";
 import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { getRandomColor } from "~/utils/get-random-color";
 import { hexColorSchema } from "~/utils/label-form-fields";
 import { tw } from "~/utils/tw";
@@ -60,6 +61,7 @@ export const ColorInput = ({
   onColorChange?: (color: string | null) => void;
   [key: string]: any;
 }) => {
+  const { t } = useTranslation();
   const [color, setColor] = useState<string>(() => colorFromServer || "");
   /** The swatch keeps the last valid color while the typed hex is incomplete */
   const [swatchColor, setSwatchColor] = useState<string>(
@@ -133,7 +135,7 @@ export const ColorInput = ({
   return (
     <div className="flex items-end gap-1">
       <label
-        title="Choose a color"
+        title={t("shared.forms.chooseColor")}
         className={tw(
           "relative flex size-[42px] shrink-0 cursor-pointer rounded-[4px] border border-gray-300 bg-white p-1 shadow",
           "focus-within:border-primary-300 focus-within:ring-2 focus-within:ring-primary-100",
@@ -147,7 +149,7 @@ export const ColorInput = ({
         />
         <input
           type="color"
-          aria-label="Choose a color"
+          aria-label={t("shared.forms.chooseColor")}
           ref={swatchRef}
           value={swatchColor}
           onChange={handleColorChange}
@@ -156,7 +158,7 @@ export const ColorInput = ({
         />
       </label>
       <Input
-        label="Color"
+        label={t("shared.forms.color")}
         value={color}
         onChange={handleColorChange}
         className="w-full min-w-[120px] lg:max-w-[120px]"
@@ -171,7 +173,7 @@ export const ColorInput = ({
         as="a"
         onClick={handleRefresh}
         className="cursor-pointer p-2"
-        title="Generate random color"
+        title={t("shared.forms.randomColor")}
         data-test-id="generateRandomColor"
       />
     </div>

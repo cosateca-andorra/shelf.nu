@@ -1,4 +1,5 @@
 import type { ChangeEvent } from "react";
+import { useTranslation } from "react-i18next";
 
 import { Button } from "~/components/shared/button";
 import {
@@ -27,6 +28,7 @@ export function LinkDialog({
   onHrefChange,
   onApply,
 }: LinkDialogProps) {
+  const { t } = useTranslation();
   return (
     <AlertDialog
       open={state.open}
@@ -34,14 +36,14 @@ export function LinkDialog({
     >
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Edit link</AlertDialogTitle>
+          <AlertDialogTitle>{t("shared.editor.editLink")}</AlertDialogTitle>
           <AlertDialogDescription>
-            Enter the URL for the selected text.
+            {t("shared.editor.linkHelp")}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <div className="space-y-3">
           <label className="block text-sm font-medium text-gray-700">
-            URL
+            {t("shared.editor.url")}
             <input
               type="url"
               value={state.href}
@@ -49,19 +51,19 @@ export function LinkDialog({
                 onHrefChange(event.target.value)
               }
               className="mt-1 w-full rounded border border-gray-300 px-2 py-1 text-[16px] focus:border-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-200"
-              placeholder="https://example.com"
+              placeholder={t("shared.editor.urlPlaceholder")}
             />
           </label>
         </div>
         <AlertDialogFooter className="gap-2">
           <AlertDialogCancel asChild>
             <Button variant="secondary" type="button">
-              Cancel
+              {t("shared.dialog.cancel")}
             </Button>
           </AlertDialogCancel>
           <AlertDialogAction asChild>
             <Button type="button" onClick={onApply} className={"ml-0"}>
-              Apply
+              {t("shared.editor.apply")}
             </Button>
           </AlertDialogAction>
         </AlertDialogFooter>
@@ -83,6 +85,7 @@ export function RawBlockDialog({
   onChange,
   onSave,
 }: RawBlockDialogProps) {
+  const { t } = useTranslation();
   return (
     <AlertDialog
       open={state.open}
@@ -90,10 +93,9 @@ export function RawBlockDialog({
     >
       <AlertDialogContent className="max-w-2xl">
         <AlertDialogHeader>
-          <AlertDialogTitle>Edit raw Markdoc block</AlertDialogTitle>
+          <AlertDialogTitle>{t("shared.editor.editRaw")}</AlertDialogTitle>
           <AlertDialogDescription>
-            Unsupported Markdoc content is preserved as raw blocks. Updating the
-            source will replace the block contents.
+            {t("shared.editor.rawHelp")}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <div className="space-y-3">
@@ -108,12 +110,12 @@ export function RawBlockDialog({
         <AlertDialogFooter>
           <AlertDialogCancel asChild>
             <Button variant="secondary" type="button">
-              Cancel
+              {t("shared.dialog.cancel")}
             </Button>
           </AlertDialogCancel>
           <AlertDialogAction asChild>
             <Button type="button" onClick={onSave}>
-              Save raw block
+              {t("shared.editor.saveRaw")}
             </Button>
           </AlertDialogAction>
         </AlertDialogFooter>

@@ -4,6 +4,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@radix-ui/react-popover";
+import { useTranslation } from "react-i18next";
 import { Button } from "~/components/shared/button";
 
 /**
@@ -102,26 +103,43 @@ export function DescriptionComponent({
   oldText,
   newText,
 }: DescriptionComponentProps) {
+  const { t } = useTranslation();
   // If only one text is provided, show single description
   if (oldText && !newText) {
-    return <DescriptionPopover text={oldText} title="Full Description:" />;
+    return (
+      <DescriptionPopover
+        text={oldText}
+        title={t("shared.markdown.fullDescription")}
+      />
+    );
   }
 
   if (newText && !oldText) {
-    return <DescriptionPopover text={newText} title="Full Description:" />;
+    return (
+      <DescriptionPopover
+        text={newText}
+        title={t("shared.markdown.fullDescription")}
+      />
+    );
   }
 
   // Show both old and new descriptions (change scenario)
   if (oldText && newText) {
     return (
       <span>
-        <DescriptionPopover text={oldText} title="Previous Description:" />
-        <span> to </span>
-        <DescriptionPopover text={newText} title="New Description:" />
+        <DescriptionPopover
+          text={oldText}
+          title={t("shared.markdown.previousDescription")}
+        />
+        <span> {t("shared.markdown.to")} </span>
+        <DescriptionPopover
+          text={newText}
+          title={t("shared.markdown.newDescription")}
+        />
       </span>
     );
   }
 
   // Fallback for edge cases
-  return <span>Description updated</span>;
+  return <span>{t("shared.markdown.descriptionUpdated")}</span>;
 }

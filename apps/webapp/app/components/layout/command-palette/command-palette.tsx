@@ -804,7 +804,8 @@ export function CommandPalette() {
                     {kit.name}
                   </span>
                   <span className="truncate text-xs text-gray-500">
-                    {kit.status} • {kit.assetCount} assets
+                    {kit.status} •{" "}
+                    {t("shared.palette.assetCount", { count: kit.assetCount })}
                     {kit.description ? ` • ${kit.description}` : ""}
                   </span>
                 </div>
@@ -857,7 +858,9 @@ export function CommandPalette() {
                     {location.name}
                   </span>
                   <span className="truncate text-xs text-gray-500">
-                    {location.assetCount} assets
+                    {t("shared.palette.assetCount", {
+                      count: location.assetCount,
+                    })}
                     {location.address ? ` • ${location.address}` : ""}
                     {location.description ? ` • ${location.description}` : ""}
                   </span>

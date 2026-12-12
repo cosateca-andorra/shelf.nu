@@ -38,6 +38,7 @@ export const ListHeader = ({
   items,
   className,
 }: ListHeaderProps) => {
+  const { t } = useTranslation();
   const { modeIsAdvanced } = useAssetIndexViewState();
   const freezeColumn = useAssetIndexFreezeColumn();
   const { originalHeaderRef } = useStickyHeaderPortal();
@@ -66,7 +67,7 @@ export const ListHeader = ({
               )}
             >
               <div className="flex items-center gap-1">
-                Name{" "}
+                {t("shared.list.name")}{" "}
                 {modeIsAdvanced && freezeColumn ? (
                   <span className=" size-4 text-gray-400">
                     <LockIcon />
@@ -87,6 +88,7 @@ export const ListHeader = ({
       items,
       modeIsAdvanced,
       freezeColumn,
+      t,
     ]
   );
 

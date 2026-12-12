@@ -362,6 +362,7 @@ const SidebarTrigger = forwardRef<
   ElementRef<typeof Button>,
   ComponentProps<typeof Button> & { iconClassName?: string }
 >(({ className, onClick, iconClassName, ...props }, ref) => {
+  const { t } = useTranslation();
   const { toggleSidebar } = useSidebar();
 
   return (
@@ -382,7 +383,7 @@ const SidebarTrigger = forwardRef<
       <MenuIcon
         className={tw("block size-6 text-gray-500 md:hidden", iconClassName)}
       />
-      <span className="sr-only">Toggle Sidebar</span>
+      <span className="sr-only">{t("shared.notice.toggleSidebar")}</span>
     </Button>
   );
 });

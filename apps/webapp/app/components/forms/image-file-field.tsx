@@ -29,7 +29,9 @@ import type { ChangeEvent, ReactNode } from "react";
 import { useEffect, useId, useState } from "react";
 import type { WritableAtom } from "jotai";
 import { useSetAtom } from "jotai";
+import { useTranslation } from "react-i18next";
 import { defaultValidateFileAtom } from "~/atoms/file";
+import { translateMessage } from "~/i18n";
 import { ACCEPT_SUPPORTED_IMAGES } from "~/utils/constants";
 import { tw } from "~/utils/tw";
 import Input from "./input";
@@ -108,6 +110,7 @@ export function ImageFileField({
 }: ImageFileFieldProps) {
   const validateFile = useSetAtom(validateFileAtom);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const { t } = useTranslation();
   const hintId = useId();
 
   // Each object URL pins its file in memory until revoked: release the old
@@ -147,7 +150,8 @@ export function ImageFileField({
         {/* DOM order is the large-screen order; small screens move the hint
             below the input. */}
         <div id={hintId} className="order-last mt-2 lg:order-none lg:mt-0">
-          {hint}
+          {/* The default hints are English sentences with catalog entries. */}
+          {typeof hint === "string" ? translateMessage(t, hint) : hint}
         </div>
         <Input
           accept={ACCEPT_SUPPORTED_IMAGES}

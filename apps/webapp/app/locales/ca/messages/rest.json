@@ -1,0 +1,6 @@
+{
+  "Option cannot be empty": "L'opció no pot estar buida",
+  "Option already exists": "L'opció ja existeix",
+  "Accepts PNG, JPG, JPEG, or WebP (max.4 MB)": "Accepta PNG, JPG, JPEG o WebP (màx. 4 MB)",
+  "Accepts PNG, JPG, JPEG, or WebP (max.8 MB)": "Accepta PNG, JPG, JPEG o WebP (màx. 8 MB)"
+}
