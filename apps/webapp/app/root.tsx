@@ -27,7 +27,7 @@ import { Clarity } from "./components/marketing/clarity";
 import { CloudflareWebAnalytics } from "./components/marketing/cloudflare-web-analytics";
 import { AnimationProvider } from "./components/shared/animation-provider";
 import { Button } from "./components/shared/button";
-import { SET_LANGUAGE_INTENT } from "./components/shared/language-switcher";
+import { isLanguageChange } from "./components/shared/language-switcher";
 import { TooltipProvider } from "./components/shared/tooltip";
 import { config } from "./config/shelf.config";
 import { db } from "./database/db.server";
@@ -180,10 +180,8 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
  * @returns `true` only after the format-prefs save or a language change,
  *   `false` otherwise.
  */
-export const shouldRevalidate: ShouldRevalidateFunction = ({ formData }) => {
-  const intent = formData?.get("intent");
-  return intent === "updateFormatPrefs" || intent === SET_LANGUAGE_INTENT;
-};
+export const shouldRevalidate: ShouldRevalidateFunction = ({ formData }) =>
+  formData?.get("intent") === "updateFormatPrefs" || isLanguageChange(formData);
 
 /**
  * Subscribe/snapshot helpers for reading `navigator.cookieEnabled` via

@@ -1,9 +1,14 @@
 import { Trans, useTranslation } from "react-i18next";
-import type { LoaderFunctionArgs, MetaFunction } from "react-router";
+import type {
+  LoaderFunctionArgs,
+  MetaFunction,
+  ShouldRevalidateFunction,
+} from "react-router";
 import { data, Link, Outlet, useRouteLoaderData } from "react-router";
 import { ErrorContent } from "~/components/errors";
 import Header from "~/components/layout/header";
 import HorizontalTabs from "~/components/layout/horizontal-tabs";
+import { isLanguageChange } from "~/components/shared/language-switcher";
 import { getT } from "~/i18n.server";
 import type { loader as layoutLoader } from "~/routes/_layout+/_layout";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
@@ -53,7 +58,12 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
   { title: data ? appendToMetaTitle(data.header.title) : "" },
 ];
 
-export const shouldRevalidate = () => false;
+/**
+ * The loader builds no data that changes on navigation, so it reruns only on
+ * a language change, which retranslates the strings it builds.
+ */
+export const shouldRevalidate: ShouldRevalidateFunction = ({ formData }) =>
+  isLanguageChange(formData);
 
 export default function AccountDetailsPage() {
   const { t } = useTranslation();

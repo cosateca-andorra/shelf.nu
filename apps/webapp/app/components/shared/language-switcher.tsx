@@ -26,6 +26,18 @@ import { DEFAULT_LANGUAGE, isLanguage, SUPPORTED_LANGUAGES } from "~/i18n";
 export const SET_LANGUAGE_INTENT = "setLanguage";
 
 /**
+ * Whether a submission is a language change. A route whose loader translates
+ * text (`getT`) and that opts out of revalidation must still rerun for it,
+ * or its strings stay in the previous language until a full reload.
+ *
+ * @param formData - The `formData` given to `shouldRevalidate`
+ * @returns `true` for a submission from the language menu
+ */
+export function isLanguageChange(formData: FormData | undefined): boolean {
+  return formData?.get("intent") === SET_LANGUAGE_INTENT;
+}
+
+/**
  * The "Language" row of a dropdown menu and its submenu of languages.
  *
  * @param props.className - Classes applied to the row that opens the submenu
