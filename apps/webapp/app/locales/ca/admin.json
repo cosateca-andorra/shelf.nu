@@ -1,132 +1,130 @@
 {
-  "admin": {
-    "common": {
-      "createdAt": "Creat el",
-      "notAvailable": "N/D"
-    },
-    "members": {
-      "title": "Membres",
-      "total": "{{count}} membres en total"
-    },
-    "qrCodes": {
-      "title": "Codis QR",
-      "total": "{{total}} codis en total ({{unlinked}} sense vincular)",
-      "generateUnlinked": "Genera codis QR sense vincular",
-      "printUnlinked": "Imprimeix els codis sense vincular",
-      "printLinked": "Imprimeix els codis vinculats",
-      "idColumn": "Id del codi QR"
-    },
-    "rlsTest": {
-      "title": "🔒 Prova de seguretat de Supabase",
-      "intro": "Provant l'accés anònim a la taula 'User'...",
-      "testing": "Provant...",
-      "run": "Executa la prova de seguretat",
-      "result": "Resultat:",
-      "clickToTest": "Fes clic al botó per provar",
-      "understanding": "Com interpretar els resultats:",
-      "secure": "<b>✅ Segur:</b> Errors com ara \"permission denied\", \"JWT expired\" o \"insufficient privilege\"",
-      "likelySecure": "<b>🤔 Probablement segur:</b> Cap error però 0 registres retornats (probablement l'RLS funciona)",
-      "insecure": "<b>🚨 Insegur:</b> S'han retornat dades reals sense autenticació",
-      "nextSteps": "Passos següents si veus 0 registres:",
-      "stepDashboard": "Revisa el tauler de Supabase: l'RLS està activat a la taula User?",
-      "stepVerify": "Comprova que hi ha registres fent la consulta com a usuari autenticat",
-      "stepCount": "Si el recompte mostra que hi ha registres però el SELECT en retorna 0, l'RLS funciona! ✅"
-    },
-    "org": {
-      "owner": "Propietari: {{name}} - {{email}}",
-      "details": "Detalls de l'organització",
-      "importContent": "Importa contingut",
-      "sso": {
-        "enableTitle": "Activa l'SSO",
-        "enableDescription": "Activa o desactiva la funcionalitat SSO per a un espai de treball",
-        "toggle": "Commuta l'SSO",
-        "detailsTitle": "Detalls de l'SSO",
-        "detailsDescription": "Aquest espai de treball té l'SSO activat, així que pots veure'n la configuració.",
-        "domain": "Domini SSO",
-        "domainHelp": "El domini al qual està vinculat aquest espai de treball. Si el vols canviar, contacta amb el suport.",
-        "adminGroupId": "Id del grup del rol Administrador",
-        "managerGroupId": "Id del grup del rol Gestor",
-        "selfServiceGroupId": "Id del grup del rol Autoservei",
-        "baseUserGroupId": "Id del grup del rol Usuari bàsic",
-        "groupHelp": "Indica l'Id del grup que s'ha d'assignar al rol <b>{{role}}</b>. Accepta un o més Id de grup, separats per comes. Deixa-ho en blanc si el rol no està assignat.",
-        "roles": {
-          "admin": "Administrador",
-          "manager": "Gestor",
-          "selfService": "Autoservei",
-          "base": "Bàsic"
-        },
-        "requireLogin": "Exigeix l'inici de sessió amb SSO",
-        "requireLoginDescription": "Quan està activat, tothom del domini SSO d'aquest espai de treball ha d'iniciar sessió amb SSO, excepte el propietari de l'espai fins que se'l converteixi. Desactiva-ho només mentre configures i proves l'SSO.",
-        "toggleRequireLogin": "Commuta l'exigència d'inici de sessió amb SSO"
+  "common": {
+    "createdAt": "Creat el",
+    "notAvailable": "N/D"
+  },
+  "members": {
+    "title": "Membres",
+    "total": "{{count}} membres en total"
+  },
+  "qrCodes": {
+    "title": "Codis QR",
+    "total": "{{total}} codis en total ({{unlinked}} sense vincular)",
+    "generateUnlinked": "Genera codis QR sense vincular",
+    "printUnlinked": "Imprimeix els codis sense vincular",
+    "printLinked": "Imprimeix els codis vinculats",
+    "idColumn": "Id del codi QR"
+  },
+  "rlsTest": {
+    "title": "🔒 Prova de seguretat de Supabase",
+    "intro": "Provant l'accés anònim a la taula 'User'...",
+    "testing": "Provant...",
+    "run": "Executa la prova de seguretat",
+    "result": "Resultat:",
+    "clickToTest": "Fes clic al botó per provar",
+    "understanding": "Com interpretar els resultats:",
+    "secure": "<b>✅ Segur:</b> Errors com ara \"permission denied\", \"JWT expired\" o \"insufficient privilege\"",
+    "likelySecure": "<b>🤔 Probablement segur:</b> Cap error però 0 registres retornats (probablement l'RLS funciona)",
+    "insecure": "<b>🚨 Insegur:</b> S'han retornat dades reals sense autenticació",
+    "nextSteps": "Passos següents si veus 0 registres:",
+    "stepDashboard": "Revisa el tauler de Supabase: l'RLS està activat a la taula User?",
+    "stepVerify": "Comprova que hi ha registres fent la consulta com a usuari autenticat",
+    "stepCount": "Si el recompte mostra que hi ha registres però el SELECT en retorna 0, l'RLS funciona! ✅"
+  },
+  "org": {
+    "owner": "Propietari: {{name}} - {{email}}",
+    "details": "Detalls de l'organització",
+    "importContent": "Importa contingut",
+    "sso": {
+      "enableTitle": "Activa l'SSO",
+      "enableDescription": "Activa o desactiva la funcionalitat SSO per a un espai de treball",
+      "toggle": "Commuta l'SSO",
+      "detailsTitle": "Detalls de l'SSO",
+      "detailsDescription": "Aquest espai de treball té l'SSO activat, així que pots veure'n la configuració.",
+      "domain": "Domini SSO",
+      "domainHelp": "El domini al qual està vinculat aquest espai de treball. Si el vols canviar, contacta amb el suport.",
+      "adminGroupId": "Id del grup del rol Administrador",
+      "managerGroupId": "Id del grup del rol Gestor",
+      "selfServiceGroupId": "Id del grup del rol Autoservei",
+      "baseUserGroupId": "Id del grup del rol Usuari bàsic",
+      "groupHelp": "Indica l'Id del grup que s'ha d'assignar al rol <b>{{role}}</b>. Accepta un o més Id de grup, separats per comes. Deixa-ho en blanc si el rol no està assignat.",
+      "roles": {
+        "admin": "Administrador",
+        "manager": "Gestor",
+        "selfService": "Autoservei",
+        "base": "Bàsic"
       },
-      "barcodes": {
-        "title": "Activa/desactiva els codis de barres",
-        "description": "Activa o desactiva la funcionalitat de codis de barres per a aquest espai de treball",
-        "enable": "Activa els codis de barres",
-        "toggle": "Commuta els codis de barres"
-      },
-      "audits": {
-        "title": "Activa/desactiva les auditories",
-        "description": "Activa o desactiva la funcionalitat d'auditories per a aquest espai de treball",
-        "enable": "Activa les auditories",
-        "toggle": "Commuta les auditories"
-      },
-      "workspace": {
-        "title": "Activa/desactiva l'espai de treball",
-        "disabled": "Espai de treball desactivat",
-        "toggle": "Espai de treball desactivat"
-      }
+      "requireLogin": "Exigeix l'inici de sessió amb SSO",
+      "requireLoginDescription": "Quan està activat, tothom del domini SSO d'aquest espai de treball ha d'iniciar sessió amb SSO, excepte el propietari de l'espai fins que se'l converteixi. Desactiva-ho només mentre configures i proves l'SSO.",
+      "toggleRequireLogin": "Commuta l'exigència d'inici de sessió amb SSO"
     },
-    "ssoConversion": {
-      "title": "Converteix comptes a SSO",
-      "intro": "Introdueix un domini de correu per llistar-ne els comptes de Shelf. Els comptes convertits només inicien sessió amb SSO i conserven totes les seves dades. Els propietaris de l'espai de treball que fa servir SSO per al domini poden conservar l'inici de sessió amb contrasenya: Converteix-los tots se'ls salta, però cadascun es pot convertir individualment. Ser propietari de qualsevol altre espai de treball no eximeix cap compte. Els comptes SSO es poden revertir a l'inici de sessió estàndard quan això els permeti iniciar sessió amb contrasenya.",
-      "domainLabel": "Domini de correu",
-      "domainPlaceholder": "acme.com",
-      "search": "Cerca",
-      "noProvider": "El domini <b>{{domain}}</b> no té cap proveïdor SSO configurat. Configura el proveïdor per a aquest domini abans de convertir comptes.",
-      "linkedWorkspaces": "Espais de treball vinculats a {{domain}}",
-      "noLinkedWorkspace": "Cap espai de treball reclama aquest domini. Les pertinences existents es mantenen tal com estan.",
-      "notEnforced": "L'inici de sessió amb SSO no s'exigeix per a {{domain}}: cap espai de treball vinculat té l'SSO activat amb Exigeix l'inici de sessió amb SSO, així que els usuaris no convertits encara poden iniciar sessió amb contrasenya. S'exigeix quan un espai de treball amb SSO activat reclama el domini i manté l'interruptor activat.",
-      "checkMappings": "Revisa les assignacions de grups abans de convertir",
-      "mappingsWarning_one": "{{names}} assigna grups de l'IdP a rols. Al primer inici de sessió amb SSO d'un usuari convertit, el seu accés a aquest espai de treball es torna a calcular a partir dels seus grups de l'IdP. Un usuari amb grups que no corresponen a cap rol hi perd l'accés; el propietari de l'espai conserva el rol de propietari i l'accés en qualsevol cas.",
-      "mappingsWarning_other": "{{names}} assignen grups de l'IdP a rols. Al primer inici de sessió amb SSO d'un usuari convertit, el seu accés a aquests espais de treball es torna a calcular a partir dels seus grups de l'IdP. Un usuari amb grups que no corresponen a cap rol hi perd l'accés; el propietari de l'espai conserva el rol de propietari i l'accés en qualsevol cas.",
-      "noMappings": "Cap d'aquests espais de treball assigna grups de l'IdP a rols, així que els usuaris convertits conserven les seves pertinences actuals.",
-      "noAccounts": "No s'han trobat comptes per a {{domain}}.",
-      "mappingsSet": "(assignacions de grups definides)",
-      "noMappingsSet": "(sense assignacions de grups)",
-      "ssoNotEnabled": "(SSO no activat)",
-      "requireOn": "Activat: els usuaris no convertits d'aquest domini han d'iniciar sessió amb SSO, excepte els propietaris d'aquest espai de treball.",
-      "requireOff": "Desactivat: aquest espai de treball no obliga els usuaris no convertits a iniciar sessió amb SSO. Activa-ho després de Converteix-los tots.",
-      "converting": "Convertint...",
-      "convertAllEligible": "Converteix tots els aptes ({{count}})",
-      "convertAllTitle_one": "Vols convertir {{count}} compte de {{domain}} a SSO?",
-      "convertAllTitle_other": "Vols convertir {{count}} comptes de {{domain}} a SSO?",
-      "convertAllDescription_one": "Aquest compte perdrà l'inici de sessió amb contrasenya i es tancaran totes les seves sessions. A partir d'aleshores només podrà iniciar sessió amb el proveïdor SSO del domini, i conservarà les seves dades i el seu id d'usuari. Els propietaris de l'espai de treball que fa servir SSO per a aquest domini s'ometen i conserven l'inici de sessió amb contrasenya.",
-      "convertAllDescription_other": "Aquests comptes perdran l'inici de sessió amb contrasenya i es tancaran totes les seves sessions. A partir d'aleshores només podran iniciar sessió amb el proveïdor SSO del domini, i conservaran les seves dades i el seu id d'usuari. Els propietaris de l'espai de treball que fa servir SSO per a aquest domini s'ometen i conserven l'inici de sessió amb contrasenya.",
-      "convertAll": "Converteix-los tots",
-      "summaryConverted_one": "S'ha convertit {{count}} compte.",
-      "summaryConverted_other": "S'han convertit {{count}} comptes.",
-      "summarySkipped_one": "S'ha omès {{count}} compte que ara és propietari de l'espai de treball que fa servir SSO: conserva l'inici de sessió amb contrasenya.",
-      "summarySkipped_other": "S'han omès {{count}} comptes que ara són propietaris de l'espai de treball que fa servir SSO: conserven l'inici de sessió amb contrasenya.",
-      "summaryFailed_one": "No s'ha pogut convertir {{count}} compte:",
-      "summaryFailed_other": "No s'han pogut convertir {{count}} comptes:",
-      "status": {
-        "alreadySsoOwner": "Ja és SSO (propietari de l'espai)",
-        "alreadySso": "Ja és SSO",
-        "owner": "Propietari de l'espai, pot conservar l'inici de sessió amb contrasenya",
-        "eligible": "Apte"
-      },
-      "triedSsoBefore": "Va provar l'SSO abans de la conversió: el primer inici de sessió amb SSO li demanarà que torni a iniciar sessió.",
-      "convert": "Converteix",
-      "convertOneTitle": "Vols convertir {{email}} a SSO?",
-      "convertOneOwnerDescription": "Aquest compte és propietari de l'espai de treball que fa servir SSO per a aquest domini i podria conservar l'inici de sessió amb contrasenya. Després de la conversió només podrà iniciar sessió amb SSO, i es tancaran totes les seves sessions. Si el proveïdor d'identitat deixa d'estar disponible, el suport de Shelf el pot revertir a l'inici de sessió estàndard. El compte conserva les seves dades i el seu id d'usuari.",
-      "convertOneDescription": "Això elimina la contrasenya del compte i en tanca totes les sessions. A partir d'aleshores només podrà iniciar sessió amb el proveïdor SSO del domini. El compte conserva les seves dades i el seu id d'usuari.",
-      "convertToSso": "Converteix a SSO",
-      "reverting": "Revertint...",
-      "revertToStandard": "Reverteix a estàndard",
-      "revertTitle": "Vols revertir {{email}} a l'inici de sessió estàndard?",
-      "revertDescription": "Això elimina l'inici de sessió amb SSO del compte i en tanca totes les sessions. Després el compte no té contrasenya: l'usuari en defineix una amb Has oblidat la contrasenya a la pàgina d'inici de sessió. El compte conserva les seves dades i el seu id d'usuari.",
-      "revertBlocked": "Mentre {{domain}} exigeixi l'inici de sessió amb SSO, només es poden revertir els propietaris del seu espai de treball SSO. Desactiva primer \"Exigeix l'inici de sessió amb SSO\", o aquest compte tampoc no podria iniciar sessió amb contrasenya."
+    "barcodes": {
+      "title": "Activa/desactiva els codis de barres",
+      "description": "Activa o desactiva la funcionalitat de codis de barres per a aquest espai de treball",
+      "enable": "Activa els codis de barres",
+      "toggle": "Commuta els codis de barres"
+    },
+    "audits": {
+      "title": "Activa/desactiva les auditories",
+      "description": "Activa o desactiva la funcionalitat d'auditories per a aquest espai de treball",
+      "enable": "Activa les auditories",
+      "toggle": "Commuta les auditories"
+    },
+    "workspace": {
+      "title": "Activa/desactiva l'espai de treball",
+      "disabled": "Espai de treball desactivat",
+      "toggle": "Espai de treball desactivat"
     }
+  },
+  "ssoConversion": {
+    "title": "Converteix comptes a SSO",
+    "intro": "Introdueix un domini de correu per llistar-ne els comptes de Shelf. Els comptes convertits només inicien sessió amb SSO i conserven totes les seves dades. Els propietaris de l'espai de treball que fa servir SSO per al domini poden conservar l'inici de sessió amb contrasenya: Converteix-los tots se'ls salta, però cadascun es pot convertir individualment. Ser propietari de qualsevol altre espai de treball no eximeix cap compte. Els comptes SSO es poden revertir a l'inici de sessió estàndard quan això els permeti iniciar sessió amb contrasenya.",
+    "domainLabel": "Domini de correu",
+    "domainPlaceholder": "acme.com",
+    "search": "Cerca",
+    "noProvider": "El domini <b>{{domain}}</b> no té cap proveïdor SSO configurat. Configura el proveïdor per a aquest domini abans de convertir comptes.",
+    "linkedWorkspaces": "Espais de treball vinculats a {{domain}}",
+    "noLinkedWorkspace": "Cap espai de treball reclama aquest domini. Les pertinences existents es mantenen tal com estan.",
+    "notEnforced": "L'inici de sessió amb SSO no s'exigeix per a {{domain}}: cap espai de treball vinculat té l'SSO activat amb Exigeix l'inici de sessió amb SSO, així que els usuaris no convertits encara poden iniciar sessió amb contrasenya. S'exigeix quan un espai de treball amb SSO activat reclama el domini i manté l'interruptor activat.",
+    "checkMappings": "Revisa les assignacions de grups abans de convertir",
+    "mappingsWarning_one": "{{names}} assigna grups de l'IdP a rols. Al primer inici de sessió amb SSO d'un usuari convertit, el seu accés a aquest espai de treball es torna a calcular a partir dels seus grups de l'IdP. Un usuari amb grups que no corresponen a cap rol hi perd l'accés; el propietari de l'espai conserva el rol de propietari i l'accés en qualsevol cas.",
+    "mappingsWarning_other": "{{names}} assignen grups de l'IdP a rols. Al primer inici de sessió amb SSO d'un usuari convertit, el seu accés a aquests espais de treball es torna a calcular a partir dels seus grups de l'IdP. Un usuari amb grups que no corresponen a cap rol hi perd l'accés; el propietari de l'espai conserva el rol de propietari i l'accés en qualsevol cas.",
+    "noMappings": "Cap d'aquests espais de treball assigna grups de l'IdP a rols, així que els usuaris convertits conserven les seves pertinences actuals.",
+    "noAccounts": "No s'han trobat comptes per a {{domain}}.",
+    "mappingsSet": "(assignacions de grups definides)",
+    "noMappingsSet": "(sense assignacions de grups)",
+    "ssoNotEnabled": "(SSO no activat)",
+    "requireOn": "Activat: els usuaris no convertits d'aquest domini han d'iniciar sessió amb SSO, excepte els propietaris d'aquest espai de treball.",
+    "requireOff": "Desactivat: aquest espai de treball no obliga els usuaris no convertits a iniciar sessió amb SSO. Activa-ho després de Converteix-los tots.",
+    "converting": "Convertint...",
+    "convertAllEligible": "Converteix tots els aptes ({{count}})",
+    "convertAllTitle_one": "Vols convertir {{count}} compte de {{domain}} a SSO?",
+    "convertAllTitle_other": "Vols convertir {{count}} comptes de {{domain}} a SSO?",
+    "convertAllDescription_one": "Aquest compte perdrà l'inici de sessió amb contrasenya i es tancaran totes les seves sessions. A partir d'aleshores només podrà iniciar sessió amb el proveïdor SSO del domini, i conservarà les seves dades i el seu id d'usuari. Els propietaris de l'espai de treball que fa servir SSO per a aquest domini s'ometen i conserven l'inici de sessió amb contrasenya.",
+    "convertAllDescription_other": "Aquests comptes perdran l'inici de sessió amb contrasenya i es tancaran totes les seves sessions. A partir d'aleshores només podran iniciar sessió amb el proveïdor SSO del domini, i conservaran les seves dades i el seu id d'usuari. Els propietaris de l'espai de treball que fa servir SSO per a aquest domini s'ometen i conserven l'inici de sessió amb contrasenya.",
+    "convertAll": "Converteix-los tots",
+    "summaryConverted_one": "S'ha convertit {{count}} compte.",
+    "summaryConverted_other": "S'han convertit {{count}} comptes.",
+    "summarySkipped_one": "S'ha omès {{count}} compte que ara és propietari de l'espai de treball que fa servir SSO: conserva l'inici de sessió amb contrasenya.",
+    "summarySkipped_other": "S'han omès {{count}} comptes que ara són propietaris de l'espai de treball que fa servir SSO: conserven l'inici de sessió amb contrasenya.",
+    "summaryFailed_one": "No s'ha pogut convertir {{count}} compte:",
+    "summaryFailed_other": "No s'han pogut convertir {{count}} comptes:",
+    "status": {
+      "alreadySsoOwner": "Ja és SSO (propietari de l'espai)",
+      "alreadySso": "Ja és SSO",
+      "owner": "Propietari de l'espai, pot conservar l'inici de sessió amb contrasenya",
+      "eligible": "Apte"
+    },
+    "triedSsoBefore": "Va provar l'SSO abans de la conversió: el primer inici de sessió amb SSO li demanarà que torni a iniciar sessió.",
+    "convert": "Converteix",
+    "convertOneTitle": "Vols convertir {{email}} a SSO?",
+    "convertOneOwnerDescription": "Aquest compte és propietari de l'espai de treball que fa servir SSO per a aquest domini i podria conservar l'inici de sessió amb contrasenya. Després de la conversió només podrà iniciar sessió amb SSO, i es tancaran totes les seves sessions. Si el proveïdor d'identitat deixa d'estar disponible, el suport de Shelf el pot revertir a l'inici de sessió estàndard. El compte conserva les seves dades i el seu id d'usuari.",
+    "convertOneDescription": "Això elimina la contrasenya del compte i en tanca totes les sessions. A partir d'aleshores només podrà iniciar sessió amb el proveïdor SSO del domini. El compte conserva les seves dades i el seu id d'usuari.",
+    "convertToSso": "Converteix a SSO",
+    "reverting": "Revertint...",
+    "revertToStandard": "Reverteix a estàndard",
+    "revertTitle": "Vols revertir {{email}} a l'inici de sessió estàndard?",
+    "revertDescription": "Això elimina l'inici de sessió amb SSO del compte i en tanca totes les sessions. Després el compte no té contrasenya: l'usuari en defineix una amb Has oblidat la contrasenya a la pàgina d'inici de sessió. El compte conserva les seves dades i el seu id d'usuari.",
+    "revertBlocked": "Mentre {{domain}} exigeixi l'inici de sessió amb SSO, només es poden revertir els propietaris del seu espai de treball SSO. Desactiva primer \"Exigeix l'inici de sessió amb SSO\", o aquest compte tampoc no podria iniciar sessió amb contrasenya."
   }
 }

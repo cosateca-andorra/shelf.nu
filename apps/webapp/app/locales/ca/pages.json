@@ -1,801 +1,799 @@
 {
-  "pages": {
-    "home": {
-      "viewAll": "Mostra-ho tot",
-      "goToAssets": "Ves als actius",
-      "createAsset": "Crea un actiu",
-      "noAssetsYet": "Encara no hi ha actius",
-      "assetCount_one": "{{count}} actiu",
-      "assetCount_other": "{{count}} actius",
-      "due": "Venciment: <date/>",
-      "activeBookings": {
-        "title": "Reserves actives",
-        "teaserHeadline": "Veu qui té què, en directe",
-        "teaserDescription": "Segueix cada actiu lliurat en temps real i sap exactament quan tornarà.",
-        "emptyTitle": "No hi ha reserves actives",
-        "emptyText": "Les reserves amb actius lliurats apareixeran aquí."
-      },
-      "overdueBookings": {
-        "title": "Reserves endarrerides",
-        "teaserHeadline": "No perdis mai el rastre de les devolucions",
-        "teaserDescription": "Consulta a l'instant els lliuraments endarrerits i mantén el teu equip al dia.",
-        "emptyTitle": "No hi ha reserves endarrerides",
-        "emptyText": "Totes les reserves van segons el previst."
-      },
-      "upcomingBookings": {
-        "title": "Reserves properes",
-        "teaserHeadline": "Planifica i segueix els lliuraments",
-        "teaserDescription": "Reserva actius amb antelació i no tornis a duplicar mai una reserva d'equipament.",
-        "emptyTitle": "No hi ha reserves planificades",
-        "emptyText": "Les reserves en estat Reservada apareixeran aquí.",
-        "emptyCta": "Crea una reserva"
-      },
-      "upcomingReminders": {
-        "title": "Propers recordatoris",
-        "recurring": "Recordatori periòdic",
-        "emptyTitle": "No hi ha recordatoris propers",
-        "emptyText": "Els recordatoris que defineixis als actius apareixeran aquí."
-      },
-      "locations": {
-        "title": "Ubicacions principals",
-        "emptyTitle": "No hi ha cap ubicació assignada",
-        "emptyText": "Assigna ubicacions als actius per veure'n la distribució aquí.",
-        "emptyCta": "Gestiona les ubicacions"
-      },
-      "growth": {
-        "title": "Creixement d'actius",
-        "period": "12 mesos",
-        "emptyText": "Crea actius per veure aquí la tendència de creixement."
-      },
-      "kpi": {
-        "totalAssets": "Total d'actius",
-        "teamMembers": "Membres de l'equip"
-      },
-      "teaser": {
-        "createTeamWorkspace": "Crea un espai de treball d'equip"
-      },
-      "status": {
-        "title": "Actius per estat",
-        "viewAssets": "Mostra els actius: {{status}}",
-        "emptyText": "Afegeix actius per veure'n aquí la distribució per estat."
-      },
-      "custodians": {
-        "title": "Principals custodis",
-        "teaserHeadline": "Segueix qui té què",
-        "teaserDescription": "Afegeix membres no registrats per assignar la custòdia d'actius, o crea un espai de treball d'equip per convidar usuaris amb accés complet.",
-        "teaserCta": "Afegeix un membre",
-        "teaserSecondary": "O crea un espai de treball d'equip →",
-        "emptyTitle": "No hi ha actius en custòdia",
-        "emptyText": "Assigna la custòdia d'actius a membres de l'equip per saber qui té què.",
-        "profileAlt": "Perfil de {{name}}",
-        "assetCount_one": "{{count}} actiu",
-        "assetCount_other": "{{count}} actius"
-      },
-      "inventory": {
-        "title": "Valor de l'inventari",
-        "valueKnown": "Valor conegut",
-        "knownOfTotal": "{{known}}/{{total}} actius",
-        "emptyTitle": "Encara no hi ha valors d'actius",
-        "emptyText": "Afegeix el valor als teus actius per veure aquí el valor total de l'inventari."
-      },
-      "newest": {
-        "title": "Actius més recents",
-        "emptyText": "Crea el teu primer actiu per començar a construir l'inventari.",
-        "imageAlt": "Imatge de {{title}}"
-      },
-      "checklist": {
-        "welcome": "Et donem la benvinguda",
-        "subheading": "Completa totes les tasques per desbloquejar el tauler.",
-        "learnMore": "Més informació",
-        "skip": "Omet la visita i ves al tauler",
-        "organized": {
-          "title": "Mantén-ho tot ordenat",
-          "text": "Organitzar els actius millora la visió de conjunt i desbloqueja tot el potencial dels filtres i la barra de cerca."
-        },
-        "asset": {
-          "title": "Crea el teu primer actiu",
-          "text": "Cada actiu té el seu propi codi QR xifrat.",
-          "cta": "Nou actiu"
-        },
-        "import": {
-          "title": "Importa els teus actius",
-          "text": "Puja el full de càlcul que fas servir ara. Shelf en relaciona les columnes perquè les revisis.",
-          "cta": "Importa un full de càlcul"
-        },
-        "category": {
-          "title": "Crea una categoria pròpia",
-          "text": "Consulta, edita o elimina les categories per defecte i crea-ne de pròpies.",
-          "cta": "Nova categoria"
-        },
-        "tag": {
-          "title": "Crea una etiqueta",
-          "text": "Les etiquetes són petites dades que es poden afegir als actius.",
-          "cta": "Nova etiqueta"
-        },
-        "team": {
-          "title": "Equip, custòdia i reserves",
-          "text": "Assigna la custòdia als membres de l'equip. Considera passar a Team per convidar altres usuaris al teu espai de treball."
-        },
-        "member": {
-          "title": "Afegeix un membre de l'equip",
-          "text": "Fes el seguiment de qui té la custòdia d'un actiu afegint els membres de l'equip a Shelf.",
-          "cta": "Nou membre de l'equip"
-        },
-        "custody": {
-          "title": "Assigna la custòdia d'un actiu",
-          "text": "Consulta, edita o elimina les categories per defecte i crea-ne de pròpies."
-        },
-        "customize": {
-          "title": "Personalitza la teva experiència",
-          "text": "Optimitza el teu flux de treball i fes servir Shelf de la manera que et vagi millor a tu i a les teves organitzacions."
-        },
-        "field": {
-          "title": "Crea un camp personalitzat",
-          "text": "Millora la base de dades d'actius amb tipus de camp personalitzats.",
-          "cta": "Nou camp personalitzat"
-        }
-      }
+  "home": {
+    "viewAll": "Mostra-ho tot",
+    "goToAssets": "Ves als actius",
+    "createAsset": "Crea un actiu",
+    "noAssetsYet": "Encara no hi ha actius",
+    "assetCount_one": "{{count}} actiu",
+    "assetCount_other": "{{count}} actius",
+    "due": "Venciment: <date/>",
+    "activeBookings": {
+      "title": "Reserves actives",
+      "teaserHeadline": "Veu qui té què, en directe",
+      "teaserDescription": "Segueix cada actiu lliurat en temps real i sap exactament quan tornarà.",
+      "emptyTitle": "No hi ha reserves actives",
+      "emptyText": "Les reserves amb actius lliurats apareixeran aquí."
     },
-    "shared": {
-      "actions": "Accions",
-      "description": "Descripció",
-      "name": "Nom",
-      "descriptionOptional": "Descripció (opcional)",
-      "cancel": "Cancel·la",
-      "delete": "Elimina",
-      "deleting": "S'està eliminant...",
-      "create": "Crea",
-      "creating": "S'està creant...",
-      "update": "Actualitza",
-      "close": "Tanca"
+    "overdueBookings": {
+      "title": "Reserves endarrerides",
+      "teaserHeadline": "No perdis mai el rastre de les devolucions",
+      "teaserDescription": "Consulta a l'instant els lliuraments endarrerits i mantén el teu equip al dia.",
+      "emptyTitle": "No hi ha reserves endarrerides",
+      "emptyText": "Totes les reserves van segons el previst."
     },
-    "tags": {
-      "newAria": "nova etiqueta",
-      "newButton": "Nova etiqueta",
-      "newTitle": "Nova etiqueta",
-      "editTitle": "Edita l'etiqueta",
-      "empty": {
-        "title": "Encara no hi ha etiquetes",
-        "text": "Les etiquetes et permeten marcar els actius amb paraules clau flexibles. Crea etiquetes per afegir metadades pròpies a l'inventari.",
-        "cta": "Crea la teva primera etiqueta"
-      },
-      "useForLabel": "Ús",
-      "item": {
-        "title": "Etiqueta: {{name}}",
-        "viewAssets": "Mostra els actius amb l'etiqueta {{name}}",
-        "viewBookings": "Mostra les reserves amb l'etiqueta {{name}}"
-      },
-      "useFor": {
-        "ALL": "Tots",
-        "ASSET": "Actiu",
-        "BOOKING": "Reserva"
-      },
-      "filter": {
-        "aria": "Filtra per ús",
-        "placeholder": "Filtra per ús"
-      },
-      "quick": {
-        "edit": "Edita l'etiqueta",
-        "delete": "Elimina l'etiqueta"
-      },
-      "searching": "S'està cercant...",
-      "searchFailed": "No s'han pogut cercar les etiquetes",
-      "form": {
-        "namePlaceholder": "Nom de l'etiqueta",
-        "useForPlaceholder": "Selecciona l'ús",
-        "useForTooltip": "Si no se selecciona cap entrada concreta, aquesta etiqueta estarà disponible per a totes les entrades."
-      },
-      "bulkDelete": {
-        "title_one": "Elimina {{count}} etiqueta",
-        "title_other": "Elimina {{count}} etiquetes",
-        "description_one": "Això elimina definitivament {{count}} etiqueta i la treu de tots els actius i reserves que la tenen. Els actius i les reserves es mantenen. Aquesta acció no es pot desfer.",
-        "description_other": "Això elimina definitivament {{count}} etiquetes i les treu de tots els actius i reserves que les tenen. Els actius i les reserves es mantenen. Aquesta acció no es pot desfer."
-      },
-      "delete": {
-        "title": "Elimina {{name}}",
-        "usedBy": "Aquesta etiqueta és a {{usage}}. Se'n treu; ells es mantenen. Aquesta acció no es pot desfer.",
-        "unused": "Això elimina definitivament l'etiqueta. Aquesta acció no es pot desfer.",
-        "usageAssets_one": "{{count}} actiu",
-        "usageAssets_other": "{{count}} actius",
-        "usageBookings_one": "{{count}} reserva",
-        "usageBookings_other": "{{count}} reserves",
-        "usageJoin": "{{first}} i {{last}}"
-      },
-      "notifications": {
-        "deletedTitle": "Etiqueta eliminada",
-        "deletedMessage": "L'etiqueta s'ha eliminat correctament",
-        "createdTitle": "Etiqueta creada",
-        "createdMessage": "L'etiqueta s'ha creat correctament",
-        "updatedTitle": "Etiqueta actualitzada",
-        "updatedMessage": "L'etiqueta s'ha actualitzat correctament"
-      }
+    "upcomingBookings": {
+      "title": "Reserves properes",
+      "teaserHeadline": "Planifica i segueix els lliuraments",
+      "teaserDescription": "Reserva actius amb antelació i no tornis a duplicar mai una reserva d'equipament.",
+      "emptyTitle": "No hi ha reserves planificades",
+      "emptyText": "Les reserves en estat Reservada apareixeran aquí.",
+      "emptyCta": "Crea una reserva"
     },
-    "categories": {
-      "newAria": "nova categoria",
-      "newButton": "Nova categoria",
-      "newTitle": "Nova categoria",
-      "editTitle": "Edita la categoria",
-      "empty": {
-        "title": "Encara no hi ha categories",
-        "text": "Les categories t'ajuden a organitzar els actius per tipus. Crea categories per agrupar i filtrar l'inventari.",
-        "cta": "Crea la teva primera categoria"
-      },
-      "noCategories": "Sembla que encara no tens cap categoria.",
-      "search": "Cerca categories",
-      "item": {
-        "title": "Categoria: {{name}}",
-        "viewAssets_one": "Mostra {{count}} actiu a {{name}}",
-        "viewAssets_other": "Mostra {{count}} actius a {{name}}"
-      },
-      "quick": {
-        "edit": "Edita la categoria",
-        "delete": "Elimina la categoria"
-      },
-      "form": {
-        "namePlaceholder": "Nom de la categoria"
-      },
-      "bulkDelete": {
-        "title_one": "Elimina {{count}} categoria",
-        "title_other": "Elimina {{count}} categories",
-        "description_one": "Això elimina definitivament {{count}} categoria. Els actius i els kits que hi són es queden sense categoria, i un camp personalitzat limitat només a aquestes categories es mostrarà a tots els actius. Aquesta acció no es pot desfer.",
-        "description_other": "Això elimina definitivament {{count}} categories. Els actius i els kits que hi són es queden sense categoria, i un camp personalitzat limitat només a aquestes categories es mostrarà a tots els actius. Aquesta acció no es pot desfer."
-      },
-      "delete": {
-        "title": "Elimina {{name}}",
-        "usedBy": "Aquesta categoria és utilitzada per {{usage}}. Es mantenen, sense aquesta categoria.{{note}} Aquesta acció no es pot desfer.",
-        "customFieldNote": "Un camp personalitzat limitat només a aquesta categoria es mostrarà llavors a tots els actius.",
-        "unused": "Això elimina definitivament la categoria. Aquesta acció no es pot desfer.",
-        "usageAssets_one": "{{count}} actiu",
-        "usageAssets_other": "{{count}} actius",
-        "usageKits_one": "{{count}} kit",
-        "usageKits_other": "{{count}} kits",
-        "usageCustomFields_one": "{{count}} camp personalitzat",
-        "usageCustomFields_other": "{{count}} camps personalitzats",
-        "usageAssetModels_one": "{{count}} model d'actiu",
-        "usageAssetModels_other": "{{count}} models d'actiu",
-        "usageJoin": "{{list}} i {{last}}"
-      },
-      "notifications": {
-        "deletedTitle": "Categoria eliminada",
-        "deletedMessage": "La categoria s'ha eliminat correctament",
-        "createdTitle": "Categoria creada",
-        "createdMessage": "La categoria s'ha creat correctament",
-        "updatedTitle": "Categoria actualitzada",
-        "updatedMessage": "La categoria s'ha actualitzat correctament"
-      }
+    "upcomingReminders": {
+      "title": "Propers recordatoris",
+      "recurring": "Recordatori periòdic",
+      "emptyTitle": "No hi ha recordatoris propers",
+      "emptyText": "Els recordatoris que defineixis als actius apareixeran aquí."
     },
-    "reminders": {
-      "createHint": "Per crear un recordatori nou, ves a l'actiu que vulguis i fes servir <b>{{action}}</b>",
-      "createHintAction": "Accions > Defineix un recordatori",
-      "search": {
-        "label": "Cerca recordatoris",
-        "tooltip": "Cerca recordatoris pel nom del recordatori, el missatge, el nom de l'actiu o el nom del membre de l'equip. Separa les paraules clau amb una coma (,) per cercar amb condició O. Per exemple: cercar 'Portàtil, manteniment' trobarà els recordatoris que coincideixin amb qualsevol d'aquests termes."
-      },
-      "empty": {
-        "forAsset": "Aquest actiu no té recordatoris",
-        "none": "Encara no hi ha recordatoris.",
-        "prompt": "Què esperes? Crea ara el teu primer <reminder>recordatori</reminder>!"
-      },
-      "sort": {
-        "name": "Nom",
-        "alertDateTime": "Hora de l'avís",
-        "createdAt": "Data de creació",
-        "updatedAt": "Data d'actualització"
-      },
-      "columns": {
-        "message": "Missatge",
-        "asset": "Actiu",
-        "alertDate": "Data de l'avís",
-        "status": "Estat",
-        "users": "Usuaris"
-      },
-      "status": {
-        "pending": "Pendent",
-        "sending": "S'està enviant",
-        "sent": "Recordatori enviat",
-        "paused": "En pausa",
-        "notSent": "No enviat"
-      },
-      "actions": {
-        "edit": "Edita",
-        "editAria": "Edita el recordatori"
-      },
-      "delete": {
-        "title": "Elimina {{name}}",
-        "description": "Segur que vols eliminar aquest recordatori? Aquesta acció no es pot desfer."
-      },
-      "teamMembers": {
-        "removed": "Aquest membre de l'equip s'ha eliminat de l'espai de treball. Com a alternativa, el correu del recordatori s'enviarà al propietari de l'espai de treball. Sempre pots editar el recordatori per assignar-lo a un altre usuari.",
-        "find": "Cerca membres de l'equip"
-      },
-      "validation": {
-        "nameRequired": "Introdueix un nom.",
-        "messageRequired": "Introdueix un missatge.",
-        "futureDate": "Selecciona una data futura",
-        "teamMemberRequired": "Selecciona almenys un membre de l'equip",
-        "endsBeforeAlert": "La data de finalització ha de ser igual o posterior a la data del recordatori"
-      },
-      "notifications": {
-        "updatedTitle": "Recordatori actualitzat",
-        "updatedMessage": "El recordatori de l'actiu s'ha actualitzat correctament",
-        "deletedTitle": "Recordatori eliminat",
-        "deletedMessage": "El recordatori de l'actiu s'ha eliminat correctament"
-      },
-      "dialog": {
-        "title": "Defineix un recordatori",
-        "subtitle": "Avisa't a tu i/o a altres persones per correu sobre aquest actiu.",
-        "namePlaceholder": "Introdueix el nom del recordatori",
-        "message": "Missatge",
-        "messagePlaceholder": "Introdueix una descripció...",
-        "messageHint": "Això es mostrarà al correu del recordatori que s'envia als membres de l'equip seleccionats. Vols veure com és el correu? <sample>Mira'n un exemple</sample>.",
-        "date": "Data del recordatori",
-        "dateHint": "Enviarem el recordatori en aquesta data i hora.",
-        "selectTeamMembers": "Selecciona membres de l'equip",
-        "confirm": "Confirma"
-      },
-      "repeat": {
-        "label": "Repetició",
-        "never": "Mai",
-        "hint": "Torna a enviar aquest recordatori automàticament segons una periodicitat.",
-        "premium": "Els recordatoris periòdics són una funció premium. <upgrade>Millora el teu pla</upgrade> per enviar recordatoris amb una periodicitat.",
-        "endsFixed": "{{error}} (la data de finalització d'aquest recordatori és fixa amb el teu pla actual)",
-        "endsOn": "Acaba el (opcional)",
-        "endsHint": "Deixa-ho buit per repetir-lo fins que s'elimini el recordatori.",
-        "presets": {
-          "daily": "Cada dia",
-          "weekly": "Cada setmana",
-          "biweekly": "Cada 2 setmanes",
-          "monthly": "Cada mes",
-          "quarterly": "Cada 3 mesos",
-          "semiannually": "Cada 6 mesos",
-          "yearly": "Cada any"
-        },
-        "custom": {
-          "DAY_one": "Cada dia",
-          "DAY_other": "Cada {{count}} dies",
-          "WEEK_one": "Cada setmana",
-          "WEEK_other": "Cada {{count}} setmanes",
-          "MONTH_one": "Cada mes",
-          "MONTH_other": "Cada {{count}} mesos",
-          "YEAR_one": "Cada any",
-          "YEAR_other": "Cada {{count}} anys"
-        },
-        "descriptions": {
-          "never": "Envia aquest recordatori una sola vegada",
-          "daily": "Cada dia a l'hora del recordatori",
-          "weekly": "Cada setmana el mateix dia de la setmana",
-          "biweekly": "Una setmana sí i una no, el mateix dia de la setmana",
-          "monthly": "Cada mes el mateix dia (del 29 al 31 es pot avançar)",
-          "quarterly": "Cada 3 mesos el mateix dia (del 29 al 31 es pot avançar)",
-          "semiannually": "Cada 6 mesos el mateix dia (del 29 al 31 es pot avançar)",
-          "yearly": "Cada any la mateixa data (el 29 de febrer passa al 28)"
-        }
-      }
+    "locations": {
+      "title": "Ubicacions principals",
+      "emptyTitle": "No hi ha cap ubicació assignada",
+      "emptyText": "Assigna ubicacions als actius per veure'n la distribució aquí.",
+      "emptyCta": "Gestiona les ubicacions"
     },
-    "issues": {
-      "subheading": "Incidències que els membres han informat als actius amb <b>{{action}}</b>. Marca una incidència com a resolta quan s'hagi gestionat.",
-      "subheadingAction": "Accions > Informa d'una incidència",
-      "search": {
-        "label": "Cerca incidències",
-        "tooltip": "Cerca pel text de la incidència o pel nom de l'actiu. Separa les paraules clau amb una coma (,) per cercar amb condició O, fins a 5 paraules clau. Posa una paraula clau entre cometes dobles, com \"Objectiu\", per trobar només una coincidència exacta."
-      },
-      "validation": {
-        "missing": "Falta la incidència."
-      },
-      "status": {
-        "markedResolved": "Incidència marcada com a resolta.",
-        "alreadyResolved": "Aquesta incidència ja estava resolta.",
-        "reopened": "Incidència reoberta.",
-        "alreadyOpen": "Aquesta incidència ja estava oberta.",
-        "updateFailed": "No s'ha pogut actualitzar la incidència. Torna-ho a provar.",
-        "reopen": "Reobre",
-        "markResolved": "Marca com a resolta",
-        "buttonAria": "{{action}}: incidència a {{asset}}"
-      },
-      "filter": {
-        "aria": "Filtra per estat",
-        "open": "Oberta",
-        "resolved": "Resolta",
-        "all": "Totes les incidències"
-      },
-      "formerMember": "Antic membre",
-      "empty": {
-        "open": {
-          "title": "No hi ha incidències obertes",
-          "text": "Quan un membre fa servir Informa d'una incidència en un actiu, la incidència apareix aquí fins que algú la marqui com a resolta."
-        },
-        "resolved": {
-          "title": "No hi ha incidències resoltes",
-          "text": "Les incidències que marquis com a resoltes es conserven aquí."
-        },
-        "all": {
-          "title": "Encara no hi ha incidències",
-          "text": "Els membres informen d'una incidència des del menú Accions d'un actiu. Les seves incidències es llisten aquí."
-        }
-      },
-      "columns": {
-        "issue": "Incidència",
-        "asset": "Actiu",
-        "reportedBy": "Informada per",
-        "reported": "Informada",
-        "status": "Estat",
-        "action": "Acció"
-      },
-      "openHint": "Obre la incidència completa a {{asset}}",
-      "dialog": {
-        "title": "Incidència",
-        "reportedOn": "Informada a <strong>{{asset}}</strong>",
-        "details": "Detalls de la incidència",
-        "resolvedBy": "per {{name}}, ",
-        "whatIsWrong": "Què passa"
-      }
+    "growth": {
+      "title": "Creixement d'actius",
+      "period": "12 mesos",
+      "emptyText": "Crea actius per veure aquí la tendència de creixement."
     },
-    "updates": {
-      "title": "Últimes novetats",
-      "new": "Novetat",
-      "learnMore": "Més informació",
-      "learnMoreAbout": "Més informació sobre {{title}}",
-      "empty": {
-        "title": "Encara no hi ha novetats",
-        "text": "Torna-hi més tard per veure les últimes notícies i novetats"
-      }
-    },
-    "reports": {
-      "totalActivities": "Activitats totals",
-      "assignments": "Assignacions",
-      "checkInOuts": "Lliuraments i retorns",
-      "mostActiveAsset": "Actiu més actiu",
-      "activityTypes": "Tipus d'activitat:",
-      "legend": {
-        "created": "Actiu creat",
-        "updated": "Actualitzat / Mogut",
-        "custody": "Custòdia canviada",
-        "checkedOut": "Lliurat",
-        "checkedIn": "Retornat",
-        "archived": "Arxivat / Restaurat",
-        "outOfService": "Fora de servei",
-        "backInService": "De nou en servei"
-      },
-      "recentActivity": "Activitat recent",
-      "noActivity": "Cap activitat",
-      "noActivityDesc": "No hi ha activitat d'actius registrada en aquest període.",
+    "kpi": {
       "totalAssets": "Total d'actius",
-      "acrossCatLoc": "En {{categories}} categories i {{locations}} ubicacions",
-      "totalValue": "Valor total",
-      "byCategory": "Per categoria",
-      "noCategories": "Cap categoria definida",
-      "byLocation": "Per ubicació",
-      "noLocations": "Cap ubicació definida",
-      "byStatus": "Per estat",
-      "noStatus": "Cap dada d'estat",
-      "byAssetModel": "Per model d'actiu",
-      "noAssetModels": "Cap model d'actiu definit",
-      "notInUse": "No en ús",
-      "assigned": "Assignats",
-      "assets": "Actius",
-      "noAssets": "Cap actiu",
-      "inventoryEmpty": "L'inventari és buit.",
-      "averageUsage": "ús mitjà",
-      "totalBookingDays": "Total de dies reservats",
-      "howCalculated": "Com es calcula:",
-      "utilizationHelp": "Per als actius individuals, taxa d'ús = dies reservats ÷ dies del període × 100. Per als grups amb quantitat, els dies reservats compten el temps reservat en el període arrodonit a dies sencers, mentre que la taxa d'ús pondera les unitats-dia reservades respecte a la capacitat històrica del grup, de manera que la taxa no passa del 100%.",
-      "assetUsageRates": "Taxes d'ús dels actius",
-      "noUsage": "Sense dades d'ús",
-      "noUsageDesc": "No hi ha activitat de reserves per calcular les taxes d'ús.",
-      "dueSoon": "Properes devolucions",
-      "endingNext3": "Reserves que acaben en els propers 3 dies",
-      "allClear": "Tot en ordre!",
-      "noRisk": "Cap reserva en risc d'endarrerir-se",
-      "endingToday": "Acaben avui",
-      "endingTomorrow": "Acaben demà",
-      "ending23": "Acaben en 2-3 dies",
-      "noCustodian": "Sense custodi",
+      "teamMembers": "Membres de l'equip"
+    },
+    "teaser": {
+      "createTeamWorkspace": "Crea un espai de treball d'equip"
+    },
+    "status": {
+      "title": "Actius per estat",
+      "viewAssets": "Mostra els actius: {{status}}",
+      "emptyText": "Afegeix actius per veure'n aquí la distribució per estat."
+    },
+    "custodians": {
+      "title": "Principals custodis",
+      "teaserHeadline": "Segueix qui té què",
+      "teaserDescription": "Afegeix membres no registrats per assignar la custòdia d'actius, o crea un espai de treball d'equip per convidar usuaris amb accés complet.",
+      "teaserCta": "Afegeix un membre",
+      "teaserSecondary": "O crea un espai de treball d'equip →",
+      "emptyTitle": "No hi ha actius en custòdia",
+      "emptyText": "Assigna la custòdia d'actius a membres de l'equip per saber qui té què.",
+      "profileAlt": "Perfil de {{name}}",
       "assetCount_one": "{{count}} actiu",
-      "assetCount_other": "{{count}} actius",
-      "due": "Venciment",
-      "viewAll_one": "Mostra totes les {{count}} reserves →",
-      "viewAll_other": "Mostra totes les {{count}} reserves →",
-      "cancelled": "Cancel·lada",
-      "notScanned": "No escanejat",
-      "completionRate": "Taxa de compleció",
-      "auditsCompleted_one": "{{completed}} de {{count}} auditoria completada",
-      "auditsCompleted_other": "{{completed}} de {{count}} auditories completades",
-      "overdue": "Endarrerides",
-      "assetsMissing": "Actius desapareguts",
-      "auditSessions": "Sessions d'auditoria",
-      "noAudits": "No s'ha trobat cap auditoria",
-      "noAuditsDesc": "No s'ha creat cap sessió d'auditoria en el període seleccionat.",
-      "lateBy": "{{value}} de retard",
-      "earlyBy": "{{value}} d'antelació",
-      "bookingDetails": "Detalls de les reserves",
-      "noBookings": "No s'ha trobat cap reserva",
-      "noBookingsDesc": "Cap reserva coincideix amb els filtres actuals.",
-      "noCompleted": "Encara no hi ha reserves completades",
-      "returnBreakdown": "Desglossament de devolucions",
-      "onTimeLower": "a temps",
-      "lateLower": "tard",
-      "totalCompletions_one": "{{count}} compleció en total",
-      "totalCompletions_other": "{{count}} complecions en total",
-      "onTimeRate": "Taxa de devolució a temps",
-      "vs": "vs {{label}}",
-      "sameAs": "Igual que {{label}}",
-      "noCompletedPeriod": "Cap reserva completada en el període",
-      "returnedLate": "{{late}} de {{total}} reserves retornades tard",
-      "onTime": "A temps",
-      "late": "Tard",
-      "total": "Total",
-      "complianceHelp": "{{onTime}} a temps ÷ {{total}} en total = {{rate}}% (arrodonit a l'enter més proper). Es compten les reserves amb data de venciment en aquest període: les reserves completades i arxivades són «a temps» si es retornen dins dels 15 minuts posteriors a la finalització prevista; les reserves endarrerides sempre compten com a tardanes.",
-      "noCompletedThis": "Cap reserva completada en aquest període.",
-      "notEnoughPeriods": "No hi ha prou períodes amb dades per mostrar la tendència.",
-      "complianceTrend": "Tendència de compliment",
-      "noCompletions": "Cap compleció",
-      "completions_one": "{{count}} compleció",
-      "completions_other": "{{count}} complecions",
-      "improving": "En millora",
-      "declining": "En descens",
-      "stable": "Estable",
-      "days_one": "{{count}} dia",
-      "days_other": "{{count}} dies",
-      "dayWord_one": "dia",
-      "dayWord_other": "dies",
-      "currentlyAssigned": "Actius assignats actualment",
-      "acrossMembers_one": "Entre {{count}} membre de l'equip",
-      "acrossMembers_other": "Entre {{count}} membres de l'equip",
-      "avgTenure": "Durada mitjana",
-      "currentAssignments": "Assignacions actuals",
-      "noAssigned": "Cap actiu assignat",
-      "noAssignedDesc": "Cap actiu està assignat actualment a membres de l'equip.",
-      "totalLower": "total",
-      "showLess": "Mostra'n menys",
-      "more": "+{{count}} més",
-      "clearAllFilters": "Neteja tots els filtres",
-      "ignoredFilters_one": "1 filtre d'aquest enllaç ja no existeix i s'ha deixat fora.",
-      "ignoredFilters_other": "{{count}} filtres d'aquest enllaç ja no existeixen i s'han deixat fora.",
-      "customField": "Camp personalitzat",
-      "backToFields": "Torna als camps",
-      "noFields": "No s'ha trobat cap camp",
-      "loadingValues": "Carregant valors...",
-      "valuesFailed": "No s'han pogut carregar els valors d'aquest camp.",
-      "noValues": "No s'ha trobat cap valor",
-      "exactValue": "Es mostren els valors més habituals. Escriu un valor exacte:",
+      "assetCount_other": "{{count}} actius"
+    },
+    "inventory": {
+      "title": "Valor de l'inventari",
+      "valueKnown": "Valor conegut",
+      "knownOfTotal": "{{known}}/{{total}} actius",
+      "emptyTitle": "Encara no hi ha valors d'actius",
+      "emptyText": "Afegeix el valor als teus actius per veure aquí el valor total de l'inventari."
+    },
+    "newest": {
+      "title": "Actius més recents",
+      "emptyText": "Crea el teu primer actiu per començar a construir l'inventari.",
+      "imageAlt": "Imatge de {{title}}"
+    },
+    "checklist": {
+      "welcome": "Et donem la benvinguda",
+      "subheading": "Completa totes les tasques per desbloquejar el tauler.",
+      "learnMore": "Més informació",
+      "skip": "Omet la visita i ves al tauler",
+      "organized": {
+        "title": "Mantén-ho tot ordenat",
+        "text": "Organitzar els actius millora la visió de conjunt i desbloqueja tot el potencial dels filtres i la barra de cerca."
+      },
+      "asset": {
+        "title": "Crea el teu primer actiu",
+        "text": "Cada actiu té el seu propi codi QR xifrat.",
+        "cta": "Nou actiu"
+      },
+      "import": {
+        "title": "Importa els teus actius",
+        "text": "Puja el full de càlcul que fas servir ara. Shelf en relaciona les columnes perquè les revisis.",
+        "cta": "Importa un full de càlcul"
+      },
+      "category": {
+        "title": "Crea una categoria pròpia",
+        "text": "Consulta, edita o elimina les categories per defecte i crea-ne de pròpies.",
+        "cta": "Nova categoria"
+      },
+      "tag": {
+        "title": "Crea una etiqueta",
+        "text": "Les etiquetes són petites dades que es poden afegir als actius.",
+        "cta": "Nova etiqueta"
+      },
+      "team": {
+        "title": "Equip, custòdia i reserves",
+        "text": "Assigna la custòdia als membres de l'equip. Considera passar a Team per convidar altres usuaris al teu espai de treball."
+      },
+      "member": {
+        "title": "Afegeix un membre de l'equip",
+        "text": "Fes el seguiment de qui té la custòdia d'un actiu afegint els membres de l'equip a Shelf.",
+        "cta": "Nou membre de l'equip"
+      },
+      "custody": {
+        "title": "Assigna la custòdia d'un actiu",
+        "text": "Consulta, edita o elimina les categories per defecte i crea-ne de pròpies."
+      },
+      "customize": {
+        "title": "Personalitza la teva experiència",
+        "text": "Optimitza el teu flux de treball i fes servir Shelf de la manera que et vagi millor a tu i a les teves organitzacions."
+      },
+      "field": {
+        "title": "Crea un camp personalitzat",
+        "text": "Millora la base de dades d'actius amb tipus de camp personalitzats.",
+        "cta": "Nou camp personalitzat"
+      }
+    }
+  },
+  "shared": {
+    "actions": "Accions",
+    "description": "Descripció",
+    "name": "Nom",
+    "descriptionOptional": "Descripció (opcional)",
+    "cancel": "Cancel·la",
+    "delete": "Elimina",
+    "deleting": "S'està eliminant...",
+    "create": "Crea",
+    "creating": "S'està creant...",
+    "update": "Actualitza",
+    "close": "Tanca"
+  },
+  "tags": {
+    "newAria": "nova etiqueta",
+    "newButton": "Nova etiqueta",
+    "newTitle": "Nova etiqueta",
+    "editTitle": "Edita l'etiqueta",
+    "empty": {
+      "title": "Encara no hi ha etiquetes",
+      "text": "Les etiquetes et permeten marcar els actius amb paraules clau flexibles. Crea etiquetes per afegir metadades pròpies a l'inventari.",
+      "cta": "Crea la teva primera etiqueta"
+    },
+    "useForLabel": "Ús",
+    "item": {
+      "title": "Etiqueta: {{name}}",
+      "viewAssets": "Mostra els actius amb l'etiqueta {{name}}",
+      "viewBookings": "Mostra les reserves amb l'etiqueta {{name}}"
+    },
+    "useFor": {
+      "ALL": "Tots",
+      "ASSET": "Actiu",
+      "BOOKING": "Reserva"
+    },
+    "filter": {
+      "aria": "Filtra per ús",
+      "placeholder": "Filtra per ús"
+    },
+    "quick": {
+      "edit": "Edita l'etiqueta",
+      "delete": "Elimina l'etiqueta"
+    },
+    "searching": "S'està cercant...",
+    "searchFailed": "No s'han pogut cercar les etiquetes",
+    "form": {
+      "namePlaceholder": "Nom de l'etiqueta",
+      "useForPlaceholder": "Selecciona l'ús",
+      "useForTooltip": "Si no se selecciona cap entrada concreta, aquesta etiqueta estarà disponible per a totes les entrades."
+    },
+    "bulkDelete": {
+      "title_one": "Elimina {{count}} etiqueta",
+      "title_other": "Elimina {{count}} etiquetes",
+      "description_one": "Això elimina definitivament {{count}} etiqueta i la treu de tots els actius i reserves que la tenen. Els actius i les reserves es mantenen. Aquesta acció no es pot desfer.",
+      "description_other": "Això elimina definitivament {{count}} etiquetes i les treu de tots els actius i reserves que les tenen. Els actius i les reserves es mantenen. Aquesta acció no es pot desfer."
+    },
+    "delete": {
+      "title": "Elimina {{name}}",
+      "usedBy": "Aquesta etiqueta és a {{usage}}. Se'n treu; ells es mantenen. Aquesta acció no es pot desfer.",
+      "unused": "Això elimina definitivament l'etiqueta. Aquesta acció no es pot desfer.",
+      "usageAssets_one": "{{count}} actiu",
+      "usageAssets_other": "{{count}} actius",
+      "usageBookings_one": "{{count}} reserva",
+      "usageBookings_other": "{{count}} reserves",
+      "usageJoin": "{{first}} i {{last}}"
+    },
+    "notifications": {
+      "deletedTitle": "Etiqueta eliminada",
+      "deletedMessage": "L'etiqueta s'ha eliminat correctament",
+      "createdTitle": "Etiqueta creada",
+      "createdMessage": "L'etiqueta s'ha creat correctament",
+      "updatedTitle": "Etiqueta actualitzada",
+      "updatedMessage": "L'etiqueta s'ha actualitzat correctament"
+    }
+  },
+  "categories": {
+    "newAria": "nova categoria",
+    "newButton": "Nova categoria",
+    "newTitle": "Nova categoria",
+    "editTitle": "Edita la categoria",
+    "empty": {
+      "title": "Encara no hi ha categories",
+      "text": "Les categories t'ajuden a organitzar els actius per tipus. Crea categories per agrupar i filtrar l'inventari.",
+      "cta": "Crea la teva primera categoria"
+    },
+    "noCategories": "Sembla que encara no tens cap categoria.",
+    "search": "Cerca categories",
+    "item": {
+      "title": "Categoria: {{name}}",
+      "viewAssets_one": "Mostra {{count}} actiu a {{name}}",
+      "viewAssets_other": "Mostra {{count}} actius a {{name}}"
+    },
+    "quick": {
+      "edit": "Edita la categoria",
+      "delete": "Elimina la categoria"
+    },
+    "form": {
+      "namePlaceholder": "Nom de la categoria"
+    },
+    "bulkDelete": {
+      "title_one": "Elimina {{count}} categoria",
+      "title_other": "Elimina {{count}} categories",
+      "description_one": "Això elimina definitivament {{count}} categoria. Els actius i els kits que hi són es queden sense categoria, i un camp personalitzat limitat només a aquestes categories es mostrarà a tots els actius. Aquesta acció no es pot desfer.",
+      "description_other": "Això elimina definitivament {{count}} categories. Els actius i els kits que hi són es queden sense categoria, i un camp personalitzat limitat només a aquestes categories es mostrarà a tots els actius. Aquesta acció no es pot desfer."
+    },
+    "delete": {
+      "title": "Elimina {{name}}",
+      "usedBy": "Aquesta categoria és utilitzada per {{usage}}. Es mantenen, sense aquesta categoria.{{note}} Aquesta acció no es pot desfer.",
+      "customFieldNote": "Un camp personalitzat limitat només a aquesta categoria es mostrarà llavors a tots els actius.",
+      "unused": "Això elimina definitivament la categoria. Aquesta acció no es pot desfer.",
+      "usageAssets_one": "{{count}} actiu",
+      "usageAssets_other": "{{count}} actius",
+      "usageKits_one": "{{count}} kit",
+      "usageKits_other": "{{count}} kits",
+      "usageCustomFields_one": "{{count}} camp personalitzat",
+      "usageCustomFields_other": "{{count}} camps personalitzats",
+      "usageAssetModels_one": "{{count}} model d'actiu",
+      "usageAssetModels_other": "{{count}} models d'actiu",
+      "usageJoin": "{{list}} i {{last}}"
+    },
+    "notifications": {
+      "deletedTitle": "Categoria eliminada",
+      "deletedMessage": "La categoria s'ha eliminat correctament",
+      "createdTitle": "Categoria creada",
+      "createdMessage": "La categoria s'ha creat correctament",
+      "updatedTitle": "Categoria actualitzada",
+      "updatedMessage": "La categoria s'ha actualitzat correctament"
+    }
+  },
+  "reminders": {
+    "createHint": "Per crear un recordatori nou, ves a l'actiu que vulguis i fes servir <b>{{action}}</b>",
+    "createHintAction": "Accions > Defineix un recordatori",
+    "search": {
+      "label": "Cerca recordatoris",
+      "tooltip": "Cerca recordatoris pel nom del recordatori, el missatge, el nom de l'actiu o el nom del membre de l'equip. Separa les paraules clau amb una coma (,) per cercar amb condició O. Per exemple: cercar 'Portàtil, manteniment' trobarà els recordatoris que coincideixin amb qualsevol d'aquests termes."
+    },
+    "empty": {
+      "forAsset": "Aquest actiu no té recordatoris",
+      "none": "Encara no hi ha recordatoris.",
+      "prompt": "Què esperes? Crea ara el teu primer <reminder>recordatori</reminder>!"
+    },
+    "sort": {
+      "name": "Nom",
+      "alertDateTime": "Hora de l'avís",
+      "createdAt": "Data de creació",
+      "updatedAt": "Data d'actualització"
+    },
+    "columns": {
+      "message": "Missatge",
+      "asset": "Actiu",
+      "alertDate": "Data de l'avís",
       "status": "Estat",
-      "filterByStatus": "Filtra per estat",
-      "unusedAssets": "Actius sense ús",
-      "ofInventory": "{{percent}}% de l'inventari",
-      "noIdle": "Cap actiu inactiu",
-      "noIdleDesc": "Tots els actius s'han fet servir dins del llindar seleccionat{{timeframe}}.",
-      "unusedFor": "Sense ús durant:",
-      "totalBookings": "Total de reserves",
-      "avgPerMonth": "Mitjana per mes",
-      "peakMonth": "Mes de màxim",
-      "trendLast2": "Tendència (darrers 2 mesos)",
-      "volumeByMonth": "Volum de reserves per mes",
-      "monthlyBreakdown": "Desglossament mensual",
-      "noTrend": "Sense dades de tendència",
-      "noTrendDesc": "Cap reserva en el període seleccionat.",
-      "assetsOutstanding_one": "Actiu pendent",
-      "assetsOutstanding_other": "Actius pendents",
-      "acrossOverdue_one": "en {{count}} reserva endarrerida",
-      "acrossOverdue_other": "en {{count}} reserves endarrerides",
-      "allOnTime": "Tots els actius retornats a temps",
-      "longestOverdue": "Major endarreriment",
-      "overdueBookings": "Reserves endarrerides",
-      "noWaiting": "Cap element pendent",
-      "allReturned": "Tots els elements s'han retornat dins del termini.",
-      "clearFilters": "Neteja els filtres",
-      "noResultsPage": "Cap resultat en aquesta pàgina",
-      "pastEnd": "Aquesta pàgina és més enllà dels {{count}} resultats coincidents.",
-      "goToPage1": "Ves a la pàgina 1",
-      "notImplemented": "Informe no implementat",
-      "notSupported": "Aquest tipus d'informe encara no és compatible.",
-      "filterBy": "Filtra per",
-      "category": "Categoria",
-      "filterByCategory": "Filtra per categoria",
-      "searchCategories": "Cerca categories",
-      "location": "Ubicació",
-      "filterByLocation": "Filtra per ubicació",
-      "searchLocations": "Cerca ubicacions",
-      "custodian": "Custodi",
-      "filterByCustodian": "Filtra per custodi",
-      "searchMembers": "Cerca membres de l'equip",
-      "assetModel": "Model d'actiu",
-      "filterByAssetModel": "Filtra per model d'actiu",
-      "searchAssetModels": "Cerca models d'actiu",
-      "updating": "Actualitzant...",
-      "prevPage": "Ves a la pàgina anterior",
-      "nextPage": "Ves a la pàgina següent",
-      "pageOf": "Pàgina <b>{{page}}</b> de <b>{{total}}</b>",
-      "title": "Informes",
-      "loading": "Carregant...",
-      "computedIn": "Calculat en {{ms}} ms",
-      "previousPage": "Pàgina anterior",
-      "nextPageShort": "Pàgina següent",
-      "customRange": "Interval personalitzat",
-      "dayCount_one": "{{count}} dia",
-      "dayCount_other": "{{count}} dies",
-      "subHeading": "Fes el seguiment i l'anàlisi de les operacions de gestió d'actius",
-      "comingSoon": "Aviat disponible",
-      "avgDuration": "Durada mitjana",
-      "avgDurationHelpAsset": "<b>Durada mitjana de la reserva</b>: quant de temps es reté aquest actiu per reserva. Es calcula com el total de dies reservats ÷ nombre de reserves.",
-      "avgDurationHelpKit": "<b>Durada mitjana de la reserva</b>: quant de temps es reté aquest kit per reserva. Es calcula com el total de dies reservats ÷ nombre de reserves.",
-      "viewBookingsAsset": "Mostra totes les reserves d'aquest actiu",
-      "viewBookingsKit": "Mostra totes les reserves d'aquest kit",
-      "assetsBooked_one": "{{count}} actiu reservat",
-      "assetsBooked_other": "{{count}} actius reservats",
-      "kitsBooked_one": "{{count}} kit reservat",
-      "kitsBooked_other": "{{count}} kits reservats",
-      "avgPerAsset": "Mitjana per actiu",
-      "avgPerKit": "Mitjana per kit",
-      "mostBooked": "Més reservat",
-      "imageOf": "Imatge de {{name}}",
-      "topBooking_one": "{{count}} reserva · la més reservada",
-      "topBooking_other": "{{count}} reserves · el més reservat",
-      "understanding": "Com entendre aquest informe:",
-      "assetsReportHelp": "Mostra quins actius es reserven amb més freqüència durant <b>{{period}}</b>. <i>Dies totals</i> = dies de reserva acumulats. <i>Durada mitjana</i> = durada habitual d'una reserva per lliurament. Fes servir períodes més llargs (30+ dies) per veure tendències de durada significatives.",
-      "kitsReportHelp": "Mostra quins kits es reserven amb més freqüència durant <b>{{period}}</b>. Un kit compta una vegada per cada reserva on apareix (els kits es reserven com una unitat). <i>Dies totals</i> = dies de reserva acumulats. <i>Durada mitjana</i> = durada habitual d'una reserva per lliurament. La categoria i la ubicació reflecteixen la configuració actual de cada kit. Compta les reserves confirmades del període (de reservada a completada, més les arxivades) i exclou esborranys i cancel·lacions, de manera que pot diferir de la llista històrica de reserves d'un kit.",
-      "topAssets": "Actius destacats",
-      "topKits": "Kits destacats",
-      "noBookingData": "Sense dades de reserves",
-      "noAssetsBooked": "No s'ha reservat cap actiu en el període seleccionat.",
-      "noKitsBooked": "No s'ha reservat cap kit en el període seleccionat.",
-      "unlockIntro": "Mira com s'utilitza, es reserva i es custodia el teu equipament, entre reserves, actius i custòdia.",
-      "upgrade": "Actualitza el pla",
-      "askOwner": "Demana al propietari de l'espai de treball que actualitzi el pla.",
-      "stayAvailable": "La llista d'actius, els filtres i els recomptes continuen disponibles en tots els plans.",
-      "exportComplete": "Exportació completada",
-      "downloaded": "S'ha descarregat {{fileName}}",
-      "exportFailed": "L'exportació ha fallat",
-      "exportFailedMsg": "No s'ha pogut descarregar l'informe. Torna-ho a provar.",
-      "noData": "Sense dades disponibles",
-      "teamPerformance": "Rendiment de l'equip",
-      "belowThreshold": "{{count}} per sota del llindar",
-      "complianceHealthy": "El compliment és bo",
-      "noAttention": "Cap membre de l'equip necessita atenció.",
-      "lateOf": "{{late}} tard de {{total}}",
-      "pdf": {
-        "exportPdf": "Exporta en PDF",
-        "noDataToExport": "No hi ha dades per exportar",
-        "generatePdf": "Genera l'informe en PDF",
-        "exportReport": "Exporta l'informe",
-        "exportCompliance": "Exporta l'informe de compliment",
-        "previewDownload": "Previsualitza i descarrega en PDF",
-        "downloadPdf": "Descarrega el PDF",
-        "generatingPreview": "S'està generant la previsualització...",
-        "close": "Tanca",
-        "generatedBy": "Generat per Shelf · {{organization}} · {{date}}",
-        "organization": "Organització",
-        "generated": "Generat el {{date}}",
-        "summary": "Resum",
-        "complianceRate": "Taxa de compliment",
-        "currentlyOverdue": "Endarrerides ara",
-        "vsPeriod": "{{delta}}% respecte a {{period}}",
-        "teamMemberPerformance": "Rendiment dels membres de l'equip",
-        "name": "Nom",
-        "rate": "Taxa",
-        "showingOf": "(se'n mostren {{shown}} de {{total}})",
-        "truncated": "Aquest PDF inclou les primeres {{count}} reserves. Per obtenir totes les dades, fes servir l'exportació en CSV, que no té límit de files.",
-        "booking": "Reserva",
-        "start": "Inici",
-        "end": "Fi",
-        "returnStatus": "Estat de la devolució",
-        "inventorySnapshot": "Instantània de l'inventari actual",
-        "available": "Disponibles",
-        "inCustody": "En custòdia",
-        "checkedOut": "Prestats",
-        "assetDetails": "Detalls dels actius",
-        "asset": "Actiu",
-        "assignedTo": "Assignat a",
-        "value": "Valor",
-        "custodySubtitle": "Actius en custòdia actualment",
-        "assetsInCustody": "Actius en custòdia",
-        "teamMembers": "Membres de l'equip",
-        "custodyDetails": "Detalls de la custòdia",
-        "assignedDate": "Data d'assignació",
-        "daysHeld": "Dies en custòdia"
+      "users": "Usuaris"
+    },
+    "status": {
+      "pending": "Pendent",
+      "sending": "S'està enviant",
+      "sent": "Recordatori enviat",
+      "paused": "En pausa",
+      "notSent": "No enviat"
+    },
+    "actions": {
+      "edit": "Edita",
+      "editAria": "Edita el recordatori"
+    },
+    "delete": {
+      "title": "Elimina {{name}}",
+      "description": "Segur que vols eliminar aquest recordatori? Aquesta acció no es pot desfer."
+    },
+    "teamMembers": {
+      "removed": "Aquest membre de l'equip s'ha eliminat de l'espai de treball. Com a alternativa, el correu del recordatori s'enviarà al propietari de l'espai de treball. Sempre pots editar el recordatori per assignar-lo a un altre usuari.",
+      "find": "Cerca membres de l'equip"
+    },
+    "validation": {
+      "nameRequired": "Introdueix un nom.",
+      "messageRequired": "Introdueix un missatge.",
+      "futureDate": "Selecciona una data futura",
+      "teamMemberRequired": "Selecciona almenys un membre de l'equip",
+      "endsBeforeAlert": "La data de finalització ha de ser igual o posterior a la data del recordatori"
+    },
+    "notifications": {
+      "updatedTitle": "Recordatori actualitzat",
+      "updatedMessage": "El recordatori de l'actiu s'ha actualitzat correctament",
+      "deletedTitle": "Recordatori eliminat",
+      "deletedMessage": "El recordatori de l'actiu s'ha eliminat correctament"
+    },
+    "dialog": {
+      "title": "Defineix un recordatori",
+      "subtitle": "Avisa't a tu i/o a altres persones per correu sobre aquest actiu.",
+      "namePlaceholder": "Introdueix el nom del recordatori",
+      "message": "Missatge",
+      "messagePlaceholder": "Introdueix una descripció...",
+      "messageHint": "Això es mostrarà al correu del recordatori que s'envia als membres de l'equip seleccionats. Vols veure com és el correu? <sample>Mira'n un exemple</sample>.",
+      "date": "Data del recordatori",
+      "dateHint": "Enviarem el recordatori en aquesta data i hora.",
+      "selectTeamMembers": "Selecciona membres de l'equip",
+      "confirm": "Confirma"
+    },
+    "repeat": {
+      "label": "Repetició",
+      "never": "Mai",
+      "hint": "Torna a enviar aquest recordatori automàticament segons una periodicitat.",
+      "premium": "Els recordatoris periòdics són una funció premium. <upgrade>Millora el teu pla</upgrade> per enviar recordatoris amb una periodicitat.",
+      "endsFixed": "{{error}} (la data de finalització d'aquest recordatori és fixa amb el teu pla actual)",
+      "endsOn": "Acaba el (opcional)",
+      "endsHint": "Deixa-ho buit per repetir-lo fins que s'elimini el recordatori.",
+      "presets": {
+        "daily": "Cada dia",
+        "weekly": "Cada setmana",
+        "biweekly": "Cada 2 setmanes",
+        "monthly": "Cada mes",
+        "quarterly": "Cada 3 mesos",
+        "semiannually": "Cada 6 mesos",
+        "yearly": "Cada any"
+      },
+      "custom": {
+        "DAY_one": "Cada dia",
+        "DAY_other": "Cada {{count}} dies",
+        "WEEK_one": "Cada setmana",
+        "WEEK_other": "Cada {{count}} setmanes",
+        "MONTH_one": "Cada mes",
+        "MONTH_other": "Cada {{count}} mesos",
+        "YEAR_one": "Cada any",
+        "YEAR_other": "Cada {{count}} anys"
+      },
+      "descriptions": {
+        "never": "Envia aquest recordatori una sola vegada",
+        "daily": "Cada dia a l'hora del recordatori",
+        "weekly": "Cada setmana el mateix dia de la setmana",
+        "biweekly": "Una setmana sí i una no, el mateix dia de la setmana",
+        "monthly": "Cada mes el mateix dia (del 29 al 31 es pot avançar)",
+        "quarterly": "Cada 3 mesos el mateix dia (del 29 al 31 es pot avançar)",
+        "semiannually": "Cada 6 mesos el mateix dia (del 29 al 31 es pot avançar)",
+        "yearly": "Cada any la mateixa data (el 29 de febrer passa al 28)"
+      }
+    }
+  },
+  "issues": {
+    "subheading": "Incidències que els membres han informat als actius amb <b>{{action}}</b>. Marca una incidència com a resolta quan s'hagi gestionat.",
+    "subheadingAction": "Accions > Informa d'una incidència",
+    "search": {
+      "label": "Cerca incidències",
+      "tooltip": "Cerca pel text de la incidència o pel nom de l'actiu. Separa les paraules clau amb una coma (,) per cercar amb condició O, fins a 5 paraules clau. Posa una paraula clau entre cometes dobles, com \"Objectiu\", per trobar només una coincidència exacta."
+    },
+    "validation": {
+      "missing": "Falta la incidència."
+    },
+    "status": {
+      "markedResolved": "Incidència marcada com a resolta.",
+      "alreadyResolved": "Aquesta incidència ja estava resolta.",
+      "reopened": "Incidència reoberta.",
+      "alreadyOpen": "Aquesta incidència ja estava oberta.",
+      "updateFailed": "No s'ha pogut actualitzar la incidència. Torna-ho a provar.",
+      "reopen": "Reobre",
+      "markResolved": "Marca com a resolta",
+      "buttonAria": "{{action}}: incidència a {{asset}}"
+    },
+    "filter": {
+      "aria": "Filtra per estat",
+      "open": "Oberta",
+      "resolved": "Resolta",
+      "all": "Totes les incidències"
+    },
+    "formerMember": "Antic membre",
+    "empty": {
+      "open": {
+        "title": "No hi ha incidències obertes",
+        "text": "Quan un membre fa servir Informa d'una incidència en un actiu, la incidència apareix aquí fins que algú la marqui com a resolta."
+      },
+      "resolved": {
+        "title": "No hi ha incidències resoltes",
+        "text": "Les incidències que marquis com a resoltes es conserven aquí."
+      },
+      "all": {
+        "title": "Encara no hi ha incidències",
+        "text": "Els membres informen d'una incidència des del menú Accions d'un actiu. Les seves incidències es llisten aquí."
       }
     },
-    "welcome": {
-      "personal": "Personal",
-      "personalDescription": "Per a una sola persona. No podràs convidar companys ni fer servir reserves. Inclou 3 camps personalitzats i etiquetes QR personalitzades.",
-      "free": "Gratuït",
-      "personalHelper": "Els espais de treball personals són gratuïts i es poden fer servir de seguida.",
-      "startUsing": "Comença a fer servir Shelf",
-      "team": "Team",
-      "teamDescription": "Convida companys, assigna custòdia i gestiona les reserves en equip. Inclou una prova gratuïta de {{days}} dies. No cal targeta de crèdit.",
-      "dayTrial": "Prova de {{days}} dies",
-      "recommended": "Recomanat",
-      "nextSelect": "Següent: tria un pla",
-      "audit": "Auditoria",
-      "barcode": "Codi de barres",
-      "startWithTrial": "Comença amb la prova de {{addons}}",
-      "getStarted": "Com vols començar amb Shelf?",
-      "choiceHelp": "La teva elecció determina quines funcions et preparem. Pots passar a Team més endavant des de la configuració de l'espai de treball.",
-      "alreadyUses": "Si la teva organització ja fa servir Shelf, no cal que creïs un espai de treball nou: busca la invitació al correu o inicia la sessió.",
-      "selectPlan": "Tria un pla",
-      "teamIntent": "Ens has dit que el teu equip té {{size}}. Els espais de treball personals són per a una sola persona i no poden convidar ningú.",
-      "switchTeam": "Canvia a Team",
-      "chooseAddons": "Tria complements opcionals",
-      "sevenDay": "Prova de 7 dies",
-      "monthly": "Mensual",
-      "perMonth": "/mes",
-      "billedMonthly": "Facturació mensual",
-      "perWorkspace": "per espai de treball",
-      "save": "Estalvia un {{percent}}%",
-      "yearly": "Anual",
-      "billedAnnually": "Facturació anual",
-      "continuePersonal": "Continua amb un espai de treball Personal gratuït",
-      "startTrial": "Inicia la prova gratuïta de {{days}} dies",
-      "startTrialInstead": "Inicia millor la prova gratuïta de {{days}} dies",
-      "subscribeTeam": "Subscriu-te a Team",
-      "subscribeInstead": "Subscriu-te ara millor"
+    "columns": {
+      "issue": "Incidència",
+      "asset": "Actiu",
+      "reportedBy": "Informada per",
+      "reported": "Informada",
+      "status": "Estat",
+      "action": "Acció"
     },
-    "onboarding": {
-      "hearAbout": "Com ens has conegut?",
-      "hearPlaceholder": "Twitter, Reddit, ChatGPT, Google, etc...",
-      "role": "Quin és el teu rol?",
-      "roleSpecify": "Indica el teu rol",
-      "roleTell": "Explica'ns quin és el teu rol",
-      "peopleCount": "Quantes persones ho faran servir?",
-      "teamSizeSpecify": "Indica la mida de l'equip",
-      "teamSizeEnter": "Introdueix la mida de l'equip",
-      "company": "Empresa/Organització",
-      "customize": "Ajuda'ns a personalitzar Shelf",
-      "optional": "(opcional)",
-      "primaryTrack": "Què faràs servir principalment per fer seguiment?",
-      "trackTell": "Explica'ns què faràs servir per fer seguiment",
-      "useCase": "Descriu el teu cas d'ús",
-      "currentTrack": "Com fas el seguiment dels actius actualment?",
-      "solutionShare": "Comparteix la solució actual",
-      "solutionToday": "Explica'ns què fas servir avui",
-      "timeline": "Quan necessites que funcioni?",
-      "timelineSpecify": "Indica el teu calendari",
-      "timelineTell": "Explica'ns el teu calendari"
-    },
-    "selectPlan": {
-      "billedAnnually": "Facturació anual per espai de treball",
-      "billedMonthly": "Facturació mensual per espai de treball",
-      "annual": "Anual",
-      "monthly": "Mensual",
-      "yr": "any",
-      "mo": "mes",
-      "barcodes": "Codis de barres",
-      "trialWithAddons": "No se't cobrarà durant la prova. Passats {{days}} dies, continua amb Team + {{addons}} o canvia de pla.",
-      "trialText": "No se't cobrarà durant la prova. Passats {{days}} dies, continua amb Team o canvia de pla.",
-      "subscribeText": "Subscriu-te per començar de seguida o prova Team gratis {{days}} dies abans.",
-      "title": "Tria el teu pla de pagament",
-      "billingInterval": "Interval de facturació",
-      "chooseInterval": "Tria l'interval de facturació",
-      "save54": "Estalvia un 54%",
-      "addons": "Complements opcionals",
-      "addonsHelp": "Capacitats avançades per a migracions i entorns de TI.",
-      "enterprise": "Integracions empresarials",
-      "sso": "Integració SSO (només Team)",
-      "paidAddon": "Complement de pagament",
-      "ssoHelp": "Inici de sessió únic per a la teva organització; identitat i accés centralitzats.",
-      "ssoAvail": "Disponible per als espais de treball Team. El preu es facilita durant l'avaluació.",
-      "costSummary": "Resum de costos",
-      "yearly": "anual",
-      "teamPeriod": "Team ({{period}})",
-      "audits": "Auditories ({{period}})",
-      "barcodesPeriod": "Codis de barres ({{period}})",
-      "total": "Total",
-      "effective": "/mes de tarifa efectiva",
-      "back": "Enrere",
-      "monthlyLower": "mensual"
-    },
-    "notFound": {
-      "title": "Pàgina no trobada",
-      "body": "No hem trobat la pàgina que cercaves."
-    },
-    "camera": {
-      "waiting": "Esperant el permís per accedir a les càmeres.",
-      "denied": "S'han denegat els permisos. Cal que permetis que Shelf faci servir la càmera del dispositiu per escanejar codis QR.",
-      "requestAgain": "Torna a demanar els permisos",
-      "notFound": "No s'ha trobat cap dispositiu multimèdia. Assegura't que tens una càmera connectada al dispositiu."
-    },
-    "layout": {
-      "activating": "Activant l'espai de treball...",
-      "scanQr": "Escaneja un codi QR"
+    "openHint": "Obre la incidència completa a {{asset}}",
+    "dialog": {
+      "title": "Incidència",
+      "reportedOn": "Informada a <strong>{{asset}}</strong>",
+      "details": "Detalls de la incidència",
+      "resolvedBy": "per {{name}}, ",
+      "whatIsWrong": "Què passa"
     }
+  },
+  "updates": {
+    "title": "Últimes novetats",
+    "new": "Novetat",
+    "learnMore": "Més informació",
+    "learnMoreAbout": "Més informació sobre {{title}}",
+    "empty": {
+      "title": "Encara no hi ha novetats",
+      "text": "Torna-hi més tard per veure les últimes notícies i novetats"
+    }
+  },
+  "reports": {
+    "totalActivities": "Activitats totals",
+    "assignments": "Assignacions",
+    "checkInOuts": "Lliuraments i retorns",
+    "mostActiveAsset": "Actiu més actiu",
+    "activityTypes": "Tipus d'activitat:",
+    "legend": {
+      "created": "Actiu creat",
+      "updated": "Actualitzat / Mogut",
+      "custody": "Custòdia canviada",
+      "checkedOut": "Lliurat",
+      "checkedIn": "Retornat",
+      "archived": "Arxivat / Restaurat",
+      "outOfService": "Fora de servei",
+      "backInService": "De nou en servei"
+    },
+    "recentActivity": "Activitat recent",
+    "noActivity": "Cap activitat",
+    "noActivityDesc": "No hi ha activitat d'actius registrada en aquest període.",
+    "totalAssets": "Total d'actius",
+    "acrossCatLoc": "En {{categories}} categories i {{locations}} ubicacions",
+    "totalValue": "Valor total",
+    "byCategory": "Per categoria",
+    "noCategories": "Cap categoria definida",
+    "byLocation": "Per ubicació",
+    "noLocations": "Cap ubicació definida",
+    "byStatus": "Per estat",
+    "noStatus": "Cap dada d'estat",
+    "byAssetModel": "Per model d'actiu",
+    "noAssetModels": "Cap model d'actiu definit",
+    "notInUse": "No en ús",
+    "assigned": "Assignats",
+    "assets": "Actius",
+    "noAssets": "Cap actiu",
+    "inventoryEmpty": "L'inventari és buit.",
+    "averageUsage": "ús mitjà",
+    "totalBookingDays": "Total de dies reservats",
+    "howCalculated": "Com es calcula:",
+    "utilizationHelp": "Per als actius individuals, taxa d'ús = dies reservats ÷ dies del període × 100. Per als grups amb quantitat, els dies reservats compten el temps reservat en el període arrodonit a dies sencers, mentre que la taxa d'ús pondera les unitats-dia reservades respecte a la capacitat històrica del grup, de manera que la taxa no passa del 100%.",
+    "assetUsageRates": "Taxes d'ús dels actius",
+    "noUsage": "Sense dades d'ús",
+    "noUsageDesc": "No hi ha activitat de reserves per calcular les taxes d'ús.",
+    "dueSoon": "Properes devolucions",
+    "endingNext3": "Reserves que acaben en els propers 3 dies",
+    "allClear": "Tot en ordre!",
+    "noRisk": "Cap reserva en risc d'endarrerir-se",
+    "endingToday": "Acaben avui",
+    "endingTomorrow": "Acaben demà",
+    "ending23": "Acaben en 2-3 dies",
+    "noCustodian": "Sense custodi",
+    "assetCount_one": "{{count}} actiu",
+    "assetCount_other": "{{count}} actius",
+    "due": "Venciment",
+    "viewAll_one": "Mostra totes les {{count}} reserves →",
+    "viewAll_other": "Mostra totes les {{count}} reserves →",
+    "cancelled": "Cancel·lada",
+    "notScanned": "No escanejat",
+    "completionRate": "Taxa de compleció",
+    "auditsCompleted_one": "{{completed}} de {{count}} auditoria completada",
+    "auditsCompleted_other": "{{completed}} de {{count}} auditories completades",
+    "overdue": "Endarrerides",
+    "assetsMissing": "Actius desapareguts",
+    "auditSessions": "Sessions d'auditoria",
+    "noAudits": "No s'ha trobat cap auditoria",
+    "noAuditsDesc": "No s'ha creat cap sessió d'auditoria en el període seleccionat.",
+    "lateBy": "{{value}} de retard",
+    "earlyBy": "{{value}} d'antelació",
+    "bookingDetails": "Detalls de les reserves",
+    "noBookings": "No s'ha trobat cap reserva",
+    "noBookingsDesc": "Cap reserva coincideix amb els filtres actuals.",
+    "noCompleted": "Encara no hi ha reserves completades",
+    "returnBreakdown": "Desglossament de devolucions",
+    "onTimeLower": "a temps",
+    "lateLower": "tard",
+    "totalCompletions_one": "{{count}} compleció en total",
+    "totalCompletions_other": "{{count}} complecions en total",
+    "onTimeRate": "Taxa de devolució a temps",
+    "vs": "vs {{label}}",
+    "sameAs": "Igual que {{label}}",
+    "noCompletedPeriod": "Cap reserva completada en el període",
+    "returnedLate": "{{late}} de {{total}} reserves retornades tard",
+    "onTime": "A temps",
+    "late": "Tard",
+    "total": "Total",
+    "complianceHelp": "{{onTime}} a temps ÷ {{total}} en total = {{rate}}% (arrodonit a l'enter més proper). Es compten les reserves amb data de venciment en aquest període: les reserves completades i arxivades són «a temps» si es retornen dins dels 15 minuts posteriors a la finalització prevista; les reserves endarrerides sempre compten com a tardanes.",
+    "noCompletedThis": "Cap reserva completada en aquest període.",
+    "notEnoughPeriods": "No hi ha prou períodes amb dades per mostrar la tendència.",
+    "complianceTrend": "Tendència de compliment",
+    "noCompletions": "Cap compleció",
+    "completions_one": "{{count}} compleció",
+    "completions_other": "{{count}} complecions",
+    "improving": "En millora",
+    "declining": "En descens",
+    "stable": "Estable",
+    "days_one": "{{count}} dia",
+    "days_other": "{{count}} dies",
+    "dayWord_one": "dia",
+    "dayWord_other": "dies",
+    "currentlyAssigned": "Actius assignats actualment",
+    "acrossMembers_one": "Entre {{count}} membre de l'equip",
+    "acrossMembers_other": "Entre {{count}} membres de l'equip",
+    "avgTenure": "Durada mitjana",
+    "currentAssignments": "Assignacions actuals",
+    "noAssigned": "Cap actiu assignat",
+    "noAssignedDesc": "Cap actiu està assignat actualment a membres de l'equip.",
+    "totalLower": "total",
+    "showLess": "Mostra'n menys",
+    "more": "+{{count}} més",
+    "clearAllFilters": "Neteja tots els filtres",
+    "ignoredFilters_one": "1 filtre d'aquest enllaç ja no existeix i s'ha deixat fora.",
+    "ignoredFilters_other": "{{count}} filtres d'aquest enllaç ja no existeixen i s'han deixat fora.",
+    "customField": "Camp personalitzat",
+    "backToFields": "Torna als camps",
+    "noFields": "No s'ha trobat cap camp",
+    "loadingValues": "Carregant valors...",
+    "valuesFailed": "No s'han pogut carregar els valors d'aquest camp.",
+    "noValues": "No s'ha trobat cap valor",
+    "exactValue": "Es mostren els valors més habituals. Escriu un valor exacte:",
+    "status": "Estat",
+    "filterByStatus": "Filtra per estat",
+    "unusedAssets": "Actius sense ús",
+    "ofInventory": "{{percent}}% de l'inventari",
+    "noIdle": "Cap actiu inactiu",
+    "noIdleDesc": "Tots els actius s'han fet servir dins del llindar seleccionat{{timeframe}}.",
+    "unusedFor": "Sense ús durant:",
+    "totalBookings": "Total de reserves",
+    "avgPerMonth": "Mitjana per mes",
+    "peakMonth": "Mes de màxim",
+    "trendLast2": "Tendència (darrers 2 mesos)",
+    "volumeByMonth": "Volum de reserves per mes",
+    "monthlyBreakdown": "Desglossament mensual",
+    "noTrend": "Sense dades de tendència",
+    "noTrendDesc": "Cap reserva en el període seleccionat.",
+    "assetsOutstanding_one": "Actiu pendent",
+    "assetsOutstanding_other": "Actius pendents",
+    "acrossOverdue_one": "en {{count}} reserva endarrerida",
+    "acrossOverdue_other": "en {{count}} reserves endarrerides",
+    "allOnTime": "Tots els actius retornats a temps",
+    "longestOverdue": "Major endarreriment",
+    "overdueBookings": "Reserves endarrerides",
+    "noWaiting": "Cap element pendent",
+    "allReturned": "Tots els elements s'han retornat dins del termini.",
+    "clearFilters": "Neteja els filtres",
+    "noResultsPage": "Cap resultat en aquesta pàgina",
+    "pastEnd": "Aquesta pàgina és més enllà dels {{count}} resultats coincidents.",
+    "goToPage1": "Ves a la pàgina 1",
+    "notImplemented": "Informe no implementat",
+    "notSupported": "Aquest tipus d'informe encara no és compatible.",
+    "filterBy": "Filtra per",
+    "category": "Categoria",
+    "filterByCategory": "Filtra per categoria",
+    "searchCategories": "Cerca categories",
+    "location": "Ubicació",
+    "filterByLocation": "Filtra per ubicació",
+    "searchLocations": "Cerca ubicacions",
+    "custodian": "Custodi",
+    "filterByCustodian": "Filtra per custodi",
+    "searchMembers": "Cerca membres de l'equip",
+    "assetModel": "Model d'actiu",
+    "filterByAssetModel": "Filtra per model d'actiu",
+    "searchAssetModels": "Cerca models d'actiu",
+    "updating": "Actualitzant...",
+    "prevPage": "Ves a la pàgina anterior",
+    "nextPage": "Ves a la pàgina següent",
+    "pageOf": "Pàgina <b>{{page}}</b> de <b>{{total}}</b>",
+    "title": "Informes",
+    "loading": "Carregant...",
+    "computedIn": "Calculat en {{ms}} ms",
+    "previousPage": "Pàgina anterior",
+    "nextPageShort": "Pàgina següent",
+    "customRange": "Interval personalitzat",
+    "dayCount_one": "{{count}} dia",
+    "dayCount_other": "{{count}} dies",
+    "subHeading": "Fes el seguiment i l'anàlisi de les operacions de gestió d'actius",
+    "comingSoon": "Aviat disponible",
+    "avgDuration": "Durada mitjana",
+    "avgDurationHelpAsset": "<b>Durada mitjana de la reserva</b>: quant de temps es reté aquest actiu per reserva. Es calcula com el total de dies reservats ÷ nombre de reserves.",
+    "avgDurationHelpKit": "<b>Durada mitjana de la reserva</b>: quant de temps es reté aquest kit per reserva. Es calcula com el total de dies reservats ÷ nombre de reserves.",
+    "viewBookingsAsset": "Mostra totes les reserves d'aquest actiu",
+    "viewBookingsKit": "Mostra totes les reserves d'aquest kit",
+    "assetsBooked_one": "{{count}} actiu reservat",
+    "assetsBooked_other": "{{count}} actius reservats",
+    "kitsBooked_one": "{{count}} kit reservat",
+    "kitsBooked_other": "{{count}} kits reservats",
+    "avgPerAsset": "Mitjana per actiu",
+    "avgPerKit": "Mitjana per kit",
+    "mostBooked": "Més reservat",
+    "imageOf": "Imatge de {{name}}",
+    "topBooking_one": "{{count}} reserva · la més reservada",
+    "topBooking_other": "{{count}} reserves · el més reservat",
+    "understanding": "Com entendre aquest informe:",
+    "assetsReportHelp": "Mostra quins actius es reserven amb més freqüència durant <b>{{period}}</b>. <i>Dies totals</i> = dies de reserva acumulats. <i>Durada mitjana</i> = durada habitual d'una reserva per lliurament. Fes servir períodes més llargs (30+ dies) per veure tendències de durada significatives.",
+    "kitsReportHelp": "Mostra quins kits es reserven amb més freqüència durant <b>{{period}}</b>. Un kit compta una vegada per cada reserva on apareix (els kits es reserven com una unitat). <i>Dies totals</i> = dies de reserva acumulats. <i>Durada mitjana</i> = durada habitual d'una reserva per lliurament. La categoria i la ubicació reflecteixen la configuració actual de cada kit. Compta les reserves confirmades del període (de reservada a completada, més les arxivades) i exclou esborranys i cancel·lacions, de manera que pot diferir de la llista històrica de reserves d'un kit.",
+    "topAssets": "Actius destacats",
+    "topKits": "Kits destacats",
+    "noBookingData": "Sense dades de reserves",
+    "noAssetsBooked": "No s'ha reservat cap actiu en el període seleccionat.",
+    "noKitsBooked": "No s'ha reservat cap kit en el període seleccionat.",
+    "unlockIntro": "Mira com s'utilitza, es reserva i es custodia el teu equipament, entre reserves, actius i custòdia.",
+    "upgrade": "Actualitza el pla",
+    "askOwner": "Demana al propietari de l'espai de treball que actualitzi el pla.",
+    "stayAvailable": "La llista d'actius, els filtres i els recomptes continuen disponibles en tots els plans.",
+    "exportComplete": "Exportació completada",
+    "downloaded": "S'ha descarregat {{fileName}}",
+    "exportFailed": "L'exportació ha fallat",
+    "exportFailedMsg": "No s'ha pogut descarregar l'informe. Torna-ho a provar.",
+    "noData": "Sense dades disponibles",
+    "teamPerformance": "Rendiment de l'equip",
+    "belowThreshold": "{{count}} per sota del llindar",
+    "complianceHealthy": "El compliment és bo",
+    "noAttention": "Cap membre de l'equip necessita atenció.",
+    "lateOf": "{{late}} tard de {{total}}",
+    "pdf": {
+      "exportPdf": "Exporta en PDF",
+      "noDataToExport": "No hi ha dades per exportar",
+      "generatePdf": "Genera l'informe en PDF",
+      "exportReport": "Exporta l'informe",
+      "exportCompliance": "Exporta l'informe de compliment",
+      "previewDownload": "Previsualitza i descarrega en PDF",
+      "downloadPdf": "Descarrega el PDF",
+      "generatingPreview": "S'està generant la previsualització...",
+      "close": "Tanca",
+      "generatedBy": "Generat per Shelf · {{organization}} · {{date}}",
+      "organization": "Organització",
+      "generated": "Generat el {{date}}",
+      "summary": "Resum",
+      "complianceRate": "Taxa de compliment",
+      "currentlyOverdue": "Endarrerides ara",
+      "vsPeriod": "{{delta}}% respecte a {{period}}",
+      "teamMemberPerformance": "Rendiment dels membres de l'equip",
+      "name": "Nom",
+      "rate": "Taxa",
+      "showingOf": "(se'n mostren {{shown}} de {{total}})",
+      "truncated": "Aquest PDF inclou les primeres {{count}} reserves. Per obtenir totes les dades, fes servir l'exportació en CSV, que no té límit de files.",
+      "booking": "Reserva",
+      "start": "Inici",
+      "end": "Fi",
+      "returnStatus": "Estat de la devolució",
+      "inventorySnapshot": "Instantània de l'inventari actual",
+      "available": "Disponibles",
+      "inCustody": "En custòdia",
+      "checkedOut": "Prestats",
+      "assetDetails": "Detalls dels actius",
+      "asset": "Actiu",
+      "assignedTo": "Assignat a",
+      "value": "Valor",
+      "custodySubtitle": "Actius en custòdia actualment",
+      "assetsInCustody": "Actius en custòdia",
+      "teamMembers": "Membres de l'equip",
+      "custodyDetails": "Detalls de la custòdia",
+      "assignedDate": "Data d'assignació",
+      "daysHeld": "Dies en custòdia"
+    }
+  },
+  "welcome": {
+    "personal": "Personal",
+    "personalDescription": "Per a una sola persona. No podràs convidar companys ni fer servir reserves. Inclou 3 camps personalitzats i etiquetes QR personalitzades.",
+    "free": "Gratuït",
+    "personalHelper": "Els espais de treball personals són gratuïts i es poden fer servir de seguida.",
+    "startUsing": "Comença a fer servir Shelf",
+    "team": "Team",
+    "teamDescription": "Convida companys, assigna custòdia i gestiona les reserves en equip. Inclou una prova gratuïta de {{days}} dies. No cal targeta de crèdit.",
+    "dayTrial": "Prova de {{days}} dies",
+    "recommended": "Recomanat",
+    "nextSelect": "Següent: tria un pla",
+    "audit": "Auditoria",
+    "barcode": "Codi de barres",
+    "startWithTrial": "Comença amb la prova de {{addons}}",
+    "getStarted": "Com vols començar amb Shelf?",
+    "choiceHelp": "La teva elecció determina quines funcions et preparem. Pots passar a Team més endavant des de la configuració de l'espai de treball.",
+    "alreadyUses": "Si la teva organització ja fa servir Shelf, no cal que creïs un espai de treball nou: busca la invitació al correu o inicia la sessió.",
+    "selectPlan": "Tria un pla",
+    "teamIntent": "Ens has dit que el teu equip té {{size}}. Els espais de treball personals són per a una sola persona i no poden convidar ningú.",
+    "switchTeam": "Canvia a Team",
+    "chooseAddons": "Tria complements opcionals",
+    "sevenDay": "Prova de 7 dies",
+    "monthly": "Mensual",
+    "perMonth": "/mes",
+    "billedMonthly": "Facturació mensual",
+    "perWorkspace": "per espai de treball",
+    "save": "Estalvia un {{percent}}%",
+    "yearly": "Anual",
+    "billedAnnually": "Facturació anual",
+    "continuePersonal": "Continua amb un espai de treball Personal gratuït",
+    "startTrial": "Inicia la prova gratuïta de {{days}} dies",
+    "startTrialInstead": "Inicia millor la prova gratuïta de {{days}} dies",
+    "subscribeTeam": "Subscriu-te a Team",
+    "subscribeInstead": "Subscriu-te ara millor"
+  },
+  "onboarding": {
+    "hearAbout": "Com ens has conegut?",
+    "hearPlaceholder": "Twitter, Reddit, ChatGPT, Google, etc...",
+    "role": "Quin és el teu rol?",
+    "roleSpecify": "Indica el teu rol",
+    "roleTell": "Explica'ns quin és el teu rol",
+    "peopleCount": "Quantes persones ho faran servir?",
+    "teamSizeSpecify": "Indica la mida de l'equip",
+    "teamSizeEnter": "Introdueix la mida de l'equip",
+    "company": "Empresa/Organització",
+    "customize": "Ajuda'ns a personalitzar Shelf",
+    "optional": "(opcional)",
+    "primaryTrack": "Què faràs servir principalment per fer seguiment?",
+    "trackTell": "Explica'ns què faràs servir per fer seguiment",
+    "useCase": "Descriu el teu cas d'ús",
+    "currentTrack": "Com fas el seguiment dels actius actualment?",
+    "solutionShare": "Comparteix la solució actual",
+    "solutionToday": "Explica'ns què fas servir avui",
+    "timeline": "Quan necessites que funcioni?",
+    "timelineSpecify": "Indica el teu calendari",
+    "timelineTell": "Explica'ns el teu calendari"
+  },
+  "selectPlan": {
+    "billedAnnually": "Facturació anual per espai de treball",
+    "billedMonthly": "Facturació mensual per espai de treball",
+    "annual": "Anual",
+    "monthly": "Mensual",
+    "yr": "any",
+    "mo": "mes",
+    "barcodes": "Codis de barres",
+    "trialWithAddons": "No se't cobrarà durant la prova. Passats {{days}} dies, continua amb Team + {{addons}} o canvia de pla.",
+    "trialText": "No se't cobrarà durant la prova. Passats {{days}} dies, continua amb Team o canvia de pla.",
+    "subscribeText": "Subscriu-te per començar de seguida o prova Team gratis {{days}} dies abans.",
+    "title": "Tria el teu pla de pagament",
+    "billingInterval": "Interval de facturació",
+    "chooseInterval": "Tria l'interval de facturació",
+    "save54": "Estalvia un 54%",
+    "addons": "Complements opcionals",
+    "addonsHelp": "Capacitats avançades per a migracions i entorns de TI.",
+    "enterprise": "Integracions empresarials",
+    "sso": "Integració SSO (només Team)",
+    "paidAddon": "Complement de pagament",
+    "ssoHelp": "Inici de sessió únic per a la teva organització; identitat i accés centralitzats.",
+    "ssoAvail": "Disponible per als espais de treball Team. El preu es facilita durant l'avaluació.",
+    "costSummary": "Resum de costos",
+    "yearly": "anual",
+    "teamPeriod": "Team ({{period}})",
+    "audits": "Auditories ({{period}})",
+    "barcodesPeriod": "Codis de barres ({{period}})",
+    "total": "Total",
+    "effective": "/mes de tarifa efectiva",
+    "back": "Enrere",
+    "monthlyLower": "mensual"
+  },
+  "notFound": {
+    "title": "Pàgina no trobada",
+    "body": "No hem trobat la pàgina que cercaves."
+  },
+  "camera": {
+    "waiting": "Esperant el permís per accedir a les càmeres.",
+    "denied": "S'han denegat els permisos. Cal que permetis que Shelf faci servir la càmera del dispositiu per escanejar codis QR.",
+    "requestAgain": "Torna a demanar els permisos",
+    "notFound": "No s'ha trobat cap dispositiu multimèdia. Assegura't que tens una càmera connectada al dispositiu."
+  },
+  "layout": {
+    "activating": "Activant l'espai de treball...",
+    "scanQr": "Escaneja un codi QR"
   }
 }

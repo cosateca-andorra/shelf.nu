@@ -1,9 +1,7 @@
 {
-  "common": {
-    "language": "Idioma",
-    "languages": {
-      "en": "English",
-      "ca": "Català"
-    }
+  "language": "Idioma",
+  "languages": {
+    "en": "English",
+    "ca": "Català"
   }
 }
