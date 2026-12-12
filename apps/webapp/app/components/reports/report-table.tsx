@@ -25,12 +25,14 @@ import {
   type SortingState,
 } from "@tanstack/react-table";
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import { AssetImage } from "~/components/assets/asset-image";
 import type { AssetModelImage } from "~/components/assets/asset-image/types";
 import KitImage from "~/components/kits/kit-image";
 import { DateS } from "~/components/shared/date";
 import { useCurrentOrganization } from "~/hooks/use-current-organization";
+import { translateMessage } from "~/i18n";
 import {
   formatAssetValueWithBreakdown,
   getAssetTotalValue,
@@ -97,6 +99,7 @@ export function ReportTable<TData>({
   manualSorting = false,
   onSortChange,
 }: ReportTableProps<TData>) {
+  const { t } = useTranslation();
   const [sorting, setSorting] = useState<SortingState>(initialSorting);
 
   // Sync sorting state when initialSorting prop changes (e.g., browser back/forward navigation)
@@ -173,6 +176,10 @@ export function ReportTable<TData>({
                       <div className="flex items-center gap-1.5">
                         {header.isPlaceholder
                           ? null
+                          : typeof header.column.columnDef.header === "string"
+                          ? // Plain-string headers are English sentences with
+                            // catalog entries.
+                            translateMessage(t, header.column.columnDef.header)
                           : flexRender(
                               header.column.columnDef.header,
                               header.getContext()
@@ -261,6 +268,7 @@ export function StatusCell({
   variant: "success" | "warning" | "error" | "neutral" | "blue" | "violet";
   withDot?: boolean;
 }) {
+  const { t } = useTranslation();
   const variantClasses = {
     success: "bg-success-50 text-success-700",
     warning: "bg-warning-50 text-warning-700",
@@ -290,9 +298,24 @@ export function StatusCell({
       {withDot && (
         <span className={tw("size-1.5 rounded-full", dotClasses[variant])} />
       )}
-      {status}
+      {translateMessage(t, status)}
     </span>
   );
+}
+
+/** Renders "N days" in the current language. */
+export function ReportDays({ count }: { count: number }) {
+  const { t } = useTranslation();
+  return <>{t("pages.reports.days", { count })}</>;
+}
+
+/**
+ * Renders an English sentence from a module-level constant (cell labels) in
+ * the current language through the `messages` catalog.
+ */
+export function ReportText({ text }: { text: string }) {
+  const { t } = useTranslation();
+  return <>{translateMessage(t, text)}</>;
 }
 
 /**

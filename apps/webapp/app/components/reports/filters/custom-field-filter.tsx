@@ -27,6 +27,7 @@ import {
   PopoverTrigger,
 } from "@radix-ui/react-popover";
 import { ChevronLeft, Search } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { ChevronRight } from "~/components/icons/library";
 import { Button } from "~/components/shared/button";
 import { useSearchParams } from "~/hooks/search-params";
@@ -127,6 +128,7 @@ function typeLabel(type: ReportCustomFieldOption["type"]): string {
  * control that could never do anything.
  */
 export function CustomFieldFilter({ customFields, disabled }: Props) {
+  const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const [open, setOpen] = useState(false);
   const [field, setField] = useState<ReportCustomFieldOption | null>(null);
@@ -217,7 +219,7 @@ export function CustomFieldFilter({ customFields, disabled }: Props) {
           disabled={disabled}
           className="inline-flex items-center gap-1 rounded border border-gray-200 bg-white px-2.5 py-1.5 text-sm text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          Custom field
+          {t("pages.reports.customField")}
           {activeCount > 0 ? (
             <span className="flex size-5 items-center justify-center rounded-full bg-primary-50 text-xs font-medium text-primary-700">
               {activeCount}
@@ -238,7 +240,7 @@ export function CustomFieldFilter({ customFields, disabled }: Props) {
                 variant="link"
                 className="p-0 text-gray-500 hover:text-gray-700"
                 onClick={reset}
-                aria-label="Back to fields"
+                aria-label={t("pages.reports.backToFields")}
               >
                 <ChevronLeft className="size-4" />
               </Button>
@@ -294,17 +296,17 @@ export function CustomFieldFilter({ customFields, disabled }: Props) {
 
             {!field && visibleFields.length === 0 ? (
               <div className="px-3 py-2 text-sm text-gray-500">
-                No fields found
+                {t("pages.reports.noFields")}
               </div>
             ) : null}
             {field && fieldValues.isLoading ? (
               <div className="px-3 py-2 text-sm text-gray-500" role="status">
-                Loading values...
+                {t("pages.reports.loadingValues")}
               </div>
             ) : null}
             {field && fieldValues.failed ? (
               <div className="px-3 py-2 text-sm text-gray-500" role="alert">
-                Could not load the values for this field.
+                {t("pages.reports.valuesFailed")}
               </div>
             ) : null}
             {field &&
@@ -313,7 +315,7 @@ export function CustomFieldFilter({ customFields, disabled }: Props) {
             visibleValues.length === 0 &&
             !fieldValues.hasMore ? (
               <div className="px-3 py-2 text-sm text-gray-500">
-                No values found
+                {t("pages.reports.noValues")}
               </div>
             ) : null}
           </div>
@@ -329,7 +331,7 @@ export function CustomFieldFilter({ customFields, disabled }: Props) {
                 htmlFor="report-custom-field-exact-value"
                 className="text-xs text-gray-500"
               >
-                Showing the most common values. Type an exact value:
+                {t("pages.reports.exactValue")}
               </label>
               <div className="flex items-center gap-2">
                 <input
@@ -344,7 +346,7 @@ export function CustomFieldFilter({ customFields, disabled }: Props) {
                   size="sm"
                   disabled={!exactValue.trim()}
                 >
-                  Apply
+                  {t("shared.editor.apply")}
                 </Button>
               </div>
             </form>

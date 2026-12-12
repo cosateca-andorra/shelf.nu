@@ -14,6 +14,7 @@ import { wrapInList } from "prosemirror-schema-list";
 import type { EditorState } from "prosemirror-state";
 import type { EditorView } from "prosemirror-view";
 
+import { useTranslation } from "react-i18next";
 import { CharacterCount } from "~/components/shared/character-count";
 import { createEditorSchema } from "~/modules/editor-v2/markdoc-utils";
 import { handleActivationKeyPress } from "~/utils/keyboard";
@@ -43,8 +44,6 @@ interface EditorV2Props
   onChange?: (value: string) => void;
 }
 
-const HINT_TEXT = "Use / to access commands.";
-
 export const EditorV2 = forwardRef<HTMLTextAreaElement, EditorV2Props>(
   function EditorV2(
     {
@@ -65,6 +64,7 @@ export const EditorV2 = forwardRef<HTMLTextAreaElement, EditorV2Props>(
     const { autoFocus: shouldAutoFocus, ...restTextareaProps } =
       textareaProps as typeof textareaProps & { autoFocus?: boolean };
 
+    const { t } = useTranslation();
     const schema = useMemo(() => createEditorSchema(), []);
     const editorContainerRef = useRef<HTMLDivElement | null>(null);
     const hiddenTextareaRef = useRef<HTMLTextAreaElement | null>(null);
@@ -265,9 +265,7 @@ export const EditorV2 = forwardRef<HTMLTextAreaElement, EditorV2Props>(
           {...restTextareaProps}
         />
         <div className="flex flex-col gap-1 text-xs text-gray-500">
-          <span>
-            {label} supports Markdown and Markdoc. {HINT_TEXT}
-          </span>
+          <span>{t("shared.editor.hint", { label })}</span>
           {maxLength ? (
             <CharacterCount count={markdocValue.length} max={maxLength} />
           ) : null}

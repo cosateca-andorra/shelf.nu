@@ -14,6 +14,7 @@
  * @see {@link file://./../../routes/_layout+/reports.$reportId.tsx}
  */
 
+import { useTranslation } from "react-i18next";
 import { tw } from "~/utils/tw";
 
 /** Props for {@link IdleThresholdSelector}. */
@@ -35,16 +36,16 @@ export function IdleThresholdSelector({
   onChange,
   disabled = false,
 }: Props) {
-  const thresholds = [
-    { days: 30, label: "30 days" },
-    { days: 60, label: "60 days" },
-    { days: 90, label: "90 days" },
-  ];
+  const { t } = useTranslation();
+  const thresholds = [30, 60, 90].map((days) => ({
+    days,
+    label: t("pages.reports.days", { count: days }),
+  }));
 
   return (
     <div className="flex items-center gap-3">
       <span id="idle-threshold-label" className="text-sm text-gray-600">
-        Unused for:
+        {t("pages.reports.unusedFor")}
       </span>
       <div
         role="group"

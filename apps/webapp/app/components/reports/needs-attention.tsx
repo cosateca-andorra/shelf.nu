@@ -6,6 +6,8 @@
  */
 
 import { User, CheckCircle } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { translateMessage } from "~/i18n";
 
 import type { CustodianPerformanceData } from "~/modules/reports/types";
 import { tw } from "~/utils/tw";
@@ -33,6 +35,7 @@ export function NeedsAttention({
   timeframeLabel,
   className,
 }: NeedsAttentionProps) {
+  const { t } = useTranslation();
   // Show custodians with significant late returns (at least 2 bookings, below threshold)
   const threshold =
     overallRate !== null && overallRate >= 50
@@ -54,15 +57,19 @@ export function NeedsAttention({
       <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3 md:px-6">
         <div className="flex flex-col gap-0.5">
           <h3 className="text-sm font-semibold text-gray-900">
-            Team Performance
+            {t("pages.reports.teamPerformance")}
           </h3>
           {timeframeLabel && (
-            <span className="text-xs text-gray-400">{timeframeLabel}</span>
+            <span className="text-xs text-gray-400">
+              {translateMessage(t, timeframeLabel)}
+            </span>
           )}
         </div>
         {hasIssues && (
           <span className="text-xs text-gray-500">
-            {needsAttention.length} below threshold
+            {t("pages.reports.belowThreshold", {
+              count: needsAttention.length,
+            })}
           </span>
         )}
       </div>
@@ -72,9 +79,11 @@ export function NeedsAttention({
         {!hasIssues ? (
           <div className="flex flex-col items-center justify-center gap-2 py-8 text-center">
             <CheckCircle className="size-5 text-green-600" />
-            <p className="text-sm text-gray-600">Compliance is healthy</p>
+            <p className="text-sm text-gray-600">
+              {t("pages.reports.complianceHealthy")}
+            </p>
             <p className="max-w-[200px] text-xs text-gray-400">
-              No team members need attention.
+              {t("pages.reports.noAttention")}
             </p>
           </div>
         ) : (
@@ -91,7 +100,10 @@ export function NeedsAttention({
                       {custodian.custodianName}
                     </p>
                     <p className="text-xs text-gray-500">
-                      {custodian.late} late of {custodian.total}
+                      {t("pages.reports.lateOf", {
+                        late: custodian.late,
+                        total: custodian.total,
+                      })}
                     </p>
                   </div>
                 </div>
@@ -111,7 +123,7 @@ export function NeedsAttention({
             ))}
             {needsAttention.length > 5 && (
               <p className="px-4 py-1 text-xs text-gray-400 md:px-6">
-                +{needsAttention.length - 5} more
+                {t("pages.reports.more", { count: needsAttention.length - 5 })}
               </p>
             )}
           </div>

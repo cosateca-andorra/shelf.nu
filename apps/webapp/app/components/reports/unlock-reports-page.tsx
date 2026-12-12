@@ -18,8 +18,10 @@
  */
 
 import { FileBarChartIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import { Button } from "~/components/shared/button";
+import { translateMessage } from "~/i18n";
 import { REPORTS_PLAN_TITLE } from "~/modules/reports/plan-copy";
 import { REPORT_CATEGORIES } from "~/modules/reports/registry";
 import type { ReportDefinition } from "~/modules/reports/types";
@@ -45,6 +47,7 @@ export function UnlockReportsPage({
   reports,
   isOwner,
 }: UnlockReportsPageProps) {
+  const { t } = useTranslation();
   // Group in the registry's category order, keeping only categories that have
   // a report, so a category with nothing in it never shows an empty heading.
   const groups = (
@@ -70,11 +73,10 @@ export function UnlockReportsPage({
           id="unlock-reports-title"
           className="text-lg font-semibold text-gray-900"
         >
-          {REPORTS_PLAN_TITLE}
+          {translateMessage(t, REPORTS_PLAN_TITLE)}
         </h3>
         <p className="mt-1 text-sm text-gray-600">
-          See how your equipment is used, booked and held, across bookings,
-          assets and custody.
+          {t("pages.reports.unlockIntro")}
         </p>
       </div>
 
@@ -82,7 +84,7 @@ export function UnlockReportsPage({
         {groups.map((group) => (
           <div key={group.category}>
             <h4 className="mb-2 text-xs font-medium text-gray-500">
-              {group.label}
+              {translateMessage(t, group.label)}
             </h4>
             <ul className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
               {group.reports.map((report) => (
@@ -92,10 +94,10 @@ export function UnlockReportsPage({
                   </div>
                   <div className="min-w-0">
                     <p className="text-sm font-medium text-gray-900">
-                      {report.title}
+                      {translateMessage(t, report.title)}
                     </p>
                     <p className="text-xs text-gray-500">
-                      {report.description}
+                      {translateMessage(t, report.description)}
                     </p>
                   </div>
                 </li>
@@ -108,15 +110,15 @@ export function UnlockReportsPage({
       <div className="mt-8 flex flex-col items-center gap-3 border-t border-gray-100 pt-6 text-center">
         {isOwner ? (
           <Button to="/account-details/subscription" variant="primary">
-            Upgrade
+            {t("pages.reports.upgrade")}
           </Button>
         ) : (
           <p className="text-sm font-medium text-gray-700">
-            Ask the workspace owner to upgrade.
+            {t("pages.reports.askOwner")}
           </p>
         )}
         <p className="text-xs text-gray-500">
-          Your asset list, filters and counts stay available on every plan.
+          {t("pages.reports.stayAvailable")}
         </p>
       </div>
     </section>

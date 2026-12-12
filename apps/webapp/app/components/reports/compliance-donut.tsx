@@ -8,7 +8,9 @@
  */
 
 import { DonutChart } from "@tremor/react";
+import { useTranslation } from "react-i18next";
 import { ClientOnly } from "remix-utils/client-only";
+import { translateMessage } from "~/i18n";
 
 import { tw } from "~/utils/tw";
 
@@ -35,6 +37,7 @@ export function ComplianceDonut({
   timeframeLabel,
   className,
 }: ComplianceDonutProps) {
+  const { t } = useTranslation();
   const total = onTime + late;
   const complianceRate = total > 0 ? Math.round((onTime / total) * 100) : 0;
 
@@ -54,7 +57,9 @@ export function ComplianceDonut({
           className
         )}
       >
-        <p className="text-sm text-gray-500">No completed bookings yet</p>
+        <p className="text-sm text-gray-500">
+          {t("pages.reports.noCompleted")}
+        </p>
       </div>
     );
   }
@@ -70,10 +75,12 @@ export function ComplianceDonut({
       <div className="border-b border-gray-100 px-4 py-3 md:px-6">
         <div className="flex flex-col gap-0.5">
           <h3 className="text-sm font-semibold text-gray-900">
-            Return Breakdown
+            {t("pages.reports.returnBreakdown")}
           </h3>
           {timeframeLabel && (
-            <span className="text-xs text-gray-400">{timeframeLabel}</span>
+            <span className="text-xs text-gray-400">
+              {translateMessage(t, timeframeLabel)}
+            </span>
           )}
         </div>
       </div>
@@ -107,7 +114,9 @@ export function ComplianceDonut({
             <span className="text-2xl font-bold text-gray-900">
               {complianceRate}%
             </span>
-            <span className="text-xs text-gray-500">on-time</span>
+            <span className="text-xs text-gray-500">
+              {t("pages.reports.onTimeLower")}
+            </span>
           </div>
         </div>
 
@@ -116,18 +125,20 @@ export function ComplianceDonut({
           <div className="flex items-center gap-2">
             <span className="size-3 rounded-full bg-green-500" />
             <span className="text-sm text-gray-600">
-              <strong className="text-gray-900">{onTime}</strong> on-time
+              <strong className="text-gray-900">{onTime}</strong>{" "}
+              {t("pages.reports.onTimeLower")}
             </span>
           </div>
           <div className="flex items-center gap-2">
             <span className="size-3 rounded-full bg-orange-500" />
             <span className="text-sm text-gray-600">
-              <strong className="text-gray-900">{late}</strong> late
+              <strong className="text-gray-900">{late}</strong>{" "}
+              {t("pages.reports.lateLower")}
             </span>
           </div>
           <div className="mt-1 border-t border-gray-100 pt-2">
             <span className="text-xs text-gray-500">
-              {total} total completions
+              {t("pages.reports.totalCompletions", { count: total })}
             </span>
           </div>
         </div>

@@ -1,5 +1,6 @@
 import React from "react";
 import type { AuditPhotoCaptureSource } from "@shelf/labels";
+import { useTranslation } from "react-i18next";
 import { AuditPhoto } from "~/components/audit/audit-photo";
 import { Spinner } from "~/components/shared/spinner";
 import useApiQuery from "~/hooks/use-api-query";
@@ -38,6 +39,7 @@ export const AuditImagesComponent = React.memo(
     ids,
     disablePortal,
   }: AuditImagesComponentProps) {
+    const { t } = useTranslation();
     // `ids` comes from stored content, so an injected Markdoc tag can put any
     // value here, including a number (`ids=1`), which Markdoc passes through
     // despite the String attribute type. Coerce once so the string methods
@@ -65,7 +67,7 @@ export const AuditImagesComponent = React.memo(
         <div className="my-2 flex items-center gap-2">
           <Spinner className="size-4" />
           <span className="text-sm text-gray-500">
-            Loading {count} image{count === 1 ? "" : "s"}...
+            {t("shared.markdown.loadingImages", { count })}
           </span>
         </div>
       );
@@ -82,9 +84,11 @@ export const AuditImagesComponent = React.memo(
                 <div
                   key={`deleted-${i}`}
                   className="flex size-16 items-center justify-center rounded border border-dashed border-gray-300 bg-gray-50"
-                  title="Image deleted"
+                  title={t("shared.markdown.imageDeleted")}
                 >
-                  <span className="text-xs text-gray-400">Deleted</span>
+                  <span className="text-xs text-gray-400">
+                    {t("shared.markdown.deleted")}
+                  </span>
                 </div>
               ))}
             </div>
@@ -94,7 +98,9 @@ export const AuditImagesComponent = React.memo(
 
       // No images expected or error
       return (
-        <div className="my-2 text-sm text-gray-500">No images attached</div>
+        <div className="my-2 text-sm text-gray-500">
+          {t("shared.markdown.noImages")}
+        </div>
       );
     }
 
@@ -107,7 +113,7 @@ export const AuditImagesComponent = React.memo(
               key={image.id}
               image={image}
               images={images}
-              alt={image.description || "Audit image"}
+              alt={image.description || t("shared.markdown.auditImage")}
               className="size-16"
               disablePortal={disablePortal}
             />
@@ -118,9 +124,11 @@ export const AuditImagesComponent = React.memo(
               <div
                 key={`deleted-${i}`}
                 className="flex size-16 items-center justify-center rounded border border-dashed border-gray-300 bg-gray-50"
-                title="Image deleted"
+                title={t("shared.markdown.imageDeleted")}
               >
-                <span className="text-xs text-gray-400">Deleted</span>
+                <span className="text-xs text-gray-400">
+                  {t("shared.markdown.deleted")}
+                </span>
               </div>
             ))}
         </div>

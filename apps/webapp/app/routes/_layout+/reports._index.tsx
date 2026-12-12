@@ -13,6 +13,7 @@
  */
 
 import { ArrowRight, Lock } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { data, Link, useLoaderData } from "react-router";
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
 
@@ -20,6 +21,8 @@ import Header from "~/components/layout/header";
 import { ListContentWrapper } from "~/components/list/content-wrapper";
 import { ReportIcon } from "~/components/reports/report-icon";
 import { UnlockReportsPage } from "~/components/reports/unlock-reports-page";
+import { translateMessage } from "~/i18n";
+import { getT } from "~/i18n.server";
 
 import {
   REPORTS,
@@ -54,6 +57,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
  *   caller lacks `reports: read`
  */
 export async function loader({ context, request }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -70,8 +74,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
 
     // Standard header object for app Header component
     const header = {
-      title: "Reports",
-      subHeading: "Track and analyze your asset management operations",
+      title: t("pages.reports.title"),
+      subHeading: t("pages.reports.subHeading"),
     };
 
     // The plan is the workspace's (its owner's tier), never the viewer's own.
@@ -109,6 +113,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
  * not include reports, and the report cards grouped by category otherwise.
  */
 export default function ReportsIndex() {
+  const { t } = useTranslation();
   const loaderData = useLoaderData<typeof loader>();
 
   // Branch before reading anything only the paid shape carries.
@@ -151,10 +156,10 @@ export default function ReportsIndex() {
               <section key={categoryKey}>
                 <div className="mb-3">
                   <h3 className="text-sm font-medium text-gray-900">
-                    {category.label}
+                    {translateMessage(t, category.label)}
                   </h3>
                   <p className="text-xs text-gray-500">
-                    {category.description}
+                    {translateMessage(t, category.description)}
                   </p>
                 </div>
 
@@ -179,6 +184,7 @@ export default function ReportsIndex() {
  * @param props.report - The report's registry entry
  */
 function ReportCard({ report }: { report: ReportDefinition }) {
+  const { t } = useTranslation();
   const cardContent = (
     <div
       className={tw(
@@ -207,12 +213,12 @@ function ReportCard({ report }: { report: ReportDefinition }) {
           report.enabled ? "text-gray-900" : "text-gray-500"
         )}
       >
-        {report.title}
+        {translateMessage(t, report.title)}
       </h4>
 
       {/* Description */}
       <p className="mt-1 line-clamp-2 text-xs text-gray-500">
-        {report.description}
+        {translateMessage(t, report.description)}
       </p>
 
       {/* Coming soon badge */}
@@ -220,7 +226,7 @@ function ReportCard({ report }: { report: ReportDefinition }) {
         <div className="absolute right-3 top-3">
           <span className="inline-flex items-center gap-1 rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-500">
             <Lock className="size-2.5" />
-            Coming soon
+            {t("pages.reports.comingSoon")}
           </span>
         </div>
       )}

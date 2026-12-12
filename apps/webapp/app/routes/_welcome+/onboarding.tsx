@@ -666,22 +666,22 @@ export default function Onboarding() {
           <>
             <Input
               required
-              label="How did you hear about us?"
-              placeholder="Twitter, Reddit, ChatGPT, Google, etc..."
+              label={t("pages.onboarding.hearAbout")}
+              placeholder={t("pages.onboarding.hearPlaceholder")}
               name={zo.fields.referralSource()}
               defaultValue={referralSourceDefault}
               error={zo.errors.referralSource()?.message}
             />
 
             <SelectWithOther
-              label="What's your role?"
+              label={t("pages.onboarding.role")}
               name={zo.fields.jobTitle()}
               options={ROLE_OPTIONS}
               required
               error={zo.errors.jobTitle()?.message}
               defaultValue={jobTitleDefault}
-              otherInputLabel="Specify your role"
-              otherInputPlaceholder="Tell us about your role"
+              otherInputLabel={t("pages.onboarding.roleSpecify")}
+              otherInputPlaceholder={t("pages.onboarding.roleTell")}
               onValueChange={(value) => {
                 setIsPersonalUse(value === "Personal use");
               }}
@@ -689,20 +689,20 @@ export default function Onboarding() {
 
             <When truthy={!isPersonalUse && requireCompanyName}>
               <SelectWithOther
-                label="How many people will use this?"
+                label={t("pages.onboarding.peopleCount")}
                 name={zo.fields.teamSize()}
                 options={TEAM_SIZE_OPTIONS}
                 required
                 error={zo.errors.teamSize()?.message}
                 defaultValue={teamSizeDefault}
-                otherInputLabel="Specify team size"
-                otherInputPlaceholder="Enter your team size"
+                otherInputLabel={t("pages.onboarding.teamSizeSpecify")}
+                otherInputPlaceholder={t("pages.onboarding.teamSizeEnter")}
               />
             </When>
 
             <When truthy={!isPersonalUse && requireCompanyName}>
               <Input
-                label="Company/Organization"
+                label={t("pages.onboarding.company")}
                 placeholder="Shelf Inc."
                 name={zo.fields.companyName()}
                 error={zo.errors.companyName()?.message}
@@ -729,9 +729,9 @@ export default function Onboarding() {
                 className="flex w-full items-center justify-between rounded-md border border-gray-200 bg-gray-50 px-4 py-3 text-left font-medium text-gray-700 hover:bg-gray-100"
               >
                 <span>
-                  Help us customize Shelf
+                  {t("pages.onboarding.customize")}
                   <span className="ml-1 text-sm font-normal text-gray-500">
-                    (optional)
+                    {t("pages.onboarding.optional")}
                   </span>
                 </span>
                 <ChevronDownIcon
@@ -745,32 +745,29 @@ export default function Onboarding() {
             <CollapsibleContent>
               <div className="mt-4 grid gap-5 md:grid-cols-2">
                 <SelectWithOther
-                  label="What will you primarily track?"
+                  label={t("pages.onboarding.primaryTrack")}
                   name={zo.fields.primaryUseCase()}
                   options={PRIMARY_USE_CASE_OPTIONS}
                   defaultValue={businessIntel?.primaryUseCase ?? null}
-                  otherInputLabel="Tell us what you'll track"
-                  otherInputPlaceholder="Describe your use case"
-                  placeholder="Select an option"
+                  otherInputLabel={t("pages.onboarding.trackTell")}
+                  otherInputPlaceholder={t("pages.onboarding.useCase")}
                 />
                 <SelectWithOther
-                  label="How do you currently track assets?"
+                  label={t("pages.onboarding.currentTrack")}
                   name={zo.fields.currentSolution()}
                   options={CURRENT_SOLUTION_OPTIONS}
                   defaultValue={businessIntel?.currentSolution ?? null}
-                  otherInputLabel="Share your current solution"
-                  otherInputPlaceholder="Let us know what you use today"
-                  placeholder="Select an option"
+                  otherInputLabel={t("pages.onboarding.solutionShare")}
+                  otherInputPlaceholder={t("pages.onboarding.solutionToday")}
                 />
                 <div className="md:col-span-2">
                   <SelectWithOther
-                    label="When do you need this working?"
+                    label={t("pages.onboarding.timeline")}
                     name={zo.fields.timeline()}
                     options={TIMELINE_OPTIONS}
                     defaultValue={businessIntel?.timeline ?? null}
-                    otherInputLabel="Specify your timeline"
-                    otherInputPlaceholder="Tell us about your timeline"
-                    placeholder="Select an option"
+                    otherInputLabel={t("pages.onboarding.timelineSpecify")}
+                    otherInputPlaceholder={t("pages.onboarding.timelineTell")}
                   />
                 </div>
               </div>

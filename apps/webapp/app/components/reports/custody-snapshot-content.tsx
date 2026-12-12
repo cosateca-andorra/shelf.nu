@@ -21,6 +21,7 @@
 
 import { useMemo } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
+import { useTranslation } from "react-i18next";
 
 import { ReportEmptyState } from "~/components/reports/report-empty-state";
 import {
@@ -62,6 +63,7 @@ export function CustodySnapshotContent({
   totalRows,
   onRowClick,
 }: Props) {
+  const { t } = useTranslation();
   const currentOrganization = useCurrentOrganization();
   const { locale } = useHints();
 
@@ -111,7 +113,10 @@ export function CustodySnapshotContent({
               </div>
               {/* Days value */}
               <span className="min-w-16 text-sm font-medium tabular-nums text-gray-900">
-                {days} <span className="font-normal text-gray-500">days</span>
+                {days}{" "}
+                <span className="font-normal text-gray-500">
+                  {t("pages.reports.dayWord", { count: days })}
+                </span>
               </span>
             </div>
           );
@@ -144,7 +149,7 @@ export function CustodySnapshotContent({
         ),
       },
     ],
-    [maxDays]
+    [maxDays, t]
   );
 
   // Extract KPI values
@@ -171,11 +176,10 @@ export function CustodySnapshotContent({
             </div>
             <div className="flex flex-col">
               <span className="text-sm font-medium text-gray-700">
-                Assets Currently Assigned
+                {t("pages.reports.currentlyAssigned")}
               </span>
               <span className="text-xs text-gray-500">
-                Across {totalCustodians} team member
-                {totalCustodians !== 1 ? "s" : ""}
+                {t("pages.reports.acrossMembers", { count: totalCustodians })}
               </span>
             </div>
           </div>
@@ -183,7 +187,9 @@ export function CustodySnapshotContent({
           {/* Supporting stats */}
           <div className="flex gap-6 border-t border-gray-100 pt-3 md:border-l md:border-t-0 md:pl-6 md:pt-0">
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500">Total Value</span>
+              <span className="text-xs text-gray-500">
+                {t("pages.reports.totalValue")}
+              </span>
               <span className="text-lg font-medium text-gray-900">
                 {totalCustodyValue > 0
                   ? formatCurrency({
@@ -195,10 +201,14 @@ export function CustodySnapshotContent({
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500">Avg. Tenure</span>
+              <span className="text-xs text-gray-500">
+                {t("pages.reports.avgTenure")}
+              </span>
               <span className="text-lg font-medium text-gray-900">
                 {avgDaysInCustody > 0
-                  ? `${Math.round(avgDaysInCustody)} days`
+                  ? t("pages.reports.days", {
+                      count: Math.round(avgDaysInCustody),
+                    })
                   : "—"}
               </span>
             </div>
@@ -210,7 +220,7 @@ export function CustodySnapshotContent({
       <div className="overflow-hidden rounded border border-gray-200 bg-white">
         <div className="flex items-center gap-2 border-b border-gray-100 px-4 py-3 md:px-6">
           <h3 className="text-sm font-semibold text-gray-900">
-            Current Assignments
+            {t("pages.reports.currentAssignments")}
           </h3>
           <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
             {totalRows}
@@ -223,8 +233,8 @@ export function CustodySnapshotContent({
           emptyContent={
             <ReportEmptyState
               reason="no_data"
-              title="No assets assigned"
-              description="No assets are currently assigned to team members."
+              title={t("pages.reports.noAssigned")}
+              description={t("pages.reports.noAssignedDesc")}
             />
           }
         />
