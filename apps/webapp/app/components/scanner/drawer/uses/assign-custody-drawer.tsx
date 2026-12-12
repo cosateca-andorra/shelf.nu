@@ -91,7 +91,7 @@ const BulkAssignCustodySchema = z
     custodian: createCustodianSchema(),
   })
   .refine((data) => data.assetIds.length > 0 || data.kitIds.length > 0, {
-    message: "At least one asset or kit must be selected",
+    message: "scanner.uses.selectAtLeastOne",
     path: ["assetIds"], // This will attach the error to the assetIds field
   });
 
@@ -391,7 +391,7 @@ function CustodyForm({ disableSubmit }: { disableSubmit: boolean }) {
 
         <div className="px-4 md:pl-0">
           <div className="relative z-50 mb-3 mt-2">
-            <h5 className="mb-1">Assign custody to:</h5>
+            <h5 className="mb-1">{t("scanner.uses.assignTo")}</h5>
             <DynamicSelect
               defaultValue={
                 assignsSelfOnly && teamMembers?.length > 0

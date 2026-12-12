@@ -68,6 +68,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { AssetType } from "@prisma/client";
 import { useAtomValue, useSetAtom } from "jotai";
 import { Package as PackageIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { z } from "zod";
 import {
@@ -92,6 +93,7 @@ import { Form } from "~/components/custom-form";
 import ImageWithPreview from "~/components/image-with-preview/image-with-preview";
 import { Badge } from "~/components/shared/badge";
 import { Button } from "~/components/shared/button";
+import { translateMessage } from "~/i18n";
 import type { CheckoutSourceQuestion } from "~/modules/booking/checkout-source-location";
 import type {
   ScannedAssetRow,
@@ -193,6 +195,7 @@ export default function FulfilReservationsDrawer({
   defaultExpanded = false,
   sourceQuestions,
 }: FulfilReservationsDrawerProps) {
+  const { t } = useTranslation();
   const session = useAtomValue(fulfilSessionAtom);
   const expectedModelRequests = useAtomValue(expectedModelRequestsAtom);
   const items = useAtomValue(scannedItemsAtom);
@@ -522,7 +525,7 @@ export default function FulfilReservationsDrawer({
       <>
         {scannedCount > 0 ? (
           <ScanItemGroup
-            label="Scanned this session"
+            label={t("scanner.drawer.scannedThisSession")}
             count={scannedCount}
             tone="active"
             openWhenCountGrows
@@ -540,7 +543,7 @@ export default function FulfilReservationsDrawer({
 
         {pendingModelRows.length > 0 ? (
           <ScanItemGroup
-            label="Pending"
+            label={t("scanner.uses.pending")}
             count={pendingModelRows.length}
             tone="muted"
           >
@@ -555,7 +558,7 @@ export default function FulfilReservationsDrawer({
 
         {session.alreadyIncluded.length > 0 ? (
           <ScanItemGroup
-            label="Already included"
+            label={t("scanner.uses.alreadyIncluded")}
             count={session.alreadyIncluded.length}
             tone="done"
             defaultOpen={false}
@@ -577,11 +580,9 @@ export default function FulfilReservationsDrawer({
     (!session.checksOutScannedOnly && session.alreadyIncluded.length > 0);
   const shouldDisableSubmit = Boolean(isLoading) || !hasSomethingToCheckOut;
   const notice = !hasSomethingToCheckOut
-    ? "Scan at least one item to check out"
+    ? t("scanner.uses.scanAtLeastOne")
     : pendingUnitCount > 0
-    ? `${pendingUnitCount} reserved unit${
-        pendingUnitCount === 1 ? "" : "s"
-      } still unassigned`
+    ? t("scanner.uses.reservedUnassigned", { count: pendingUnitCount })
     : null;
   const unassignedUnits = progressByModel.map((model) => ({
     name: model.assetModelName,
@@ -594,7 +595,7 @@ export default function FulfilReservationsDrawer({
       schema={fulfilAndCheckoutSchema}
       items={items}
       onClearItems={clearList}
-      title="Fulfil reservations & check out"
+      title={t("scanner.uses.fulfilTitle")}
       isLoading={isLoading}
       renderGroups={renderGroups}
       // Render body even when nothing has been scanned yet — pending
@@ -655,6 +656,7 @@ function FulfilHeader({
   session: Exclude<FulfilSessionInfo, null>;
   progressByModel: ModelProgress[];
 }) {
+  const { t } = useTranslation();
   return (
     <div className="border border-b-0 bg-gray-50 p-4">
       <div className="flex flex-col gap-3">
@@ -668,8 +670,7 @@ function FulfilHeader({
               {session.bookingName}
             </Button>
             <p className="text-xs text-gray-600">
-              Scan reserved models to fulfil this booking. Off-model scans are
-              accepted with a warning.
+              {t("scanner.uses.fulfilHint")}
             </p>
           </div>
         </div>
@@ -691,6 +692,7 @@ function FulfilHeader({
  * scanning a matching QR.
  */
 function PendingModelRow({ assetModelName }: { assetModelName: string }) {
+  const { t } = useTranslation();
   return (
     <Tr skipEntrance>
       <td className="w-full p-0 md:p-0">
@@ -707,13 +709,15 @@ function PendingModelRow({ assetModelName }: { assetModelName: string }) {
                 {assetModelName}
               </span>
               <div className="flex flex-wrap items-center gap-1">
-                <span className={assetTypePillClass}>model</span>
+                <span className={assetTypePillClass}>
+                  {t("scanner.uses.modelPill")}
+                </span>
                 <Badge
                   color={BADGE_COLORS.gray.bg}
                   textColor={BADGE_COLORS.gray.text}
                   withDot={false}
                 >
-                  Pending
+                  {t("scanner.uses.pending")}
                 </Badge>
               </div>
             </div>
@@ -762,6 +766,7 @@ function ScannedAssetRowBody({
   claimedModelName?: string;
   matchedModelName?: string;
 }) {
+  const { t } = useTranslation();
   return (
     <div className="flex items-center gap-2">
       <ImageWithPreview
@@ -778,7 +783,7 @@ function ScannedAssetRowBody({
           scannedCode={scannedCode}
         />
         <div className="flex flex-wrap items-center gap-1">
-          <span className={assetTypePillClass}>asset</span>
+          <span className={assetTypePillClass}>{t("scanner.uses.asset")}</span>
           {bucket === "matched" ? (
             <Badge
               color={BADGE_COLORS.green.bg}
@@ -787,7 +792,7 @@ function ScannedAssetRowBody({
               className="max-w-full"
             >
               {matchedModelName
-                ? `Ready, counts toward ${matchedModelName}`
+                ? t("scanner.uses.readyCounts", { model: matchedModelName })
                 : "Ready"}
             </Badge>
           ) : bucket === "viaKit" ? (
@@ -798,8 +803,8 @@ function ScannedAssetRowBody({
               className="max-w-full"
             >
               {viaKitName
-                ? `Arrives with ${viaKitName}`
-                : "Arrives with its kit"}
+                ? t("scanner.uses.arrivesWith", { name: viaKitName })
+                : t("scanner.uses.arrivesKit")}
             </Badge>
           ) : bucket === "claimed" ? (
             <Badge
@@ -809,7 +814,9 @@ function ScannedAssetRowBody({
               className="max-w-full"
             >
               {claimedModelName
-                ? `Already here, now counts toward ${claimedModelName}`
+                ? t("scanner.uses.alreadyHereCounts", {
+                    model: claimedModelName,
+                  })
                 : "Already here, now counts"}
             </Badge>
           ) : bucket === "included" ? (
@@ -818,7 +825,7 @@ function ScannedAssetRowBody({
               textColor={BADGE_COLORS.green.text}
               withDot={false}
             >
-              Ready to check out
+              {t("scanner.uses.readyCheckOut")}
             </Badge>
           ) : bucket === "duplicate" ? (
             <Badge
@@ -827,7 +834,7 @@ function ScannedAssetRowBody({
               withDot={false}
               className="max-w-full"
             >
-              Already on this booking: remove this scan
+              {t("scanner.uses.alreadyOnBooking")}
             </Badge>
           ) : (
             <Badge
@@ -836,7 +843,7 @@ function ScannedAssetRowBody({
               withDot={false}
               className="max-w-full"
             >
-              Will be added to booking and checked out
+              {t("scanner.uses.willBeAdded")}
             </Badge>
           )}
         </div>
@@ -866,6 +873,7 @@ function ScannedKitRowBody({
   kit: KitFromQr;
   matchedMemberCount: number;
 }) {
+  const { t } = useTranslation();
   return (
     <div className="flex min-w-0 flex-col gap-1">
       <span className="word-break whitespace-break-spaces font-medium text-gray-800">
@@ -876,7 +884,7 @@ function ScannedKitRowBody({
         </span>
       </span>
       <div className="flex flex-wrap items-center gap-1">
-        <span className={assetTypePillClass}>kit</span>
+        <span className={assetTypePillClass}>{t("scanner.uses.kit")}</span>
         {matchedMemberCount > 0 ? (
           <Badge
             color={BADGE_COLORS.green.bg}
@@ -884,9 +892,7 @@ function ScannedKitRowBody({
             withDot={false}
             className="max-w-full"
           >
-            {matchedMemberCount === 1
-              ? "Assigns 1 reserved unit"
-              : `Assigns ${matchedMemberCount} reserved units`}
+            {t("scanner.uses.assignsReserved", { count: matchedMemberCount })}
           </Badge>
         ) : (
           <Badge
@@ -895,7 +901,7 @@ function ScannedKitRowBody({
             withDot={false}
             className="max-w-full"
           >
-            Will be added to booking and checked out
+            {t("scanner.uses.willBeAdded")}
           </Badge>
         )}
       </div>
@@ -917,6 +923,7 @@ function AlreadyIncludedRows({
 }: {
   assets: Exclude<FulfilSessionInfo, null>["alreadyIncluded"];
 }) {
+  const { t } = useTranslation();
   return (
     <>
       {assets.map((asset) => (
@@ -946,13 +953,15 @@ function AlreadyIncludedRows({
                     ) : null}
                   </span>
                   <div className="flex flex-wrap items-center gap-1">
-                    <span className={assetTypePillClass}>asset</span>
+                    <span className={assetTypePillClass}>
+                      {t("scanner.uses.asset")}
+                    </span>
                     <Badge
                       color={BADGE_COLORS.green.bg}
                       textColor={BADGE_COLORS.green.text}
                       withDot={false}
                     >
-                      Already included
+                      {t("scanner.uses.alreadyIncluded")}
                     </Badge>
                   </div>
                 </div>
@@ -1026,6 +1035,7 @@ function FulfilCheckoutForm({
   suppressEarlyCheckoutPrompt,
   sourceQuestions,
 }: FulfilCheckoutFormProps) {
+  const { t } = useTranslation();
   /**
    * Form DOM node ref — used as the portal container for the
    * `CheckoutDialog` alert so its submit buttons render inside this
@@ -1075,7 +1085,7 @@ function FulfilCheckoutForm({
         ) : null}
 
         <Button type="button" variant="secondary" to="..">
-          Cancel
+          {t("scanner.drawer.cancel")}
         </Button>
 
         <CheckoutDialog

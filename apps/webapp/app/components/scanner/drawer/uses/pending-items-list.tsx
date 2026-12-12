@@ -17,12 +17,15 @@
 
 import { useState } from "react";
 import type { ReactNode } from "react";
+import type { TFunction } from "i18next";
 import { ChevronDownIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import type { BookingExpectedAsset } from "~/atoms/qr-scanner";
 import { AvailabilityBadge } from "~/components/booking/availability-label";
 import ImageWithPreview from "~/components/image-with-preview/image-with-preview";
 import { Button } from "~/components/shared/button";
+import { translateMessage } from "~/i18n";
 import { tw } from "~/utils/tw";
 
 import { Tr } from "../generic-item-row";
@@ -64,7 +67,7 @@ type ModeCopy = {
    * Body of the "needs N" tooltip — function so we can interpolate the
    * remaining-unit count + pluralise correctly.
    */
-  needsTooltipBody: (remaining: number) => string;
+  needsTooltipBody: (remaining: number, t: TFunction) => string;
   /** Tooltip body shown on the gray "Pending" pill of a qty row. */
   pendingQtyTooltipBody: string;
   /** Tooltip body shown on the kit-header's "Pending" pill. */
@@ -80,10 +83,8 @@ const COPY_BY_MODE: Record<PendingItemsListMode, ModeCopy> = {
   checkin: {
     quickActionButton: "Check in without scanning",
     needsTooltipTitle: "Remaining units",
-    needsTooltipBody: (remaining) =>
-      `${remaining} unit${
-        remaining === 1 ? "" : "s"
-      } still to be reconciled on this booking.`,
+    needsTooltipBody: (remaining, t) =>
+      t("scanner.uses.unitsReconcile", { count: remaining }),
     pendingQtyTooltipBody:
       "This quantity-tracked asset still has units to reconcile on this booking.",
     pendingKitTooltipBody:
@@ -93,10 +94,8 @@ const COPY_BY_MODE: Record<PendingItemsListMode, ModeCopy> = {
   checkout: {
     quickActionButton: "Check out without scanning",
     needsTooltipTitle: "Remaining units",
-    needsTooltipBody: (remaining) =>
-      `${remaining} unit${
-        remaining === 1 ? "" : "s"
-      } still to check out on this booking.`,
+    needsTooltipBody: (remaining, t) =>
+      t("scanner.uses.unitsLeftOut", { count: remaining }),
     pendingQtyTooltipBody:
       "This quantity-tracked asset still has units to check out on this booking.",
     pendingKitTooltipBody:
@@ -127,6 +126,7 @@ function PendingKitGroup({
   onQuickAction: (asset: QtyExpectedAsset) => void;
   copy: ModeCopy;
 }) {
+  const { t } = useTranslation();
   // Collapsed by default — a pending kit is N rows of noise while the
   // operator is still scanning; a single summary row with a count is
   // enough to know it's there. Expanding lets them audit which
@@ -167,7 +167,7 @@ function PendingKitGroup({
                   {/* Placeholder for image-less kits — the chevron on
                       the left is still the primary fold affordance. */}
                   <span className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
-                    Kit
+                    {t("scanner.uses.kitLabel")}
                   </span>
                 </div>
               )}
@@ -179,7 +179,9 @@ function PendingKitGroup({
                   </span>
                 </span>
                 <div className="flex flex-wrap items-center gap-1">
-                  <span className={assetTypePillClass}>kit</span>
+                  <span className={assetTypePillClass}>
+                    {t("scanner.uses.kit")}
+                  </span>
                   <AvailabilityBadge
                     badgeText="Pending"
                     tooltipTitle="Pending kit"
@@ -225,7 +227,9 @@ function PendingKitGroup({
                           {asset.title}
                         </span>
                         <div className="flex flex-wrap items-center gap-1">
-                          <span className={assetTypePillClass}>asset</span>
+                          <span className={assetTypePillClass}>
+                            {t("scanner.uses.asset")}
+                          </span>
                         </div>
                       </div>
                     </div>
@@ -257,6 +261,7 @@ function PendingKitQtyChild({
   onQuickAction: () => void;
   copy: ModeCopy;
 }) {
+  const { t } = useTranslation();
   const reconciled = Math.max(0, asset.booked - asset.remaining);
   const isPartial = asset.logged > 0 && reconciled > 0;
 
@@ -278,7 +283,9 @@ function PendingKitQtyChild({
                 {asset.title}
               </span>
               <div className="flex flex-wrap items-center gap-1">
-                <span className={assetTypePillClass}>asset</span>
+                <span className={assetTypePillClass}>
+                  {t("scanner.uses.asset")}
+                </span>
                 {isPartial ? (
                   <AvailabilityBadge
                     badgeText={`${reconciled}/${asset.booked} reconciled`}
@@ -297,7 +304,7 @@ function PendingKitQtyChild({
                 <AvailabilityBadge
                   badgeText={`needs ${asset.remaining}`}
                   tooltipTitle={copy.needsTooltipTitle}
-                  tooltipContent={copy.needsTooltipBody(asset.remaining)}
+                  tooltipContent={copy.needsTooltipBody(asset.remaining, t)}
                   className="border-blue-200 bg-blue-50 text-blue-700"
                 />
               </div>
@@ -309,10 +316,10 @@ function PendingKitQtyChild({
             variant="secondary"
             size="xs"
             onClick={onQuickAction}
-            title="Skip scan: enter disposition inline below."
+            title={t("scanner.uses.skipScan")}
             className="w-full sm:w-auto sm:shrink-0"
           >
-            {copy.quickActionButton}
+            {translateMessage(t, copy.quickActionButton)}
           </Button>
         </div>
       </td>
@@ -331,7 +338,8 @@ function PendingKitQtyChild({
 function renderPendingIndividualAsset(
   asset: IndividualExpectedAsset,
   kit: { id: string; name: string } | undefined,
-  copy: ModeCopy
+  copy: ModeCopy,
+  t: TFunction
 ): ReactNode {
   return (
     <Tr key={`${copy.keyPrefix}-${asset.bookingAssetId}`} skipEntrance>
@@ -349,11 +357,13 @@ function renderPendingIndividualAsset(
               </span>
               {kit ? (
                 <span className="text-xs text-gray-500">
-                  Part of kit: {kit.name}
+                  {t("scanner.uses.partOfKit", { name: kit.name })}
                 </span>
               ) : null}
               <div className="flex flex-wrap items-center gap-1">
-                <span className={assetTypePillClass}>asset</span>
+                <span className={assetTypePillClass}>
+                  {t("scanner.uses.asset")}
+                </span>
                 <AvailabilityBadge
                   badgeText="Pending"
                   tooltipTitle="Pending scan"
@@ -389,7 +399,8 @@ function renderPendingQtyAsset(
   asset: QtyExpectedAsset,
   kit: { id: string; name: string } | undefined,
   onQuickAction: () => void,
-  copy: ModeCopy
+  copy: ModeCopy,
+  t: TFunction
 ): ReactNode {
   // `booked - remaining` is the already-logged amount (clamped).
   const reconciled = Math.max(0, asset.booked - asset.remaining);
@@ -415,11 +426,13 @@ function renderPendingQtyAsset(
               </span>
               {kit ? (
                 <span className="text-xs text-gray-500">
-                  Part of kit: {kit.name}
+                  {t("scanner.uses.partOfKit", { name: kit.name })}
                 </span>
               ) : null}
               <div className="flex flex-wrap items-center gap-1">
-                <span className={assetTypePillClass}>asset</span>
+                <span className={assetTypePillClass}>
+                  {t("scanner.uses.asset")}
+                </span>
 
                 {isPartial ? (
                   <AvailabilityBadge
@@ -440,7 +453,7 @@ function renderPendingQtyAsset(
                 <AvailabilityBadge
                   badgeText={`needs ${asset.remaining}`}
                   tooltipTitle={copy.needsTooltipTitle}
-                  tooltipContent={copy.needsTooltipBody(asset.remaining)}
+                  tooltipContent={copy.needsTooltipBody(asset.remaining, t)}
                   className="border-blue-200 bg-blue-50 text-blue-700"
                 />
               </div>
@@ -452,10 +465,10 @@ function renderPendingQtyAsset(
             variant="secondary"
             size="xs"
             onClick={onQuickAction}
-            title="Skip scan: enter disposition inline below."
+            title={t("scanner.uses.skipScan")}
             className="w-full sm:w-auto sm:shrink-0"
           >
-            {copy.quickActionButton}
+            {translateMessage(t, copy.quickActionButton)}
           </Button>
         </div>
       </td>
@@ -515,6 +528,7 @@ export function PendingItemsList({
   kitMetaById,
   onQuickAction,
 }: PendingItemsListProps): ReactNode {
+  const { t } = useTranslation();
   const copy = COPY_BY_MODE[mode];
 
   // Partition into kit groups vs loose rows. Mirrors the
@@ -564,14 +578,15 @@ export function PendingItemsList({
         />
       ))}
       {looseIndividuals.map((asset) =>
-        renderPendingIndividualAsset(asset, undefined, copy)
+        renderPendingIndividualAsset(asset, undefined, copy, t)
       )}
       {looseQty.map((asset) =>
         renderPendingQtyAsset(
           asset,
           undefined,
           () => onQuickAction(asset),
-          copy
+          copy,
+          t
         )
       )}
     </>

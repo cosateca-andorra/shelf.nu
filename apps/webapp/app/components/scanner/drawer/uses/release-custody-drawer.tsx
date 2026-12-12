@@ -76,7 +76,7 @@ const BulkReleaseCustodySchema = z
     kitIds: z.array(z.string()).max(MAX_LIST_ITEMS).optional().default([]),
   })
   .refine((data) => data.assetIds.length > 0 || data.kitIds.length > 0, {
-    message: "At least one asset or kit must be selected",
+    message: "scanner.uses.selectAtLeastOne",
     path: ["assetIds"], // This will attach the error to the assetIds field
   });
 

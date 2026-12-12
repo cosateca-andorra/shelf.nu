@@ -40,8 +40,10 @@ import {
 import type { CSSProperties, ReactNode } from "react";
 import { AssetStatus } from "@prisma/client";
 import type { Booking } from "@prisma/client";
+import type { TFunction } from "i18next";
 import { useAtomValue, useSetAtom } from "jotai";
 import { ChevronDownIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { z } from "zod";
 import type { BookingExpectedAsset } from "~/atoms/qr-scanner";
@@ -348,6 +350,7 @@ export default function PartialCheckinDrawer({
   isLoading?: boolean;
   defaultExpanded?: boolean;
 }) {
+  const { t } = useTranslation();
   const {
     booking,
     partialCheckinProgress,
@@ -1263,7 +1266,7 @@ export default function PartialCheckinDrawer({
             "Scanned this session" card. */}
         {scannedCount > 0 ? (
           <ScanItemGroup
-            label="Scanned this session"
+            label={t("scanner.drawer.scannedThisSession")}
             count={scannedCount}
             tone="active"
             openWhenCountGrows
@@ -1320,7 +1323,11 @@ export default function PartialCheckinDrawer({
          * drawer can reuse it under `mode="checkout"`.
          */}
         {pendingCount > 0 ? (
-          <ScanItemGroup label="Pending" count={pendingCount} tone="muted">
+          <ScanItemGroup
+            label={t("scanner.uses.pending")}
+            count={pendingCount}
+            tone="muted"
+          >
             <PendingItemsList
               mode="checkin"
               pendingIndividuals={pendingIndividuals}
@@ -1335,7 +1342,7 @@ export default function PartialCheckinDrawer({
             operator usually only cares about what is still outstanding. */}
         {alreadyReconciled.length > 0 ? (
           <ScanItemGroup
-            label="Already checked in"
+            label={t("scanner.uses.alreadyCheckedIn")}
             count={alreadyReconciled.length}
             tone="done"
             defaultOpen={false}
@@ -1362,8 +1369,11 @@ export default function PartialCheckinDrawer({
     <div className="text-right">
       <span className="block text-gray-600">
         {progress.denom > 0
-          ? `${progress.num}/${progress.denom} units checked in`
-          : "No assets in this booking"}
+          ? t("scanner.uses.unitsCheckedIn", {
+              num: progress.num,
+              denom: progress.denom,
+            })
+          : t("scanner.uses.noAssetsInBooking")}
       </span>
       <span className="flex h-5 flex-col justify-center font-medium text-gray-900">
         <Progress
@@ -1473,6 +1483,7 @@ function AlreadyReconciledRows({
     { id: string; name: string; mainImage: string | null }
   >;
 }) {
+  const { t } = useTranslation();
   /**
    * Group reconciled assets by kit (mirror of the pending section) so a
    * checked-in kit reads as one unit instead of N scattered green rows.
@@ -1513,7 +1524,7 @@ function AlreadyReconciledRows({
           assets={kitAssets}
         />
       ))}
-      {looseAssets.map((asset) => renderAlreadyReconciledAsset(asset))}
+      {looseAssets.map((asset) => renderAlreadyReconciledAsset(asset, t))}
     </>
   );
 }
@@ -1532,6 +1543,7 @@ function ReconciledKitGroup({
   kit: { id: string; name: string; mainImage: string | null };
   assets: BookingExpectedAsset[];
 }) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
 
   return (
@@ -1561,7 +1573,7 @@ function ReconciledKitGroup({
               ) : (
                 <div className="flex size-[54px] shrink-0 items-center justify-center rounded-[2px] border border-gray-200 bg-gray-50">
                   <span className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
-                    Kit
+                    {t("scanner.uses.kitLabel")}
                   </span>
                 </div>
               )}
@@ -1573,7 +1585,9 @@ function ReconciledKitGroup({
                   </span>
                 </span>
                 <div className="flex flex-wrap items-center gap-1">
-                  <span className={assetTypePillClass}>kit</span>
+                  <span className={assetTypePillClass}>
+                    {t("scanner.uses.kit")}
+                  </span>
                   <AvailabilityBadge
                     badgeText="Checked in"
                     tooltipTitle="Already checked in"
@@ -1608,7 +1622,9 @@ function ReconciledKitGroup({
                         {asset.title}
                       </span>
                       <div className="flex flex-wrap items-center gap-1">
-                        <span className={assetTypePillClass}>asset</span>
+                        <span className={assetTypePillClass}>
+                          {t("scanner.uses.asset")}
+                        </span>
                         <AvailabilityBadge
                           badgeText="Checked in"
                           tooltipTitle="Already checked in"
@@ -1646,6 +1662,7 @@ function ReconciledQtySummary({
 }: {
   asset: BookingExpectedAsset;
 }): ReactNode {
+  const { t } = useTranslation();
   if (asset.kind !== "QUANTITY_TRACKED" || asset.booked <= 0) return null;
   const { booked, logged, remaining, breakdown } = asset;
   return (
@@ -1666,16 +1683,18 @@ function ReconciledQtySummary({
           <div className="flex flex-col gap-1 text-xs">
             <div className="font-semibold text-gray-900">
               {remaining === 0
-                ? "All units checked in"
-                : "Partially checked in"}
+                ? t("scanner.uses.allUnitsCheckedIn")
+                : t("scanner.uses.partiallyCheckedIn")}
             </div>
             <div className="flex items-center justify-between gap-3">
-              <span className="text-gray-600">Booked</span>
+              <span className="text-gray-600">{t("scanner.uses.booked")}</span>
               <span className="tabular-nums text-gray-900">{booked}</span>
             </div>
             {breakdown.returned > 0 ? (
               <div className="flex items-center justify-between gap-3">
-                <span className="text-gray-600">Returned</span>
+                <span className="text-gray-600">
+                  {t("scanner.uses.returned")}
+                </span>
                 <span className="tabular-nums text-emerald-700">
                   {breakdown.returned}
                 </span>
@@ -1683,7 +1702,9 @@ function ReconciledQtySummary({
             ) : null}
             {breakdown.consumed > 0 ? (
               <div className="flex items-center justify-between gap-3">
-                <span className="text-gray-600">Consumed</span>
+                <span className="text-gray-600">
+                  {t("scanner.uses.consumed")}
+                </span>
                 <span className="tabular-nums text-gray-900">
                   {breakdown.consumed}
                 </span>
@@ -1691,7 +1712,7 @@ function ReconciledQtySummary({
             ) : null}
             {breakdown.lost > 0 ? (
               <div className="flex items-center justify-between gap-3">
-                <span className="text-gray-600">Lost</span>
+                <span className="text-gray-600">{t("scanner.uses.lost")}</span>
                 <span className="tabular-nums text-rose-700">
                   {breakdown.lost}
                 </span>
@@ -1699,14 +1720,18 @@ function ReconciledQtySummary({
             ) : null}
             {breakdown.damaged > 0 ? (
               <div className="flex items-center justify-between gap-3">
-                <span className="text-gray-600">Damaged</span>
+                <span className="text-gray-600">
+                  {t("scanner.uses.damaged")}
+                </span>
                 <span className="tabular-nums text-amber-700">
                   {breakdown.damaged}
                 </span>
               </div>
             ) : null}
             <div className="mt-1 flex items-center justify-between gap-3 border-t border-gray-100 pt-1">
-              <span className="text-gray-600">Remaining</span>
+              <span className="text-gray-600">
+                {t("scanner.uses.remaining")}
+              </span>
               <span
                 className={tw(
                   "tabular-nums",
@@ -1730,7 +1755,10 @@ function ReconciledQtySummary({
  * (INDIVIDUAL with `alreadyCheckedIn: true`, or qty-tracked with
  * `remaining: 0`). No actions, green "Checked in" badge.
  */
-function renderAlreadyReconciledAsset(asset: BookingExpectedAsset): ReactNode {
+function renderAlreadyReconciledAsset(
+  asset: BookingExpectedAsset,
+  t: TFunction
+): ReactNode {
   return (
     <Tr key={`reconciled-${asset.bookingAssetId}`} skipEntrance>
       <td className="w-full p-0 md:p-0">
@@ -1746,7 +1774,9 @@ function renderAlreadyReconciledAsset(asset: BookingExpectedAsset): ReactNode {
                 {asset.title}
               </span>
               <div className="flex flex-wrap items-center gap-1">
-                <span className={assetTypePillClass}>asset</span>
+                <span className={assetTypePillClass}>
+                  {t("scanner.uses.asset")}
+                </span>
                 <AvailabilityBadge
                   badgeText="Checked in"
                   tooltipTitle="Already checked in"
@@ -1771,6 +1801,7 @@ function renderAlreadyReconciledAsset(asset: BookingExpectedAsset): ReactNode {
 
 // Asset row renderer
 export function AssetRow({ asset }: { asset: AssetFromQr }) {
+  const { t } = useTranslation();
   const { booking, partialCheckinDetails } = useLoaderData<typeof loader>();
   const items = useAtomValue(scannedItemsAtom);
   const expectedAssets = useAtomValue(bookingExpectedAssetsAtom);
@@ -1936,7 +1967,7 @@ export function AssetRow({ asset }: { asset: AssetFromQr }) {
         </p>
 
         <div className="flex flex-wrap items-center gap-1">
-          <span className={assetTypePillClass}>asset</span>
+          <span className={assetTypePillClass}>{t("scanner.uses.asset")}</span>
           <AssetAvailabilityLabels />
         </div>
       </div>
@@ -1989,6 +2020,7 @@ function QuantityDispositionBlock({
   >;
   shouldFocusOnMount?: boolean;
 }) {
+  const { t } = useTranslation();
   const { dispositions, updateField } = useDispositionContext();
   const state = dispositions[bookingAssetId] ?? {
     primary: "",
@@ -2008,7 +2040,9 @@ function QuantityDispositionBlock({
     parsed.lost > 0 ||
     parsed.damaged > 0;
 
-  const primaryLabel = isOneWay ? "Consumed" : "Returned";
+  const primaryLabel = isOneWay
+    ? t("scanner.uses.consumed")
+    : t("scanner.uses.returned");
 
   const primaryInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -2069,11 +2103,11 @@ function QuantityDispositionBlock({
               updateField(bookingAssetId, "primary", e.target.value)
             }
             inputMode="numeric"
-            aria-label={`${primaryLabel} quantity`}
+            aria-label={`${primaryLabel} ${t("scanner.uses.quantityLower")}`}
             className={numInput}
           />
           <span className="text-xs tabular-nums text-gray-500">
-            of {info.remaining}
+            {t("scanner.uses.ofRemaining", { remaining: info.remaining })}
           </span>
           {isFullyReturned ? (
             <CheckIcon className="size-3.5 text-emerald-500" />
@@ -2092,7 +2126,9 @@ function QuantityDispositionBlock({
               the primary input for returned, so this slot is hidden. */}
           {isOneWay ? (
             <label className="flex items-center gap-2">
-              <span className="text-gray-600">Returned</span>
+              <span className="text-gray-600">
+                {t("scanner.uses.returned")}
+              </span>
               <input
                 type="number"
                 {...numberInputWheelGuard}
@@ -2104,13 +2140,13 @@ function QuantityDispositionBlock({
                   updateField(bookingAssetId, "returned", e.target.value)
                 }
                 inputMode="numeric"
-                aria-label="Returned quantity"
+                aria-label={t("scanner.uses.returnedQty")}
                 className={tw(numInput, "w-12")}
               />
             </label>
           ) : null}
           <label className="flex items-center gap-2">
-            <span className="text-gray-600">Lost</span>
+            <span className="text-gray-600">{t("scanner.uses.lost")}</span>
             <input
               type="number"
               {...numberInputWheelGuard}
@@ -2122,12 +2158,12 @@ function QuantityDispositionBlock({
                 updateField(bookingAssetId, "lost", e.target.value)
               }
               inputMode="numeric"
-              aria-label="Lost quantity"
+              aria-label={t("scanner.uses.lostQty")}
               className={tw(numInput, "w-12")}
             />
           </label>
           <label className="flex items-center gap-2">
-            <span className="text-gray-600">Damaged</span>
+            <span className="text-gray-600">{t("scanner.uses.damaged")}</span>
             <input
               type="number"
               {...numberInputWheelGuard}
@@ -2139,18 +2175,18 @@ function QuantityDispositionBlock({
                 updateField(bookingAssetId, "damaged", e.target.value)
               }
               inputMode="numeric"
-              aria-label="Damaged quantity"
+              aria-label={t("scanner.uses.damagedQty")}
               className={tw(numInput, "w-12")}
             />
           </label>
           <span
             className="ml-auto italic text-gray-500"
-            title="Units left for a future check-in session"
+            title={t("scanner.uses.futureTitle")}
           >
             <span className="font-medium not-italic tabular-nums text-gray-700">
               {pending}
             </span>{" "}
-            pending
+            {t("scanner.uses.pendingWord")}
           </span>
         </div>
       ) : null}
@@ -2171,6 +2207,7 @@ function QuantityDispositionBlock({
  * operator can edit before submit.
  */
 function ScannedKitQtyMemberRow({ asset }: { asset: QtyExpectedAsset }) {
+  const { t } = useTranslation();
   const { qtyRemainingByBookingAssetId, recentlyAddedBookingAssetId } =
     useDispositionContext();
   const info = qtyRemainingByBookingAssetId[asset.bookingAssetId] ?? null;
@@ -2186,7 +2223,9 @@ function ScannedKitQtyMemberRow({ asset }: { asset: QtyExpectedAsset }) {
               {asset.title}
             </span>
             <div className="flex flex-wrap items-center gap-1">
-              <span className={assetTypePillClass}>asset</span>
+              <span className={assetTypePillClass}>
+                {t("scanner.uses.asset")}
+              </span>
               <AvailabilityBadge
                 badgeText="From kit"
                 tooltipTitle="Quantity-tracked kit member"
@@ -2212,6 +2251,7 @@ function ScannedKitQtyMemberRow({ asset }: { asset: QtyExpectedAsset }) {
 }
 
 export function KitRow({ kit }: { kit: KitFromQr }) {
+  const { t } = useTranslation();
   const { booking, partialCheckinProgress, partialCheckinDetails } =
     useLoaderData<typeof loader>();
   const items = useAtomValue(scannedItemsAtom);
@@ -2281,7 +2321,10 @@ export function KitRow({ kit }: { kit: KitFromQr }) {
     // Custom preset for "partially in booking" - informational only
     {
       condition: !allKitAssetsInBooking && !noKitAssetsInBooking,
-      badgeText: `${kitAssetsInBooking.length}/${kitAssets.length} assets in booking`,
+      badgeText: t("scanner.uses.assetsInBooking", {
+        done: kitAssetsInBooking.length,
+        total: kitAssets.length,
+      }),
       tooltipTitle: "Kit partially in booking",
       tooltipContent:
         "Only some of this kit's assets are part of the current booking.",
@@ -2301,20 +2344,24 @@ export function KitRow({ kit }: { kit: KitFromQr }) {
         <span className="text-[12px] font-normal text-gray-700">
           {isKitScanned ? (
             <>
-              ({uncheckedKitAssetsInBooking.length} of {totalKitAssetsInBooking}{" "}
-              assets to be checked in)
+              {t("scanner.uses.kitToCheckIn", {
+                done: uncheckedKitAssetsInBooking.length,
+                total: totalKitAssetsInBooking,
+              })}
             </>
           ) : (
             <>
-              ({remainingKitAssetsInBooking.length} of {totalKitAssetsInBooking}{" "}
-              assets remaining)
+              {t("scanner.uses.kitRemaining", {
+                done: remainingKitAssetsInBooking.length,
+                total: totalKitAssetsInBooking,
+              })}
             </>
           )}
         </span>
       </p>
 
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-        <span className={assetTypePillClass}>kit</span>
+        <span className={assetTypePillClass}>{t("scanner.uses.kit")}</span>
         <KitAvailabilityLabels />
       </div>
     </div>
@@ -2348,6 +2395,7 @@ const CustomForm = ({
   hasBlockers,
   checkinsJson,
 }: CustomFormProps) => {
+  const { t } = useTranslation();
   /** Use state instead of ref so the component re-renders once the form
    * mounts — this guarantees portalContainer is always the real DOM node
    * when the user opens the early-checkin dialog. */
@@ -2386,7 +2434,7 @@ const CustomForm = ({
 
         {/* Cancel button */}
         <Button type="button" variant="secondary" to=".." className="ml-auto">
-          Cancel
+          {t("scanner.drawer.cancel")}
         </Button>
 
         {/* Submit button - conditional based on early check-in */}
@@ -2405,7 +2453,7 @@ const CustomForm = ({
               to: booking.to,
               from: booking.from,
             }}
-            label="Check in assets"
+            label={t("scanner.uses.checkInAssets")}
             variant="default"
             disabled={
               isLoading || hasBlockers || assetIdsForCheckin.length === 0
@@ -2422,7 +2470,7 @@ const CustomForm = ({
             }
             className="w-auto"
           >
-            Check in assets
+            {t("scanner.uses.checkInAssets")}
           </Button>
         )}
       </div>
