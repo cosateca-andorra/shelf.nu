@@ -36,11 +36,20 @@ describe("messages catalog", () => {
     "messages" in namespaces ? [[lng, namespaces.messages] as const] : []
   );
 
+  // Every quoted string literal in the source, for a fast exact match; the
+  // slow substring search runs only for sentences that are not a whole literal.
+  const literals = new Set(
+    Array.from(
+      source.matchAll(/"((?:[^"\\\n]|\\.)*)"|'((?:[^'\\\n]|\\.)*)'/g),
+      (match) => match[1] ?? match[2]
+    )
+  );
+
   it.each(catalogs)(
     "%s keys are sentences the app still sends",
     (_, catalog) => {
       const stale = Object.keys(catalog).filter(
-        (sentence) => !source.includes(sentence)
+        (sentence) => !literals.has(sentence) && !source.includes(sentence)
       );
       expect(stale).toEqual([]);
     }
