@@ -14,6 +14,7 @@
 
 import type { ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { Link, useFetcher } from "react-router";
 import Input from "~/components/forms/input";
 import { Button } from "~/components/shared/button";
@@ -135,7 +136,8 @@ export function AdjustBookingAssetQuantityDialog({
   // for the Radix portal mount and re-focuses on every closed → open flip.
   const quantityInputRef = useAutoFocus<HTMLInputElement>({ when: open });
 
-  const unitLabel = unitOfMeasure || "units";
+  const { t } = useTranslation();
+  const unitLabel = unitOfMeasure || t("bookings.adjust.unitsDefault");
   const isSubmitting = isFormProcessing(fetcher.state);
 
   /**
@@ -173,7 +175,7 @@ export function AdjustBookingAssetQuantityDialog({
     const qty = Number(formData.get("quantity"));
 
     if (!Number.isInteger(qty) || qty < 1) {
-      setQuantityError("Quantity must be a whole number greater than 0.");
+      setQuantityError(t("bookings.adjust.wholeNumber"));
       return;
     }
 
@@ -185,7 +187,10 @@ export function AdjustBookingAssetQuantityDialog({
     // purely a client-side UX nicety.
     if (maxQuantity != null && qty > maxQuantity && qty > currentQuantity) {
       setQuantityError(
-        `Only ${maxQuantity} ${unitLabel} available. Please reduce the quantity.`
+        t("bookings.adjust.onlyAvailable", {
+          max: maxQuantity,
+          unit: unitLabel,
+        })
       );
       return;
     }
@@ -205,11 +210,14 @@ export function AdjustBookingAssetQuantityDialog({
 
       <AlertDialogContent onEscapeKeyDown={() => setOpen(false)}>
         <AlertDialogHeader>
-          <AlertDialogTitle>Adjust booked quantity</AlertDialogTitle>
+          <AlertDialogTitle>{t("bookings.adjust.title")}</AlertDialogTitle>
           <AlertDialogDescription>
-            Set how many {unitLabel} of
-            {assetTitle ? ` "${assetTitle}"` : " this asset"} to reserve for
-            this booking.
+            {t("bookings.adjust.text", {
+              unit: unitLabel,
+              asset: assetTitle
+                ? `"${assetTitle}"`
+                : t("bookings.adjust.thisAsset"),
+            })}
           </AlertDialogDescription>
         </AlertDialogHeader>
 
@@ -225,7 +233,7 @@ export function AdjustBookingAssetQuantityDialog({
               ref={quantityInputRef}
               name="quantity"
               type="number"
-              label={`Quantity (${unitLabel})`}
+              label={t("bookings.adjust.quantityLabel", { unit: unitLabel })}
               min={1}
               max={maxQuantity ?? undefined}
               step={1}
@@ -243,35 +251,44 @@ export function AdjustBookingAssetQuantityDialog({
                   {/* Hero: the number the user most needs — how many they can
                       book for these dates — reads first and boldest. */}
                   <p className="text-xs font-semibold text-gray-700">
-                    {maxQuantity} of {totalQuantity} {unitLabel} available
+                    {t("bookings.adjust.availableOf", {
+                      max: maxQuantity,
+                      total: totalQuantity,
+                      unit: unitLabel,
+                    })}
                   </p>
                   <p className="text-xs text-gray-500">
                     {windowFrom && windowTo ? (
-                      <>
-                        for <DateS date={windowFrom} /> to{" "}
-                        <DateS date={windowTo} />
-                      </>
+                      <Trans
+                        i18nKey="bookings.adjust.forDates"
+                        components={{
+                          from: <DateS date={windowFrom} />,
+                          to: <DateS date={windowTo} />,
+                        }}
+                      />
                     ) : (
-                      "for the selected dates"
+                      t("bookings.adjust.forSelected")
                     )}
                   </p>
                   {reservedByOthers != null && reservedByOthers > 0 ? (
                     canViewOtherBookings ? (
                       <p className="text-xs text-gray-500">
-                        {reservedByOthers} {unitLabel} reserved by other
-                        bookings.{" "}
+                        {t("bookings.adjust.reservedByOthers", {
+                          count: reservedByOthers,
+                          unit: unitLabel,
+                        })}{" "}
                         <Link
                           to={`/assets/${assetId}/bookings`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="font-medium text-primary underline"
                         >
-                          View bookings
+                          {t("bookings.adjust.viewBookings")}
                         </Link>
                       </p>
                     ) : (
                       <p className="text-xs text-gray-500">
-                        Some units are also reserved by other bookings.
+                        {t("bookings.adjust.someReserved")}
                       </p>
                     )
                   ) : null}
@@ -280,7 +297,10 @@ export function AdjustBookingAssetQuantityDialog({
                 // Non-booking usage (e.g. custody release) — no workspace
                 // total to compare against, so keep the plain figure.
                 <p className="-mt-2 text-xs text-gray-500">
-                  Max: {maxQuantity} {unitLabel}
+                  {t("bookings.adjust.max", {
+                    max: maxQuantity,
+                    unit: unitLabel,
+                  })}
                 </p>
               )
             ) : null}
@@ -290,7 +310,7 @@ export function AdjustBookingAssetQuantityDialog({
         <AlertDialogFooter className="mt-4 gap-2">
           <AlertDialogCancel asChild>
             <Button type="button" variant="secondary" disabled={isSubmitting}>
-              Cancel
+              {t("bookings.adjust.cancel")}
             </Button>
           </AlertDialogCancel>
 
@@ -300,7 +320,9 @@ export function AdjustBookingAssetQuantityDialog({
             onClick={handleSubmit}
             disabled={disabled}
           >
-            {isSubmitting ? "Saving..." : "Save"}
+            {isSubmitting
+              ? t("bookings.adjust.saving")
+              : t("bookings.adjust.save")}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>
