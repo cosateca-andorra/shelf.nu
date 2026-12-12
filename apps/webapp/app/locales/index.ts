@@ -26,6 +26,7 @@ import caMessagesBookings from "./ca/messages/bookings.json";
 import caMessagesCommon from "./ca/messages/common.json";
 import caMessagesKitsAudits from "./ca/messages/kits-audits.json";
 import caMessagesRest from "./ca/messages/rest.json";
+import caMessagesServer from "./ca/messages/server.json";
 import caNav from "./ca/nav.json";
 import caPages from "./ca/pages.json";
 import caScanner from "./ca/scanner.json";
@@ -86,6 +87,7 @@ export const resources = {
       ...caMessagesAssets,
       ...caMessagesRest,
       ...caMessagesKitsAudits,
+      ...caMessagesServer,
     },
   },
 };
