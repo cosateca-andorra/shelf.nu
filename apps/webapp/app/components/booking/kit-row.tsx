@@ -16,6 +16,7 @@
 import React from "react";
 import type { Barcode, BookingStatus, Category, Kit } from "@prisma/client";
 import { ChevronDownIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { LocationBadge } from "~/components/location/location-badge";
 import { useBookingBulkActions } from "~/hooks/use-booking-bulk-actions";
 import { useBookingStatusHelpers } from "~/hooks/use-booking-status";
@@ -101,6 +102,7 @@ export default function KitRow({
   partialCheckoutDetails,
   shouldShowCheckoutColumns,
 }: KitRowProps) {
+  const { t } = useTranslation();
   const roles = useOrganizationRoles();
   const roleAccess = useRoleAccess();
   const { hasAny: hasAnyBulkAction } = useBookingBulkActions();
@@ -224,7 +226,7 @@ export default function KitRow({
                 className="font-medium text-gray-900 hover:text-gray-700"
                 target={"_blank"}
                 onlyNewTabIconOnHover={true}
-                aria-label="Go to kit"
+                aria-label={t("bookings.sidebar.goToKit")}
               >
                 <div className="">{kit.name}</div>
               </Button>
@@ -300,7 +302,9 @@ export default function KitRow({
             via `BookingAsset.sourceKitId`) would print a count that
             contradicts the rows listed directly beneath it.
           */}
-          <div className="text-sm text-gray-600">{assets.length} assets</div>
+          <div className="text-sm text-gray-600">
+            {t("bookings.sidebar.assetsCount", { count: assets.length })}
+          </div>
         </Td>
 
         <Td>
@@ -366,7 +370,7 @@ export default function KitRow({
               }}
               variant="link"
               className="text-center font-bold text-gray-600 hover:text-gray-900"
-              aria-label="Toggle kit expand"
+              aria-label={t("bookings.sidebar.toggleKit")}
             >
               <ChevronDownIcon
                 className={tw(`size-6 ${!isExpanded ? "rotate-180" : ""}`)}
