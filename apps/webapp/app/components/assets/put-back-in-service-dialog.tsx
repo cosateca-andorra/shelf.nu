@@ -15,6 +15,7 @@ import {
   OUT_OF_SERVICE_ACTION_LABELS,
   PUT_BACK_IN_SERVICE_RESULT,
 } from "@shelf/labels";
+import { Trans, useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { Button } from "~/components/shared/button";
 import {
@@ -28,6 +29,7 @@ import {
 } from "~/components/shared/modal";
 import { useDisabled } from "~/hooks/use-disabled";
 import { useFetcherOutcomeSinceOpen } from "~/hooks/use-fetcher-error-since-open";
+import { translateMessage } from "~/i18n";
 import { PUT_BACK_IN_SERVICE_INTENT } from "~/modules/asset/out-of-service-schema";
 
 /** Props for {@link PutBackInServiceDialog}. */
@@ -55,6 +57,7 @@ export function PutBackInServiceDialog({
   onOpenChange,
   returnFocusTo,
 }: PutBackInServiceDialogProps) {
+  const { t } = useTranslation();
   const fetcher = useFetcher({ key: `put-back-in-service-${assetId}` });
   const disabled = useDisabled(fetcher);
   const outcome = useFetcherOutcomeSinceOpen(fetcher, open);
@@ -84,11 +87,15 @@ export function PutBackInServiceDialog({
       >
         <AlertDialogHeader>
           <AlertDialogTitle>
-            {OUT_OF_SERVICE_ACTION_LABELS.PUT_BACK}
+            {translateMessage(t, OUT_OF_SERVICE_ACTION_LABELS.PUT_BACK)}
           </AlertDialogTitle>
           <AlertDialogDescription>
-            <strong>{assetTitle}</strong> goes back in service.{" "}
-            {PUT_BACK_IN_SERVICE_RESULT.message}
+            <Trans
+              i18nKey="assets.cards.backInService"
+              values={{ title: assetTitle }}
+              components={{ b: <strong /> }}
+            />{" "}
+            {translateMessage(t, PUT_BACK_IN_SERVICE_RESULT.message)}
           </AlertDialogDescription>
         </AlertDialogHeader>
 
@@ -107,7 +114,7 @@ export function PutBackInServiceDialog({
             {/* Radix focuses its Cancel when the dialog opens. */}
             <AlertDialogCancel asChild>
               <Button type="button" variant="secondary" disabled={disabled}>
-                Cancel
+                {t("assets.cancel")}
               </Button>
             </AlertDialogCancel>
             <Button type="submit" variant="primary" disabled={disabled}>

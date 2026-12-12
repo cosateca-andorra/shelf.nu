@@ -1,5 +1,6 @@
 import { useAtomValue } from "jotai";
 import { DateTime } from "luxon";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
@@ -46,6 +47,7 @@ export default function BulkStartAuditDialog() {
   const allSelected = isSelectingAllItems(selectedItems);
   const displayCount = allSelected ? totalItems : selectedCount;
 
+  const { t } = useTranslation();
   const zo = useZorm("BulkStartAudit", BulkStartAuditSchema);
 
   const nameField = zo.fields.name();
@@ -61,10 +63,10 @@ export default function BulkStartAuditDialog() {
       ref={zo.ref}
       type="start-audit"
       className="md:w-[800px]"
-      title="Start an audit"
-      description={`You're about to start an audit for ${displayCount} asset${
-        displayCount === 1 ? "" : "s"
-      }.`}
+      title={t("assets.bulkDialogs.startAudit.title")}
+      description={t("assets.bulkDialogs.startAudit.description", {
+        count: displayCount,
+      })}
       actionUrl="/api/audits/start"
       arrayFieldId="assetIds"
       formClassName="px-0"

@@ -25,6 +25,7 @@ import {
   OUT_OF_SERVICE_ACTION_LABELS,
 } from "@shelf/labels";
 import { WrenchIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useOutletContext } from "react-router";
 import { useCanTakeAssetsOutOfService } from "~/hooks/use-can-take-assets-out-of-service";
 import { tw } from "~/utils/tw";
@@ -114,6 +115,7 @@ function OutOfServiceCardShown({
   asset,
   focusAfterPutBack,
 }: OutOfServiceCardProps) {
+  const { t } = useTranslation();
   const canPutBack = useCanTakeAssetsOutOfService();
   const [isPutBackOpen, setIsPutBackOpen] = useState(false);
   const putBackButtonRef = useRef<HTMLButtonElement>(null);
@@ -142,10 +144,12 @@ function OutOfServiceCardShown({
           <p className="text-xs text-gray-500">
             {byName ? (
               <>
-                By {byName} on {since}
+                {t("assets.cards.by")} {byName} {t("assets.cards.on")} {since}
               </>
             ) : (
-              <>Since {since}</>
+              <>
+                {t("assets.cards.since")} {since}
+              </>
             )}
           </p>
           {canPutBack ? (

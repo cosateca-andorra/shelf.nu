@@ -8,6 +8,7 @@
  */
 import { useMemo, useReducer } from "react";
 import type { BarcodeType } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import { BarcodeDisplay } from "~/components/barcode/barcode-display";
 import { CodeScanner } from "~/components/scanner/code-scanner";
 import type { OnCodeDetectionSuccessProps } from "~/components/scanner/code-scanner";
@@ -101,6 +102,7 @@ export function ScanBarcodeTab({
   itemType,
   onRefetchData,
 }: ScanBarcodeTabProps) {
+  const { t } = useTranslation();
   const [state, dispatch] = useReducer(scanTabReducer, INITIAL_STATE);
   const { paused, refusal } = state;
   const scannedValue = state.barcode?.value ?? null;
@@ -136,7 +138,7 @@ export function ScanBarcodeTab({
         {/* Detected Barcode Preview */}
         <div className="rounded-lg border bg-gray-50 p-3">
           <h4 className="mb-2 text-sm font-medium text-gray-900">
-            Detected Barcode
+            {t("assets.codes.detected")}
           </h4>
           <div className="space-y-2">
             <div className="flex items-center gap-2">

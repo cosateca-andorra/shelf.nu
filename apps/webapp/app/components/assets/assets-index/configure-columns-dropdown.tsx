@@ -309,7 +309,10 @@ function ColumnItem({
             />
             <span>{name}</span>
             {column.name.startsWith("cf_") && (
-              <span className=" lowercase text-gray-500"> (cf)</span>
+              <span className=" lowercase text-gray-500">
+                {" "}
+                {t("assets.cf")}
+              </span>
             )}
           </div>
           <ReorderHandle

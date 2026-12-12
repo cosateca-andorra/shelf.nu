@@ -13,6 +13,8 @@
  * @see {@link file://./../../../modules/import-mapping/types.ts}
  */
 import type { CustomFieldType } from "@prisma/client";
+import type { TFunction } from "i18next";
+import { useTranslation } from "react-i18next";
 import type { ExistingCustomField } from "~/modules/import-mapping/heuristics";
 import type { MappingSummary } from "~/modules/import-mapping/summary";
 import type {
@@ -41,6 +43,7 @@ export function existingTypeFor(
 
 /** Green when sure, amber when a guess. Text is for screen readers. */
 function ConfidenceDot({ confidence }: { confidence: "high" | "low" }) {
+  const { t } = useTranslation();
   return (
     <span className="inline-flex items-center">
       <span
@@ -51,16 +54,21 @@ function ConfidenceDot({ confidence }: { confidence: "high" | "low" }) {
         )}
       />
       <span className="sr-only">
-        {confidence === "high" ? "Sure match" : "Guess, please check"}
+        {confidence === "high"
+          ? t("assets.mapping.sure")
+          : t("assets.mapping.guess")}
       </span>
     </span>
   );
 }
 
 /** Joins names as "a, b and c". */
-function listNames(names: string[]): string {
+function listNames(t: TFunction, names: string[]): string {
   if (names.length <= 1) return names.join("");
-  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+  return t("assets.mapping.and", {
+    list: names.slice(0, -1).join(", "),
+    last: names[names.length - 1],
+  });
 }
 
 /**
@@ -71,19 +79,23 @@ function listNames(names: string[]): string {
  * @param summary - From `summarizeMapping`
  * @returns A plain sentence
  */
-export function describeSummary(summary: MappingSummary): string {
-  const assets = `${summary.rows} ${summary.rows === 1 ? "asset" : "assets"}`;
+export function describeSummary(summary: MappingSummary, t: TFunction): string {
+  const assets = t("assets.importFlow.asset", {
+    count: summary.rows,
+    n: summary.rows,
+  });
   const parts = summary.rowsMayDrop
-    ? [
-        `Up to ${assets} will be imported.`,
-        "Rows with values only in skipped columns are left out.",
-      ]
-    : [`${assets} will be imported.`];
+    ? [t("assets.mapping.upTo", { assets }), t("assets.mapping.rowsLeftOut")]
+    : [t("assets.mapping.willBe", { assets })];
   if (summary.newCustomFields.length > 0) {
     parts.push(
-      `New: ${
-        summary.newCustomFields.length === 1 ? "custom field" : "custom fields"
-      } ${listNames(summary.newCustomFields.map((name) => `"${name}"`))}.`
+      t("assets.mapping.newCf", {
+        count: summary.newCustomFields.length,
+        names: listNames(
+          t,
+          summary.newCustomFields.map((name) => `"${name}"`)
+        ),
+      })
     );
   }
   return parts.join(" ");
@@ -120,6 +132,7 @@ export function MappingReview({
   summary: MappingSummary;
   alreadyMatches: boolean;
 }) {
+  const { t } = useTranslation();
   return (
     <div className="mt-4">
       {alreadyMatches ? (
@@ -127,7 +140,7 @@ export function MappingReview({
           role="status"
           className="mb-3 rounded border border-success-200 bg-success-25 px-4 py-2 text-[14px] text-success-700"
         >
-          Your file already matches Shelf's format.
+          {t("assets.mapping.matches")}
         </p>
       ) : null}
 
@@ -136,16 +149,18 @@ export function MappingReview({
           <thead className="bg-gray-50 text-xs text-gray-600">
             <tr>
               <th scope="col" className="w-1/4 px-3 py-2 font-medium">
-                Your column
+                {t("assets.mapping.yourColumn")}
               </th>
               <th scope="col" className="w-1/5 px-3 py-2 font-medium">
-                Sample
+                {t("assets.mapping.sample")}
               </th>
               <th scope="col" className="px-3 py-2 font-medium">
-                Shelf field
+                {t("assets.mapping.shelfField")}
               </th>
               <th scope="col" className="w-10 px-3 py-2 font-medium">
-                <span className="sr-only">Confidence</span>
+                <span className="sr-only">
+                  {t("assets.mapping.confidence")}
+                </span>
               </th>
             </tr>
           </thead>
@@ -171,13 +186,17 @@ export function MappingReview({
                 >
                   <th scope="row" className="break-words px-3 py-2 font-medium">
                     {column.source || (
-                      <span className="italic text-gray-500">No heading</span>
+                      <span className="italic text-gray-500">
+                        {t("assets.mapping.noHeading")}
+                      </span>
                     )}
                   </th>
                   <td className="px-3 py-2 text-gray-600">
                     <span className="block truncate">
                       {column.sample.join(", ") || (
-                        <span className="italic">Empty</span>
+                        <span className="italic">
+                          {t("assets.mapping.empty")}
+                        </span>
                       )}
                     </span>
                   </td>
@@ -198,7 +217,7 @@ export function MappingReview({
                       </div>
                       {isNewField ? (
                         <span className="shrink-0 rounded bg-primary-50 px-1.5 py-0.5 text-xs font-medium text-primary-800">
-                          New
+                          {t("assets.mapping.new")}
                         </span>
                       ) : null}
                     </div>
@@ -215,8 +234,7 @@ export function MappingReview({
                         id={`${rowId}-duplicate`}
                         className="mt-1 text-xs text-error-600"
                       >
-                        Another column already goes to this field. Pick a
-                        different one or Skip.
+                        {t("assets.mapping.dupField")}
                       </p>
                     ) : null}
                   </td>
@@ -239,7 +257,7 @@ export function MappingReview({
       ) : null}
 
       <p className="mt-3 text-[14px] text-gray-700">
-        {describeSummary(summary)}
+        {describeSummary(summary, t)}
       </p>
     </div>
   );

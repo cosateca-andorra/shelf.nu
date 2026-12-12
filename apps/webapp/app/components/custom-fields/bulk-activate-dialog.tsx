@@ -1,8 +1,10 @@
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
 import { selectedBulkItemsAtom } from "~/atoms/list";
+import { translateMessage } from "~/i18n";
 import { type loader } from "~/routes/_layout+/settings.custom-fields.index";
 import { isSelectingAllItems } from "~/utils/list";
 import { MAX_LIST_ITEMS } from "~/utils/zod";
@@ -14,6 +16,7 @@ export const BulkActivateCustomFieldSchema = z.object({
 });
 
 export default function BulkActivateDialog() {
+  const { t } = useTranslation();
   const { totalItems } = useLoaderData<typeof loader>();
 
   const zo = useZorm("BulkActivateCustomFields", BulkActivateCustomFieldSchema);
@@ -30,15 +33,17 @@ export default function BulkActivateDialog() {
       type="activate"
       arrayFieldId="customFieldIds"
       actionUrl="/api/custom-fields/bulk-actions"
-      title={`Activate (${totalSelected}) custom fields.`}
-      description={`All selected (${totalSelected}) custom fields be activated on confirm.`}
+      title={t("assets.cfield.activateTitle", { count: totalSelected })}
+      description={t("assets.cfield.activateText", { count: totalSelected })}
     >
       {({ disabled, handleCloseDialog, fetcherError }) => (
         <>
           <input type="hidden" value="bulk-activate" name="intent" />
 
           {fetcherError ? (
-            <p className="mb-4 text-sm text-error-500">{fetcherError}</p>
+            <p className="mb-4 text-sm text-error-500">
+              {translateMessage(t, fetcherError)}
+            </p>
           ) : null}
 
           <div className="flex gap-3">
@@ -49,7 +54,7 @@ export default function BulkActivateDialog() {
               disabled={disabled}
               onClick={handleCloseDialog}
             >
-              Cancel
+              {t("assets.cancel")}
             </Button>
             <Button
               type="submit"
@@ -57,7 +62,7 @@ export default function BulkActivateDialog() {
               width="full"
               disabled={disabled}
             >
-              Confirm
+              {t("assets.confirm")}
             </Button>
           </div>
         </>

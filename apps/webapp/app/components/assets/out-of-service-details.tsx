@@ -16,6 +16,7 @@
  * @see {@link file://./out-of-service-since.tsx}
  */
 import { outOfServiceIsOverdue, toOutOfServiceDateString } from "@shelf/labels";
+import { useTranslation } from "react-i18next";
 import { useFormatPrefs } from "~/hooks/use-format-prefs";
 import { BADGE_COLORS } from "~/utils/badge-colors";
 import { getTodayInUserTimezone } from "~/utils/date-fns";
@@ -68,13 +69,14 @@ export function useExpectedBack(
 
 /** The amber "Overdue" mark beside a passed expected-back date. */
 export function OverdueBadge() {
+  const { t } = useTranslation();
   return (
     <Badge
       color={BADGE_COLORS.amber.bg}
       textColor={BADGE_COLORS.amber.text}
       withDot={false}
     >
-      Overdue
+      {t("assets.cards.overdue")}
     </Badge>
   );
 }
@@ -89,6 +91,7 @@ export function OutOfServiceDetails({
   by,
   className,
 }: OutOfServiceDetailsProps) {
+  const { t } = useTranslation();
   const { until, overdue } = useExpectedBack(fields.until);
   const byName = by ? resolveUserDisplayName(by) : "";
 
@@ -101,12 +104,12 @@ export function OutOfServiceDetails({
         className
       )}
     >
-      <dt className="text-gray-500">Reason</dt>
+      <dt className="text-gray-500">{t("assets.cards.reason")}</dt>
       <dd className="break-words text-gray-900">{fields.reason}</dd>
 
       {fields.at ? (
         <>
-          <dt className="text-gray-500">Since</dt>
+          <dt className="text-gray-500">{t("assets.cards.since")}</dt>
           <dd className="text-gray-900">
             <DateS date={fields.at} />
           </dd>
@@ -115,14 +118,14 @@ export function OutOfServiceDetails({
 
       {byName ? (
         <>
-          <dt className="text-gray-500">By</dt>
+          <dt className="text-gray-500">{t("assets.cards.by")}</dt>
           <dd className="text-gray-900">{byName}</dd>
         </>
       ) : null}
 
       {until ? (
         <>
-          <dt className="text-gray-500">Expected back</dt>
+          <dt className="text-gray-500">{t("assets.cards.expectedBack")}</dt>
           <dd className="flex flex-wrap items-center gap-2 text-gray-900">
             <DateS date={until} />
             {overdue ? <OverdueBadge /> : null}

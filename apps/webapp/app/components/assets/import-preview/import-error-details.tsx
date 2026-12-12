@@ -9,6 +9,8 @@
  * @see {@link file://./../import-content-file-form.tsx} Admin upload dialog consumer
  * @see {@link file://./../../../utils/import-row-errors.ts} Row error shape
  */
+import { useTranslation } from "react-i18next";
+import { translateMessage } from "~/i18n";
 import type { DuplicateBarcode } from "~/modules/barcode/service.server";
 import type { QRCodePerImportedAsset } from "~/modules/qr/service.server";
 import { readImportRowErrors } from "~/utils/import-row-errors";
@@ -43,6 +45,7 @@ type ImportErrorDetailsProps = {
  * @returns The error block, ending with the "fix your CSV" footer
  */
 export function ImportErrorDetails({ error }: ImportErrorDetailsProps) {
+  const { t } = useTranslation();
   const additionalData =
     error.additionalData && typeof error.additionalData === "object"
       ? (error.additionalData as Record<string, unknown>)
@@ -51,29 +54,31 @@ export function ImportErrorDetails({ error }: ImportErrorDetailsProps) {
 
   return (
     <div className="overflow-y-scroll">
-      <h5 className="text-red-500">{error.title}</h5>
-      <p className="text-red-500">{error.message}</p>
+      <h5 className="text-red-500">
+        {error.title ? translateMessage(t, error.title) : error.title}
+      </h5>
+      <p className="text-red-500">{translateMessage(t, error.message)}</p>
       {additionalData.duplicateCodes ? (
         <BrokenQrCodesTable
-          title="Duplicate codes"
+          title={t("assets.importShared.duplicateCodes")}
           data={additionalData.duplicateCodes as QRCodePerImportedAsset[]}
         />
       ) : null}
       {additionalData.nonExistentCodes ? (
         <BrokenQrCodesTable
-          title="Non existent codes"
+          title={t("assets.importShared.nonExistentCodes")}
           data={additionalData.nonExistentCodes as QRCodePerImportedAsset[]}
         />
       ) : null}
       {additionalData.linkedCodes ? (
         <BrokenQrCodesTable
-          title="Already linked codes"
+          title={t("assets.importShared.linkedCodes")}
           data={additionalData.linkedCodes as QRCodePerImportedAsset[]}
         />
       ) : null}
       {additionalData.connectedToOtherOrgs ? (
         <BrokenQrCodesTable
-          title="Some codes do not belong to this workspace"
+          title={t("assets.importShared.otherOrgCodes")}
           data={additionalData.connectedToOtherOrgs as QRCodePerImportedAsset[]}
         />
       ) : null}
@@ -89,16 +94,16 @@ export function ImportErrorDetails({ error }: ImportErrorDetailsProps) {
           <thead className="bg-error-100 text-xs">
             <tr>
               <th scope="col" className="px-2 py-1">
-                Asset
+                {t("assets.importShared.asset")}
               </th>
               <th scope="col" className="px-2 py-1">
-                Custodian
+                {t("assets.importShared.custodian")}
               </th>
               <th scope="col" className="px-2 py-1">
-                Kit
+                {t("assets.importShared.kit")}
               </th>
               <th scope="col" className="px-2 py-1">
-                Issue
+                {t("assets.importShared.issue")}
               </th>
             </tr>
           </thead>
@@ -128,10 +133,10 @@ export function ImportErrorDetails({ error }: ImportErrorDetailsProps) {
           <thead className="bg-error-100 text-xs">
             <tr>
               <th scope="col" className="px-2 py-1">
-                Incorrect Header
+                {t("assets.importShared.incorrectHeader")}
               </th>
               <th scope="col" className="px-2 py-1">
-                Error
+                {t("assets.importShared.error")}
               </th>
             </tr>
           </thead>
@@ -155,10 +160,7 @@ export function ImportErrorDetails({ error }: ImportErrorDetailsProps) {
         />
       ) : null}
 
-      <p className="mt-2">
-        Please fix your CSV file and try again. If the issue persists, don't
-        hesitate to get in touch with us.
-      </p>
+      <p className="mt-2">{t("assets.importShared.fixCsv")}</p>
     </div>
   );
 }
@@ -176,14 +178,15 @@ function BrokenQrCodesTable({
   title: string;
   data: QRCodePerImportedAsset[];
 }) {
+  const { t } = useTranslation();
   return (
     <div className="mt-3">
       <h5>{title}</h5>
       <Table className="mt-1 [&_td]:p-1 [&_th]:p-1">
         <thead>
           <Tr>
-            <Th>Asset title</Th>
-            <Th>QR ID</Th>
+            <Th>{t("assets.importShared.assetTitle")}</Th>
+            <Th>{t("assets.importShared.qrId")}</Th>
           </Tr>
         </thead>
         <tbody>
@@ -207,14 +210,15 @@ function BrokenQrCodesTable({
  * @param props.data - Each duplicated barcode with the rows that use it
  */
 function DuplicateBarcodesTable({ data }: { data: DuplicateBarcode[] }) {
+  const { t } = useTranslation();
   return (
     <div className="mt-3">
-      <h5>Duplicate barcodes</h5>
+      <h5>{t("assets.importShared.duplicateBarcodes")}</h5>
       <Table className="mt-1 [&_td]:p-1 [&_th]:p-1">
         <thead>
           <Tr>
-            <Th>Barcode</Th>
-            <Th>Used by assets</Th>
+            <Th>{t("assets.importShared.barcode")}</Th>
+            <Th>{t("assets.importShared.usedBy")}</Th>
           </Tr>
         </thead>
         <tbody>
@@ -228,7 +232,11 @@ function DuplicateBarcodesTable({ data }: { data: DuplicateBarcode[] }) {
                     // one error payload; title and type guard the case where
                     // the same row surfaces under several barcodes.
                     <li key={`${asset.row}-${asset.type}-${asset.title}`}>
-                      {asset.title} ({asset.type}): Line {asset.row}
+                      {t("assets.importShared.line", {
+                        title: asset.title,
+                        type: asset.type,
+                        row: asset.row,
+                      })}
                     </li>
                   ))}
                 </ul>

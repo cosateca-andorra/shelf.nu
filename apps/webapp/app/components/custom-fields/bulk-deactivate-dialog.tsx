@@ -1,8 +1,10 @@
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
 import { selectedBulkItemsAtom } from "~/atoms/list";
+import { translateMessage } from "~/i18n";
 import { type loader } from "~/routes/_layout+/settings.custom-fields.index";
 import { isSelectingAllItems } from "~/utils/list";
 import { MAX_LIST_ITEMS } from "~/utils/zod";
@@ -14,6 +16,7 @@ export const BulkDeactivateCustomFieldSchema = z.object({
 });
 
 export default function BulkDeactivateDialog() {
+  const { t } = useTranslation();
   const { totalItems } = useLoaderData<typeof loader>();
 
   const zo = useZorm(
@@ -33,15 +36,17 @@ export default function BulkDeactivateDialog() {
       type="deactivate"
       arrayFieldId="customFieldIds"
       actionUrl="/api/custom-fields/bulk-actions"
-      title={`Deactivate (${totalSelected}) custom fields.`}
-      description={`All selected (${totalSelected}) custom fields be deactivated on confirm.`}
+      title={t("assets.cfield.deactivateTitle", { count: totalSelected })}
+      description={t("assets.cfield.deactivateText", { count: totalSelected })}
     >
       {({ disabled, handleCloseDialog, fetcherError }) => (
         <>
           <input type="hidden" value="bulk-deactivate" name="intent" />
 
           {fetcherError ? (
-            <p className="text-sm text-error-500">{fetcherError}</p>
+            <p className="text-sm text-error-500">
+              {translateMessage(t, fetcherError)}
+            </p>
           ) : null}
 
           <div className="flex gap-3">
@@ -52,7 +57,7 @@ export default function BulkDeactivateDialog() {
               disabled={disabled}
               onClick={handleCloseDialog}
             >
-              Cancel
+              {t("assets.cancel")}
             </Button>
             <Button
               type="submit"
@@ -60,7 +65,7 @@ export default function BulkDeactivateDialog() {
               width="full"
               disabled={disabled}
             >
-              Confirm
+              {t("assets.confirm")}
             </Button>
           </div>
         </>

@@ -12,6 +12,7 @@
 import type React from "react";
 import { useCallback, useId, useState } from "react";
 import { createPortal } from "react-dom";
+import { useTranslation } from "react-i18next";
 import { PREVIEW_DISPLAY_LIMIT } from "~/modules/asset-import/constants";
 import { formatCount } from "~/modules/asset-import/format";
 import type {
@@ -104,9 +105,10 @@ export function ImportGrid({
   isLoadingMore = false,
   caption,
   legend,
-  labelHeading = "Row",
-  ariaLabel = "Import preview",
+  labelHeading,
+  ariaLabel,
 }: ImportGridProps) {
+  const { t } = useTranslation();
   const idPrefix = useId();
   const [hoveredCell, setHoveredCell] = useState<HoveredCell | null>(null);
   const [tooltipStyle, setTooltipStyle] = useState<React.CSSProperties>({});
@@ -136,12 +138,12 @@ export function ImportGrid({
       <div className="max-h-[600px] overflow-auto rounded-md border">
         <table
           className="w-full border-collapse text-sm"
-          aria-label={ariaLabel}
+          aria-label={ariaLabel ?? t("assets.importShared.preview")}
         >
           <thead className="sticky top-0 z-10">
             <tr className="bg-gray-100">
               <th className="sticky left-0 z-20 border-b border-r bg-gray-100 px-3 py-2 text-left font-semibold text-gray-700">
-                {labelHeading}
+                {labelHeading ?? t("assets.importShared.row")}
               </th>
               {columns.map((col) => (
                 <th
@@ -250,9 +252,10 @@ export function ImportGrid({
                             {cell.previous !== undefined ? (
                               <p className="text-gray-500">
                                 <span className="font-medium text-gray-400">
-                                  Was:
+                                  {t("assets.importShared.was")}
                                 </span>{" "}
-                                {cell.previous || "(empty)"}
+                                {cell.previous ||
+                                  t("assets.importShared.empty")}
                               </p>
                             ) : null}
                             <p className={tone.tooltipText}>
@@ -265,7 +268,7 @@ export function ImportGrid({
                                         : "text-blue-600"
                                     }`}
                                   >
-                                    Now:
+                                    {t("assets.importShared.now")}
                                   </span>{" "}
                                 </>
                               ) : null}
@@ -302,7 +305,10 @@ export function ImportGrid({
       {rows.length < totalRows ? (
         <div className="mt-2 flex flex-wrap items-center gap-3">
           <p className="text-xs text-gray-500">
-            Showing {formatCount(rows.length)} of {formatCount(totalRows)} rows
+            {t("assets.importShared.showing", {
+              shown: formatCount(rows.length),
+              total: formatCount(totalRows),
+            })}
           </p>
           {onLoadMore ? (
             <Button
@@ -313,10 +319,12 @@ export function ImportGrid({
               disabled={isLoadingMore}
             >
               {isLoadingMore
-                ? "Loading..."
-                : `Load ${formatCount(
-                    Math.min(PREVIEW_DISPLAY_LIMIT, totalRows - rows.length)
-                  )} more`}
+                ? t("assets.importShared.loading")
+                : t("assets.importShared.loadMore", {
+                    count: formatCount(
+                      Math.min(PREVIEW_DISPLAY_LIMIT, totalRows - rows.length)
+                    ),
+                  })}
             </Button>
           ) : null}
         </div>

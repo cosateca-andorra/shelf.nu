@@ -14,6 +14,7 @@
  * @see {@link file://./../../../routes/_layout+/_layout.tsx} Loader and render site
  */
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useLocation, useRevalidator } from "react-router";
 import useApiQuery from "~/hooks/use-api-query";
 import { formatCount } from "~/modules/asset-import/format";
@@ -66,6 +67,7 @@ export function AssetImportNotice({
  * @returns The notice while the import is active, otherwise null
  */
 function LiveImportNotice({ initial }: { initial: AssetImportNoticePayload }) {
+  const { t } = useTranslation();
   const { revalidate } = useRevalidator();
   // The polled value is tagged with the `initial` it was polled against, so a
   // newer loader payload wins over an older poll.
@@ -102,8 +104,10 @@ function LiveImportNotice({ initial }: { initial: AssetImportNoticePayload }) {
   // announced each time.
   return (
     <div className="mx-4 mt-4 rounded border border-primary-200 bg-primary-25 p-3 text-sm text-primary-700">
-      An import is running ({formatCount(current.processedRows)} of{" "}
-      {formatCount(current.totalRows)}). New assets will keep appearing.
+      {t("assets.importNotice", {
+        processed: formatCount(current.processedRows),
+        total: formatCount(current.totalRows),
+      })}
     </div>
   );
 }

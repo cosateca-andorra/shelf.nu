@@ -1,4 +1,5 @@
 import type { Category } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import { AssetsFilterLink } from "./assets-filter-link";
 import { Badge } from "../shared/badge";
 
@@ -23,13 +24,14 @@ export function CategoryBadge({
   /** Link the badge to `/assets?category=<id>` */
   linkToAssets?: boolean;
 }) {
+  const { t } = useTranslation();
   const badge = category ? (
     <Badge color={category.color} withDot={false} className={className}>
       {category.name}
     </Badge>
   ) : (
     <Badge color="#575757" withDot={false} className={className}>
-      Uncategorized
+      {t("assets.cards.uncategorized")}
     </Badge>
   );
 

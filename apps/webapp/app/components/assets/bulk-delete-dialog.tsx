@@ -1,4 +1,5 @@
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
@@ -20,6 +21,7 @@ export const BulkDeleteAssetsSchema = z.object({
 
 export default function BulkDeleteDialog() {
   const { totalItems } = useLoaderData<AssetIndexLoaderData>();
+  const { t } = useTranslation();
   const zo = useZorm("BulkDeleteAssets", BulkDeleteAssetsSchema);
 
   const selectedAssets = useAtomValue(selectedBulkItemsAtom);
@@ -29,13 +31,10 @@ export default function BulkDeleteDialog() {
     : selectedAssets.length;
 
   /** The dialog's words for `count` items, re-read after a refused count. */
-  const describe = (count: number) => {
-    const noun = count === 1 ? "asset" : "assets";
-    return {
-      title: `Delete ${count} ${noun}`,
-      description: `This permanently deletes ${count} ${noun} with their notes, custody, reminders and custom field values, and removes them from every booking, kit and audit. Their QR codes are unlinked. This cannot be undone.`,
-    };
-  };
+  const describe = (count: number) => ({
+    title: t("assets.bulkDialogs.delete.title", { count }),
+    description: t("assets.bulkDialogs.delete.description", { count }),
+  });
 
   return (
     <BulkUpdateDialogContent

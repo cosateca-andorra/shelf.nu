@@ -5,12 +5,14 @@ import {
   type CustomField,
 } from "@prisma/client";
 import { useAtom } from "jotai";
+import { Trans, useTranslation } from "react-i18next";
 import { Link, useActionData, useNavigation } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
 import { updateDynamicTitleAtom } from "~/atoms/dynamic-title-atom";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
 import { useOrganizationId } from "~/hooks/use-organization-id";
+import { translateMessage } from "~/i18n";
 import {
   createOptionListState,
   optionListReducer,
@@ -200,6 +202,7 @@ export const CustomFieldForm = ({
   isEdit = false,
   categories = EMPTY_CATEGORIES,
 }: Props) => {
+  const { t } = useTranslation();
   const navigation = useNavigation();
   const zo = useZorm("NewQuestionWizardScreen", NewCustomFieldFormSchema);
   const disabled = isFormProcessing(navigation.state);
@@ -241,13 +244,13 @@ export const CustomFieldForm = ({
         encType="multipart/form-data"
       >
         <FormRow
-          rowLabel={"Name"}
+          rowLabel={t("assets.cfield.name")}
           className="border-b-0 pb-[10px] pt-0"
           required={zodFieldIsRequired(NewCustomFieldFormSchema.shape.name)}
         >
           <Input
             ref={nameInputRef}
-            label="Name"
+            label={t("assets.cfield.name")}
             hideLabel
             name={zo.fields.name()}
             disabled={disabled}
@@ -255,17 +258,17 @@ export const CustomFieldForm = ({
             onChange={updateTitle}
             className="w-full"
             defaultValue={name || ""}
-            placeholder="Choose a field name"
+            placeholder={t("assets.cfield.namePlaceholder")}
             required={zodFieldIsRequired(NewCustomFieldFormSchema.shape.name)}
           />
         </FormRow>
 
         <div>
           <label className="lg:hidden" htmlFor="custom-field-type">
-            Type
+            {t("assets.cfield.type")}
           </label>
           <FormRow
-            rowLabel={"Type"}
+            rowLabel={t("assets.cfield.type")}
             className="border-b-0 pb-[10px] pt-[6px]"
             required={zodFieldIsRequired(NewCustomFieldFormSchema.shape.type)}
           >
@@ -280,7 +283,7 @@ export const CustomFieldForm = ({
                 className="px-3.5 py-3"
                 id="custom-field-type"
               >
-                <SelectValue placeholder="Choose a field type" />
+                <SelectValue placeholder={t("assets.cfield.typePlaceholder")} />
               </SelectTrigger>
               <SelectContent
                 position="popper"
@@ -291,7 +294,10 @@ export const CustomFieldForm = ({
                   {Object.keys(FIELD_TYPE_NAME).map((value) => (
                     <SelectItem value={value} key={value}>
                       <span className="mr-4 text-[14px] text-gray-700">
-                        {FIELD_TYPE_NAME[value as CustomFieldType]}
+                        {translateMessage(
+                          t,
+                          FIELD_TYPE_NAME[value as CustomFieldType]
+                        )}
                       </span>
                     </SelectItem>
                   ))}
@@ -305,10 +311,10 @@ export const CustomFieldForm = ({
           {selectedType === CustomFieldType.TEXT ? (
             <>
               <label className="lg:hidden" htmlFor="custom-field-format">
-                Format
+                {t("assets.cfield.format")}
               </label>
               <FormRow
-                rowLabel="Format"
+                rowLabel={t("assets.cfield.format")}
                 className="border-b-0 pb-[10px] pt-[6px]"
               >
                 <Select
@@ -333,7 +339,7 @@ export const CustomFieldForm = ({
                     {Object.values(CustomFieldFormat).map((value) => (
                       <SelectItem value={value} key={value}>
                         <span className="mr-4 text-[14px] text-gray-700">
-                          {FIELD_FORMAT_NAME[value]}
+                          {translateMessage(t, FIELD_FORMAT_NAME[value])}
                         </span>
                       </SelectItem>
                     ))}
@@ -341,23 +347,15 @@ export const CustomFieldForm = ({
                 </Select>
                 {selectedFormat === CustomFieldFormat.LINK ? (
                   <div className="mt-2 flex-1 grow rounded border px-6 py-4 text-[14px] text-gray-600">
-                    <p>
-                      Every value must be a web link, like
-                      https://example.com/manual.pdf. It shows as a short link
-                      with the page title when Shelf can read it.
-                    </p>
+                    <p>{t("assets.cfield.linkText")}</p>
                     {isEdit && format !== CustomFieldFormat.LINK ? (
-                      <p className="mt-2">
-                        Values already saved that are not links stay as they
-                        are. They have to be changed to a link the next time
-                        someone edits them.
-                      </p>
+                      <p className="mt-2">{t("assets.cfield.linkNote")}</p>
                     ) : null}
                   </div>
                 ) : null}
                 {validationErrors?.format ? (
                   <div className="text-sm text-error-500">
-                    {validationErrors.format.message}
+                    {translateMessage(t, validationErrors.format.message ?? "")}
                   </div>
                 ) : null}
               </FormRow>
@@ -378,7 +376,10 @@ export const CustomFieldForm = ({
                     arrives here as a server error. */}
                 {validationErrors?.options ? (
                   <div className="text-sm text-error-500">
-                    {validationErrors.options.message}
+                    {translateMessage(
+                      t,
+                      validationErrors.options.message ?? ""
+                    )}
                   </div>
                 ) : null}
               </FormRow>
@@ -397,7 +398,7 @@ export const CustomFieldForm = ({
               htmlFor="custom-field-required"
               className="text-base font-medium text-gray-700"
             >
-              Required
+              {t("assets.cfield.required")}
             </label>
           </div>
         </FormRow>
@@ -411,10 +412,11 @@ export const CustomFieldForm = ({
               defaultChecked={active === undefined || active}
             />
             <label htmlFor="custom-field-active">
-              <div className="text-base font-medium text-gray-700">Active</div>
+              <div className="text-base font-medium text-gray-700">
+                {t("assets.cfield.active")}
+              </div>
               <p className="text-[14px] text-gray-600">
-                Deactivating a field will no longer show it on the asset form
-                and page
+                {t("assets.cfield.activeText")}
               </p>
             </label>
           </div>
@@ -427,17 +429,20 @@ export const CustomFieldForm = ({
 
         <div>
           <FormRow
-            rowLabel="Category"
+            rowLabel={t("assets.cfield.category")}
             subHeading={
               <p>
-                Select asset categories for which you want to use this custom
-                field.{" "}
-                <Link
-                  to="https://www.shelf.nu/knowledge-base/linking-custom-fields-to-categories"
-                  target="_blank"
-                >
-                  Read more
-                </Link>
+                <Trans
+                  i18nKey="assets.cfield.categoryText"
+                  components={{
+                    more: (
+                      <Link
+                        to="https://www.shelf.nu/knowledge-base/linking-custom-fields-to-categories"
+                        target="_blank"
+                      />
+                    ),
+                  }}
+                />
               </p>
             }
           >
@@ -450,11 +455,10 @@ export const CustomFieldForm = ({
               />
               <label htmlFor="custom-field-use-categories">
                 <div className="text-base font-medium text-gray-700">
-                  Use for select categories
+                  {t("assets.cfield.useCategories")}
                 </div>
                 <p className="text-[14px] text-gray-600">
-                  In case you only want to use this custom field for asset with
-                  certain categories.
+                  {t("assets.cfield.useCategoriesText")}
                 </p>
               </label>
             </div>
@@ -471,23 +475,18 @@ export const CustomFieldForm = ({
 
         <div>
           <FormRow
-            rowLabel="Help Text"
-            subHeading={
-              <p>
-                This text will function as a help text that is visible when
-                filling the field
-              </p>
-            }
+            rowLabel={t("assets.cfield.helpText")}
+            subHeading={<p>{t("assets.cfield.helpTextHint")}</p>}
             required={zodFieldIsRequired(
               NewCustomFieldFormSchema.shape.helpText
             )}
           >
             <Input
               inputType="textarea"
-              label="Help Text"
+              label={t("assets.cfield.helpText")}
               name={zo.fields.helpText()}
               defaultValue={helpText || ""}
-              placeholder="Add a help text for your custom field."
+              placeholder={t("assets.cfield.helpTextPlaceholder")}
               disabled={disabled}
               data-test-id="fieldHelpText"
               className="w-full"
@@ -513,10 +512,10 @@ export const CustomFieldForm = ({
             disabled={disabled}
             className={"mr-2"}
           >
-            Cancel
+            {t("assets.cancel")}
           </Button>
           <Button type="submit" disabled={disabled}>
-            {disabled ? <Spinner /> : "Save"}
+            {disabled ? <Spinner /> : t("assets.cfield.save")}
           </Button>
         </div>
       </Form>

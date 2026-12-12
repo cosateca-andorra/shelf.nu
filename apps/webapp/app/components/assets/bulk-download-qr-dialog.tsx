@@ -3,6 +3,7 @@ import { toBlob } from "html-to-image";
 import { useAtomValue } from "jotai";
 import JSZip from "jszip";
 import { DownloadIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { selectedBulkItemsAtom } from "~/atoms/list";
 import { useSearchParams } from "~/hooks/search-params";
@@ -33,6 +34,7 @@ export default function BulkDownloadQrDialog({
   isDialogOpen,
   onClose,
 }: BulkDownloadQrDialogProps) {
+  const { t } = useTranslation();
   const { totalItems } = useLoaderData<{ totalItems: number }>();
 
   const [downloadState, setDownloadState] = useState<DownloadState>({
@@ -199,11 +201,13 @@ export default function BulkDownloadQrDialog({
         setDownloadState({
           status: "error",
           error:
-            error instanceof Error ? error.message : "Something went wrong.",
+            error instanceof Error
+              ? error.message
+              : t("assets.bulkDialogs.qr.wrong"),
         });
       }
     },
-    []
+    [t]
   );
 
   /**
@@ -251,7 +255,10 @@ export default function BulkDownloadQrDialog({
       }
       setDownloadState({
         status: "error",
-        error: error instanceof Error ? error.message : "Something went wrong.",
+        error:
+          error instanceof Error
+            ? error.message
+            : t("assets.bulkDialogs.qr.wrong"),
       });
     }
   }
@@ -262,7 +269,7 @@ export default function BulkDownloadQrDialog({
         open={isDialogOpen}
         onClose={handleClose}
         className={className}
-        ariaLabel="Download QR codes"
+        ariaLabel={t("assets.bulkDialogs.qr.ariaLabel")}
         title={
           <div className="flex items-center justify-center rounded-full border-8 border-primary-50 bg-primary-100 p-2 text-primary-600">
             <DownloadIcon />
@@ -273,32 +280,35 @@ export default function BulkDownloadQrDialog({
           {downloadState.status === "loading" ? (
             <div className="mb-6 flex flex-col items-center gap-4">
               <Spinner />
-              <h3>Generating Zip file ...</h3>
+              <h3>{t("assets.bulkDialogs.qr.generating")}</h3>
             </div>
           ) : (
             <>
               <When
                 truthy={!isSelectingMoreThan100}
                 fallback={
-                  <p className="mb-4">
-                    Bulk downloading QR codes is only available for maximum 100
-                    codes at a time. Please select less codes to download.
-                  </p>
+                  <p className="mb-4">{t("assets.bulkDialogs.qr.tooMany")}</p>
                 }
               >
                 <h4 className="mb-1">
-                  Download qr codes for{" "}
-                  {allAssetsSelected ? "all" : selectedAssets.length} asset(s).
+                  {allAssetsSelected
+                    ? t("assets.bulkDialogs.qr.headingAll")
+                    : t("assets.bulkDialogs.qr.heading", {
+                        count: selectedAssets.length,
+                      })}
                 </h4>
                 <p className="mb-4">
-                  {allAssetsSelected ? "All" : selectedAssets.length} qr code(s)
-                  will be downloaded in a zip file.
+                  {allAssetsSelected
+                    ? t("assets.bulkDialogs.qr.willDownloadAll")
+                    : t("assets.bulkDialogs.qr.willDownload", {
+                        count: selectedAssets.length,
+                      })}
                 </p>
               </When>
 
               <When truthy={downloadState.status === "success"}>
                 <p className="mb-4 text-success-500">
-                  Successfully downloaded qr codes.
+                  {t("assets.bulkDialogs.qr.success")}
                 </p>
               </When>
 
@@ -314,7 +324,7 @@ export default function BulkDownloadQrDialog({
                   onClick={handleClose}
                   disabled={disabled}
                 >
-                  Close
+                  {t("assets.bulkDialogs.qr.close")}
                 </Button>
 
                 <When truthy={downloadState.status !== "success"}>
@@ -324,7 +334,7 @@ export default function BulkDownloadQrDialog({
                     onClick={() => void handleBulkDownloadQr()}
                     disabled={disabled || isSelectingMoreThan100}
                   >
-                    Download
+                    {t("assets.bulkDialogs.qr.download")}
                   </Button>
                 </When>
               </div>

@@ -8,6 +8,7 @@ import { z } from "zod";
 import { ImportContent } from "~/components/assets/import-content/index";
 import Header from "~/components/layout/header";
 import { db } from "~/database/db.server";
+import { getT } from "~/i18n.server";
 import { captureServerEvent } from "~/integrations/posthog/client.server";
 import {
   MAX_BACKGROUND_IMPORT_FILE_BYTES,
@@ -339,6 +340,7 @@ function parseMapping(raw: string): ColumnMapping[] {
  * the page can hold the upload form until that import finishes.
  */
 export const loader = async ({ context, request }: LoaderFunctionArgs) => {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -362,7 +364,7 @@ export const loader = async ({ context, request }: LoaderFunctionArgs) => {
 
     return payload({
       header: {
-        title: "Import assets",
+        title: t("assets.importPage.title"),
       },
       runningImport,
     });

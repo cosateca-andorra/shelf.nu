@@ -14,6 +14,7 @@
  */
 import { useEffect, useState } from "react";
 import type { CustomField } from "@prisma/client";
+import { Trans, useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { TrashIcon } from "~/components/icons/library";
 import { Button } from "~/components/shared/button";
@@ -32,6 +33,7 @@ import {
   TypeToConfirm,
   useTypeToConfirm,
 } from "~/components/shared/type-to-confirm";
+import { translateMessage } from "~/i18n";
 import type { action as deleteAction } from "~/routes/_layout+/settings.custom-fields";
 import { isFormProcessing } from "~/utils/form";
 
@@ -40,6 +42,7 @@ export function DeleteCustomFieldDialog({
 }: {
   customField: CustomField;
 }) {
+  const { t } = useTranslation();
   const fetcher = useFetcher<typeof deleteAction>();
   const [open, setOpen] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -83,7 +86,7 @@ export function DeleteCustomFieldDialog({
           }}
         >
           <span className="flex items-center gap-2">
-            <TrashIcon /> Delete
+            <TrashIcon /> {t("assets.cfield.delete")}
           </span>
         </DropdownMenuItem>
       </AlertDialogTrigger>
@@ -96,17 +99,20 @@ export function DeleteCustomFieldDialog({
               <TrashIcon />
             </div>
             <AlertDialogTitle>
-              Delete "{customField.name}" custom field
+              {t("assets.cfield.deleteTitle", { name: customField.name })}
             </AlertDialogTitle>
             <AlertDialogDescription className="space-y-2">
               <p>
-                <strong>This field will be deleted.</strong> It disappears from
-                every asset, and its values are no longer shown anywhere. The
-                app cannot bring the field or its values back.
+                <Trans
+                  i18nKey="assets.cfield.deleteText1"
+                  components={{ b: <strong /> }}
+                />
               </p>
               <p>
-                <strong>Note:</strong> The field name will be available for
-                reuse after deleting.
+                <Trans
+                  i18nKey="assets.cfield.deleteText2"
+                  components={{ b: <strong /> }}
+                />
               </p>
             </AlertDialogDescription>
           </AlertDialogHeader>
@@ -122,14 +128,16 @@ export function DeleteCustomFieldDialog({
               disabled={disabled}
             />
             {formError ? (
-              <p className="text-sm text-error-500">{formError}</p>
+              <p className="text-sm text-error-500">
+                {translateMessage(t, formError)}
+              </p>
             ) : null}
           </div>
 
           <AlertDialogFooter className="mt-6 flex ">
             <AlertDialogCancel asChild>
               <Button type="button" variant="secondary" disabled={disabled}>
-                Cancel
+                {t("assets.cancel")}
               </Button>
             </AlertDialogCancel>
             <Button
@@ -139,7 +147,9 @@ export function DeleteCustomFieldDialog({
               name="intent"
               value="delete"
             >
-              {disabled ? "Deleting..." : "Delete"}
+              {disabled
+                ? t("assets.cfield.deleting")
+                : t("assets.cfield.delete")}
             </Button>
           </AlertDialogFooter>
         </fetcher.Form>

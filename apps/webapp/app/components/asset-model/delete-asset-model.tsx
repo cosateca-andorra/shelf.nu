@@ -11,6 +11,7 @@
 import type { ReactNode } from "react";
 import { useId } from "react";
 import type { AssetModel } from "@prisma/client";
+import { Trans, useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { Button } from "~/components/shared/button";
 import {
@@ -39,6 +40,7 @@ export const DeleteAssetModel = ({
   };
   trigger?: ReactNode;
 }) => {
+  const { t } = useTranslation();
   const assetCount = assetModel._count?.assets ?? 0;
   const fetcher = useFetcher();
   const disabled = useDisabled(fetcher);
@@ -54,7 +56,7 @@ export const DeleteAssetModel = ({
       type="button"
       className="text-[12px]"
       icon={"trash"}
-      title={"Delete"}
+      title={t("assets.amodel.deleteBtn")}
     />
   );
 
@@ -73,16 +75,19 @@ export const DeleteAssetModel = ({
           <span className="flex size-12 items-center justify-center rounded-full bg-error-50 p-2 text-error-600">
             <TrashIcon />
           </span>
-          <AlertDialogTitle>Delete {assetModel.name}</AlertDialogTitle>
+          <AlertDialogTitle>
+            {t("assets.amodel.deleteOne", { name: assetModel.name })}
+          </AlertDialogTitle>
           <AlertDialogDescription>
-            This permanently deletes the asset model. Every booking reservation
-            made by this model is removed with it. This cannot be undone.
+            {t("assets.amodel.deleteOneText")}
           </AlertDialogDescription>
           {assetCount > 0 ? (
             <div className="rounded-md border border-warning-200 bg-warning-25 p-3 text-sm text-warning-700">
-              <strong>Warning:</strong> This model has {assetCount} asset
-              {assetCount === 1 ? "" : "s"} assigned to it. They are kept, but
-              lose the model.
+              <Trans
+                i18nKey="assets.amodel.deleteWarning"
+                count={assetCount}
+                components={{ b: <strong /> }}
+              />
             </div>
           ) : null}
         </AlertDialogHeader>
@@ -98,7 +103,7 @@ export const DeleteAssetModel = ({
         <AlertDialogFooter>
           <AlertDialogCancel asChild>
             <Button type="button" variant="secondary" disabled={disabled}>
-              Cancel
+              {t("assets.cancel")}
             </Button>
           </AlertDialogCancel>
           <fetcher.Form
@@ -112,7 +117,9 @@ export const DeleteAssetModel = ({
               type="submit"
               disabled={disabled || !confirm.isConfirmed}
             >
-              {disabled ? "Deleting..." : "Delete"}
+              {disabled
+                ? t("assets.amodel.deleting")
+                : t("assets.amodel.deleteBtn")}
             </Button>
           </fetcher.Form>
         </AlertDialogFooter>

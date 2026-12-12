@@ -23,7 +23,12 @@ function sourceFiles(dir: string): string[] {
 }
 
 describe("messages catalog", () => {
-  const source = sourceFiles(APP_DIR)
+  // The shared `@shelf/labels` wording is translated here too, so its source
+  // counts as a place a sentence may come from.
+  const source = [
+    ...sourceFiles(APP_DIR),
+    join(APP_DIR, "../../../packages/labels/index.js"),
+  ]
     .map((file) => readFileSync(file, "utf8"))
     .join("\n");
 

@@ -34,6 +34,7 @@ import {
 } from "@radix-ui/react-popover";
 import { useAtomValue } from "jotai";
 import { ChevronRightIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useHydrated } from "remix-utils/use-hydrated";
 import { selectedBulkItemsAtom } from "~/atoms/list";
 import { BulkUpdateDialogTrigger } from "~/components/bulk-update-dialog/bulk-update-dialog";
@@ -42,6 +43,7 @@ import { MobileDropdownStyles } from "~/components/shared/mobile-dropdown-styles
 import When from "~/components/when/when";
 import { useCurrentOrganization } from "~/hooks/use-current-organization";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
+import { translateMessage } from "~/i18n";
 import { isSelectingAllItems } from "~/utils/list";
 import { isPersonalOrg } from "~/utils/organization";
 import {
@@ -63,13 +65,15 @@ export const BOOK_MODELS_UNDER_SELECT_ALL_REASON =
  * @returns A placeholder button before hydration, the live control after
  */
 export default function BookSelectedModelsDropdown() {
+  const { t } = useTranslation();
   const isHydrated = useHydrated();
 
   if (!isHydrated) {
     return (
       <Button type="button" variant="secondary">
         <span className="flex items-center gap-2">
-          Book <ChevronRightIcon className="chev size-4" />
+          {t("assets.modelBooking.book")}{" "}
+          <ChevronRightIcon className="chev size-4" />
         </span>
       </Button>
     );
@@ -103,6 +107,7 @@ function PanelRow({ children }: { children: ReactNode }) {
  * @returns The trigger, the panel, and both booking dialogs
  */
 function ConditionalActionsDropdown() {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const organization = useCurrentOrganization();
   const selectedModels = useAtomValue(selectedBulkItemsAtom);
@@ -119,24 +124,26 @@ function ConditionalActionsDropdown() {
     action: PermissionAction.update,
   });
 
-  const buttonTitle = `Book selection ${
-    !selectedModels.length ? "" : `(${selectedModels.length})`
-  }`;
+  const buttonTitle = t("assets.bookSelected.buttonTitle", {
+    suffix: !selectedModels.length ? "" : `(${selectedModels.length})`,
+  });
 
   const disabledReason = useMemo(() => {
     if (!selectedModels.length) {
-      return { reason: "You must select at least 1 model to book." };
+      return { reason: t("assets.modelBooking.selectOne") };
     }
 
     // Neither dialog expands "select all" into the whole filtered list: both
     // take the selected models as they are, so the menu is refused rather
     // than book only the loaded page.
     if (isSelectingAllItems(selectedModels)) {
-      return { reason: BOOK_MODELS_UNDER_SELECT_ALL_REASON };
+      return {
+        reason: translateMessage(t, BOOK_MODELS_UNDER_SELECT_ALL_REASON),
+      };
     }
 
     return false;
-  }, [selectedModels]);
+  }, [selectedModels, t]);
 
   function closeMenu() {
     setOpen(false);
@@ -205,7 +212,7 @@ function ConditionalActionsDropdown() {
             // gap from the viewport edge.
             sideOffset={4}
             collisionPadding={16}
-            aria-label="Book selection"
+            aria-label={t("assets.modelBooking.selectAria")}
             asChild
             className={tw(
               "z-50 w-screen overflow-y-auto rounded-t border border-gray-300 bg-white text-right shadow-md md:static md:w-56",
@@ -223,7 +230,7 @@ function ConditionalActionsDropdown() {
                 <PanelRow>
                   <BulkUpdateDialogTrigger
                     type="model-bookings"
-                    label="Create new booking"
+                    label={t("assets.bookSelected.createNew")}
                     onClick={closeMenu}
                     disabled={disabledReason}
                   />
@@ -233,7 +240,7 @@ function ConditionalActionsDropdown() {
                 <PanelRow>
                   <BulkUpdateDialogTrigger
                     type="model-booking-exist"
-                    label="Add to existing"
+                    label={t("assets.bookSelected.addToExisting")}
                     onClick={closeMenu}
                     disabled={disabledReason}
                   />

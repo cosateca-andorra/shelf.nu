@@ -15,6 +15,7 @@ import { memo, useMemo } from "react";
 import type { ReactNode } from "react";
 import type { Currency } from "@prisma/client";
 import { ASSET_DISPLAY_STATE_LABELS } from "@shelf/labels";
+import { useTranslation } from "react-i18next";
 import type { AssetModelBucket } from "~/modules/asset-model/bucket";
 import type { AssetModelRollupRow } from "~/modules/asset-model/rollup.server";
 import { BADGE_COLORS } from "~/utils/badge-colors";
@@ -62,24 +63,31 @@ const NO_MODEL_LABEL = "No model";
  * and is never added into a total.
  */
 function StatusSplit({ item }: { item: AssetModelRollupRow }) {
+  const { t } = useTranslation();
   return (
     <div className="flex flex-col items-start gap-1 text-sm">
-      <span className="font-medium text-gray-900">{item.available} in</span>
+      <span className="font-medium text-gray-900">
+        {t("assets.modelRow.in", { count: item.available })}
+      </span>
       {item.outOfService > 0 ? (
         <span className="text-error-700">
           {item.outOfService}{" "}
           {ASSET_DISPLAY_STATE_LABELS.OUT_OF_SERVICE.toLowerCase()}
         </span>
       ) : null}
-      <span className="text-gray-500">{item.checkedOut} out</span>
-      <span className="text-gray-500">{item.inCustody} in custody</span>
+      <span className="text-gray-500">
+        {t("assets.modelRow.out", { count: item.checkedOut })}
+      </span>
+      <span className="text-gray-500">
+        {t("assets.modelRow.inCustody", { count: item.inCustody })}
+      </span>
       {item.notBookable > 0 ? (
         <Badge
           color={BADGE_COLORS.orange.bg}
           textColor={BADGE_COLORS.orange.text}
           withDot={false}
         >
-          {item.notBookable} not bookable
+          {t("assets.modelRow.notBookable", { count: item.notBookable })}
         </Badge>
       ) : null}
     </div>

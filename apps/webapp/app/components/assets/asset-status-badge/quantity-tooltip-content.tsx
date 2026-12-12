@@ -14,6 +14,7 @@
  * @see {@link file://./quantity-data.ts}
  */
 
+import { Trans, useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { DateS } from "~/components/shared/date";
 import { isReservationExpired } from "~/modules/booking/helpers";
@@ -50,6 +51,7 @@ function SliceBookingName({
     viaKitName?: string;
   };
 }) {
+  const { t } = useTranslation();
   /**
    * Truncated in the middle of the layout rather than by CSS: this sits inside
    * a hover card that sizes to its content, so a 200-character booking name
@@ -76,7 +78,9 @@ function SliceBookingName({
         <span title={slice.bookingName}>{displayName}</span>
       )}
       {slice.viaKitName && (
-        <span className="text-gray-500"> · via {slice.viaKitName}</span>
+        <span className="text-gray-500">
+          {t("assets.stock.viaKit", { name: slice.viaKitName })}
+        </span>
       )}
     </>
   );
@@ -88,6 +92,7 @@ function SliceBookingName({
  * custody and availability lines.
  */
 export function QuantityTooltipContent({ data }: { data: QuantityBreakdown }) {
+  const { t } = useTranslation();
   const {
     total,
     inCustody,
@@ -104,7 +109,11 @@ export function QuantityTooltipContent({ data }: { data: QuantityBreakdown }) {
    * belong to ("via Kit A — 50 units") instead of the generic "via kits". */
   const kitNameByAssetKitId = new Map<string, string>();
   for (const ak of assetKits) {
-    if (ak.id) kitNameByAssetKitId.set(ak.id, ak.kit?.name ?? "kit");
+    if (ak.id)
+      kitNameByAssetKitId.set(
+        ak.id,
+        ak.kit?.name ?? t("assets.stock.kitFallback")
+      );
   }
 
   type Slice = {
@@ -124,12 +133,13 @@ export function QuantityTooltipContent({ data }: { data: QuantityBreakdown }) {
   function pushSlice(buckets: Buckets, ba: BookingAssetRecord) {
     const slice: Slice = {
       bookingId: ba.booking?.id,
-      bookingName: ba.booking?.name ?? "Untitled booking",
+      bookingName: ba.booking?.name ?? t("assets.stock.untitled"),
       quantity: ba.quantity ?? 0,
       from: ba.booking?.from ?? null,
     };
     if (ba.assetKitId) {
-      slice.viaKitName = kitNameByAssetKitId.get(ba.assetKitId) ?? "kit";
+      slice.viaKitName =
+        kitNameByAssetKitId.get(ba.assetKitId) ?? t("assets.stock.kitFallback");
       buckets.kitDriven.push(slice);
     } else {
       buckets.standalone.push(slice);
@@ -193,25 +203,27 @@ export function QuantityTooltipContent({ data }: { data: QuantityBreakdown }) {
             }-${i}`}
             className="pl-4 text-gray-600"
           >
-            • <SliceBookingName slice={b} />: {b.quantity}{" "}
-            {b.quantity === 1 ? "unit" : "units"}
+            • <SliceBookingName slice={b} />:{" "}
+            {t("assets.stock.unit", { count: b.quantity })}
             {b.from ? (
               <span className="text-gray-500">
-                {" "}
-                · from <DateS date={b.from} />
+                {t("assets.stock.from")}
+                <DateS date={b.from} />
               </span>
             ) : null}
             {/* A single booking asking for more than the whole pool is a real
                 over-commitment, unlike a large SUM across bookings that never
                 overlap. Flag it here, on the booking responsible. */}
             {total > 0 && b.quantity > total ? (
-              <span className="text-violet-700"> · more than you own</span>
+              <span className="text-violet-700">
+                {t("assets.stock.moreThanOwn")}
+              </span>
             ) : null}
           </p>
         ))}
         {hidden > 0 ? (
           <p className="pl-4 text-gray-500">
-            + {hidden} more {hidden === 1 ? "booking" : "bookings"}
+            {t("assets.stock.moreBookings", { count: hidden })}
           </p>
         ) : null}
       </>
@@ -252,19 +264,32 @@ export function QuantityTooltipContent({ data }: { data: QuantityBreakdown }) {
      * count and let the date line carry the "these are in the future" signal.
      */
     const headline = !exceedsPool
-      ? `${headlineCount} of ${total} ${headlineLabel}`
+      ? t("assets.stock.headlineOf", {
+          count: headlineCount,
+          total,
+          label: headlineLabel,
+        })
       : bookingCount > 0
-      ? `${headlineCount} ${headlineLabel} across ${bookingCount} ${
-          bookingCount === 1 ? "booking" : "bookings"
-        }`
-      : `${headlineCount} ${headlineLabel}`;
+      ? t("assets.stock.headlineAcross", {
+          count: headlineCount,
+          label: headlineLabel,
+          bookings: bookingCount,
+        })
+      : t("assets.stock.headlinePlain", {
+          count: headlineCount,
+          label: headlineLabel,
+        });
     return (
       <div>
         <p className="font-semibold text-gray-900">{headline}</p>
         {standaloneTotal > 0 && (
           <>
             <p className="pl-2 text-gray-700">
-              <span className="font-medium">{standaloneTotal}</span> standalone
+              <Trans
+                i18nKey="assets.stock.standalone"
+                values={{ count: standaloneTotal }}
+                components={{ b: <span className="font-medium" /> }}
+              />
             </p>
             {renderSlices(buckets.standalone, "s")}
           </>
@@ -272,7 +297,11 @@ export function QuantityTooltipContent({ data }: { data: QuantityBreakdown }) {
         {kitTotal > 0 && (
           <>
             <p className="pl-2 text-gray-700">
-              <span className="font-medium">{kitTotal}</span> via kits
+              <Trans
+                i18nKey="assets.stock.viaKits"
+                values={{ count: kitTotal }}
+                components={{ b: <span className="font-medium" /> }}
+              />
             </p>
             {renderSlices(buckets.kitDriven, "k")}
           </>
@@ -300,7 +329,7 @@ export function QuantityTooltipContent({ data }: { data: QuantityBreakdown }) {
           freeNow > 0 ? "text-emerald-700" : "text-gray-500"
         )}
       >
-        {freeNow} free right now
+        {t("assets.stock.freeRightNow", { count: freeNow })}
       </p>
 
       {/* Checked-out summary */}
@@ -308,7 +337,7 @@ export function QuantityTooltipContent({ data }: { data: QuantityBreakdown }) {
         renderBuckets({
           buckets: ongoing,
           headlineCount: checkedOut,
-          headlineLabel: "checked out",
+          headlineLabel: t("assets.stock.labelCheckedOut"),
         })}
 
       {/* Reserved summary */}
@@ -317,7 +346,7 @@ export function QuantityTooltipContent({ data }: { data: QuantityBreakdown }) {
           {renderBuckets({
             buckets: reservedSlices,
             headlineCount: reserved,
-            headlineLabel: "reserved",
+            headlineLabel: t("assets.stock.labelReserved"),
           })}
           {/* Only when the surface shipped no slices, otherwise each bullet
               already carries its own date and this would just repeat the first
@@ -326,7 +355,8 @@ export function QuantityTooltipContent({ data }: { data: QuantityBreakdown }) {
               this says when they leave. */}
           {countBookings(reservedSlices) === 0 && nextReservedFrom ? (
             <p className="pl-2 text-gray-600">
-              soonest starts <DateS date={nextReservedFrom} />
+              {t("assets.stock.soonest")}
+              <DateS date={nextReservedFrom} />
             </p>
           ) : null}
         </>
@@ -337,35 +367,40 @@ export function QuantityTooltipContent({ data }: { data: QuantityBreakdown }) {
           silently disagree with the bookings list, which still shows them. */}
       {expiredReservedBookings > 0 ? (
         <p className="text-gray-500">
-          {expiredReservedBookings} expired{" "}
-          {expiredReservedBookings === 1 ? "reservation" : "reservations"}
+          {t("assets.stock.expired", { count: expiredReservedBookings })}
           {lastExpiredEnd ? (
             <>
-              {" "}
-              (last ended <DateS date={lastExpiredEnd} />)
+              {t("assets.stock.lastEnded")}
+              <DateS date={lastExpiredEnd} />)
             </>
           ) : null}
-          , not counted
+          {t("assets.stock.notCounted")}
         </p>
       ) : null}
 
       {/* Custody line (only when there's also booking data, otherwise
        * show a simpler format) */}
       {inCustody > 0 && (checkedOut > 0 || reserved > 0) && (
-        <p className="text-gray-700">{inCustody} in custody</p>
+        <p className="text-gray-700">
+          {t("assets.stock.custodyLine", { count: inCustody })}
+        </p>
       )}
 
       {/* Simple custody-only format (no bookings involved) */}
       {inCustody > 0 && checkedOut === 0 && reserved === 0 && (
         <p className="text-gray-700">
-          {inCustody} of {total} in custody
+          {t("assets.stock.custodyOf", { count: inCustody, total })}
         </p>
       )}
 
       {/* Units held by kits. Already out of `freeNow`; printed so the numbers
           add up for an asset that sits in a kit (10 owned, 3 reserved, 2 in
           kits, 5 free). */}
-      {inKits > 0 ? <p className="text-gray-700">{inKits} in kits</p> : null}
+      {inKits > 0 ? (
+        <p className="text-gray-700">
+          {t("assets.stock.kitsLine", { count: inKits })}
+        </p>
+      ) : null}
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import type { Prisma } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { data, redirect, useLoaderData, useNavigation } from "react-router";
 import { z } from "zod";
@@ -269,6 +270,7 @@ export function links() {
 }
 
 export default function Custody() {
+  const { t } = useTranslation();
   const { custody, asset } = useLoaderData<typeof loader>();
   const transition = useNavigation();
   const disabled = isFormProcessing(transition.state);
@@ -282,7 +284,7 @@ export default function Custody() {
           <UserXIcon />
         </div>
         <div className="mb-5">
-          <h4>Release custody of asset</h4>
+          <h4>{t("assets.pages.releaseTitle")}</h4>
           <p>
             Are you sure you want to release{" "}
             {assignsSelfOnly ? (
@@ -321,7 +323,7 @@ export default function Custody() {
               width="full"
               disabled={disabled}
             >
-              Cancel
+              {t("assets.cancel")}
             </Button>
             <Button
               variant="primary"
@@ -329,7 +331,7 @@ export default function Custody() {
               type="submit"
               disabled={disabled}
             >
-              Confirm
+              {t("assets.confirm")}
             </Button>
           </Form>
         </div>

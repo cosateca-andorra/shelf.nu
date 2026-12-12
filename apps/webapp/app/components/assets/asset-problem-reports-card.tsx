@@ -15,6 +15,7 @@
  */
 import type { CSSProperties } from "react";
 import { useCallback } from "react";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import type { ProblemReportListItem } from "~/modules/problem-report/list.server";
 import { exactProblemReportSearch } from "~/modules/problem-report/search-terms";
@@ -46,6 +47,7 @@ export function AssetProblemReportsCard({
   className,
   style,
 }: AssetProblemReportsCardProps) {
+  const { t } = useTranslation();
   const { asset, openProblemReports } = useLoaderData<typeof loader>();
   // Scoped to the asset: a message never follows the member to another one.
   const { message, tone, regionRef, announce } = useProblemReportStatusRegion(
@@ -71,15 +73,19 @@ export function AssetProblemReportsCard({
 
   return (
     <section
-      aria-label="Open issues"
+      aria-label={t("assets.cards.openIssues")}
       className={tw("rounded border bg-white", className)}
       style={style}
     >
       <div className="flex items-center justify-between gap-4 border-b px-4 py-3">
-        <h5>Open issues{hasReports ? ` (${total})` : ""}</h5>
+        <h5>
+          {hasReports
+            ? t("assets.cards.openIssuesCount", { count: total })
+            : t("assets.cards.openIssues")}
+        </h5>
 
         <Button to="/issues" variant="block-link-gray" className="!mt-0">
-          View all
+          {t("assets.cards.viewAll")}
         </Button>
       </div>
 

@@ -35,6 +35,8 @@ import type { ReactNode } from "react";
 import { useEffect, useReducer, useRef, useState } from "react";
 import type { ConsumptionType, User } from "@prisma/client";
 import { releaseCategory } from "@shelf/quantity-control";
+import type { TFunction } from "i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { Link, useFetcher } from "react-router";
 import Input from "~/components/forms/input";
 import { Button } from "~/components/shared/button";
@@ -58,6 +60,7 @@ import {
 import { useAutoFocus } from "~/hooks/use-auto-focus";
 import { useDisabled } from "~/hooks/use-disabled";
 import { useFetcherErrorSinceOpen } from "~/hooks/use-fetcher-error-since-open";
+import { translateMessage } from "~/i18n";
 import type { CustodySourceSummary } from "~/modules/asset/custody-source";
 import { isFormProcessing } from "~/utils/form";
 import { tw } from "~/utils/tw";
@@ -168,7 +171,8 @@ export function QuantityCustodyList({
   sources,
   otherHoldersCount,
 }: QuantityCustodyListProps) {
-  const unitLabel = unitOfMeasure || "units";
+  const { t } = useTranslation();
+  const unitLabel = unitOfMeasure || t("assets.quantity.units");
   const allRecords = custody ?? [];
   const multiSource = Boolean(sources?.multiSource);
 
@@ -217,7 +221,7 @@ export function QuantityCustodyList({
       {/* Header */}
       <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
         <h3 className="text-[14px] font-semibold text-gray-900">
-          Custody Breakdown
+          {t("assets.quantity.custodyBreakdown")}
         </h3>
         {canCustody ? (
           <QuantityCustodyDialog
@@ -233,14 +237,11 @@ export function QuantityCustodyList({
                 className="py-1 text-xs"
                 disabled={
                   noneAvailable
-                    ? {
-                        reason:
-                          "All units are currently in custody. Release some before assigning more.",
-                      }
+                    ? { reason: t("assets.quantity.allInCustody") }
                     : false
                 }
               >
-                Assign
+                {t("assets.quantity.assign")}
               </Button>
             }
           />
@@ -267,17 +268,19 @@ export function QuantityCustodyList({
           </ul>
           {hiddenCount > 0 ? (
             <div className="border-t border-gray-100 px-4 py-3 text-[12px] text-gray-500">
-              +{hiddenCount} other {hiddenCount === 1 ? "person" : "people"}{" "}
-              also {hiddenCount === 1 ? "has" : "have"} custody of this asset.
+              {t("assets.quantity.otherHolders", { count: hiddenCount })}
             </div>
           ) : null}
         </>
       ) : (
         <div className="px-4 py-6 text-center text-sm text-gray-500">
-          No custody assigned.
+          {t("assets.quantity.noCustody")}
           {availableQuantity != null ? (
             <span className="mt-1 block">
-              {availableQuantity} {unitLabel} available
+              {t("assets.quantity.availableUnit", {
+                count: availableQuantity,
+                unit: unitLabel,
+              })}
             </span>
           ) : null}
         </div>
@@ -416,19 +419,24 @@ function KitCustodyBadge({
 }: {
   kit?: { id: string; name: string } | null;
 }) {
+  const { t } = useTranslation();
   const tooltipBody = kit ? (
     <span className="block">
-      Held via kit{" "}
-      <Link
-        to={`/kits/${kit.id}`}
-        className="font-medium text-primary-600 underline"
-      >
-        {kit.name}
-      </Link>
-      . Release the kit's custody to clear this allocation.
+      <Trans
+        i18nKey="assets.quantity.heldViaKit"
+        values={{ name: kit.name }}
+        components={{
+          kit: (
+            <Link
+              to={`/kits/${kit.id}`}
+              className="font-medium text-primary-600 underline"
+            />
+          ),
+        }}
+      />
     </span>
   ) : (
-    "Held via a kit's custody. Release the kit's custody to clear this allocation."
+    t("assets.quantity.heldViaKitPlain")
   );
 
   return (
@@ -436,7 +444,7 @@ function KitCustodyBadge({
       <Tooltip>
         <TooltipTrigger asChild>
           <span className="cursor-help rounded-full bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-700">
-            Via kit
+            {t("assets.quantity.viaKit")}
           </span>
         </TooltipTrigger>
         <TooltipContent side="left" className="max-w-xs text-xs">
@@ -528,31 +536,36 @@ interface ReleaseButtonProps {
  * Null when there is nothing honest to say (a source never recorded).
  */
 function releaseSourceInfo({
+  t,
   source,
   isConsumable,
   unitLabel,
 }: {
+  t: TFunction;
   source: NonNullable<ReleaseButtonProps["source"]>;
   isConsumable: boolean;
   unitLabel: string;
 }): ReactNode {
   if (source.name) {
-    return isConsumable ? (
-      <>
-        Used-up {unitLabel} are taken off{" "}
-        <span className="font-medium">{source.name}</span>.
-      </>
-    ) : (
-      <>
-        Goes back to <span className="font-medium">{source.name}</span>, where
-        the units came from.
-      </>
+    return (
+      <Trans
+        i18nKey={
+          isConsumable
+            ? "assets.quantity.sourceUsedFrom"
+            : "assets.quantity.sourceBackTo"
+        }
+        values={{ name: source.name, unit: unitLabel }}
+        components={{ b: <span className="font-medium" /> }}
+      />
     );
   }
   if (source.unrecorded) return null;
-  return isConsumable
-    ? `Used-up ${unitLabel} come off the unplaced units.`
-    : "Goes back to the unplaced units, where the units came from.";
+  return t(
+    isConsumable
+      ? "assets.quantity.sourceUnplacedUsed"
+      : "assets.quantity.sourceUnplaced",
+    { unit: unitLabel }
+  );
 }
 
 /**
@@ -571,10 +584,11 @@ function ReleaseButton({
   isConsumable = false,
   source = null,
 }: ReleaseButtonProps) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const fetcher = useFetcher({ key: fetcherKey });
   const sourceInfo = source
-    ? releaseSourceInfo({ source, isConsumable, unitLabel })
+    ? releaseSourceInfo({ t, source, isConsumable, unitLabel })
     : null;
   const disabled = useDisabled(fetcher);
   const formRef = useRef<HTMLFormElement>(null);
@@ -624,29 +638,29 @@ function ReleaseButton({
     <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger asChild>
         <Button type="button" variant="secondary" className="py-1 text-xs">
-          {isConsumable ? "Mark as consumed" : "Release"}
+          {isConsumable
+            ? t("assets.quantity.markConsumed")
+            : t("assets.quantity.release")}
         </Button>
       </AlertDialogTrigger>
 
       <AlertDialogContent onEscapeKeyDown={() => setOpen(false)}>
         <AlertDialogHeader>
           <AlertDialogTitle>
-            {isConsumable ? "Mark as consumed" : "Release Quantity"}
+            {isConsumable
+              ? t("assets.quantity.markConsumed")
+              : t("assets.quantity.releaseTitle")}
           </AlertDialogTitle>
           <AlertDialogDescription>
-            {isConsumable ? (
-              <>
-                Choose how many {unitLabel} leave this custodian's hold, and how
-                many of those were used up. Used-up units permanently reduce
-                total stock and cannot be restored; the rest go back to the
-                available pool. Maximum: {maxQuantity}.
-              </>
-            ) : (
-              <>
-                Enter the number of {unitLabel} to release back to the available
-                pool. Maximum: {maxQuantity}.
-              </>
-            )}
+            {isConsumable
+              ? t("assets.quantity.consumeText", {
+                  unit: unitLabel,
+                  max: maxQuantity,
+                })
+              : t("assets.quantity.releaseText", {
+                  unit: unitLabel,
+                  max: maxQuantity,
+                })}
           </AlertDialogDescription>
         </AlertDialogHeader>
 
@@ -659,7 +673,7 @@ function ReleaseButton({
             role="alert"
             className="rounded border border-error-300 bg-error-25 p-4 text-sm text-error-700"
           >
-            {serverErrorMessage}
+            {translateMessage(t, serverErrorMessage)}
           </div>
         ) : null}
 
@@ -681,7 +695,9 @@ function ReleaseButton({
                   ref={quantityInputRef}
                   name="quantity"
                   type="number"
-                  label={`Units to release (${unitLabel})`}
+                  label={t("assets.quantity.unitsToRelease", {
+                    unit: unitLabel,
+                  })}
                   min={1}
                   max={maxQuantity}
                   step={1}
@@ -699,7 +715,7 @@ function ReleaseButton({
                 <Input
                   name="consumed"
                   type="number"
-                  label="Of those, how many were used up?"
+                  label={t("assets.quantity.howManyUsed")}
                   min={0}
                   max={form.quantity}
                   step={1}
@@ -714,14 +730,17 @@ function ReleaseButton({
                 />
 
                 <p className="text-[12px] text-gray-500">
-                  {form.consumed} of {form.quantity} {unitLabel} will be removed
-                  from stock permanently
-                  {form.quantity - form.consumed > 0
-                    ? `; the remaining ${
-                        form.quantity - form.consumed
-                      } go back to the available pool`
-                    : ""}
-                  .
+                  {t(
+                    form.quantity - form.consumed > 0
+                      ? "assets.quantity.willRemoveRest"
+                      : "assets.quantity.willRemoveEnd",
+                    {
+                      consumed: form.consumed,
+                      quantity: form.quantity,
+                      unit: unitLabel,
+                      rest: form.quantity - form.consumed,
+                    }
+                  )}
                 </p>
               </>
             ) : (
@@ -729,8 +748,10 @@ function ReleaseButton({
                 ref={quantityInputRef}
                 name="quantity"
                 type="number"
-                label={`Quantity (${unitLabel})`}
-                placeholder={`Max: ${maxQuantity}`}
+                label={t("assets.quantity.quantityUnit", { unit: unitLabel })}
+                placeholder={t("assets.quantity.maxPlaceholder", {
+                  max: maxQuantity,
+                })}
                 min={1}
                 max={maxQuantity}
                 step={1}
@@ -748,11 +769,11 @@ function ReleaseButton({
             <Input
               name="note"
               inputType="textarea"
-              label="Note (optional)"
+              label={t("assets.quantity.noteOptional")}
               placeholder={
                 isConsumable
-                  ? "What were they used for..."
-                  : "Reason for release..."
+                  ? t("assets.quantity.usedFor")
+                  : t("assets.quantity.releaseReason")
               }
               rows={2}
             />
@@ -761,18 +782,18 @@ function ReleaseButton({
           <AlertDialogFooter className="mt-4 gap-2">
             <AlertDialogCancel asChild>
               <Button type="button" variant="secondary" disabled={isSubmitting}>
-                Cancel
+                {t("assets.cancel")}
               </Button>
             </AlertDialogCancel>
 
             <Button type="submit" variant="primary" disabled={disabled}>
               {isConsumable
                 ? isSubmitting
-                  ? "Marking..."
-                  : "Mark as consumed"
+                  ? t("assets.quantity.marking")
+                  : t("assets.quantity.markConsumed")
                 : isSubmitting
-                ? "Releasing..."
-                : "Release"}
+                ? t("assets.quantity.releasing")
+                : t("assets.quantity.release")}
             </Button>
           </AlertDialogFooter>
         </fetcher.Form>
