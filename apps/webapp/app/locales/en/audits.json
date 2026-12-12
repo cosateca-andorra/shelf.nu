@@ -396,7 +396,10 @@
       "notePlaceholder": "Add a note about these images...",
       "existingNote": "Images will be added to the existing note.",
       "cancel": "Cancel",
-      "submitting": "Uploading..."
+      "submitting": "Uploading...",
+      "deleteConfirm": "Are you sure you want to delete this image?",
+      "addingNote": "Adding Note...",
+      "addNote": "Add Note"
     },
     "team": {
       "find": "Find team members",
@@ -439,6 +442,19 @@
       "redirecting": "Redirecting...",
       "subscribeYearly": "Subscribe yearly ({{price}}/yr)",
       "subscribeMonthly": "Subscribe monthly ({{price}}/mo)"
+    },
+    "route": {
+      "insufficientTitle": "Insufficient permissions",
+      "insufficientText": "You are not allowed to view audit activity",
+      "notePlaceholder": "Add a note...",
+      "notes": "Notes",
+      "noNotes": "No notes yet",
+      "images": "Images",
+      "activity": "Activity",
+      "duplicatedMessage": "Audit \"{{name}}\" has been created.",
+      "keptQty": "The audit kept {{count}}.",
+      "countNotSaved": "Count not saved",
+      "scanGone": "This scan is no longer in the audit."
     }
   }
 }

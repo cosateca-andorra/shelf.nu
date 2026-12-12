@@ -1,4 +1,5 @@
 import { useAtomValue } from "jotai";
+import { Trans } from "react-i18next";
 import type {
   ActionFunctionArgs,
   MetaFunction,
@@ -96,7 +97,11 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export const handle = {
-  breadcrumb: () => <span>Edit</span>,
+  breadcrumb: () => (
+    <span>
+      <Trans i18nKey="locations.route.edit" />
+    </span>
+  ),
   name: "locations.$locationId.edit",
 };
 

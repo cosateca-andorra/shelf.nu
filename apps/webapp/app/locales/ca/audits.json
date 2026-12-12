@@ -396,7 +396,10 @@
       "notePlaceholder": "Afegeix una nota sobre aquestes imatges...",
       "existingNote": "Les imatges s'afegiran a la nota existent.",
       "cancel": "Cancel·la",
-      "submitting": "Pujant..."
+      "submitting": "Pujant...",
+      "deleteConfirm": "Segur que vols eliminar aquesta imatge?",
+      "addingNote": "Afegint la nota...",
+      "addNote": "Afegeix la nota"
     },
     "team": {
       "find": "Cerca membres de l'equip",
@@ -439,6 +442,19 @@
       "redirecting": "Redirigint...",
       "subscribeYearly": "Subscriu-te anualment ({{price}}/any)",
       "subscribeMonthly": "Subscriu-te mensualment ({{price}}/mes)"
+    },
+    "route": {
+      "insufficientTitle": "Permisos insuficients",
+      "insufficientText": "No tens permís per veure l'activitat de l'auditoria",
+      "notePlaceholder": "Afegeix una nota...",
+      "notes": "Notes",
+      "noNotes": "Encara no hi ha cap nota",
+      "images": "Imatges",
+      "activity": "Activitat",
+      "duplicatedMessage": "S'ha creat l'auditoria «{{name}}».",
+      "keptQty": "L'auditoria n'ha conservat {{count}}.",
+      "countNotSaved": "No s'ha desat el recompte",
+      "scanGone": "Aquest escaneig ja no és a l'auditoria."
     }
   }
 }

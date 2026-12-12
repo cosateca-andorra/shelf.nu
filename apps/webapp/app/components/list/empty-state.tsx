@@ -4,7 +4,7 @@ import { useLoaderData, useLocation } from "react-router";
 
 import { useSearchParams } from "~/hooks/search-params";
 import { useCanViewArchivedAssets } from "~/hooks/use-can-view-archived-assets";
-import { translateModelName } from "~/i18n";
+import { translateMessage, translateModelName } from "~/i18n";
 import type { SearchableIndexResponse } from "~/modules/types";
 import { NON_FILTER_PARAMS } from "~/utils/filter-params";
 import { tw } from "~/utils/tw";
@@ -192,9 +192,13 @@ export const EmptyState = ({
         ) : customContent ? (
           <div>
             <div className="text-text-lg font-semibold text-gray-900">
-              {customContent.title}
+              {translateMessage(t, customContent.title)}
             </div>
-            <div className="text-gray-600">{customContent.text}</div>
+            <div className="text-gray-600">
+              {typeof customContent.text === "string"
+                ? translateMessage(t, customContent.text)
+                : customContent.text}
+            </div>
           </div>
         ) : (
           <div>
@@ -216,7 +220,7 @@ export const EmptyState = ({
                   {...(customContent?.buttonProps || undefined)}
                 >
                   {customContent?.newButtonContent
-                    ? customContent.newButtonContent
+                    ? translateMessage(t, customContent.newButtonContent)
                     : t("list.empty.newItem", words)}
                 </Button>
                 {customContent.secondaryButton ? (

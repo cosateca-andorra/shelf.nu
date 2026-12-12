@@ -341,6 +341,20 @@
     "header": {
       "from": "De",
       "to": "a"
+    },
+    "route": {
+      "tooManyMessages": "Mantén el missatge per sota de {{max}} caràcters",
+      "linkExistingTitle": "Vincula amb un actiu existent",
+      "linkExistingSub": "Tria un actiu per vincular amb aquesta etiqueta QR.",
+      "clearFilters": "Esborra tots els filtres",
+      "createAssetLink": "Crea un actiu nou i vincula'l",
+      "createKitLink": "Crea un kit nou i vincula'l",
+      "linkAssetTitle": "Vincula el codi QR amb «{{name}}»",
+      "linkAssetText": "Segur que vols fer-ho? El codi QR actual vinculat a aquest actiu es desvincularà. Sempre pots tornar-lo a vincular amb l'antic codi QR.",
+      "linkKitText": "Segur que vols fer-ho? El codi QR actual vinculat a aquest kit es desvincularà. Sempre pots tornar-lo a vincular amb l'antic codi QR.",
+      "home": "Inici",
+      "qrScanner": "Escàner de codis QR",
+      "kitSearchTipTitle": "Cerca a la teva base de kits"
     }
   }
 }

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Kit } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import type {
   MetaFunction,
   LoaderFunctionArgs,
@@ -36,6 +37,7 @@ import When from "~/components/when/when";
 import { db } from "~/database/db.server";
 
 import { useViewportHeight } from "~/hooks/use-viewport-height";
+import { getT } from "~/i18n.server";
 import {
   getPaginatedAndFilterableKits,
   relinkKitQrCode,
@@ -67,6 +69,7 @@ export const loader = async ({
   request,
   params,
 }: LoaderFunctionArgs) => {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
   const { qrId } = getParams(params, z.object({ qrId: z.string() }));
@@ -161,8 +164,8 @@ export const loader = async ({
 
     return payload({
       header: {
-        title: "Link with existing asset",
-        subHeading: "Choose an asset to link with this QR tag.",
+        title: t("scanner.route.linkExistingTitle"),
+        subHeading: t("scanner.route.linkExistingSub"),
       },
       qrId,
       canManageQrLink,
@@ -173,10 +176,10 @@ export const loader = async ({
       perPage,
       totalPages,
       modelName,
-      searchFieldLabel: "Search kits",
+      searchFieldLabel: t("kits.list.searchLabel"),
       searchFieldTooltip: {
-        title: "Search your kits database",
-        text: "Search kits based on name or description.",
+        title: t("kits.list.searchTooltipTitle"),
+        text: t("kits.list.searchTooltipText"),
       },
       teamMembers,
       totalTeamMembers,
@@ -238,6 +241,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 export const links: LinksFunction = () => [{ rel: "stylesheet", href: css }];
 
 export default function QrLinkExisting() {
+  const { t } = useTranslation();
   const { header, canManageQrLink } = useLoaderData<typeof loader>();
   const { qrId } = useParams();
   const [confirmOpen, setConfirmOpen] = useState<boolean>(false);
@@ -264,7 +268,7 @@ export default function QrLinkExisting() {
             <DynamicDropdown
               trigger={
                 <div className="flex cursor-pointer items-center gap-2">
-                  Custodian{" "}
+                  {t("locations.route.custodian")}{" "}
                   <ChevronRight className="hidden rotate-90 md:inline" />
                 </div>
               }
@@ -275,8 +279,8 @@ export default function QrLinkExisting() {
                 // A read FILTER — the workspace custody override governs.
                 custodyPurpose: "custody-filter",
               }}
-              label="Filter by custodian"
-              placeholder="Search team members"
+              label={t("kits.list.filterByCustodian")}
+              placeholder={t("kits.list.searchTeamMembers")}
               countKey="totalTeamMembers"
               initialDataKey="teamMembers"
               /*
@@ -303,10 +307,10 @@ export default function QrLinkExisting() {
           /** Clicking on the row will add the current asset to the atom of selected assets */
           navigate={handleSelectKit}
           customEmptyStateContent={{
-            title: "You haven't added any kits yet.",
-            text: "What are you waiting for? Create your first kit now!",
+            title: t("locations.route.emptyKitsTitle"),
+            text: t("locations.route.emptyKitsText"),
             newButtonRoute: `/kits/new?qrId=${qrId}`,
-            newButtonContent: "Create new kit and link",
+            newButtonContent: t("scanner.route.createKitLink"),
           }}
           className="h-full border-t-0"
         />
@@ -324,7 +328,7 @@ export default function QrLinkExisting() {
       {/* Footer of the modal */}
       <footer className="-mx-4 flex justify-between border-t px-4 pt-3">
         <Button variant="secondary" to={`/qr/${qrId}/link`} width="full">
-          Close
+          {t("kits.dialog.close")}
         </Button>
       </footer>
     </div>
@@ -374,6 +378,7 @@ export const ConfirmLinkingKitModal = ({
    */
   onCancel: () => void;
 }) => {
+  const { t } = useTranslation();
   const { items: kits } = useLoaderData<typeof loader>();
   const kit = kits.find((a) => a.id === kitId);
   const fetcher = useFetcher<typeof action>();
@@ -394,18 +399,16 @@ export const ConfirmLinkingKitModal = ({
             <LinkIcon />
           </span>
           <AlertDialogTitle className="text-left">
-            Link QR code with ‘{kit.name}’
+            {t("scanner.route.linkAssetTitle", { name: kit.name })}
           </AlertDialogTitle>
           <AlertDialogDescription className="text-left">
-            Are you sure that you want to do this? The current QR code that is
-            linked to this kit will be unlinked. You can always re-link it with
-            the old QR code.
+            {t("scanner.route.linkKitText")}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter className="gap-2">
           <AlertDialogCancel asChild>
             <Button type="button" variant="secondary" disabled={disabled}>
-              Cancel
+              {t("kits.dialog.cancel")}
             </Button>
           </AlertDialogCancel>
 
@@ -417,7 +420,7 @@ export const ConfirmLinkingKitModal = ({
               width="full"
               disabled={disabled}
             >
-              Confirm
+              {t("kits.dialog.confirm")}
             </Button>
           </fetcher.Form>
           {data?.error ? (

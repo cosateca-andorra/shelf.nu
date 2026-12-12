@@ -341,6 +341,20 @@
     "header": {
       "from": "From",
       "to": "to"
+    },
+    "route": {
+      "tooManyMessages": "Please keep your message under {{max}} characters",
+      "linkExistingTitle": "Link with existing asset",
+      "linkExistingSub": "Choose an asset to link with this QR tag.",
+      "clearFilters": "Clear all filters",
+      "createAssetLink": "Create new asset and link",
+      "createKitLink": "Create new kit and link",
+      "linkAssetTitle": "Link QR code with ‘{{name}}’",
+      "linkAssetText": "Are you sure that you want to do this? The current QR code that is linked to this asset will be unlinked. You can always re-link it with the old QR code.",
+      "linkKitText": "Are you sure that you want to do this? The current QR code that is linked to this kit will be unlinked. You can always re-link it with the old QR code.",
+      "home": "Home",
+      "qrScanner": "QR code scanner",
+      "kitSearchTipTitle": "Search your kits database"
     }
   }
 }
