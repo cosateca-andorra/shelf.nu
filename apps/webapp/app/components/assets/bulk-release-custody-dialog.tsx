@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
 import { selectedBulkItemsAtom } from "~/atoms/list";
+import { translateMessage } from "~/i18n";
 import { isQuantityTracked } from "~/modules/asset/utils";
 import { AssetQuantitiesSchema } from "~/utils/asset-quantities-schema";
 import { MAX_LIST_ITEMS } from "~/utils/zod";
@@ -45,15 +46,17 @@ export default function BulkReleaseCustodyDialog() {
             <div className="mb-4">
               <WarningBox>
                 <span>
-                  {quantityTrackedCount} quantity-tracked asset(s) in your
-                  selection will be skipped. Quantity-tracked assets must have
-                  custody released individually.
+                  {t("assets.bulkDialogs.release.skip", {
+                    count: quantityTrackedCount,
+                  })}
                 </span>
               </WarningBox>
             </div>
           ) : null}
           {fetcherError ? (
-            <p className="mb-2 text-sm text-error-500">{fetcherError}</p>
+            <p className="mb-2 text-sm text-error-500">
+              {translateMessage(t, fetcherError)}
+            </p>
           ) : null}
 
           <div className="flex gap-3">

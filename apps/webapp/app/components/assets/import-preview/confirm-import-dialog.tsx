@@ -12,7 +12,9 @@
  */
 import type React from "react";
 import { useState } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
+import { translateMessage } from "~/i18n";
 import Input from "../../forms/input";
 import { Button } from "../../shared/button";
 import {
@@ -80,6 +82,7 @@ export function ConfirmImportDialog({
   open,
   onOpenChange,
 }: ConfirmImportDialogProps) {
+  const { t } = useTranslation();
   const [agreed, setAgreed] = useState("");
   const confirmed = agreed === CONFIRMATION_PHRASE;
 
@@ -104,7 +107,10 @@ export function ConfirmImportDialog({
           <AlertDialogTitle>{title}</AlertDialogTitle>
           <AlertDialogDescription>{description}</AlertDialogDescription>
           <AlertDialogDescription>
-            Type <b>"{CONFIRMATION_PHRASE}"</b> below to confirm.
+            <Trans
+              i18nKey="assets.importShared.typeAgree"
+              components={{ b: <b /> }}
+            />
           </AlertDialogDescription>
           {errorDetails ? (
             <div className="max-h-64 overflow-y-auto rounded-md border border-red-200 bg-red-50 p-3 text-sm">
@@ -112,7 +118,10 @@ export function ConfirmImportDialog({
             </div>
           ) : error ? (
             <div className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-600">
-              {error.message || "Something went wrong. Please try again."}
+              {translateMessage(
+                t,
+                error.message || t("assets.importShared.somethingWrong")
+              )}
             </div>
           ) : null}
           <ConfirmationInput
@@ -125,7 +134,7 @@ export function ConfirmImportDialog({
         <AlertDialogFooter>
           <AlertDialogCancel asChild>
             <Button type="button" variant="secondary">
-              Cancel
+              {t("assets.cancel")}
             </Button>
           </AlertDialogCancel>
           <Button
@@ -157,13 +166,14 @@ function ConfirmationInput({
   canSubmit: boolean;
   onSubmit: () => void;
 }) {
+  const { t } = useTranslation();
   const inputRef = useAutoFocus<HTMLInputElement>();
 
   return (
     <Input
       ref={inputRef}
       type="text"
-      label="Confirmation"
+      label={t("assets.importShared.confirmation")}
       name="agree"
       value={agreed}
       onChange={(e) => setAgreed(e.target.value.toUpperCase())}

@@ -7,6 +7,7 @@
  * @see {@link file://./preview-display.tsx} Parent component
  * @see {@link file://./../import-preview/import-grid.tsx} Generic grid
  */
+import { useTranslation } from "react-i18next";
 import type {
   ImportGridCell,
   ImportGridRow,
@@ -15,10 +16,10 @@ import type { AssetChangePreview } from "~/utils/import-update.server";
 import { ImportGrid } from "../import-preview/import-grid";
 
 /** Legend of the update flow: changed, warning, and unchanged cells. */
-const UPDATE_LEGEND: { tone: ImportGridCell["tone"]; label: string }[] = [
-  { tone: "changed", label: "Changed: will be updated" },
-  { tone: "warning", label: "Warning: value may be invalid" },
-  { tone: "plain", label: "No change" },
+const UPDATE_LEGEND: { tone: ImportGridCell["tone"]; labelKey: string }[] = [
+  { tone: "changed", labelKey: "assets.bulkUpdate.legendChanged" },
+  { tone: "warning", labelKey: "assets.bulkUpdate.legendWarning" },
+  { tone: "plain", labelKey: "assets.bulkUpdate.legendPlain" },
 ];
 
 /**
@@ -67,6 +68,7 @@ export function SpreadsheetPreview({
   displayLimit: number;
   totalChanges: number;
 }) {
+  const { t } = useTranslation();
   const totalAssets = assets.length;
   const rows = assets.slice(0, displayLimit).map(toGridRow);
 
@@ -79,17 +81,20 @@ export function SpreadsheetPreview({
           a contradictory "0 changes across 2 assets". */}
       {totalChanges === 0 ? (
         <>
-          No changes to apply: {totalAssets} asset
-          {totalAssets !== 1 ? "s" : ""} need
-          {totalAssets === 1 ? "s" : ""} fixing
+          {t("assets.bulkUpdate.noChangesToApply", {
+            assets: t("assets.bulkUpdate.asset", { count: totalAssets }),
+          })}
         </>
       ) : (
         <>
-          {totalChanges} change{totalChanges !== 1 ? "s" : ""} across{" "}
-          {totalAssets} asset{totalAssets !== 1 ? "s" : ""}
+          {t("assets.bulkUpdate.changesAcross", {
+            changes: t("assets.bulkUpdate.change", { count: totalChanges }),
+            assets: t("assets.bulkUpdate.asset", { count: totalAssets }),
+          })}
         </>
       )}
-      {totalAssets > displayLimit && ` (showing first ${displayLimit})`}
+      {totalAssets > displayLimit &&
+        t("assets.bulkUpdate.showingFirst", { count: displayLimit })}
     </>
   );
 
@@ -102,9 +107,12 @@ export function SpreadsheetPreview({
       // count as the total.
       totalRows={rows.length}
       caption={caption}
-      legend={UPDATE_LEGEND}
-      labelHeading="Asset"
-      ariaLabel="Asset changes preview"
+      legend={UPDATE_LEGEND.map(({ tone, labelKey }) => ({
+        tone,
+        label: t(labelKey),
+      }))}
+      labelHeading={t("assets.bulkUpdate.assetHeading")}
+      ariaLabel={t("assets.bulkUpdate.previewAria")}
     />
   );
 }

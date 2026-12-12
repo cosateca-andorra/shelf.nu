@@ -16,6 +16,7 @@
  * @see {@link file://./../../routes/_layout+/assets.new.tsx} bulk branch
  */
 import { useState } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { Button } from "../shared/button";
 import {
   AlertDialog,
@@ -75,6 +76,7 @@ function BulkCreateSuccessDialog({
 }) {
   // Local dismissal flag — fresh per `key` change above, so the next
   // submit's payload remounts with `dismissed=false` automatically.
+  const { t } = useTranslation();
   const [dismissed, setDismissed] = useState(false);
   if (dismissed) return null;
 
@@ -88,14 +90,15 @@ function BulkCreateSuccessDialog({
       <AlertDialogContent data-test-id="bulkCreateSuccessModal">
         <AlertDialogHeader>
           <AlertDialogTitle>
-            Created {count} {count === 1 ? "asset" : "assets"}
+            {t("assets.bulkDialogs.created.title", { count })}
           </AlertDialogTitle>
           <AlertDialogDescription>
-            {count} {count === 1 ? "asset" : "assets"} created from{" "}
-            <span className="font-medium text-gray-900">
-              {success.assetModelName}
-            </span>
-            .
+            <Trans
+              i18nKey="assets.bulkDialogs.created.text"
+              count={count}
+              values={{ name: success.assetModelName }}
+              components={{ b: <span className="font-medium text-gray-900" /> }}
+            />
           </AlertDialogDescription>
         </AlertDialogHeader>
 
@@ -103,7 +106,9 @@ function BulkCreateSuccessDialog({
           <div className="rounded border border-gray-200 bg-gray-50 px-3 py-2 text-xs text-gray-700">
             <span className="font-mono">{head.join(", ")}</span>
             {remaining > 0 ? (
-              <span className="text-gray-500"> …and {remaining} more</span>
+              <span className="text-gray-500">
+                {t("assets.bulkDialogs.created.more", { count: remaining })}
+              </span>
             ) : null}
           </div>
         ) : null}
@@ -114,13 +119,13 @@ function BulkCreateSuccessDialog({
             variant="secondary"
             onClick={() => setDismissed(true)}
           >
-            Close
+            {t("assets.bulkDialogs.created.close")}
           </Button>
           <Button
             to={`/assets?assetModel=${success.assetModelId}`}
             onClick={() => setDismissed(true)}
           >
-            View assets
+            {t("assets.bulkDialogs.created.view")}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

@@ -1,10 +1,12 @@
 import type { Asset } from "@prisma/client";
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
 import { selectedBulkItemsAtom } from "~/atoms/list";
 import { useRoleAccess } from "~/hooks/use-role-access";
+import { translateMessage } from "~/i18n";
 import { createCustodianSchema } from "~/modules/custody/schema";
 import { type loader } from "~/routes/_layout+/assets._index";
 import {
@@ -63,6 +65,7 @@ export function selectionKnownInService(
 }
 
 export default function BulkAssignCustodyDialog() {
+  const { t } = useTranslation();
   const zo = useZorm("BulkAssignCustody", BulkAssignCustodySchema);
 
   const assignsSelfOnly = useRoleAccess().custody.assign === "self";
@@ -77,12 +80,18 @@ export default function BulkAssignCustodyDialog() {
     <BulkUpdateDialogContent
       ref={zo.ref}
       type="assign-custody"
-      title={`${assignsSelfOnly ? "Take" : "Assign"} custody of assets`}
+      title={
+        assignsSelfOnly
+          ? t("assets.bulkDialogs.custody.titleSelf")
+          : t("assets.bulkDialogs.custody.titleAssign")
+      }
       description={`${
-        knownInService ? "These assets are currently available. " : ""
-      }You're about to assign custody to ${
-        assignsSelfOnly ? "yourself" : "one of your team members"
-      }.`}
+        knownInService ? t("assets.bulkDialogs.custody.available") : ""
+      }${
+        assignsSelfOnly
+          ? t("assets.bulkDialogs.custody.toSelf")
+          : t("assets.bulkDialogs.custody.toMember")
+      }`}
       actionUrl="/api/assets/bulk-assign-custody"
       arrayFieldId="assetIds"
     >
@@ -90,7 +99,7 @@ export default function BulkAssignCustodyDialog() {
         <div className="modal-content-wrapper">
           <QuantityTrackedSkipWarning
             selectedItems={selectedItems}
-            instead="Quantity-tracked assets must be assigned custody individually with a specific quantity."
+            instead={t("assets.bulkDialogs.custody.instead")}
           />
           <div className="relative z-50 mb-8">
             {assignsSelfOnly && currentUserTeamMember ? (
@@ -114,10 +123,10 @@ export default function BulkAssignCustodyDialog() {
                   custodyPurpose: "custody-assignment",
                 }}
                 fieldName="custodian"
-                contentLabel="Team members"
+                contentLabel={t("assets.bulkDialogs.custody.contentLabel")}
                 initialDataKey="teamMembers"
                 countKey="totalTeamMembers"
-                placeholder="Select a team member"
+                placeholder={t("assets.bulkDialogs.custody.placeholder")}
                 allowClear
                 closeOnSelect
                 transformItem={(item) => ({
@@ -136,11 +145,13 @@ export default function BulkAssignCustodyDialog() {
             )}
             {zo.errors.custodian()?.message ? (
               <p className="text-sm text-error-500">
-                {zo.errors.custodian()?.message}
+                {translateMessage(t, zo.errors.custodian()?.message ?? "")}
               </p>
             ) : null}
             {fetcherError ? (
-              <p className="text-sm text-error-500">{fetcherError}</p>
+              <p className="text-sm text-error-500">
+                {translateMessage(t, fetcherError)}
+              </p>
             ) : null}
           </div>
 
@@ -152,7 +163,7 @@ export default function BulkAssignCustodyDialog() {
               disabled={disabled}
               onClick={handleCloseDialog}
             >
-              Cancel
+              {t("assets.cancel")}
             </Button>
             <Button
               type="submit"
@@ -160,7 +171,7 @@ export default function BulkAssignCustodyDialog() {
               width="full"
               disabled={disabled}
             >
-              Confirm
+              {t("assets.confirm")}
             </Button>
           </div>
         </div>

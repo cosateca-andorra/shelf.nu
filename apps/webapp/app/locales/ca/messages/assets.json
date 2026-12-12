@@ -29,5 +29,15 @@
   "Running low": "S'està acabant",
   "Enough": "Suficient",
   "Not bookable": "No reservable",
-  "Has out-of-service asset": "Té un actiu fora de servei"
+  "Has out-of-service asset": "Té un actiu fora de servei",
+  "File appears to be empty.": "El fitxer sembla buit.",
+  "No identifier column found. Your CSV needs an Asset ID or ID column to match rows to existing assets.": "No s'ha trobat cap columna d'identificador. El teu CSV necessita una columna ID d'actiu o ID per relacionar les files amb els actius existents.",
+  "Unbalanced quote: a \" is opened and never closed, so the rows after it run together. Write a literal quote as two (\"\").": "Cometes desequilibrades: s'ha obert una \" que no es tanca mai, així que les files següents queden barrejades. Escriu unes cometes literals com a dues (\"\").",
+  "No data rows found — only a header row.": "No s'ha trobat cap fila de dades: només hi ha la fila de capçalera.",
+  "Pick a custom field": "Tria un camp personalitzat",
+  "Please select an audit": "Selecciona una auditoria",
+  "Please select an asset model": "Selecciona un model d'actiu",
+  "Due date must be in the future": "La data de venciment ha de ser futura",
+  "Take out of service": "Posa fora de servei",
+  "Put back in service": "Torna a posar en servei"
 }
