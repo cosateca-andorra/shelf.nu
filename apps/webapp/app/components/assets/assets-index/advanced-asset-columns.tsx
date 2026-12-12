@@ -213,7 +213,7 @@ export function AdvancedIndexColumn({
                   </Link>
                   {isQuantityTracked(item) ? (
                     <span className="inline-flex shrink-0 items-center rounded bg-indigo-50 px-1.5 py-0.5 text-[10px] font-medium text-indigo-700">
-                      QTY
+                      {t("assets.qtyBadge")}
                     </span>
                   ) : null}
                 </div>
@@ -370,7 +370,7 @@ export function AdvancedIndexColumn({
         <Td className="w-full max-w-none whitespace-nowrap">
           {isQuantityTracked(item) ? (
             <span className="inline-flex shrink-0 items-center rounded bg-indigo-50 px-1.5 py-0.5 text-[10px] font-medium text-indigo-700">
-              QTY
+              {t("assets.qtyBadge")}
             </span>
           ) : (
             t("assets.columns.individual")

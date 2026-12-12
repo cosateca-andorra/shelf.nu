@@ -8,6 +8,7 @@ import {
   PopoverTrigger,
 } from "@radix-ui/react-popover";
 import { useAtomValue } from "jotai";
+import { Trans, useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
@@ -22,6 +23,7 @@ import { DateS } from "~/components/shared/date";
 import When from "~/components/when/when";
 import useApiQuery from "~/hooks/use-api-query";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
+import { translateMessage } from "~/i18n";
 import { sortPickerBookings } from "~/utils/booking-picker-order";
 import { handleActivationKeyPress } from "~/utils/keyboard";
 import { tw } from "~/utils/tw";
@@ -83,6 +85,7 @@ function BookingSelect({
    * can tell which booking a server answer was about. */
   onSelectedIdChange: (id: string | undefined) => void;
 }) {
+  const { t } = useTranslation();
   // The pick lives here, so it starts empty each time the picker mounts
   // (after "Add more", for one). The dialog is told of every change.
   const [selectedId, setSelectedIdState] = useState<string | undefined>(
@@ -112,8 +115,8 @@ function BookingSelect({
   const triggerLabel = selectedBooking
     ? selectedBooking.name
     : isLoading
-    ? "Fetching bookings..."
-    : "Select a booking";
+    ? t("assets.addToBooking.fetching")
+    : t("assets.addToBooking.select");
 
   return (
     <div className="relative z-50 mb-2">
@@ -162,7 +165,7 @@ function BookingSelect({
           >
             <div className="flex items-center justify-between p-3">
               <div className="text-xs font-semibold text-gray-700">
-                Existing bookings
+                {t("assets.addToBooking.existing")}
               </div>
               <When truthy={Boolean(selectedBooking)}>
                 <Button
@@ -172,7 +175,7 @@ function BookingSelect({
                   className="whitespace-nowrap text-xs font-normal text-gray-500 hover:text-gray-600"
                   onClick={() => setSelectedId(undefined)}
                 >
-                  Clear selection
+                  {t("assets.addToBooking.clear")}
                 </Button>
               </When>
             </div>
@@ -181,8 +184,8 @@ function BookingSelect({
               <Input
                 ref={searchInputRef}
                 type="text"
-                label="Search bookings"
-                placeholder="Search bookings"
+                label={t("assets.addToBooking.search")}
+                placeholder={t("assets.addToBooking.search")}
                 hideLabel
                 className="text-gray-500"
                 icon="search"
@@ -194,15 +197,15 @@ function BookingSelect({
             <div
               className="max-h-[320px] divide-y overflow-y-auto"
               role="listbox"
-              aria-label="Existing bookings"
+              aria-label={t("assets.addToBooking.existing")}
             >
               {filteredBookings.length === 0 ? (
                 <div className="p-4 text-center text-sm text-gray-500">
                   {isLoading
-                    ? "Fetching bookings..."
+                    ? t("assets.addToBooking.fetching")
                     : searchQuery
-                    ? "No bookings found"
-                    : "No open bookings available"}
+                    ? t("assets.addToBooking.none")
+                    : t("assets.addToBooking.noOpen")}
                 </div>
               ) : (
                 filteredBookings.map((booking) => (
@@ -254,6 +257,7 @@ function BookingSelect({
 }
 
 export default function AddAssetsToExistingBookingDialog() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const zo = useZorm(
@@ -299,8 +303,10 @@ export default function AddAssetsToExistingBookingDialog() {
       ref={zo.ref}
       type="booking-exist"
       arrayFieldId="assetsIds"
-      title="Add to existing booking"
-      description={`Add selected(${selectedAssets.length}) assets to existing booking.`}
+      title={t("assets.addToBooking.title")}
+      description={t("assets.addToBooking.description", {
+        count: selectedAssets.length,
+      })}
       actionUrl="/api/assets/add-to-booking"
       className="lg:w-[600px]"
       skipCloseOnSuccess
@@ -335,16 +341,19 @@ export default function AddAssetsToExistingBookingDialog() {
                   bookings={bookings}
                   isLoading={isFetchingBookings}
                   disabled={disabled}
-                  errorMessage={zo.errors.id()?.message}
+                  errorMessage={
+                    translateMessage(t, zo.errors.id()?.message ?? "") ||
+                    undefined
+                  }
                   onSelectedIdChange={setSelectedBookingId}
                 />
                 <div className="mb-4 mt-2 text-gray-500">
-                  <span className="font-medium text-gray-600">Draft</span>,{" "}
-                  <span className="font-medium text-gray-600">Reserved</span>,{" "}
-                  <span className="font-medium text-gray-600">Ongoing</span> and{" "}
-                  <span className="font-medium text-gray-600">Overdue</span>{" "}
-                  bookings are shown. Assets added to an ongoing booking stay
-                  available until you check them out.
+                  <Trans
+                    i18nKey="assets.addToBooking.shown"
+                    components={{
+                      b: <span className="font-medium text-gray-600" />,
+                    }}
+                  />
                 </div>
 
                 <QuantityTrackedOneUnitNotice
@@ -359,8 +368,7 @@ export default function AddAssetsToExistingBookingDialog() {
                 <When truthy={!isFetchingBookings && bookings.length === 0}>
                   <div className="mb-4 rounded-md border border-gray-300 bg-gray-25 p-2">
                     <p className="text-sm text-gray-600">
-                      No open bookings found. Create a new booking first to add
-                      assets to it.
+                      {t("assets.addToBooking.noneFound")}
                     </p>
                   </div>
                 </When>
@@ -373,11 +381,11 @@ export default function AddAssetsToExistingBookingDialog() {
                 >
                   <div className="mb-4 rounded-md border border-gray-300 bg-gray-25 p-2">
                     <When truthy={!!fetcherError}>
-                      <p>{fetcherError}</p>
+                      <p>{translateMessage(t, fetcherError ?? "")}</p>
                     </When>
                     <When truthy={overlap !== null}>
                       <div className="mt-4">
-                        <p>Already added assets are : </p>
+                        <p>{t("assets.addToBooking.alreadyAdded")}</p>
                         <ul className="mb-2 list-inside list-disc">
                           {overlap?.alreadyAddedAssets.map((asset) => (
                             <li key={asset.id}>{asset.title}</li>
@@ -396,7 +404,7 @@ export default function AddAssetsToExistingBookingDialog() {
                             className="w-full"
                             variant="secondary"
                           >
-                            Add only the rest of the assets
+                            {t("assets.addToBooking.addRest")}
                           </Button>
                         </When>
                       </div>
@@ -412,7 +420,7 @@ export default function AddAssetsToExistingBookingDialog() {
                     disabled={disabled}
                     onClick={handleCloseDialog}
                   >
-                    Cancel
+                    {t("assets.cancel")}
                   </Button>
                   <Button
                     type="submit"
@@ -420,7 +428,7 @@ export default function AddAssetsToExistingBookingDialog() {
                     width="full"
                     disabled={disabled}
                   >
-                    Confirm
+                    {t("assets.confirm")}
                   </Button>
                 </div>
               </div>
@@ -430,11 +438,10 @@ export default function AddAssetsToExistingBookingDialog() {
             <When truthy={!!fetcherData?.success}>
               <div>
                 <div className="mb-4 rounded-md border border-success-500 p-2 text-success-500">
-                  <h5 className="text-success-500">Booking updated</h5>
-                  <p>
-                    The assets you selected have been added to the booking. Do
-                    you want to add more or view the booking?
-                  </p>
+                  <h5 className="text-success-500">
+                    {t("assets.addToBooking.updated")}
+                  </h5>
+                  <p>{t("assets.addToBooking.updatedText")}</p>
                 </div>
 
                 <div className="flex items-center gap-3">
@@ -445,7 +452,7 @@ export default function AddAssetsToExistingBookingDialog() {
                     disabled={disabled}
                     onClick={handleCloseDialog}
                   >
-                    Add more
+                    {t("assets.addToBooking.addMore")}
                   </Button>
                   <Button
                     type="button"
@@ -456,7 +463,7 @@ export default function AddAssetsToExistingBookingDialog() {
                       void navigate(`/bookings/${fetcherData?.bookingId}`);
                     }}
                   >
-                    View booking
+                    {t("assets.addToBooking.view")}
                   </Button>
                 </div>
               </div>

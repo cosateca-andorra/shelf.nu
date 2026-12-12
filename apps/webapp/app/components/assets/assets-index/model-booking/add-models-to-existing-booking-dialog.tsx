@@ -35,6 +35,7 @@ import {
   PopoverTrigger,
 } from "@radix-ui/react-popover";
 import { useAtomValue } from "jotai";
+import { Trans, useTranslation } from "react-i18next";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
 import { bulkDialogAtom } from "~/atoms/bulk-update-dialog";
@@ -49,6 +50,7 @@ import { DateS } from "~/components/shared/date";
 import When from "~/components/when/when";
 import useApiQuery from "~/hooks/use-api-query";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
+import { translateMessage } from "~/i18n";
 import { modelReservationsField } from "~/modules/asset-model/model-reservations-schema";
 import type { BookingModelAvailabilityRow } from "~/routes/api+/bookings.$bookingId.model-availability";
 import { canEditModelReservations } from "~/utils/booking-model-requests";
@@ -157,6 +159,7 @@ function BookingSelect({
   disabled?: boolean;
   errorMessage?: string;
 }) {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const triggerRef = useRef<HTMLDivElement>(null);
@@ -176,8 +179,8 @@ function BookingSelect({
   const triggerLabel = selectedBooking
     ? selectedBooking.name
     : isLoading
-    ? "Fetching bookings..."
-    : "Select a booking";
+    ? t("assets.addToBooking.fetching")
+    : t("assets.addToBooking.select");
 
   return (
     <div className="relative z-50 mb-2">
@@ -225,7 +228,7 @@ function BookingSelect({
           >
             <div className="flex items-center justify-between p-3">
               <div className="text-xs font-semibold text-gray-700">
-                Existing bookings
+                {t("assets.addToBooking.existing")}
               </div>
               <When truthy={Boolean(selectedBooking)}>
                 <Button
@@ -235,7 +238,7 @@ function BookingSelect({
                   className="whitespace-nowrap text-xs font-normal text-gray-500 hover:text-gray-600"
                   onClick={() => onSelect(undefined)}
                 >
-                  Clear selection
+                  {t("assets.addToBooking.clear")}
                 </Button>
               </When>
             </div>
@@ -244,8 +247,8 @@ function BookingSelect({
               <Input
                 ref={searchInputRef}
                 type="text"
-                label="Search bookings"
-                placeholder="Search bookings"
+                label={t("assets.addToBooking.search")}
+                placeholder={t("assets.addToBooking.search")}
                 hideLabel
                 className="text-gray-500"
                 icon="search"
@@ -257,15 +260,15 @@ function BookingSelect({
             <div
               className="max-h-[320px] divide-y overflow-y-auto"
               role="listbox"
-              aria-label="Existing bookings"
+              aria-label={t("assets.addToBooking.existing")}
             >
               {filteredBookings.length === 0 ? (
                 <div className="p-4 text-center text-sm text-gray-500">
                   {isLoading
-                    ? "Fetching bookings..."
+                    ? t("assets.addToBooking.fetching")
                     : searchQuery
-                    ? "No bookings found"
-                    : "No open bookings available"}
+                    ? t("assets.addToBooking.none")
+                    : t("assets.addToBooking.noOpen")}
                 </div>
               ) : (
                 filteredBookings.map((booking) => (
@@ -321,7 +324,9 @@ function BookingSelect({
       </Popover>
 
       <When truthy={Boolean(errorMessage)}>
-        <p className="mt-2 text-sm text-error-500">{errorMessage}</p>
+        <p className="mt-2 text-sm text-error-500">
+          {translateMessage(t, errorMessage ?? "")}
+        </p>
       </When>
     </div>
   );
@@ -345,6 +350,7 @@ function ReservationConfirmation({
   booking: { id: string; name: string };
   onClose: () => void;
 }) {
+  const { t } = useTranslation();
   return (
     <DialogPortal>
       <Dialog
@@ -354,13 +360,15 @@ function ReservationConfirmation({
         title={
           <div className="w-full">
             <div className="mb-5">
-              <h4>Models reserved</h4>
+              <h4>{t("assets.modelBooking.reserved")}</h4>
               <p>
-                The units you chose are now reserved on{" "}
-                <span className="font-medium text-gray-700">
-                  {booking.name}
-                </span>
-                .
+                <Trans
+                  i18nKey="assets.modelBooking.reservedText"
+                  values={{ name: booking.name }}
+                  components={{
+                    b: <span className="font-medium text-gray-700" />,
+                  }}
+                />
               </p>
             </div>
           </div>
@@ -373,7 +381,7 @@ function ReservationConfirmation({
             width="full"
             onClick={onClose}
           >
-            Stay here
+            {t("assets.modelBooking.stay")}
           </Button>
           <Button
             to={`/bookings/${booking.id}`}
@@ -381,7 +389,7 @@ function ReservationConfirmation({
             width="full"
             onClick={onClose}
           >
-            View booking
+            {t("assets.addToBooking.view")}
           </Button>
         </div>
       </Dialog>
@@ -403,6 +411,7 @@ function ReservationConfirmation({
  * @returns The dialog, and the post-success confirmation that outlives it
  */
 export default function AddModelsToExistingBookingDialog() {
+  const { t } = useTranslation();
   const zo = useZorm(
     "AddModelsToExistingBooking",
     addModelsToExistingBookingSchema
@@ -586,8 +595,10 @@ export default function AddModelsToExistingBookingDialog() {
         // one carries a quantity that a bare list of ids cannot express. The
         // action ignores this field.
         arrayFieldId="selectedAssetModelIds"
-        title="Add models to existing booking"
-        description={`Reserve units of the selected (${modelsToReserve.length}) models on an existing booking.`}
+        title={t("assets.modelBooking.addTitle")}
+        description={t("assets.modelBooking.addDescription", {
+          count: modelsToReserve.length,
+        })}
         actionUrl="/api/bookings/model-requests-bulk"
         className="lg:w-[600px]"
         onSuccess={handleSuccess}
@@ -619,9 +630,7 @@ export default function AddModelsToExistingBookingDialog() {
               />
 
               <p className="mb-4 mt-2 text-gray-500">
-                Only bookings whose reservations can still be changed are
-                listed. Reserved units are matched to real assets later, by
-                scanning or assigning them on the booking.
+                {t("assets.modelBooking.onlyEditable")}
               </p>
 
               {rows.map((row, index) => (
@@ -649,8 +658,7 @@ export default function AddModelsToExistingBookingDialog() {
               <When truthy={rows.length === 0}>
                 <div className="mb-4 rounded-md border border-gray-300 bg-gray-25 p-2">
                   <p className="text-sm text-gray-600">
-                    No models left to reserve. Close this dialog and select at
-                    least one model.
+                    {t("assets.modelBooking.noneToReserve")}
                   </p>
                 </div>
               </When>
@@ -662,14 +670,20 @@ export default function AddModelsToExistingBookingDialog() {
                 )}
               >
                 <p className="mt-2 text-sm text-error-500">
-                  {validationErrors?.models?.message ||
-                    zo.errors.models()?.message}
+                  {translateMessage(
+                    t,
+                    validationErrors?.models?.message ||
+                      zo.errors.models()?.message ||
+                      ""
+                  )}
                 </p>
               </When>
 
               <When truthy={Boolean(fetcherError)}>
                 <div className="my-4 rounded-md border border-gray-300 bg-gray-25 p-2">
-                  <p className="text-sm text-gray-600">{fetcherError}</p>
+                  <p className="text-sm text-gray-600">
+                    {translateMessage(t, fetcherError ?? "")}
+                  </p>
                 </div>
               </When>
 
@@ -681,7 +695,7 @@ export default function AddModelsToExistingBookingDialog() {
                   disabled={disabled}
                   onClick={handleCloseDialog}
                 >
-                  Cancel
+                  {t("assets.cancel")}
                 </Button>
                 <Button
                   type="submit"
@@ -689,7 +703,9 @@ export default function AddModelsToExistingBookingDialog() {
                   width="full"
                   disabled={disabled}
                 >
-                  {disabled ? "Reserving..." : "Reserve"}
+                  {disabled
+                    ? t("assets.modelBooking.reserving")
+                    : t("assets.modelBooking.reserve")}
                 </Button>
               </div>
             </div>

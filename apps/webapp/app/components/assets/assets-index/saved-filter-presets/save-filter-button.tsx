@@ -1,5 +1,6 @@
 import { useEffect, useState, type ChangeEvent } from "react";
 import { Save } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useActionData, useNavigation, useLoaderData } from "react-router";
 import { Button } from "~/components/shared/button";
 import { cleanParamsForCookie, useSearchParams } from "~/hooks/search-params";
@@ -37,6 +38,7 @@ export function SaveFilterButton({
     settings,
   } = useLoaderData<AssetIndexLoaderData>();
 
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const actionData = useActionData<PresetActionData>();
   const navigation = useNavigation();
@@ -88,12 +90,12 @@ export function SaveFilterButton({
   const isDisabled = atLimit || !hasFilters || hasUnappliedFilters;
 
   const title = atLimit
-    ? `Maximum ${savedFilterPresetLimit} presets allowed`
+    ? t("assets.presets.limit", { count: savedFilterPresetLimit })
     : hasUnappliedFilters
-    ? "Apply filters first before saving"
+    ? t("assets.presets.applyFirst")
     : !hasFilters
-    ? "No filters to save"
-    : "Save current filters";
+    ? t("assets.presets.noFilters")
+    : t("assets.presets.saveCurrent");
 
   return (
     <>
@@ -109,7 +111,7 @@ export function SaveFilterButton({
         <div className="flex items-center gap-2">
           <Save className="size-4" />
           <span className="hidden whitespace-nowrap md:inline">
-            Save Filter
+            {t("assets.presets.saveFilter")}
           </span>
         </div>
       </Button>

@@ -160,6 +160,7 @@ export function AssetIndexFilters({
               }
               model={{ name: "tag", queryKey: "name" }}
               label={t("assets.filters.byTag")}
+              placeholder={t("assets.filters.searchTags")}
               initialDataKey="tags"
               countKey="totalTags"
               withoutValueItem={{
@@ -176,6 +177,7 @@ export function AssetIndexFilters({
               }
               model={{ name: "location", queryKey: "name" }}
               label={t("assets.filters.byLocation")}
+              placeholder={t("assets.filters.searchLocations")}
               initialDataKey="locations"
               countKey="totalLocations"
               withoutValueItem={{
