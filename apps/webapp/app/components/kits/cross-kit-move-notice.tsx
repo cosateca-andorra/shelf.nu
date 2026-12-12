@@ -18,7 +18,9 @@
  */
 
 import { AssetType } from "@prisma/client";
+import type { TFunction } from "i18next";
 import { ArrowRightLeftIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { formatNameList } from "~/utils/format-name-list";
 import { tw } from "~/utils/tw";
 
@@ -79,11 +81,15 @@ export function getCrossKitMoves(
  * Renders the moves as "Camera A (from Box 1), Mic (from Box 2) and 2 more".
  *
  * @param moves - The moves to name
+ * @param t - Translation function
  * @returns The rendered list
  */
-function formatMoves(moves: CrossKitMove[]): string {
+function formatMoves(moves: CrossKitMove[], t: TFunction): string {
   return formatNameList(
-    moves.map((move) => `${move.assetTitle} (from ${move.fromKitName})`)
+    moves.map((move) =>
+      t("kits.move.item", { title: move.assetTitle, kit: move.fromKitName })
+    ),
+    (names, count) => t("kits.status.namedMore", { names, count })
   );
 }
 
@@ -111,6 +117,7 @@ export function CrossKitMoveNotice({
   id,
   className,
 }: CrossKitMoveNoticeProps) {
+  const { t } = useTranslation();
   if (moves.length === 0) return null;
   const isSingle = moves.length === 1;
   // Several assets can leave the same kit; the copy names one kit or several.
@@ -130,13 +137,15 @@ export function CrossKitMoveNotice({
         aria-hidden="true"
         className="mr-1 inline size-3.5 -translate-y-px"
       />
-      <strong>Kit move notice:</strong> An asset can only be in one kit.{" "}
-      {isSingle ? "This asset leaves" : `These ${moves.length} assets leave`}{" "}
-      {isSingle ? "its" : "their"} current kit{isSingleKit ? "" : "s"}:{" "}
-      {formatMoves(moves)}. {isSingle ? "It also comes" : "They also come"} off
-      any draft or reserved bookings{" "}
-      {isSingleKit ? "that kit is" : "those kits are"} on, and{" "}
-      {isSingle ? "joins" : "join"} the bookings this kit is on.
+      <strong>{t("kits.move.label")}</strong>{" "}
+      {t(
+        isSingle
+          ? "kits.move.single"
+          : isSingleKit
+          ? "kits.move.manyOneKit"
+          : "kits.move.manyKits",
+        { count: moves.length, moves: formatMoves(moves, t) }
+      )}
     </span>
   );
 }

@@ -1,4 +1,5 @@
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
@@ -19,6 +20,7 @@ export const BulkDeleteKitsSchema = z.object({
 });
 
 export default function BulkDeleteDialog() {
+  const { t } = useTranslation();
   const { totalItems } = useLoaderData<AssetIndexLoaderData>();
 
   const zo = useZorm("BulkDeleteKits", BulkDeleteKitsSchema);
@@ -30,13 +32,10 @@ export default function BulkDeleteDialog() {
     : selectedKits.length;
 
   /** The dialog's words for `count` items, re-read after a refused count. */
-  const describe = (count: number) => {
-    const noun = count === 1 ? "kit" : "kits";
-    return {
-      title: `Delete ${count} ${noun}`,
-      description: `This permanently deletes ${count} ${noun}. Their assets stay in your workspace and keep their location, but leave the draft and reserved bookings the kits were on. Kit custody is released and kit QR codes are unlinked. This cannot be undone.`,
-    };
-  };
+  const describe = (count: number) => ({
+    title: t("kits.dialog.deleteTitle", { count }),
+    description: t("kits.dialog.deleteDescription", { count }),
+  });
 
   return (
     <BulkUpdateDialogContent

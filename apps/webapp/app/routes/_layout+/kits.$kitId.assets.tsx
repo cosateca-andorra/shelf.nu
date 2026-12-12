@@ -306,6 +306,7 @@ export default function KitAssets() {
 }
 
 function ListContent({ item }: { item: ListItemForKitPage }) {
+  const { t } = useTranslation();
   const { category, tags } = item;
   // Bookings this asset is on THROUGH this kit — reserved ones lose their slice
   // when it's removed, checked-out ones keep it flagged as removed from the
@@ -382,7 +383,7 @@ function ListContent({ item }: { item: ListItemForKitPage }) {
                           ?.quantity ?? 0;
                       return (
                         <span className="ml-2 text-xs text-gray-500">
-                          · {inKit} {unit} in kit
+                          · {t("kits.pick.inKit", { count: inKit, unit })}
                         </span>
                       );
                     })()

@@ -1,4 +1,5 @@
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useParams } from "react-router";
 import { useZorm } from "react-zorm";
 import z from "zod";
@@ -11,10 +12,11 @@ export const BulkRemoveAssetsFromLocationSchema = z.object({
   assetIds: z
     .array(z.string())
     .max(MAX_LIST_ITEMS)
-    .min(1, "Please select at least one asset."),
+    .min(1, "locations.dialog.selectAsset"),
 });
 
 export default function BulkRemoveAssetsFromLocationDialog() {
+  const { t } = useTranslation();
   const zo = useZorm(
     "BulkRemoveAssetsFromLocation",
     BulkRemoveAssetsFromLocationSchema
@@ -26,9 +28,13 @@ export default function BulkRemoveAssetsFromLocationDialog() {
     <BulkUpdateDialogContent
       ref={zo.ref}
       type="trash"
-      title={`Remove selected assets (${totalSelectedItems})`}
+      title={t("locations.dialog.removeAssetsTitle", {
+        count: totalSelectedItems,
+      })}
       arrayFieldId="assetIds"
-      description={`Are you sure you want to remove ${totalSelectedItems} selected asset(s) from this location?`}
+      description={t("locations.dialog.removeAssetsText", {
+        count: totalSelectedItems,
+      })}
       actionUrl={`/locations/${locationId}/assets`}
     >
       {({ fetcherError, disabled, handleCloseDialog }) => (
@@ -47,7 +53,7 @@ export default function BulkRemoveAssetsFromLocationDialog() {
               disabled={disabled}
               onClick={handleCloseDialog}
             >
-              Cancel
+              {t("locations.dialog.cancel")}
             </Button>
             <Button
               type="submit"
@@ -56,7 +62,7 @@ export default function BulkRemoveAssetsFromLocationDialog() {
               disabled={disabled}
               className="border-error-600 bg-error-600 hover:border-error-800 hover:!bg-error-800"
             >
-              Confirm
+              {t("locations.dialog.confirm")}
             </Button>
           </div>
         </>

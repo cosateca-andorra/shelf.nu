@@ -21,7 +21,7 @@ import type {
   AssetFromQr,
   KitFromQr,
 } from "~/routes/api+/get-scanned-item.$qrId";
-import type { BlockerConfig } from "../blockers-factory";
+import { blockerText, type BlockerConfig } from "../blockers-factory";
 import {
   archivedAssetIdsOf,
   archivedAssetsBlocker,
@@ -325,24 +325,14 @@ export function buildPartialCheckoutBlockers({
       id: "assets-not-in-booking",
       condition: assetsNotInBookingIds.length > 0,
       count: assetsNotInBookingIds.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s are" : " is"}`}</strong> not
-          part of this booking.
-        </>
-      ),
+      message: blockerText("scanner.blk.assetNotInBooking"),
       onResolve: () => removeAssetsFromList(assetsNotInBookingIds),
     },
     {
       id: "assets-already-checked-out",
       condition: alreadyCheckedOutAssets.length > 0,
       count: alreadyCheckedOutAssets.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s" : ""}`}</strong> already
-          checked out for this booking.
-        </>
-      ),
+      message: blockerText("scanner.blk.assetOutForBooking"),
       description: "These assets cannot be checked out again",
       onResolve: () => removeItemsFromList(qrIdsOfAlreadyCheckedOutAssets),
     },
@@ -350,12 +340,7 @@ export function buildPartialCheckoutBlockers({
       id: "assets-in-custody",
       condition: assetsInCustody.length > 0,
       count: assetsInCustody.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s" : ""}`}</strong> currently
-          in custody. Release custody first.
-        </>
-      ),
+      message: blockerText("scanner.blk.assetInCustodyRelease"),
       description: "Release custody before checking these assets out",
       onResolve: () => removeItemsFromList(qrIdsOfAssetsInCustody),
     },
@@ -363,12 +348,7 @@ export function buildPartialCheckoutBlockers({
       id: "kits-already-checked-out",
       condition: alreadyCheckedOutKits.length > 0,
       count: alreadyCheckedOutKits.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} kit${count > 1 ? "s have" : " has"}`}</strong>{" "}
-          already been checked out for this booking.
-        </>
-      ),
+      message: blockerText("scanner.blk.kitOutForBooking"),
       description: "All assets from these kits have already been checked out",
       onResolve: () => removeItemsFromList(qrIdsOfAlreadyCheckedOutKits),
     },
@@ -376,12 +356,7 @@ export function buildPartialCheckoutBlockers({
       id: "kit-in-custody",
       condition: kitsInCustody.length > 0,
       count: kitsInCustody.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} kit${count > 1 ? "s are" : " is"}`}</strong>{" "}
-          currently <strong>in custody</strong>.
-        </>
-      ),
+      message: blockerText("scanner.blk.kitCurrentlyInCustody"),
       description:
         "Release the kit's custody before checking it out on a booking.",
       onResolve: () => removeItemsFromList(qrIdsOfKitsInCustody),
@@ -390,12 +365,7 @@ export function buildPartialCheckoutBlockers({
       id: "kits-booked-elsewhere",
       condition: kitsHeldElsewhere.length > 0,
       count: kitsHeldElsewhere.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} kit${count > 1 ? "s are" : " is"}`}</strong>{" "}
-          already booked or checked out on another booking.
-        </>
-      ),
+      message: blockerText("scanner.blk.kitBookedElsewhere"),
       description:
         "Another booking holds this kit for an overlapping period, or it has not come back from an overdue one.",
       onResolve: () => removeItemsFromList(qrIdsOfKitsHeldElsewhere),
@@ -404,12 +374,7 @@ export function buildPartialCheckoutBlockers({
       id: "kit-assets-booked-elsewhere",
       condition: assetsHeldElsewhere.length > 0,
       count: assetsHeldElsewhere.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s are" : " is"}`}</strong> part
-          of a kit that is booked or checked out on another booking.
-        </>
-      ),
+      message: blockerText("scanner.blk.assetKitBookedElsewhere"),
       description:
         "The kit these assets belong to on this booking is held by another booking.",
       onResolve: () => removeItemsFromList(qrIdsOfAssetsHeldElsewhere),
@@ -418,12 +383,7 @@ export function buildPartialCheckoutBlockers({
       id: "redundant-kit-assets",
       condition: redundantAssetIds.length > 0,
       count: redundantAssetIds.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s are" : " is"}`}</strong>{" "}
-          already covered by scanned kit QR codes.
-        </>
-      ),
+      message: blockerText("scanner.blk.redundantKitAssets"),
       description: "Kit QR codes include all kit assets automatically",
       onResolve: () => removeItemsFromList(qrIdsOfRedundantAssets),
     },
@@ -431,12 +391,7 @@ export function buildPartialCheckoutBlockers({
       id: "kits-not-in-booking",
       condition: kitsNotInBooking.length > 0,
       count: kitsNotInBooking.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} kit${count > 1 ? "s are" : " is"} `}</strong> not
-          part of this booking.
-        </>
-      ),
+      message: blockerText("scanner.blk.kitNotInBooking"),
       onResolve: () => removeItemsFromList(qrIdsOfKitsNotInBooking),
     },
     // `partialCheckoutBooking` refuses an archived asset among the scanned
@@ -460,12 +415,7 @@ export function buildPartialCheckoutBlockers({
       id: "invalid-codes",
       condition: errorQrIds.length > 0,
       count: errorQrIds.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} QR code${count > 1 ? "s" : ""}`}</strong>{" "}
-          {count > 1 ? "are" : "is"} invalid.
-        </>
-      ),
+      message: blockerText("scanner.blk.invalidCodes"),
       onResolve: () => removeItemsFromList(errorQrIds),
     },
   ];

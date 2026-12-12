@@ -24,7 +24,9 @@
  * @see {@link file://./remove-asset-from-kit.tsx}
  */
 
+import type { TFunction } from "i18next";
 import { PackageCheckIcon, TriangleAlertIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { formatNameList } from "~/utils/format-name-list";
 import { tw } from "~/utils/tw";
 
@@ -89,10 +91,17 @@ function dedupe(bookings: BookingForNotice[]): BookingForNotice[] {
  * Renders the booking list as "A, B, C and 2 more".
  *
  * @param bookings - Already-deduped bookings
+ * @param t - Translation function for the "and N more" tail
  * @returns The rendered name list
  */
-function formatBookingNames(bookings: BookingForNotice[]): string {
-  return formatNameList(bookings.map((booking) => booking.name));
+function formatBookingNames(
+  bookings: BookingForNotice[],
+  t: TFunction
+): string {
+  return formatNameList(
+    bookings.map((booking) => booking.name),
+    (names, count) => t("kits.status.namedMore", { names, count })
+  );
 }
 
 /**
@@ -103,7 +112,8 @@ function formatBookingNames(bookings: BookingForNotice[]): string {
  * @returns The reserved-group block
  */
 function ReservedGroup({ bookings, assetCount }: BookingRemovalNoticeGroup) {
-  const bookingPlural = bookings.length === 1 ? "" : "s";
+  const { t } = useTranslation();
+  const names = formatBookingNames(bookings, t);
 
   return (
     <span className="block rounded border border-warning-200 bg-warning-50 p-2 text-xs text-warning-800">
@@ -113,14 +123,14 @@ function ReservedGroup({ bookings, assetCount }: BookingRemovalNoticeGroup) {
         aria-hidden="true"
         className="mr-1 inline size-3.5 -translate-y-px"
       />
-      <strong>Reserved booking notice:</strong>{" "}
+      <strong>{t("kits.removal.reservedLabel")}</strong>{" "}
       {assetCount <= 1
-        ? "Removing this asset from the kit also removes it from"
-        : `Removing these ${assetCount} assets from the kit also removes them from`}{" "}
-      {bookings.length} reserved booking{bookingPlural}:{" "}
-      {formatBookingNames(bookings)}. Nothing has been checked out yet, so{" "}
-      {bookings.length === 1 ? "that booking follows" : "those bookings follow"}{" "}
-      the kit's contents.
+        ? t("kits.removal.reservedOne", { count: bookings.length, names })
+        : t("kits.removal.reservedMany", {
+            count: bookings.length,
+            assets: assetCount,
+            names,
+          })}
     </span>
   );
 }
@@ -137,8 +147,8 @@ function ReservedGroup({ bookings, assetCount }: BookingRemovalNoticeGroup) {
  * @returns The checked-out-group block
  */
 function CheckedOutGroup({ bookings, assetCount }: BookingRemovalNoticeGroup) {
-  const bookingPlural = bookings.length === 1 ? "" : "s";
-  const isSingleAsset = assetCount <= 1;
+  const { t } = useTranslation();
+  const names = formatBookingNames(bookings, t);
 
   return (
     <span className="block rounded border border-blue-200 bg-blue-50 p-2 text-xs text-blue-800">
@@ -146,12 +156,14 @@ function CheckedOutGroup({ bookings, assetCount }: BookingRemovalNoticeGroup) {
         aria-hidden="true"
         className="mr-1 inline size-3.5 -translate-y-px"
       />
-      <strong>In-progress booking notice:</strong>{" "}
-      {isSingleAsset ? "This asset is on" : `These ${assetCount} assets are on`}{" "}
-      {bookings.length} booking{bookingPlural} already in progress:{" "}
-      {formatBookingNames(bookings)}. {isSingleAsset ? "It stays" : "They stay"}{" "}
-      on {bookings.length === 1 ? "that booking" : "those bookings"}, marked as
-      removed from the kit, so the record of what was booked is preserved.
+      <strong>{t("kits.removal.inProgressLabel")}</strong>{" "}
+      {assetCount <= 1
+        ? t("kits.removal.inProgressOne", { count: bookings.length, names })
+        : t("kits.removal.inProgressMany", {
+            count: bookings.length,
+            assets: assetCount,
+            names,
+          })}
     </span>
   );
 }

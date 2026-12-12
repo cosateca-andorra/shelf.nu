@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { LoaderFunctionArgs } from "react-router";
 import type { MetaFunction } from "react-router";
 import { data } from "react-router";
@@ -115,6 +116,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
 }
 
 export default function AuditActivity() {
+  const { t } = useTranslation();
   const roles = useOrganizationRoles();
   const canReadAuditNotes = userHasPermission({
     roles,
@@ -126,7 +128,10 @@ export default function AuditActivity() {
     <div className="w-full">
       {canReadAuditNotes ? (
         <>
-          <TextualDivider text="Activity" className="mb-8 lg:hidden" />
+          <TextualDivider
+            text={t("audits.route.activity")}
+            className="mb-8 lg:hidden"
+          />
           <AuditNotes />
         </>
       ) : (
@@ -135,8 +140,8 @@ export default function AuditActivity() {
             <div className="mb-4 inline-flex size-8 items-center justify-center  rounded-full bg-primary-100 p-2 text-primary-600">
               <NoPermissionsIcon />
             </div>
-            <h5>Insufficient permissions</h5>
-            <p>You are not allowed to view audit activity</p>
+            <h5>{t("audits.route.insufficientTitle")}</h5>
+            <p>{t("audits.route.insufficientText")}</p>
           </div>
         </div>
       )}

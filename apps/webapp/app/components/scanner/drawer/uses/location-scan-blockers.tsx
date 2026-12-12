@@ -19,7 +19,7 @@
 
 import type { ScanListItems } from "~/atoms/qr-scanner";
 import { isQuantityTracked } from "~/modules/asset/utils";
-import type { BlockerConfig } from "../blockers-factory";
+import { blockerText, type BlockerConfig } from "../blockers-factory";
 import {
   archivedAssetIdsOf,
   archivedAssetsBlocker,
@@ -84,24 +84,14 @@ export function buildAddToLocationBlockers({
       id: "assets-already-added",
       condition: assetsAlreadyAddedIds.length > 0,
       count: assetsAlreadyAddedIds.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s are" : " is"}`}</strong>{" "}
-          already added to this location.
-        </>
-      ),
+      message: blockerText("scanner.blk.locAssetAdded"),
       onResolve: () => removeAssetsFromList(assetsAlreadyAddedIds),
     },
     {
       id: "kits-already-added",
       condition: qrIdsOfAlreadyAddedKits.length > 0,
       count: qrIdsOfAlreadyAddedKits.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} kit${count > 1 ? "s are" : " is"}`}</strong>{" "}
-          already added to this location.
-        </>
-      ),
+      message: blockerText("scanner.blk.locKitAdded"),
       onResolve: () => removeItemsFromList(qrIdsOfAlreadyAddedKits),
     },
     archivedAssetsBlocker(
@@ -147,12 +137,7 @@ export function buildUpdateLocationBlockers({
       id: "assets-quantity-tracked",
       condition: quantityTrackedIds.length > 0,
       count: quantityTrackedIds.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s are" : " is"}`}</strong>{" "}
-          quantity-tracked.
-        </>
-      ),
+      message: blockerText("scanner.blk.qtyTracked"),
       description:
         "Quantity-tracked assets are placed per location with a unit count. Set their placements on the asset page.",
       onResolve: () => removeAssetsFromList(quantityTrackedIds),

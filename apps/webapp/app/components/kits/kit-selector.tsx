@@ -9,6 +9,7 @@ import {
   PopoverTrigger,
 } from "@radix-ui/react-popover";
 import { CheckIcon, ChevronDownIcon, SearchIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
 import { handleActivationKeyPress } from "~/utils/keyboard";
 import { tw } from "~/utils/tw";
@@ -27,10 +28,11 @@ export default function KitSelector({
   className,
   kits,
   name,
-  placeholder = "Select a kit",
+  placeholder,
   isLoading = false,
   error,
 }: KitSelectorProps) {
+  const { t } = useTranslation();
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   const [isOpen, setIsOpen] = useState(false);
@@ -132,7 +134,11 @@ export default function KitSelector({
             )}
           >
             <span className="truncate">
-              {isLoading ? "Loading..." : selectedKitName || placeholder}
+              {isLoading
+                ? t("kits.selector.loading")
+                : selectedKitName ||
+                  placeholder ||
+                  t("kits.selector.placeholder")}
             </span>
             <ChevronDownIcon className="ml-2 size-4 shrink-0 text-gray-500" />
             <input type="hidden" name={name} value={selectedKit} />
@@ -148,7 +154,7 @@ export default function KitSelector({
               <SearchIcon className="ml-4 size-4 text-gray-500" />
               <input
                 ref={searchInputRef}
-                placeholder="Search kits..."
+                placeholder={t("kits.selector.search")}
                 className="border-0 px-4 py-2 pl-2 text-[14px] focus:border-0 focus:ring-0"
                 value={searchQuery}
                 onChange={(event) => {
@@ -190,12 +196,14 @@ export default function KitSelector({
               })}
               {filteredKits.length === 0 && !isLoading && (
                 <div className="px-4 py-3 text-sm text-gray-500">
-                  {searchQuery ? "No kits found" : "No kits available"}
+                  {searchQuery
+                    ? t("kits.selector.noneFound")
+                    : t("kits.selector.noneAvailable")}
                 </div>
               )}
               {isLoading && (
                 <div className="px-4 py-3 text-sm text-gray-500">
-                  Loading kits...
+                  {t("kits.selector.loadingKits")}
                 </div>
               )}
             </div>

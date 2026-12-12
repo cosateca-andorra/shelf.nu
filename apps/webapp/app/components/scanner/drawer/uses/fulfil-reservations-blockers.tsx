@@ -12,7 +12,7 @@
  */
 
 import type { ScanListItems } from "~/atoms/qr-scanner";
-import type { BlockerConfig } from "../blockers-factory";
+import { blockerText, type BlockerConfig } from "../blockers-factory";
 import {
   assetsOf,
   errorQrIdsOf,
@@ -89,12 +89,7 @@ export function buildFulfilReservationsBlockers({
       id: "kit-members",
       condition: kitMemberScanIds.length > 0,
       count: kitMemberScanIds.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s" : ""} `}</strong>
-          {count > 1 ? "belong" : "belongs"} to a kit.
-        </>
-      ),
+      message: blockerText("scanner.blk.fulfilKitMembers"),
       description:
         "Scan the kit to take all of it, or scan another unit of the same model. Sending one member out on its own would split the kit.",
       onResolve: () => removeAssetsFromList(kitMemberScanIds),

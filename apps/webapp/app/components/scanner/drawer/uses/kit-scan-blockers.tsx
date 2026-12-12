@@ -14,7 +14,7 @@
 import { AssetStatus } from "@prisma/client";
 import type { ScanListItems } from "~/atoms/qr-scanner";
 import { hasCustody } from "~/modules/custody/utils";
-import type { BlockerConfig } from "../blockers-factory";
+import { blockerText, type BlockerConfig } from "../blockers-factory";
 import {
   archivedAssetIdsOf,
   archivedAssetsBlocker,
@@ -82,24 +82,14 @@ export function buildAddToKitBlockers({
       id: "assets-already-added",
       condition: assetsAlreadyAddedIds.length > 0,
       count: assetsAlreadyAddedIds.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s are" : " is"}`}</strong>{" "}
-          already added to this kit.
-        </>
-      ),
+      message: blockerText("scanner.blk.kitAssetAdded"),
       onResolve: () => removeAssetsFromList(assetsAlreadyAddedIds),
     },
     {
       id: "assets-with-custody",
       condition: assetsWithCustodyIds.length > 0,
       count: assetsWithCustodyIds.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s are" : " is"}`}</strong>{" "}
-          unavailable for kit assignment.
-        </>
-      ),
+      message: blockerText("scanner.blk.kitAssignUnavailable"),
       description:
         "Assets with custody cannot be added to kits. Please release custody first.",
       onResolve: () => removeAssetsFromList(assetsWithCustodyIds),
@@ -108,12 +98,7 @@ export function buildAddToKitBlockers({
       id: "assets-checked-out",
       condition: assetsCheckedOutIds.length > 0,
       count: assetsCheckedOutIds.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s are" : " is"}`}</strong>{" "}
-          checked out.
-        </>
-      ),
+      message: blockerText("scanner.blk.assetCheckedOut"),
       description:
         "Checked out assets cannot be added to kits. Please check them in first.",
       onResolve: () => removeAssetsFromList(assetsCheckedOutIds),
@@ -122,12 +107,7 @@ export function buildAddToKitBlockers({
       id: "kits-not-allowed",
       condition: kitQrIds.length > 0,
       count: kitQrIds.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} kit${count > 1 ? "s" : ""}`}</strong> detected.
-          Kits cannot be added to other kits.
-        </>
-      ),
+      message: blockerText("scanner.blk.kitsDetected"),
       description: "Note: Only individual assets can be added to kits.",
       onResolve: () => removeItemsFromList(kitQrIds),
     },

@@ -354,6 +354,107 @@
       "alreadyScanned": "Ja escanejat",
       "alreadyScannedText": "L'actiu «{{title}}» ja s'ha escanejat",
       "back": "Auditoria"
+    },
+    "history": {
+      "completed": "Completada el <date/>",
+      "inProgress": "En curs",
+      "due": "Venç el <date/>",
+      "scheduled": "Programada",
+      "upcoming": "Properes",
+      "recent": "Recents",
+      "viewAll": "Mostra totes les auditories"
+    },
+    "blockers": {
+      "kitsScanned_one": "S'ha escanejat <b>{{count}} kit</b>.",
+      "kitsScanned_other": "S'han escanejat <b>{{count}} kits</b>.",
+      "invalidCodes_one": "<b>{{count}} codi QR</b> no és vàlid.",
+      "invalidCodes_other": "<b>{{count}} codis QR</b> no són vàlids."
+    },
+    "images": {
+      "addPhotos": "Afegeix fotos (opcional)",
+      "count": "{{count}}/{{max}} imatges",
+      "hint": "Afegeix fins a {{max}} fotos per documentar la finalització d'aquesta auditoria.",
+      "uploading": "Pujant les imatges...",
+      "alt": "Imatge de l'auditoria",
+      "altAudit": "Auditoria",
+      "tooMany_one": "Només pots pujar {{count}} imatge més",
+      "tooMany_other": "Només pots pujar {{count}} imatges més",
+      "badType": "Els tipus de fitxer permesos són: PNG, JPG o JPEG",
+      "tooBig": "La mida màxima del fitxer és de 4 MB",
+      "attachTitle": "Adjunta imatges a la nota",
+      "uploadTitle": "Puja imatges",
+      "close": "Tanca",
+      "selected": "Imatges seleccionades ({{count}}/{{max}})",
+      "canAdd_one": "Pots afegir {{count}} imatge més",
+      "canAdd_other": "Pots afegir {{count}} imatges més",
+      "selectedAlt": "Seleccionada",
+      "addMore": "Afegeix més imatges",
+      "maxAllowed": "Màxim {{count}} imatges permeses",
+      "addMoreShort": "Afegeix-ne més",
+      "noteLabel": "Nota (opcional)",
+      "noteHint": "Afegeix una nota per acompanyar aquestes imatges.",
+      "notePlaceholder": "Afegeix una nota sobre aquestes imatges...",
+      "existingNote": "Les imatges s'afegiran a la nota existent.",
+      "cancel": "Cancel·la",
+      "submitting": "Pujant...",
+      "deleteConfirm": "Segur que vols eliminar aquesta imatge?",
+      "addingNote": "Afegint la nota...",
+      "addNote": "Afegeix la nota"
+    },
+    "team": {
+      "find": "Cerca membres de l'equip",
+      "removeMe": "Treu-me",
+      "assignSelf": "Assigna'm",
+      "selected": "Seleccionats ({{count}}):",
+      "none": "No hi ha cap membre de l'equip disponible"
+    },
+    "bulkActions": {
+      "noItems": "No hi ha cap element seleccionat",
+      "confirm": "Confirma"
+    },
+    "notes": {
+      "deleteNote": "Elimina la nota",
+      "exportCsv": "Exporta l'activitat en CSV",
+      "emptyAlt": "Il·lustració de cap nota",
+      "emptyTitle": "Cap activitat",
+      "emptyText": "La teva auditoria `{{name}}` encara no té cap activitat<br />registrada."
+    },
+    "unlock": {
+      "title": "Desbloqueja {{label}}",
+      "features": "Què obtens amb les auditories",
+      "selectPlan": "Selecciona el teu pla",
+      "monthly": "Mensual",
+      "yearly": "Anual",
+      "billedMonthly": "Facturació mensual",
+      "billedAnnually": "Facturació anual de {{price}}",
+      "save": "Estalvia un {{percent}}%",
+      "perMonth": "/mes",
+      "perWorkspace": "per espai de treball",
+      "trialEnded": "La prova d'Auditories ha acabat",
+      "addPaymentText": "Afegeix un mètode de pagament per continuar utilitzant les auditories.",
+      "yourPlan": "El teu pla:",
+      "billedAnnuallyYear": "(facturació anual de {{price}}/any)",
+      "billedMonthlyParen": "(facturació mensual)",
+      "addPayment": "Afegeix un mètode de pagament per continuar",
+      "consent": "Entenc que, un cop acabada la prova gratuïta de 7 dies, el meu mètode de pagament es cobrarà automàticament a la tarifa de subscripció habitual. Puc cancel·lar en qualsevol moment abans que acabi la prova per evitar el cobrament.",
+      "enabling": "Activant...",
+      "enableFree": "Activa gratis durant 7 dies",
+      "redirecting": "Redirigint...",
+      "subscribeYearly": "Subscriu-te anualment ({{price}}/any)",
+      "subscribeMonthly": "Subscriu-te mensualment ({{price}}/mes)"
+    },
+    "route": {
+      "insufficientTitle": "Permisos insuficients",
+      "insufficientText": "No tens permís per veure l'activitat de l'auditoria",
+      "notePlaceholder": "Afegeix una nota...",
+      "notes": "Notes",
+      "noNotes": "Encara no hi ha cap nota",
+      "images": "Imatges",
+      "activity": "Activitat",
+      "duplicatedMessage": "S'ha creat l'auditoria «{{name}}».",
+      "keptQty": "L'auditoria n'ha conservat {{count}}.",
+      "countNotSaved": "No s'ha desat el recompte",
+      "scanGone": "Aquest escaneig ja no és a l'auditoria."
     }
   }
 }

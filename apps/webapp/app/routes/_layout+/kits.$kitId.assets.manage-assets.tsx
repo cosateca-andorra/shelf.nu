@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AssetStatus, AssetType, KitStatus } from "@prisma/client";
 import { useAtomValue, useSetAtom } from "jotai";
 import { AlertCircleIcon } from "lucide-react";
+import { Trans, useTranslation } from "react-i18next";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import {
   data,
@@ -62,6 +63,7 @@ import {
 import { Td, Th } from "~/components/table";
 import When from "~/components/when/when";
 import { db } from "~/database/db.server";
+import { getT } from "~/i18n.server";
 import { custodySearchScopeFor } from "~/modules/asset/search-union.server";
 import { getPaginatedAndFilterableAssets } from "~/modules/asset/service.server";
 import { ASSET_SORTING_OPTIONS } from "~/modules/asset/sort-options";
@@ -95,9 +97,9 @@ export const meta = () => [{ title: appendToMetaTitle("Manage kit assets") }];
 type LoaderData = typeof loader;
 
 const ASSET_KIT_FILTERS = [
-  { label: "All assets", value: "ALL" },
-  { label: "Not in any kit", value: "NOT_IN_KIT" },
-  { label: "In other kits", value: "IN_OTHER_KITS" },
+  { label: "kits.pick.filterAll", value: "ALL" },
+  { label: "kits.pick.filterNotInKit", value: "NOT_IN_KIT" },
+  { label: "kits.pick.filterOtherKits", value: "IN_OTHER_KITS" },
 ];
 
 /**
@@ -124,6 +126,7 @@ const ManageAssetsActionSchema = z.object({
 });
 
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -249,13 +252,13 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
 
     return payload({
       header: {
-        title: `Add assets for ${kit.name}`,
-        subHeading: "Fill up the kit with the assets of your choice.",
+        title: t("kits.pick.headerTitle", { name: kit.name }),
+        subHeading: t("kits.pick.headerSub"),
       },
-      searchFieldLabel: "Search assets",
+      searchFieldLabel: t("kits.pick.searchLabel"),
       searchFieldTooltip: {
-        title: "Search your asset database",
-        text: "Search assets based on asset name or description, category, tag, location, custodian name. Simply separate your keywords by a space: 'Laptop lenovo 2020'.",
+        title: t("kits.pick.searchTipTitle"),
+        text: t("kits.pick.searchTipText"),
       },
       showSidebar: true,
       noScroll: true,
@@ -335,6 +338,7 @@ const QUANTITY_NOTICE_ID = "manage-kit-assets-quantity-notice";
 const LOCATION_NOTICE_ID = "manage-kit-assets-location-notice";
 
 export default function ManageAssetsInKit() {
+  const { t } = useTranslation();
   const { kit, items, totalItems, bookingImpactByAssetId } =
     useLoaderData<LoaderData>();
   // why: `.map` returns a new array each render. The disabled-items effect
@@ -537,9 +541,12 @@ export default function ManageAssetsInKit() {
                 />
                 <SelectWithSearchParams
                   name="assetKitFilter"
-                  items={ASSET_KIT_FILTERS}
+                  items={ASSET_KIT_FILTERS.map((filter) => ({
+                    ...filter,
+                    label: t(filter.label),
+                  }))}
                   defaultValue="ALL"
-                  placeholder="Filter by kit"
+                  placeholder={t("kits.pick.filterKit")}
                 />
               </div>
             ),
@@ -550,33 +557,36 @@ export default function ManageAssetsInKit() {
         <DynamicDropdown
           trigger={
             <div className="flex h-6 cursor-pointer items-center gap-2">
-              Categories <ChevronRight className="hidden rotate-90 md:inline" />
+              {t("kits.pick.categories")}{" "}
+              <ChevronRight className="hidden rotate-90 md:inline" />
             </div>
           }
           model={{ name: "category", queryKey: "name" }}
-          label="Filter by category"
+          label={t("kits.pick.filterCategory")}
           initialDataKey="categories"
           countKey="totalCategories"
         />
         <DynamicDropdown
           trigger={
             <div className="flex h-6 cursor-pointer items-center gap-2">
-              Tags <ChevronRight className="hidden rotate-90 md:inline" />
+              {t("kits.pick.tags")}{" "}
+              <ChevronRight className="hidden rotate-90 md:inline" />
             </div>
           }
           model={{ name: "tag", queryKey: "name" }}
-          label="Filter by tags"
+          label={t("kits.pick.filterTags")}
           initialDataKey="tags"
           countKey="totalTags"
         />
         <DynamicDropdown
           trigger={
             <div className="flex h-6 cursor-pointer items-center gap-2">
-              Locations <ChevronRight className="hidden rotate-90 md:inline" />
+              {t("kits.pick.locations")}{" "}
+              <ChevronRight className="hidden rotate-90 md:inline" />
             </div>
           }
           model={{ name: "location", queryKey: "name" }}
-          label="Filter by Location"
+          label={t("kits.pick.filterLocation")}
           initialDataKey="locations"
           countKey="totalLocations"
           renderItem={({ metadata }) => (
@@ -637,19 +647,19 @@ export default function ManageAssetsInKit() {
             updateItem(item);
           }}
           customEmptyStateContent={{
-            title: "You haven't added any assets yet.",
-            text: "What are you waiting for? Create your first asset now!",
+            title: t("kits.pick.emptyTitle"),
+            text: t("kits.pick.emptyText"),
             newButtonRoute: "/assets/new",
-            newButtonContent: "New asset",
+            newButtonContent: t("kits.pick.newAsset"),
           }}
           className="-mx-5 flex h-full flex-col justify-start border-0"
           bulkActions={<> </>}
           headerChildren={
             <>
-              <Th>Kit</Th>
-              <Th>Category</Th>
-              <Th>Tags</Th>
-              <Th>Location</Th>
+              <Th>{t("kits.pick.colKit")}</Th>
+              <Th>{t("kits.pick.colCategory")}</Th>
+              <Th>{t("kits.pick.colTags")}</Th>
+              <Th>{t("kits.pick.colLocation")}</Th>
             </>
           }
           disableSelectAllItems={true}
@@ -664,12 +674,14 @@ export default function ManageAssetsInKit() {
       {/* Footer of the modal - fixed at the bottom */}
       <footer className="item-center mt-auto flex shrink-0 justify-between border-t px-6 py-3">
         <p>
-          {hasSelectedAllItems ? totalItems : selectedBulkItemsCount} selected
+          {t("list.title.selected", {
+            count: hasSelectedAllItems ? totalItems : selectedBulkItemsCount,
+          })}
         </p>
 
         <div className="flex gap-3">
           <Button variant="secondary" to="..">
-            Close
+            {t("kits.dialog.close")}
           </Button>
           <Form method="post" ref={formRef}>
             {selectedBulkItems.map((asset, i) => (
@@ -692,7 +704,7 @@ export default function ManageAssetsInKit() {
             <AlertDialog>
               <AlertDialogTrigger asChild>
                 <Button type="button" disabled={isSearching}>
-                  Confirm
+                  {t("kits.dialog.confirm")}
                 </Button>
               </AlertDialogTrigger>
 
@@ -721,18 +733,23 @@ export default function ManageAssetsInKit() {
                     </div>
                   </div>
 
-                  <h3>Add Assets to kit?</h3>
+                  <h3>{t("kits.pick.addTitle")}</h3>
                 </div>
 
                 <div>
                   {kitIsInCustody && (
                     <p id={CUSTODY_NOTICE_ID} className="mb-3">
-                      This kit is currently{" "}
-                      {kit.status === KitStatus.IN_CUSTODY
-                        ? "in custody"
-                        : "checked out"}
-                      . Any assets you add will automatically inherit the kit's
-                      status.
+                      <Trans
+                        i18nKey="kits.pick.custodyNotice"
+                        values={{
+                          status: t(
+                            kit.status === KitStatus.IN_CUSTODY
+                              ? "kits.pick.statusInCustody"
+                              : "kits.pick.statusCheckedOut"
+                          ),
+                        }}
+                        components={{ b: <strong /> }}
+                      />
                     </p>
                   )}
                   {/* Qty-edit warning: when the user changed a qty-tracked
@@ -745,26 +762,27 @@ export default function ManageAssetsInKit() {
                       id={QUANTITY_NOTICE_ID}
                       className="mb-3 rounded-md border border-warning-200 bg-warning-50 px-3 py-2 text-sm text-warning-800"
                     >
-                      <strong>Quantity change notice:</strong> You changed the
-                      quantity for{" "}
-                      {qtyEditedInExistingKitRows.length === 1
-                        ? "1 asset"
-                        : `${qtyEditedInExistingKitRows.length} assets`}{" "}
-                      already in this kit. The custodian's allocation will be
-                      adjusted by the same amount when you confirm.
+                      <Trans
+                        i18nKey="kits.pick.qtyNotice"
+                        count={qtyEditedInExistingKitRows.length}
+                        components={{ b: <strong /> }}
+                      />
                     </div>
                   )}
                   {kit.location ? (
                     <p id={LOCATION_NOTICE_ID} className="mb-3">
-                      <strong>Location Update Notice:</strong> Adding assets to
-                      this kit will automatically update their location to{" "}
-                      <strong>{kit.location.name}</strong>.
+                      <Trans
+                        i18nKey="kits.pick.locationNotice"
+                        values={{ name: kit.location.name }}
+                        components={{ b: <strong /> }}
+                      />
                     </p>
                   ) : (
                     <p id={LOCATION_NOTICE_ID} className="mb-3">
-                      <strong>Location Update Notice:</strong> This kit has no
-                      location, so the assets you add keep their current
-                      location.
+                      <Trans
+                        i18nKey="kits.pick.noLocationNotice"
+                        components={{ b: <strong /> }}
+                      />
                     </p>
                   )}
                   <CrossKitMoveNotice
@@ -783,19 +801,19 @@ export default function ManageAssetsInKit() {
                     reserved={deselectedBookingImpact.reserved}
                     checkedOut={deselectedBookingImpact.checkedOut}
                   />
-                  <p>Are you sure you want to continue?</p>
+                  <p>{t("kits.pick.continueQ")}</p>
                 </div>
 
                 <AlertDialogFooter>
                   <AlertDialogCancel asChild>
                     <Button type="button" variant="secondary">
-                      Cancel
+                      {t("kits.dialog.cancel")}
                     </Button>
                   </AlertDialogCancel>
 
                   <AlertDialogAction asChild>
                     <Button type="button" onClick={handleSubmit}>
-                      Continue
+                      {t("kits.pick.continue")}
                     </Button>
                   </AlertDialogAction>
                 </AlertDialogFooter>
@@ -825,6 +843,7 @@ const RowComponent = ({
     initialKitQuantities: Record<string, number>;
   };
 }) => {
+  const { t } = useTranslation();
   const { category, tags } = item;
   const location = getPrimaryLocation(item);
   const isQty = isQuantityTracked(item);
@@ -895,7 +914,10 @@ const RowComponent = ({
                         flag). */}
                     {meta && meta.maxAllowedForThisKit < item.quantity ? (
                       <span className="ml-1 text-warning-700">
-                        · {meta.maxAllowedForThisKit} available
+                        ·{" "}
+                        {t("kits.pick.available", {
+                          count: meta.maxAllowedForThisKit,
+                        })}
                       </span>
                     ) : null}
                   </span>
@@ -917,10 +939,11 @@ const RowComponent = ({
                     .map((k) => `${k.kitName} (${k.quantity})`)
                     .join(", ")}
                 >
-                  Also in:{" "}
-                  {otherKits
-                    .map((k) => `${k.kitName} (${k.quantity})`)
-                    .join(", ")}
+                  {t("kits.pick.alsoIn", {
+                    names: otherKits
+                      .map((k) => `${k.kitName} (${k.quantity})`)
+                      .join(", "),
+                  })}
                 </p>
               )}
 
@@ -960,7 +983,7 @@ const RowComponent = ({
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <div className="flex items-center justify-center rounded-md border border-warning-200 bg-warning-50 px-1.5 py-0.5 text-center text-xs text-warning-700">
-                          In custody
+                          {t("kits.pick.inCustody")}
                         </div>
                       </TooltipTrigger>
 
@@ -970,12 +993,13 @@ const RowComponent = ({
                         className="md:w-80"
                       >
                         <h2 className="mb-1 text-xs font-semibold text-gray-700">
-                          Asset is in custody
+                          {t("kits.pick.inCustodyTitle")}
                         </h2>
                         <div className="text-wrap text-xs font-medium text-gray-500">
-                          Asset is currently in custody of a team member. <br />{" "}
-                          Make sure the asset has an Available status in order
-                          to add it to this kit.
+                          <Trans
+                            i18nKey="kits.pick.inCustodyText"
+                            components={{ br: <br /> }}
+                          />
                         </div>
                       </TooltipContent>
                     </Tooltip>
@@ -988,7 +1012,7 @@ const RowComponent = ({
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <div className="flex items-center justify-center rounded-md border border-warning-200 bg-warning-50 px-1.5 py-0.5 text-center text-xs text-warning-700">
-                          Checked out
+                          {t("kits.pick.checkedOut")}
                         </div>
                       </TooltipTrigger>
 
@@ -998,12 +1022,13 @@ const RowComponent = ({
                         className="md:w-80"
                       >
                         <h2 className="mb-1 text-xs font-semibold text-gray-700">
-                          Asset is checked out
+                          {t("kits.pick.checkedOutTitle")}
                         </h2>
                         <div className="text-wrap text-xs font-medium text-gray-500">
-                          Asset is currently in checked out via a booking.{" "}
-                          <br /> Make sure the asset has an Available status in
-                          order to add it to this kit.
+                          <Trans
+                            i18nKey="kits.pick.checkedOutText"
+                            components={{ br: <br /> }}
+                          />
                         </div>
                       </TooltipContent>
                     </Tooltip>
@@ -1014,7 +1039,7 @@ const RowComponent = ({
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <div className="flex items-center justify-center rounded-md border border-success-200 bg-success-50 px-1.5 py-0.5 text-center text-xs text-success-700">
-                          Part of kit
+                          {t("kits.pick.partOfKit")}
                         </div>
                       </TooltipTrigger>
 
@@ -1024,11 +1049,10 @@ const RowComponent = ({
                         className="md:w-80"
                       >
                         <h2 className="mb-1 text-xs font-semibold text-gray-700">
-                          Asset is already part of this kit
+                          {t("kits.pick.partOfKitTitle")}
                         </h2>
                         <div className="text-wrap text-xs font-medium text-gray-500">
-                          Asset is currently in checked out via a booking and is
-                          already part of this kit.
+                          {t("kits.pick.partOfKitText")}
                         </div>
                       </TooltipContent>
                     </Tooltip>
@@ -1062,7 +1086,7 @@ const RowComponent = ({
                   htmlFor={`kit-qty-${item.id}`}
                   className="text-xs text-gray-500"
                 >
-                  Qty:
+                  {t("kits.pick.qty")}
                 </label>
                 <input
                   id={`kit-qty-${item.id}`}
@@ -1090,7 +1114,7 @@ const RowComponent = ({
               </div>
               {initialInThisKit > 0 && initialInThisKit !== currentValue ? (
                 <span className="text-xs text-warning-700">
-                  was {initialInThisKit}
+                  {t("kits.pick.was", { count: initialInThisKit })}
                 </span>
               ) : null}
             </div>

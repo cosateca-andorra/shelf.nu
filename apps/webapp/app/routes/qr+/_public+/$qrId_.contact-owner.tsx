@@ -14,6 +14,7 @@ import { SuccessIcon } from "~/components/icons/library";
 import { Button } from "~/components/shared/button";
 import { db } from "~/database/db.server";
 import { usePosition } from "~/hooks/use-position";
+import { withParams } from "~/i18n";
 import { getQrOrganizationLookup } from "~/modules/qr/service.server";
 import {
   createReport,
@@ -59,7 +60,9 @@ export const NewReportSchema = z.object({
     .min(3, "scanner.qr.contact.contentRequired")
     .max(
       REPORT_CONTENT_MAX_LENGTH,
-      `Please keep your message under ${REPORT_CONTENT_MAX_LENGTH} characters`
+      withParams("scanner.qr.contact.tooLong", {
+        max: REPORT_CONTENT_MAX_LENGTH,
+      })
     ),
 });
 

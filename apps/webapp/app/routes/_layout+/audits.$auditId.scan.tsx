@@ -369,11 +369,11 @@ export default function AuditSessionRoute() {
       // changed back, so say why.
       if (refused) {
         showNotification({
-          title: "Count not saved",
+          title: t("audits.route.countNotSaved"),
           message:
             foundQuantity === null
-              ? "This scan is no longer in the audit."
-              : `The audit kept ${foundQuantity}.`,
+              ? t("audits.route.scanGone")
+              : t("audits.route.keptQty", { count: foundQuantity }),
           icon: { name: "x", variant: "error" },
           senderId: null,
         });
@@ -397,7 +397,7 @@ export default function AuditSessionRoute() {
         )
       );
       showNotification({
-        title: "Count not saved",
+        title: t("audits.route.countNotSaved"),
         message,
         icon: { name: "x", variant: "error" },
         senderId: null,

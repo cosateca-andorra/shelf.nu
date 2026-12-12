@@ -16,7 +16,7 @@ import type {
   AssetFromQr,
   KitFromQr,
 } from "~/routes/api+/get-scanned-item.$qrId";
-import type { BlockerConfig } from "../blockers-factory";
+import { blockerText, type BlockerConfig } from "../blockers-factory";
 
 /** What every drawer hands its builder so a resolved blocker can drop rows. */
 export type ScanBlockerRemovers = {
@@ -234,12 +234,7 @@ export function invalidCodesBlocker(
     id: "invalid-codes",
     condition: errorQrIds.length > 0,
     count: errorQrIds.length,
-    message: (count: number) => (
-      <>
-        <strong>{`${count} QR code${count > 1 ? "s" : ""}`}</strong>{" "}
-        {count > 1 ? "are" : "is"} invalid.
-      </>
-    ),
+    message: blockerText("scanner.blk.invalidCodes"),
     onResolve: () => removeItemsFromList(errorQrIds),
   };
 }
@@ -261,12 +256,7 @@ export function archivedAssetsBlocker(
     id: "assets-archived",
     condition: archivedAssetIds.length > 0,
     count: archivedAssetIds.length,
-    message: (count: number) => (
-      <>
-        <strong>{`${count} asset${count > 1 ? "s are" : " is"}`}</strong>{" "}
-        archived.
-      </>
-    ),
+    message: blockerText("scanner.blk.assetArchived"),
     description,
     onResolve: () => removeAssetsFromList(archivedAssetIds),
   };
@@ -289,12 +279,7 @@ export function outOfServiceAssetsBlocker(
     id: "assets-out-of-service",
     condition: outOfServiceAssetIds.length > 0,
     count: outOfServiceAssetIds.length,
-    message: (count: number) => (
-      <>
-        <strong>{`${count} asset${count > 1 ? "s are" : " is"}`}</strong> out of
-        service.
-      </>
-    ),
+    message: blockerText("scanner.blk.assetOutOfService"),
     description,
     onResolve: () => removeAssetsFromList(outOfServiceAssetIds),
   };
@@ -318,12 +303,7 @@ export function kitsWithOutOfServiceAssetsBlocker(
     id: "kits-with-out-of-service-assets",
     condition: qrIds.length > 0,
     count: qrIds.length,
-    message: (count: number) => (
-      <>
-        <strong>{`${count} kit${count > 1 ? "s hold" : " holds"}`}</strong>{" "}
-        assets that are out of service.
-      </>
-    ),
+    message: blockerText("scanner.blk.kitHoldsOutOfService"),
     description,
     onResolve: () => removeItemsFromList(qrIds),
   };
@@ -347,12 +327,7 @@ export function kitsOnlyArchivedBlocker(
     id: "kits-only-archived",
     condition: qrIds.length > 0,
     count: qrIds.length,
-    message: (count: number) => (
-      <>
-        <strong>{`${count} kit${count > 1 ? "s hold" : " holds"}`}</strong> only
-        archived assets.
-      </>
-    ),
+    message: blockerText("scanner.blk.kitHoldsOnlyArchived"),
     description,
     onResolve: () => removeItemsFromList(qrIds),
   };
