@@ -51,24 +51,25 @@ pre-commit:
     typecheck:
       priority: 4
       glob: "apps/webapp/**/*.{ts,tsx}"
-      run: "cd apps/webapp && npx react-router typegen && npx tsc -b"
+      # Only the staged files and what they import. The full check runs in
+      # `pnpm webapp:validate` and CI.
+      run: >
+        (cd apps/webapp && npx react-router typegen)
+        && node scripts/typecheck-staged.mjs {staged_files}
       skip:
         - merge
         - rebase
 
-    # Advisory AI security review of staged changes via the
-    # shelf-security-reviewer Claude subagent. Never blocks the commit by
-    # default — see scripts/security-review-staged.sh for env-var toggles
-    # (SHELF_SEC_REVIEW=0 to skip, SHELF_SEC_REVIEW_BLOCK=1 to enforce).
+pre-push:
+  commands:
+    # AI security review of the commits being pushed, via the
+    # shelf-security-reviewer-headless Claude subagent. Blocks the push on a
+    # Critical/High finding. The script reads git's pre-push stdin to find each
+    # pushed range and narrows to routes / *.server.ts / prisma / new deps.
+    # SHELF_SEC_REVIEW=0 skips it, SHELF_SEC_REVIEW_BLOCK=0 makes it advisory.
     security-review:
-      priority: 5
-      # Broad glob — the script narrows further to routes / *.server.ts /
-      # prisma / package.json before invoking claude.
-      glob: "**/*.{ts,tsx,prisma,sql,json}"
-      run: ./scripts/security-review-staged.sh {staged_files}
-      skip:
-        - merge
-        - rebase
+      use_stdin: true
+      run: ./scripts/security-review-push.sh
 
 commit-msg:
   commands:

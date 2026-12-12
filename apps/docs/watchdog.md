@@ -135,8 +135,8 @@ it that way end to end:
 
 - **Marker wrapping.** Before a finding reaches the triager, its body is
   wrapped in a unique, per-invocation random marker (mirroring
-  `scripts/security-review-staged.sh`, which already does this for the
-  pre-commit security reviewer). Any literal marker-shaped text already in
+  `scripts/security-review-push.sh`, which already does this for the
+  pre-push security reviewer). Any literal marker-shaped text already in
   the body is redacted first, so a comment can't forge a boundary just by
   containing one. The comment author cannot predict the real marker, so any
   text inside it that claims to _be_ a boundary or a fresh instruction is
