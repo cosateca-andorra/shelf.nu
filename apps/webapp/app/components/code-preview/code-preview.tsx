@@ -480,8 +480,12 @@ export const QrLabel = React.forwardRef<HTMLDivElement, QrLabelProps>(
           </div>
           {showShelfBranding ? (
             <div>
-              Powered by{" "}
-              <span className="font-semibold text-black">shelf.nu</span>
+              <Trans
+                i18nKey="assets.codes.poweredBy"
+                components={{
+                  b: <span className="font-semibold text-black" />,
+                }}
+              />
             </div>
           ) : null}
         </div>
@@ -533,8 +537,12 @@ export const BarcodeLabel = React.forwardRef<HTMLDivElement, BarcodeLabelProps>(
           </div>
           {showShelfBranding ? (
             <div>
-              Powered by{" "}
-              <span className="font-semibold text-black">shelf.nu</span>
+              <Trans
+                i18nKey="assets.codes.poweredBy"
+                components={{
+                  b: <span className="font-semibold text-black" />,
+                }}
+              />
             </div>
           ) : null}
         </div>

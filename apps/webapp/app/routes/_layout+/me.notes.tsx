@@ -147,8 +147,8 @@ export default function MyNotesPage() {
             <div className="mb-4 inline-flex size-8 items-center justify-center rounded-full bg-primary-100 p-2 text-primary-600">
               <NoPermissionsIcon />
             </div>
-            <h5>Insufficient permissions</h5>
-            <p>You are not allowed to view notes</p>
+            <h5>{t("assets.activity.noPermissionTitle")}</h5>
+            <p>{t("assets.pages.notesNoPermission")}</p>
           </div>
         </div>
       )}

@@ -15,8 +15,16 @@
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { Button } from "~/components/shared/button";
+import type { WorkspacePlanLabel } from "~/utils/workspace-plans";
 import type { PriceWithProduct } from "./prices";
 import { WorkspacePlanBadge } from "./workspace-plans-table";
+
+/**
+ * Plan names the badges show. They are product names, kept as-is in every
+ * language, and `WorkspacePlanBadge` also picks its colors by them.
+ */
+const TEAM_PLAN: WorkspacePlanLabel = "Team";
+const PLUS_PLAN: WorkspacePlanLabel = "Plus";
 
 /** Stripe `shelf_tier` values of the plans offered here */
 type OfferedTier = "tier_1" | "tier_2";
@@ -113,7 +121,7 @@ export function OwnPlanOptions({
             <h4 className="font-semibold text-gray-900">
               {t("settings.subscription.startOwnTeam")}
             </h4>
-            <WorkspacePlanBadge label="Team" />
+            <WorkspacePlanBadge label={TEAM_PLAN} />
           </div>
           <p className="text-sm text-gray-600">
             {t("settings.subscription.ownTeamHelp", {
@@ -136,7 +144,7 @@ export function OwnPlanOptions({
               <h4 className="font-semibold text-gray-900">
                 {t("settings.subscription.upgradePersonal")}
               </h4>
-              <WorkspacePlanBadge label="Plus" />
+              <WorkspacePlanBadge label={PLUS_PLAN} />
             </div>
             <p className="text-sm text-gray-600">
               {t("settings.subscription.personalHelp", {

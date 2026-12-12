@@ -1,5 +1,5 @@
 import type { Prisma } from "@prisma/client";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { data, redirect, useLoaderData, useNavigation } from "react-router";
 import { z } from "zod";
@@ -286,21 +286,23 @@ export default function Custody() {
         <div className="mb-5">
           <h4>{t("assets.pages.releaseTitle")}</h4>
           <p>
-            Are you sure you want to release{" "}
-            {assignsSelfOnly ? (
-              "your"
-            ) : (
-              <span className="font-medium">
-                {custody?.custodian
+            <Trans
+              i18nKey={
+                assignsSelfOnly
+                  ? "assets.pages.releaseYour"
+                  : "assets.pages.releaseOther"
+              }
+              values={{
+                title: asset.title,
+                name: custody?.custodian
                   ? resolveTeamMemberName({
                       name: custody.custodian.name,
                       user: custody.custodian.user,
                     })
-                  : ""}
-                's'
-              </span>
-            )}{" "}
-            custody over <span className="font-medium">{asset.title}</span>?
+                  : "",
+              }}
+              components={{ b: <span className="font-medium" /> }}
+            />
           </p>
         </div>
         <div className="">

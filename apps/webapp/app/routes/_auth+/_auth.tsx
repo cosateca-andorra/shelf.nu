@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Link, useMatches, Outlet } from "react-router";
 import { ErrorContent } from "~/components/errors";
 import { ShelfSymbolLogo } from "~/components/marketing/logos";
@@ -9,6 +10,7 @@ export const loader = () => null;
 export const meta = () => [{ title: appendToMetaTitle("Authentication") }];
 
 export default function App() {
+  const { t } = useTranslation();
   const matches = useMatches();
   /** Find the title and subHeading from current route */
   const data = matches[matches.length - 1].data as {
@@ -41,12 +43,12 @@ export default function App() {
           className="relative z-20 mt-4 w-[150px] text-right text-sm text-white no-underline hover:text-white/80"
           target="_blank"
         >
-          shelf.nu
+          {t("auth.layout.site")}
         </a>
         <img
           className="absolute inset-0 size-full max-w-none object-cover"
           src="/static/images/auth-cover.webp"
-          alt="John Singer Sargent - A Corner of the Library in Venice, 1904/1907 "
+          alt={t("auth.layout.coverAlt")}
         />
       </aside>
     </main>

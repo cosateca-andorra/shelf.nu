@@ -21,7 +21,9 @@ export const SSOUserBadge = ({
     <TooltipProvider key={userId}>
       <Tooltip>
         <TooltipTrigger>
-          <GrayBadge className="ml-2">SSO</GrayBadge>
+          <GrayBadge className="ml-2">
+            {t("settings.userAdmin.ssoBadge")}
+          </GrayBadge>
         </TooltipTrigger>
         <TooltipContent side="top" className="max-w-72">
           <h4>{t("settings.userAdmin.ssoUser")}</h4>

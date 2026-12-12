@@ -43,7 +43,7 @@ export const OrganizationSelect = ({
                 ) : (
                   <Image
                     imageId={org.imageId}
-                    alt="img"
+                    alt=""
                     className={tw("size-6 rounded-[2px] object-cover")}
                     updatedAt={org.updatedAt}
                   />

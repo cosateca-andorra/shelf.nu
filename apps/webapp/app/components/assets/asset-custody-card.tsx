@@ -83,7 +83,7 @@ export function CustodyCard({
               primaryCustody.custodian?.user?.profilePicture ||
               "/static/images/default_pfp.jpg"
             }
-            alt="custodian"
+            alt={t("assets.cards.custodianAlt")}
             className="size-10 rounded"
           />
           <div>
@@ -129,7 +129,7 @@ export function CustodyCard({
               booking.custodianUser?.profilePicture ??
               "/static/images/default_pfp.jpg"
             }
-            alt="custodian"
+            alt={t("assets.cards.custodianAlt")}
             className="size-10 rounded"
           />
           <div>

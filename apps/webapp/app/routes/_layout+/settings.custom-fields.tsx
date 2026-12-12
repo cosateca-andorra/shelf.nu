@@ -1,4 +1,5 @@
 import { deleteConfirmationMatches } from "@shelf/labels";
+import { Trans } from "react-i18next";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { data, Link, Outlet } from "react-router";
 import { z } from "zod";
@@ -105,7 +106,11 @@ export async function action({ context, request }: ActionFunctionArgs) {
 }
 
 export const handle = {
-  breadcrumb: () => <Link to="/settings/custom-fields">Custom Fields</Link>,
+  breadcrumb: () => (
+    <Link to="/settings/custom-fields">
+      <Trans i18nKey="settings.customFields.header" />
+    </Link>
+  ),
 };
 
 // export const shouldRevalidate = () => false;

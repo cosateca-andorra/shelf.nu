@@ -16,6 +16,7 @@
  */
 
 import { useEffect, useReducer, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import Input from "~/components/forms/input";
 import { Button } from "~/components/shared/button";
@@ -144,6 +145,7 @@ export function ReleaseBySourceButton({
   unitLabel,
   isConsumable = false,
 }: ReleaseBySourceButtonProps) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const fetcher = useFetcher({ key: fetcherKey });
   const disabled = useDisabled(fetcher);
@@ -194,29 +196,29 @@ export function ReleaseBySourceButton({
     <AlertDialog open={open} onOpenChange={handleOpenChange}>
       <AlertDialogTrigger asChild>
         <Button type="button" variant="secondary" className="py-1 text-xs">
-          {isConsumable ? "Mark as consumed" : "Release"}
+          {isConsumable
+            ? t("assets.quantity.markConsumed")
+            : t("assets.quantity.release")}
         </Button>
       </AlertDialogTrigger>
 
       <AlertDialogContent onEscapeKeyDown={() => setOpen(false)}>
         <AlertDialogHeader>
           <AlertDialogTitle>
-            {isConsumable ? "Mark as consumed" : "Release Quantity"}
+            {isConsumable
+              ? t("assets.quantity.markConsumed")
+              : t("assets.quantity.releaseTitle")}
           </AlertDialogTitle>
           <AlertDialogDescription>
-            {isConsumable ? (
-              <>
-                These {unitLabel} came from more than one location. Choose how
-                many leave this custodian's hold from each, and how many of
-                those were used up. Used-up units come off the location they
-                were taken from and cannot be restored. Maximum: {held}.
-              </>
-            ) : (
-              <>
-                These {unitLabel} came from more than one location. Enter how
-                many to release from each. Maximum: {held}.
-              </>
-            )}
+            {isConsumable
+              ? t("assets.quantity.bySource.consumeText", {
+                  unit: unitLabel,
+                  max: held,
+                })
+              : t("assets.quantity.bySource.releaseText", {
+                  unit: unitLabel,
+                  max: held,
+                })}
           </AlertDialogDescription>
         </AlertDialogHeader>
 
@@ -255,7 +257,10 @@ export function ReleaseBySourceButton({
                     <Input
                       name={`sourceQuantity-${index}`}
                       type="number"
-                      label={`Units, max ${line.max} ${unitLabel}`}
+                      label={t("assets.quantity.bySource.unitsMax", {
+                        max: line.max,
+                        unit: unitLabel,
+                      })}
                       min={0}
                       max={line.max}
                       step={1}
@@ -267,7 +272,7 @@ export function ReleaseBySourceButton({
                     <Input
                       name={`sourceConsumed-${index}`}
                       type="number"
-                      label="Of those, used up"
+                      label={t("assets.quantity.bySource.usedUp")}
                       min={0}
                       max={line.quantity}
                       step={1}
@@ -287,7 +292,11 @@ export function ReleaseBySourceButton({
                   key={line.source}
                   name={`sourceQuantity-${index}`}
                   type="number"
-                  label={`${line.label}: max ${line.max} ${unitLabel}`}
+                  label={t("assets.quantity.bySource.lineMax", {
+                    label: line.label,
+                    max: line.max,
+                    unit: unitLabel,
+                  })}
                   min={0}
                   max={line.max}
                   step={1}
@@ -298,25 +307,33 @@ export function ReleaseBySourceButton({
             })}
 
             <p className="text-[12px] text-gray-500">
-              {isConsumable
-                ? `${consumedTotal} of ${total} ${unitLabel} will be removed from stock permanently${
-                    total - consumedTotal > 0
-                      ? `; the remaining ${
-                          total - consumedTotal
-                        } go back to where they came from`
-                      : ""
-                  }.`
-                : `${total} ${unitLabel} go back to where they came from.`}
+              {!isConsumable
+                ? t("assets.quantity.bySource.goBack", {
+                    quantity: total,
+                    unit: unitLabel,
+                  })
+                : total - consumedTotal > 0
+                ? t("assets.quantity.bySource.willRemoveRest", {
+                    consumed: consumedTotal,
+                    quantity: total,
+                    unit: unitLabel,
+                    rest: total - consumedTotal,
+                  })
+                : t("assets.quantity.willRemoveEnd", {
+                    consumed: consumedTotal,
+                    quantity: total,
+                    unit: unitLabel,
+                  })}
             </p>
 
             <Input
               name="note"
               inputType="textarea"
-              label="Note (optional)"
+              label={t("assets.quantity.noteOptional")}
               placeholder={
                 isConsumable
-                  ? "What were they used for..."
-                  : "Reason for release..."
+                  ? t("assets.quantity.usedFor")
+                  : t("assets.quantity.releaseReason")
               }
               rows={2}
             />
@@ -325,7 +342,7 @@ export function ReleaseBySourceButton({
           <AlertDialogFooter className="mt-4 gap-2">
             <AlertDialogCancel asChild>
               <Button type="button" variant="secondary" disabled={isSubmitting}>
-                Cancel
+                {t("assets.cancel")}
               </Button>
             </AlertDialogCancel>
 
@@ -336,17 +353,17 @@ export function ReleaseBySourceButton({
                 disabled
                   ? true
                   : total === 0
-                  ? { reason: "Enter at least one unit." }
+                  ? { reason: t("assets.quantity.bySource.atLeastOne") }
                   : false
               }
             >
               {isConsumable
                 ? isSubmitting
-                  ? "Marking..."
-                  : "Mark as consumed"
+                  ? t("assets.quantity.marking")
+                  : t("assets.quantity.markConsumed")
                 : isSubmitting
-                ? "Releasing..."
-                : "Release"}
+                ? t("assets.quantity.releasing")
+                : t("assets.quantity.release")}
             </Button>
           </AlertDialogFooter>
         </fetcher.Form>

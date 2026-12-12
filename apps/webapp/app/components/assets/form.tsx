@@ -1170,7 +1170,6 @@ const AssetFormInner = ({
                   disabled={true}
                   value="SAM"
                   className="w-20 text-center"
-                  placeholder="SAM"
                 />
               </div>
               <span className="font-medium text-gray-400">-</span>

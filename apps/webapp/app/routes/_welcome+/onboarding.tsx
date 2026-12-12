@@ -591,7 +591,7 @@ export default function Onboarding() {
             required
             data-test-id="firstName"
             type="text"
-            placeholder="Zaans"
+            placeholder={t("shared.examples.firstName")}
             name={zo.fields.firstName()}
             error={zo.errors.firstName()?.message}
             className="mb-5 md:mb-0 md:flex-1"
@@ -602,7 +602,7 @@ export default function Onboarding() {
             required
             data-test-id="lastName"
             type="text"
-            placeholder="Huisje"
+            placeholder={t("shared.examples.lastName")}
             name={zo.fields.lastName()}
             error={zo.errors.lastName()?.message}
             className="md:flex-1"
@@ -703,7 +703,7 @@ export default function Onboarding() {
             <When truthy={!isPersonalUse && requireCompanyName}>
               <Input
                 label={t("pages.onboarding.company")}
-                placeholder="Shelf Inc."
+                placeholder={t("shared.examples.company")}
                 name={zo.fields.companyName()}
                 error={zo.errors.companyName()?.message}
                 defaultValue={companyNameDefault}

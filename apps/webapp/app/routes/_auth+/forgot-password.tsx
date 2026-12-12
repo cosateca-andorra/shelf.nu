@@ -288,7 +288,7 @@ export default function ForgotPassword() {
                   type="email"
                   autoComplete="email"
                   inputClassName="w-full"
-                  placeholder="zaans@huisje.com"
+                  placeholder={t("shared.examples.email")}
                   disabled={disabled}
                   error={emailError}
                 />

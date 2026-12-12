@@ -9,6 +9,7 @@
  * @see {@link file://./settings.asset-models.new.tsx} Create route
  * @see {@link file://./settings.asset-models.$assetModelId_.edit.tsx} Edit route
  */
+import { Trans } from "react-i18next";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { data, Link, Outlet } from "react-router";
 import { z } from "zod";
@@ -133,7 +134,11 @@ export async function action({ context, request }: ActionFunctionArgs) {
 }
 
 export const handle = {
-  breadcrumb: () => <Link to="/settings/asset-models">Asset Models</Link>,
+  breadcrumb: () => (
+    <Link to="/settings/asset-models">
+      <Trans i18nKey="settings.assetModels.header" />
+    </Link>
+  ),
 };
 
 export default function AssetModelsLayout() {

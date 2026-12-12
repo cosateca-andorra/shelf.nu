@@ -44,7 +44,7 @@ export function ContinueWithEmailForm({ mode }: { mode: "login" | "signup" }) {
         name="email"
         id="email"
         inputClassName="w-full"
-        placeholder="zaans@huisje.com"
+        placeholder={t("shared.examples.email")}
         disabled={isLoading}
         error={zo.errors.email()?.message || ""}
       />

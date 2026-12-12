@@ -192,7 +192,7 @@ export default function SSOLogin() {
               ref={domainInputRef}
               data-test-id="domain"
               label={t("auth.sso.domain")}
-              placeholder="yourdomain.com"
+              placeholder={t("shared.examples.domain")}
               required
               name={zo.fields.domain()}
               type="text"

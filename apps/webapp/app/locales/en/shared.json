@@ -76,7 +76,8 @@
     },
     "reorder": {
       "ariaLabel": "Reorder {{label}}",
-      "title": "Drag to reorder or use Alt+Arrow keys"
+      "title": "Drag to reorder or use Alt+Arrow keys",
+      "hint": "Drag or Alt + ↑ / ↓ to reorder"
     },
     "typeToConfirm": {
       "instruction": "To confirm, type <b>{{target}}</b> below.",
@@ -478,6 +479,21 @@
     },
     "filterPreview": {
       "none": "No active filters or sorting"
+    },
+    "logo": {
+      "shelf": "Shelf Logo",
+      "generic": "logo"
+    },
+    "examples": {
+      "email": "zaans@huisje.com",
+      "domain": "yourdomain.com",
+      "street": "123 Main Street",
+      "city": "San Francisco",
+      "state": "California",
+      "country": "United States",
+      "firstName": "Zaans",
+      "lastName": "Huisje",
+      "company": "Shelf Inc."
     }
   }
 }

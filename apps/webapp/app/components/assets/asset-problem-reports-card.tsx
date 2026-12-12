@@ -15,7 +15,7 @@
  */
 import type { CSSProperties } from "react";
 import { useCallback } from "react";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import type { ProblemReportListItem } from "~/modules/problem-report/list.server";
 import { exactProblemReportSearch } from "~/modules/problem-report/search-terms";
@@ -110,19 +110,22 @@ export function AssetProblemReportsCard({
 
       {hidden > 0 ? (
         <p className="border-t px-4 py-3 text-sm text-gray-600">
-          {hidden} more open {hidden === 1 ? "issue" : "issues"} on this asset.
-          See {hidden === 1 ? "it" : "them"} in{" "}
-          {/* Opens the open view searched for this asset's exact name, which
-              the search box shows in quotes. */}
-          <Button
-            to={`/issues?s=${encodeURIComponent(
-              exactProblemReportSearch(asset.title)
-            )}`}
-            variant="link"
-          >
-            Issues
-          </Button>
-          .
+          {/* The link opens the open view searched for this asset's exact
+              name, which the search box shows in quotes. */}
+          <Trans
+            i18nKey="assets.cards.moreIssues"
+            count={hidden}
+            components={{
+              issues: (
+                <Button
+                  to={`/issues?s=${encodeURIComponent(
+                    exactProblemReportSearch(asset.title)
+                  )}`}
+                  variant="link"
+                />
+              ),
+            }}
+          />
         </p>
       ) : null}
     </section>

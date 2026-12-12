@@ -276,7 +276,9 @@ export function RelinkQrCodeDialog({
                 <ArrowRightIcon />
               </div>
               <div>
-                <p className="uppercase text-gray-600">New code</p>
+                <p className="uppercase text-gray-600">
+                  {t("assets.qrRelink.newCode")}
+                </p>
                 <p className="font-medium">{newQrId}</p>
               </div>
             </div>

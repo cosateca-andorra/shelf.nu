@@ -126,7 +126,7 @@ export function UserDetailsForm({
             autoComplete="email"
             icon="mail"
             hideLabel={true}
-            placeholder="zaans@huisje.com"
+            placeholder={t("shared.examples.email")}
             type="text"
             value={user?.email}
             className="w-full"

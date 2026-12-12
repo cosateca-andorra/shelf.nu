@@ -28,7 +28,8 @@ export default function BlockInteractions({
     <div className="fixed z-[9999999] h-screen w-screen px-4 py-16 supports-[height:100dvh]:h-dvh md:p-16">
       <img
         src="/static/images/bg-overlay1.png"
-        alt="background"
+        // Decorative backdrop: an empty alt keeps screen readers off it.
+        alt=""
         // Deferred so a hidden instance (the browser-support gate in root.tsx)
         // does not download the image on every page load.
         loading="lazy"

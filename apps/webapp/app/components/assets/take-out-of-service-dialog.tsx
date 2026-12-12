@@ -23,6 +23,7 @@ import {
   OUT_OF_SERVICE_REASON_MAX_LENGTH,
   OUT_OF_SERVICE_REASON_MIN_LENGTH,
 } from "@shelf/labels";
+import { Trans, useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import Input from "~/components/forms/input";
 import { Button } from "~/components/shared/button";
@@ -160,6 +161,7 @@ export function TakeOutOfServiceDialog({
   onOpenChange,
   returnFocusTo,
 }: TakeOutOfServiceDialogProps) {
+  const { t } = useTranslation();
   const fetcher = useFetcher<DataOrErrorResponse>({
     key: `take-out-of-service-${assetId}`,
   });
@@ -241,9 +243,11 @@ export function TakeOutOfServiceDialog({
             {OUT_OF_SERVICE_ACTION_LABELS.TAKE_OUT}
           </AlertDialogTitle>
           <AlertDialogDescription>
-            Nothing new can start on <strong>{assetTitle}</strong> (no custody,
-            booking or check-out) until it is put back in service. Anything
-            already running can still end.
+            <Trans
+              i18nKey="assets.oos.description"
+              values={{ title: assetTitle }}
+              components={{ strong: <strong /> }}
+            />
           </AlertDialogDescription>
         </AlertDialogHeader>
 
@@ -265,8 +269,8 @@ export function TakeOutOfServiceDialog({
               ref={reasonRef}
               name="reason"
               inputType="textarea"
-              label="Reason"
-              placeholder="For example: the screen is cracked, sent for repair."
+              label={t("assets.bulkDialogs.oos.reason")}
+              placeholder={t("assets.oos.reasonPlaceholder")}
               rows={3}
               required
               characterLimit={OUT_OF_SERVICE_REASON_MAX_LENGTH}
@@ -283,9 +287,10 @@ export function TakeOutOfServiceDialog({
               }
             />
             <p id={REASON_HINT_ID} className="text-sm text-gray-500">
-              Between {OUT_OF_SERVICE_REASON_MIN_LENGTH} and{" "}
-              {OUT_OF_SERVICE_REASON_MAX_LENGTH} characters. Everyone who can
-              see the asset can read it.
+              {t("assets.oos.reasonHint", {
+                min: OUT_OF_SERVICE_REASON_MIN_LENGTH,
+                max: OUT_OF_SERVICE_REASON_MAX_LENGTH,
+              })}
             </p>
             {reasonError ? (
               <p id={REASON_ERROR_ID} className="text-sm text-error-500">
@@ -297,7 +302,7 @@ export function TakeOutOfServiceDialog({
           <DateTimePicker
             mode="date"
             name="until"
-            label="Expected back (optional)"
+            label={t("assets.bulkDialogs.oos.expectedBack")}
             clearable
             disabled={disabled}
             error={untilError}
@@ -308,13 +313,11 @@ export function TakeOutOfServiceDialog({
 
           {impact.isLoading ? (
             <p role="status" className="text-sm text-gray-500">
-              Checking which bookings hold this asset...
+              {t("assets.oos.checkingImpact")}
             </p>
           ) : impactFailed ? (
             <p role="status" className="text-sm text-gray-500">
-              Could not check which bookings hold this asset. Any that do are
-              not changed, but cannot be reserved or checked out until it is
-              back in service.
+              {t("assets.oos.impactFailed")}
             </p>
           ) : impactSentence ? (
             <p
@@ -338,10 +341,12 @@ export function TakeOutOfServiceDialog({
               disabled={disabled}
               onClick={() => onOpenChange(false)}
             >
-              Cancel
+              {t("assets.cancel")}
             </Button>
             <Button type="submit" variant="primary" disabled={disabled}>
-              {disabled ? "Saving..." : OUT_OF_SERVICE_ACTION_LABELS.TAKE_OUT}
+              {disabled
+                ? t("assets.amodel.saving")
+                : OUT_OF_SERVICE_ACTION_LABELS.TAKE_OUT}
             </Button>
           </AlertDialogFooter>
         </fetcher.Form>

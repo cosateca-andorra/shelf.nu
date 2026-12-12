@@ -185,7 +185,7 @@ export default function InviteUserDialog({
                         <div className="flex max-w-full items-center gap-2 truncate">
                           <Image
                             imageId={organization.imageId}
-                            alt="img"
+                            alt=""
                             className="size-6 rounded-[2px] object-cover"
                             updatedAt={organization.updatedAt}
                           />
@@ -265,7 +265,7 @@ export default function InviteUserDialog({
                   }
                   icon="mail"
                   label={t("settings.invite.email")}
-                  placeholder="zaans@huisje.com"
+                  placeholder={t("shared.examples.email")}
                   required
                 />
               </div>

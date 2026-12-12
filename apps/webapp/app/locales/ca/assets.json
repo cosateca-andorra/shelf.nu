@@ -402,7 +402,8 @@
       "editPlacements": "Edita les ubicacions",
       "currentlyUnplaced": "actualment sense ubicar.",
       "placeThem": "Ubica-les",
-      "inCustodyCount": "{{count}} en custòdia"
+      "inCustodyCount": "{{count}} en custòdia",
+      "move": "Mou"
     },
     "activity": {
       "title": "Activitat de {{title}}",
@@ -1243,7 +1244,17 @@
       "removing": "Traient...",
       "remove": "Treu",
       "adding": "Afegint...",
-      "add": "Afegeix"
+      "add": "Afegeix",
+      "bySource": {
+        "consumeText": "Les {{unit}} provenen de més d'una ubicació. Tria quantes deixen de ser a càrrec d'aquest custodi des de cada ubicació i quantes d'aquestes s'han consumit. Les unitats consumides es descompten de la ubicació d'on es van agafar i no es poden restaurar. Màxim: {{max}}.",
+        "releaseText": "Les {{unit}} provenen de més d'una ubicació. Indica quantes cal alliberar de cada ubicació. Màxim: {{max}}.",
+        "unitsMax": "Unitats, màx. {{max}} {{unit}}",
+        "usedUp": "D'aquestes, consumides",
+        "lineMax": "{{label}}: màx. {{max}} {{unit}}",
+        "goBack": "{{quantity}} {{unit}} tornen al lloc d'on provenen.",
+        "willRemoveRest": "{{consumed}} de {{quantity}} {{unit}} es trauran de l'estoc de manera permanent; les {{rest}} restants tornen al lloc d'on provenen.",
+        "atLeastOne": "Indica almenys una unitat."
+      }
     },
     "stock": {
       "shortBy": "{{label}} per {{count}}",
@@ -1310,7 +1321,8 @@
       "expectedBack": "Retorn previst",
       "expectedBackDate": ", retorn previst el ",
       "backInService": "<b>{{title}}</b> torna a estar en servei.",
-      "on": "el"
+      "on": "el",
+      "custodianAlt": "custodi"
     },
     "forms": {
       "assetModel": "Model d'actiu",
@@ -1432,7 +1444,8 @@
       "asset_other": "{{count}} actius",
       "fieldCount": "<b>{{label}}</b>: {{assets}}",
       "filling": "Omplint...",
-      "fillBtn": "Omple els camps buits de {{assets}}"
+      "fillBtn": "Omple els camps buits de {{assets}}",
+      "nameExample": "p. ex. MacBook Pro de 16 polzades"
     },
     "codes": {
       "addTo": "Afegeix un codi de barres a {{type}}",
@@ -1494,14 +1507,19 @@
       "close": "Tanca"
     },
     "barcodePref": {
-      "aria": "Codi preferit per mostrar per a aquest actiu"
+      "aria": "Codi preferit per mostrar per a aquest actiu",
+      "help": "<strong>Només cal si vols que aquest actiu es comporti diferent del valor predeterminat de l'espai de treball.</strong> La majoria d'actius haurien de deixar-ho a \"Predeterminat de l'espai de treball\": farà servir automàticament la <anchor>configuració del codi de visualització preferit</anchor> de l'espai de treball. Tria un codi de barres concret a continuació per substituir-la en aquest actiu (útil quan un actiu té diversos codis de barres del mateix tipus i en vols un en concret).",
+      "emptyIntro": "Aquest actiu encara no té codis de barres, així que no hi ha res a substituir.",
+      "emptyHint": "Afegeix un codi de barres a la secció de dalt i desa l'actiu: es podrà seleccionar aquí el pròxim cop que l'editis.",
+      "workspaceDefault": "Predeterminat de l'espai de treball"
     },
     "report": {
       "label": "Què passa?",
       "placeholder": "Per exemple: la bateria no es carrega.",
       "close": "Tanca",
       "sending": "Enviant...",
-      "send": "Envia"
+      "send": "Envia",
+      "tellAudience": "Explica als {{audience}} d'aquest espai de treball què li passa a <strong>{{title}}</strong>."
     },
     "pages": {
       "addTitle": "Afegeix a una reserva existent",
@@ -1532,7 +1550,26 @@
       "unplacedHint": "Les unitats que no s'ubiquen enlloc queden al conjunt sense ubicar. Fes servir el selector de gestió d'actius de la ubicació per repartir-les en diverses ubicacions.",
       "multiNotice": "<b>Avís de diverses ubicacions:</b> Aquest actiu està ubicat actualment en {{count}} ubicacions. En desar, es substituiran totes les ubicacions per una de sola a la ubicació seleccionada. Fes servir el selector de gestió d'actius de la ubicació si vols mantenir diverses ubicacions.",
       "manage": "Gestiona les ubicacions",
-      "units": "unitats"
+      "units": "unitats",
+      "manageQtyText": "Reparteix aquest actiu entre una o més ubicacions. Les unitats que no es col·loquin enlloc queden al grup d'unitats sense ubicar.",
+      "manageSingleText": "Indica l'única ubicació on es troba aquest actiu.",
+      "notesNoPermission": "No tens permís per veure les notes"
+    },
+    "oos": {
+      "description": "No es pot iniciar res de nou amb <strong>{{title}}</strong> (ni custòdia, ni reserva, ni lliurament) fins que no es torni a posar en servei. El que ja estigui en curs es pot acabar igualment.",
+      "reasonPlaceholder": "Per exemple: la pantalla està esquerdada, enviat a reparar.",
+      "reasonHint": "Entre {{min}} i {{max}} caràcters. Tothom qui pugui veure l'actiu ho pot llegir.",
+      "checkingImpact": "S'estan comprovant quines reserves tenen aquest actiu...",
+      "impactFailed": "No s'ha pogut comprovar quines reserves tenen aquest actiu. Les que el tinguin no canvien, però no es poden reservar ni lliurar fins que torni a estar en servei."
+    },
+    "reminderEmail": {
+      "title": "Avís de recordatori d'actiu",
+      "intro": "Hola, {{name}}: ha arribat la data del recordatori del teu actiu. Fes les accions necessàries per a aquest avís.",
+      "imageAlt": "actiu",
+      "open": "Obre la pàgina de l'actiu",
+      "ownerNote": "Reps aquest correu perquè la persona original s'ha eliminat de l'espai de treball <b>{{workspace}}</b>.",
+      "sentTo": "Aquest correu s'ha enviat a <b>{{email}}</b> perquè forma part de l'espai de treball de Shelf <b>{{workspace}}</b>.",
+      "notMeant": "Si creus que no havies de rebre aquest correu, contacta amb el propietari de l'espai de treball."
     }
   }
 }

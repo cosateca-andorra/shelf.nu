@@ -104,7 +104,7 @@ export default function OrganizationSelector() {
               ) : (
                 <Image
                   imageId={currentOrganization.imageId}
-                  alt="img"
+                  alt=""
                   className="size-8 rounded-sm border object-cover"
                   updatedAt={currentOrganization.updatedAt}
                 />
@@ -157,7 +157,7 @@ export default function OrganizationSelector() {
                 ) : (
                   <Image
                     imageId={organization.imageId}
-                    alt="img"
+                    alt=""
                     className="size-6 rounded-sm border object-cover"
                     updatedAt={organization.updatedAt}
                   />

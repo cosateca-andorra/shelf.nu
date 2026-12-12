@@ -89,7 +89,7 @@ export function UserContactDetailsForm({
               validationErrors?.street?.message || zo.errors.street()?.message
             }
             hideLabel
-            placeholder="123 Main Street"
+            placeholder={t("shared.examples.street")}
             required={zodFieldIsRequired(
               UserContactDetailsFormSchema.shape.street
             )}
@@ -109,7 +109,7 @@ export function UserContactDetailsForm({
             name={zo.fields.city()}
             defaultValue={user?.contact?.city || undefined}
             error={validationErrors?.city?.message || zo.errors.city()?.message}
-            placeholder="San Francisco"
+            placeholder={t("shared.examples.city")}
             required={zodFieldIsRequired(
               UserContactDetailsFormSchema.shape.city
             )}
@@ -135,7 +135,7 @@ export function UserContactDetailsForm({
                 validationErrors?.stateProvince?.message ||
                 zo.errors.stateProvince()?.message
               }
-              placeholder="California"
+              placeholder={t("shared.examples.state")}
               required={zodFieldIsRequired(
                 UserContactDetailsFormSchema.shape.stateProvince
               )}
@@ -179,7 +179,7 @@ export function UserContactDetailsForm({
               validationErrors?.countryRegion?.message ||
               zo.errors.countryRegion()?.message
             }
-            placeholder="United States"
+            placeholder={t("shared.examples.country")}
             required={zodFieldIsRequired(
               UserContactDetailsFormSchema.shape.countryRegion
             )}

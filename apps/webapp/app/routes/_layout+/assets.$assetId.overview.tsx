@@ -1075,7 +1075,7 @@ export default function AssetOverview() {
             <ul className="item-information">
               <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                 <span className="w-1/4 text-[14px] font-medium text-gray-900 md:min-w-min md:pr-4">
-                  ID
+                  {t("assets.columnLabels.id")}
                 </span>
                 <div className="mt-1 w-3/5 text-gray-600 md:mt-0">
                   {asset?.id}
@@ -1373,7 +1373,7 @@ export default function AssetOverview() {
                    * the numeric keypad.
                    */
                   <Input
-                    label="Value"
+                    label={t("assets.overview.value")}
                     hideLabel
                     type="text"
                     inputMode="decimal"
@@ -1699,7 +1699,7 @@ export default function AssetOverview() {
                                     variant="link"
                                     className="text-xs font-normal text-gray-500 underline hover:text-gray-700"
                                   >
-                                    Move
+                                    {t("assets.overview.move")}
                                   </Button>
                                 }
                               />
@@ -1812,7 +1812,7 @@ export default function AssetOverview() {
                                       target="_blank"
                                       className="shrink-0 rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700 no-underline hover:bg-blue-100 hover:text-blue-800"
                                     >
-                                      via kit
+                                      {t("assets.overview.viaKit")}
                                     </Button>
                                   </TooltipTrigger>
                                   <TooltipContent
@@ -1876,7 +1876,7 @@ export default function AssetOverview() {
                                     variant="link"
                                     className="text-xs font-normal text-gray-500 underline hover:text-gray-700"
                                   >
-                                    Move
+                                    {t("assets.overview.move")}
                                   </Button>
                                 }
                               />

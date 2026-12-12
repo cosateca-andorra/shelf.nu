@@ -655,7 +655,8 @@
       "noAddress": "Cap adreça proporcionada",
       "profileAlt": "Perfil del membre de l'equip",
       "viewBookingsOf": "Mostra les reserves de {{name}}",
-      "viewAssetsHeldBy": "Mostra els actius en custòdia de {{name}}"
+      "viewAssetsHeldBy": "Mostra els actius en custòdia de {{name}}",
+      "notesNoPermission": "No tens permís per veure les notes de l'usuari"
     },
     "emails": {
       "notAllowed": "No permès",
@@ -680,7 +681,25 @@
       "saving": "Desant...",
       "preview": "Previsualització",
       "desktop": "Ordinador",
-      "mobile": "Mòbil"
+      "mobile": "Mòbil",
+      "sample": {
+        "from": "De:",
+        "to": "Per a:",
+        "subjectLabel": "Assumpte:",
+        "subject": "✅ Reserva confirmada (Reserva d'equipament d'oficina) - shelf.nu",
+        "logoAlt": "Logotip de Shelf",
+        "heading": "Reserva per a Jane Doe",
+        "reservedBy": "Reservada per:",
+        "reservedByValue": "John Smith el 14/01/26, 15:30",
+        "bookingLine": "Reserva d'equipament d'oficina | 3 actius",
+        "custodian": "Custodi:",
+        "custodianValue": "Jane Doe",
+        "fromValue": "15/01/26, 9:00",
+        "toValue": "17/01/26, 17:00",
+        "view": "Mostra la reserva a l'aplicació",
+        "footer": "Aquest correu s'ha enviat a {{email}} perquè forma part de l'espai de treball <b>\"{{workspace}}\"</b>.",
+        "copyright": "© 2026 Shelf.nu"
+      }
     },
     "bookingsSettings": {
       "notAllowed": "No permès",
@@ -887,7 +906,8 @@
       "noNotesBody": "Aquest usuari no té notes d'administració<br/>en aquest espai de treball.",
       "ssoUser": "Usuari SSO",
       "ssoHelp": "Aquest usuari fa servir l'inici de sessió únic (SSO) per entrar a Shelf. El seu accés el gestiona un proveïdor d'identitat extern. A cada intent d'inici de sessió es tornen a validar els permisos i l'accés. Si el vols eliminar immediatament, fes servir l'acció de revocar l'accés a Shelf. Encara l'hauràs d'eliminar de l'IDP per completar-ho.",
-      "noteActions": "Accions de la nota"
+      "noteActions": "Accions de la nota",
+      "ssoBadge": "SSO"
     }
   }
 }

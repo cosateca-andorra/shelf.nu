@@ -156,7 +156,7 @@ export default function AssetModelForm({ assetModel }: AssetModelFormProps) {
             disabled={disabled}
             error={validationErrors?.name?.message || zo.errors.name()?.message}
             className="w-full"
-            placeholder="e.g. MacBook Pro 16-inch"
+            placeholder={t("assets.amodel.nameExample")}
             defaultValue={assetModel?.name || ""}
             required={true}
           />

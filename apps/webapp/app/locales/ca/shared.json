@@ -76,7 +76,8 @@
     },
     "reorder": {
       "ariaLabel": "Reordena {{label}}",
-      "title": "Arrossega per reordenar o fes servir Alt+fletxes"
+      "title": "Arrossega per reordenar o fes servir Alt+fletxes",
+      "hint": "Arrossega o fes servir Alt + ↑ / ↓ per reordenar"
     },
     "typeToConfirm": {
       "instruction": "Per confirmar, escriu <b>{{target}}</b> a sota.",
@@ -478,6 +479,21 @@
     },
     "filterPreview": {
       "none": "Cap filtre ni ordenació activa"
+    },
+    "logo": {
+      "shelf": "Logotip de Shelf",
+      "generic": "logotip"
+    },
+    "examples": {
+      "email": "nom@exemple.cat",
+      "domain": "elteudomini.cat",
+      "street": "Carrer Major, 123",
+      "city": "Barcelona",
+      "state": "Catalunya",
+      "country": "Espanya",
+      "firstName": "Marta",
+      "lastName": "Puig",
+      "company": "La Meva Empresa SL"
     }
   }
 }

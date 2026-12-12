@@ -68,9 +68,10 @@ ReorderHandle.displayName = "ReorderHandle";
  * all times so sighted keyboard users can find it before they reach a handle.
  */
 export function ReorderHint({ className }: { className?: string }) {
+  const { t } = useTranslation();
   return (
     <div className={tw("text-xs text-gray-400", className)}>
-      Drag or Alt + ↑ / ↓ to reorder
+      {t("shared.reorder.hint")}
     </div>
   );
 }

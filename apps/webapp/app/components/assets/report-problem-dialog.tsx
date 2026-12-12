@@ -11,7 +11,7 @@
  */
 import type { FormEvent } from "react";
 import { useReducer } from "react";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import Input from "~/components/forms/input";
 import { Button } from "~/components/shared/button";
@@ -185,10 +185,14 @@ export function ReportProblemDialog({
             {sent ? (
               <span role="status">{reportSentMessage(emailed)}</span>
             ) : (
-              <>
-                Tell the {PROBLEM_REPORT_AUDIENCE} of this workspace what is
-                wrong with <strong>{assetTitle}</strong>.
-              </>
+              <Trans
+                i18nKey="assets.report.tellAudience"
+                values={{
+                  audience: PROBLEM_REPORT_AUDIENCE,
+                  title: assetTitle,
+                }}
+                components={{ strong: <strong /> }}
+              />
             )}
           </AlertDialogDescription>
         </AlertDialogHeader>

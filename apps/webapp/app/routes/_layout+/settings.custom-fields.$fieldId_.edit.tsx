@@ -1,5 +1,6 @@
 import { CustomFieldType } from "@prisma/client";
 import { useAtomValue } from "jotai";
+import { Trans } from "react-i18next";
 import type {
   ActionFunctionArgs,
   MetaFunction,
@@ -40,7 +41,11 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export const handle = {
-  breadcrumb: () => <span>Edit</span>,
+  breadcrumb: () => (
+    <span>
+      <Trans i18nKey="assets.cfield.edit" />
+    </span>
+  ),
 };
 
 export async function loader({ context, request, params }: LoaderFunctionArgs) {

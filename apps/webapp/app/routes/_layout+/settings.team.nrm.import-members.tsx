@@ -32,6 +32,12 @@ import {
 import { requirePermission } from "~/utils/roles.server";
 import { assertUserCanImportNRM } from "~/utils/subscription.server";
 
+/**
+ * The phrase typed to confirm the import. It stays "I AGREE" in every
+ * language: the translated instructions quote it, and the check compares it.
+ */
+const AGREE_PHRASE = "I AGREE" as const;
+
 export const meta = () => [{ title: appendToMetaTitle("Import team members") }];
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
@@ -135,12 +141,12 @@ export default function ImportNRMs() {
 
 function ImportForm() {
   const { t } = useTranslation();
-  const [agreed, setAgreed] = useState<"I AGREE" | "">("");
+  const [agreed, setAgreed] = useState<typeof AGREE_PHRASE | "">("");
   const formRef = useRef<HTMLFormElement>(null);
   const fetcher = useFetcher<typeof action>();
 
   const { data, state } = fetcher;
-  const disabled = isFormProcessing(state) || agreed !== "I AGREE";
+  const disabled = isFormProcessing(state) || agreed !== AGREE_PHRASE;
   const isSuccessful = data && !data.error && data.success;
 
   /** We use a controlled field for the file, because of the confirmation dialog we have.
@@ -199,8 +205,8 @@ function ImportForm() {
                   name="agree"
                   value={agreed}
                   onChange={(e) => setAgreed(e.target.value as any)}
-                  placeholder="I AGREE"
-                  pattern="^I AGREE$" // We use a regex to make sure the user types the exact string
+                  placeholder={AGREE_PHRASE}
+                  pattern={`^${AGREE_PHRASE}$`} // We use a regex to make sure the user types the exact string
                   required
                 />
               </>

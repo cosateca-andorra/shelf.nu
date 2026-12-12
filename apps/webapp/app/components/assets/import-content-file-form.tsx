@@ -29,6 +29,12 @@ import {
 import When from "../when/when";
 
 /**
+ * The phrase typed to confirm the import. It stays "I AGREE" in every
+ * language: the translated instructions quote it, and the check compares it.
+ */
+const AGREE_PHRASE = "I AGREE";
+
+/**
  * File upload form with confirmation dialog for CSV asset import.
  * Handles file selection, "I AGREE" confirmation, and displays
  * import errors or success state.
@@ -46,7 +52,7 @@ export const FileForm = ({ intent }: { intent: string }) => {
 
   const { data } = fetcher;
   const isSubmitting = useDisabled(fetcher);
-  const disabled = isSubmitting || agreed !== "I AGREE";
+  const disabled = isSubmitting || agreed !== AGREE_PHRASE;
   const isSuccessful = data && !data.error;
 
   // Focus the "I AGREE" confirmation input when the dialog opens (replaces
@@ -124,8 +130,8 @@ export const FileForm = ({ intent }: { intent: string }) => {
                   name="agree"
                   value={agreed}
                   onChange={(e) => setAgreed(e.target.value.toUpperCase())}
-                  placeholder="I AGREE"
-                  pattern="^I AGREE$" // We use a regex to make sure the user types the exact string
+                  placeholder={AGREE_PHRASE}
+                  pattern={`^${AGREE_PHRASE}$`} // We use a regex to make sure the user types the exact string
                   required
                   onKeyDown={(e) => {
                     if (e.key == "Enter") {

@@ -255,7 +255,7 @@ export default function IndexLoginForm() {
             ref={emailInputRef}
             data-test-id="email"
             label={t("auth.fields.email")}
-            placeholder="zaans@huisje.com"
+            placeholder={t("shared.examples.email")}
             required
             name={zo.fields.email()}
             type="email"

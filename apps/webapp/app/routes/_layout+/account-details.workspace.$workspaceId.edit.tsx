@@ -1,6 +1,7 @@
 import { Currency, OrganizationType } from "@prisma/client";
 import { parseFormData } from "@remix-run/form-data-parser";
 import { useAtomValue } from "jotai";
+import { Trans } from "react-i18next";
 import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
@@ -174,7 +175,11 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export const handle = {
-  breadcrumb: () => <span>Edit</span>,
+  breadcrumb: () => (
+    <span>
+      <Trans i18nKey="settings.workspaces.edit" />
+    </span>
+  ),
 };
 
 export async function action({ context, request, params }: ActionFunctionArgs) {

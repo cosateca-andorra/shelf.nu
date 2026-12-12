@@ -149,9 +149,8 @@ export function PreferredBarcodeSelector({
     );
     return (
       <p className="text-sm text-gray-500">
-        This asset has no barcodes yet, so there's nothing to override.{" "}
-        {emptyStateSecondary} Add a barcode in the section above and save the
-        asset — it will become selectable here on your next edit.
+        {t("assets.barcodePref.emptyIntro")} {emptyStateSecondary}{" "}
+        {t("assets.barcodePref.emptyHint")}
       </p>
     );
   }
@@ -184,7 +183,7 @@ export function PreferredBarcodeSelector({
         value=""
         checked={selectedId === ""}
         onSelect={setSelectedId}
-        primary="Workspace default"
+        primary={t("assets.barcodePref.workspaceDefault")}
         secondary={workspaceDefaultSecondary}
         preview={workspaceDefaultPreview}
       />

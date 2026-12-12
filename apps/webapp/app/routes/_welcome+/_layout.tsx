@@ -18,7 +18,7 @@ export default function OnboardingLayout() {
         </div>
         <img
           src="/static/images/bg-overlay1.png"
-          alt="bg-overlay"
+          alt=""
           className="absolute right-0 top-0 -z-10 size-full object-cover"
         />
       </main>

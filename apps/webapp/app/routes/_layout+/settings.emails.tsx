@@ -15,7 +15,7 @@ import type { HeaderData } from "~/components/layout/header/types";
 import { Button } from "~/components/shared/button";
 import { CardTitle } from "~/components/shared/card";
 import { useDisabled } from "~/hooks/use-disabled";
-import { translateMessage } from "~/i18n";
+import { createI18n, DEFAULT_LANGUAGE, translateMessage } from "~/i18n";
 import { getT } from "~/i18n.server";
 import { EMAIL_FOOTER_MAX_LENGTH } from "~/modules/email-footer/constants";
 import { processEmailFooter } from "~/modules/email-footer/email-footer-validator.server";
@@ -328,7 +328,20 @@ const EMAIL_PREVIEW_VIEW_BUTTON_STYLE = {
   marginBottom: "32px",
 } as const;
 
-/** Static email preview mimicking the booking email template */
+/** Sender and recipient addresses the preview shows. Addresses, not words. */
+const PREVIEW_SENDER = "Shelf <notifications@shelf.nu>";
+const PREVIEW_RECIPIENT = "jane@example.com";
+
+/** Emails are sent in the default language, so the preview body uses it. */
+const emailI18n = createI18n(DEFAULT_LANGUAGE);
+
+/**
+ * Static email preview mimicking the booking email template.
+ *
+ * The window chrome (From, To, Subject) follows the viewer's language. The
+ * email body renders in the language emails are sent in, which is the
+ * default one, so the preview matches what recipients receive.
+ */
 function EmailPreview({
   footerText,
   organizationName,
@@ -338,6 +351,8 @@ function EmailPreview({
   organizationName: string;
   previewMode: "desktop" | "mobile";
 }) {
+  const { t } = useTranslation();
+  const emailT = emailI18n.t;
   const isMobile = previewMode === "mobile";
 
   return (
@@ -355,19 +370,23 @@ function EmailPreview({
       {/* Email header — From / To / Subject */}
       <div className="border-b border-gray-200 bg-gray-100 px-5 py-3 text-[13px] leading-relaxed text-gray-600">
         <p>
-          <span className="text-gray-400">From:</span>{" "}
-          <span className="text-gray-700">
-            Shelf &lt;notifications@shelf.nu&gt;
-          </span>
+          <span className="text-gray-400">
+            {t("settings.emails.sample.from")}
+          </span>{" "}
+          <span className="text-gray-700">{PREVIEW_SENDER}</span>
         </p>
         <p>
-          <span className="text-gray-400">To:</span>{" "}
-          <span className="text-gray-700">jane@example.com</span>
+          <span className="text-gray-400">
+            {t("settings.emails.sample.to")}
+          </span>{" "}
+          <span className="text-gray-700">{PREVIEW_RECIPIENT}</span>
         </p>
         <p>
-          <span className="text-gray-400">Subject:</span>{" "}
+          <span className="text-gray-400">
+            {t("settings.emails.sample.subjectLabel")}
+          </span>{" "}
           <span className="text-gray-700">
-            ✅ Booking reserved (Office Equipment Booking) - shelf.nu
+            {emailT("settings.emails.sample.subject")}
           </span>
         </p>
       </div>
@@ -402,7 +421,7 @@ function EmailPreview({
             >
               <img
                 src="/static/images/logo-full-color(x2).png"
-                alt="Shelf logo"
+                alt={emailT("settings.emails.sample.logoAlt")}
                 style={{ height: "32px", width: "auto" }}
               />
             </div>
@@ -417,13 +436,13 @@ function EmailPreview({
                   marginBottom: "16px",
                 }}
               >
-                Booking reservation for Jane Doe
+                {emailT("settings.emails.sample.heading")}
               </h1>
               <p style={{ fontSize: "16px", color: "#344054" }}>
                 <span style={{ color: "#101828", fontWeight: "600" }}>
-                  Reserved by:
+                  {emailT("settings.emails.sample.reservedBy")}
                 </span>{" "}
-                John Smith on 01/14/26, 3:30 PM
+                {emailT("settings.emails.sample.reservedByValue")}
               </p>
               <h2
                 style={{
@@ -433,29 +452,31 @@ function EmailPreview({
                   marginBottom: "16px",
                 }}
               >
-                Office Equipment Booking | 3 assets
+                {emailT("settings.emails.sample.bookingLine")}
               </h2>
               <p style={{ fontSize: "16px", color: "#344054" }}>
                 <span style={{ color: "#101828", fontWeight: "600" }}>
-                  Custodian:
+                  {emailT("settings.emails.sample.custodian")}
                 </span>{" "}
-                Jane Doe
+                {emailT("settings.emails.sample.custodianValue")}
               </p>
               <p style={{ fontSize: "16px", color: "#344054" }}>
                 <span style={{ color: "#101828", fontWeight: "600" }}>
-                  From:
+                  {emailT("settings.emails.sample.from")}
                 </span>{" "}
-                01/15/26, 9:00 AM
+                {emailT("settings.emails.sample.fromValue")}
               </p>
               <p style={{ fontSize: "16px", color: "#344054" }}>
-                <span style={{ color: "#101828", fontWeight: "600" }}>To:</span>{" "}
-                01/17/26, 5:00 PM
+                <span style={{ color: "#101828", fontWeight: "600" }}>
+                  {emailT("settings.emails.sample.to")}
+                </span>{" "}
+                {emailT("settings.emails.sample.toValue")}
               </p>
             </div>
 
             {/* View button */}
             <div style={EMAIL_PREVIEW_VIEW_BUTTON_STYLE}>
-              View booking in app
+              {emailT("settings.emails.sample.view")}
             </div>
 
             {/* Custom footer - live preview */}
@@ -482,14 +503,18 @@ function EmailPreview({
                 color: "#344054",
               }}
             >
-              This email was sent to jane@example.com because it is part of the
-              workspace{" "}
-              <span style={{ color: "#101828", fontWeight: "600" }}>
-                &quot;{organizationName}&quot;
-              </span>
-              .
-              <br /> If you think you weren&apos;t supposed to have received
-              this email please contact the owner of the workspace.
+              <Trans
+                i18n={emailI18n}
+                i18nKey="settings.emails.sample.footer"
+                values={{
+                  email: PREVIEW_RECIPIENT,
+                  workspace: organizationName,
+                }}
+                components={{
+                  b: <span style={{ color: "#101828", fontWeight: "600" }} />,
+                }}
+              />
+              <br /> {emailT("assets.reminderEmail.notMeant")}
             </p>
             <p
               style={{
@@ -498,7 +523,7 @@ function EmailPreview({
                 marginBottom: "32px",
               }}
             >
-              &copy; 2026 Shelf.nu
+              {emailT("settings.emails.sample.copyright")}
             </p>
           </div>
         </div>

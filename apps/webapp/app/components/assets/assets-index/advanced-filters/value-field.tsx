@@ -366,7 +366,8 @@ export function ValueField({
         return (
           <div className="relative">
             <div className="absolute left-2 top-1/2 z-50 -translate-y-1/2 text-gray-500">
-              SAM-
+              {/* The ID format's fixed prefix, not a word to translate. */}
+              {"SAM-"}
             </div>
             <Input
               {...commonInputProps}

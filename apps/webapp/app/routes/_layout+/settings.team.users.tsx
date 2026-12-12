@@ -134,7 +134,11 @@ export async function action({ context, request }: ActionFunctionArgs) {
 
 export const handle = {
   name: "settings.team.users",
-  breadcrumb: () => <Link to="/settings/team">Team</Link>,
+  breadcrumb: () => (
+    <Link to="/settings/team">
+      <Trans i18nKey="settings.team.title" />
+    </Link>
+  ),
 };
 
 export default function UserTeamSetting() {
@@ -315,7 +319,7 @@ const TeamMemberDetails = ({
   <div className="flex justify-between gap-3 p-4 md:justify-normal md:px-6">
     <div className="flex items-center gap-3">
       <div className="flex size-12 shrink-0 items-center justify-center">
-        <img src={details.img} alt="custodian" className="size-10 rounded" />
+        <img src={details.img} alt="" className="size-10 rounded" />
       </div>
       <div className="min-w-[130px]">
         <span className="word-break mb-1 block font-medium">

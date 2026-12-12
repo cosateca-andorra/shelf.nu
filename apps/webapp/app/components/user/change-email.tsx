@@ -174,7 +174,7 @@ export const ChangeEmailForm = ({ currentEmail }: { currentEmail: string }) => {
                   name={emailZo.fields.email()}
                   type="email"
                   autoComplete="email"
-                  placeholder="zaans@huisje.com"
+                  placeholder={t("shared.examples.email")}
                   disabled={disabled}
                   className="w-full"
                   label={t("settings.email.new")}
@@ -185,7 +185,7 @@ export const ChangeEmailForm = ({ currentEmail }: { currentEmail: string }) => {
                   name={emailZo.fields.confirmEmail()}
                   type="email"
                   autoComplete="email"
-                  placeholder="zaans@huisje.com"
+                  placeholder={t("shared.examples.email")}
                   disabled={disabled}
                   className="w-full"
                   label={t("settings.email.confirmNew")}

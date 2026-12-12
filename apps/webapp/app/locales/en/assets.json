@@ -402,7 +402,8 @@
       "editPlacements": "Edit placements",
       "currentlyUnplaced": "currently unplaced.",
       "placeThem": "Place them",
-      "inCustodyCount": "{{count}} in custody"
+      "inCustodyCount": "{{count}} in custody",
+      "move": "Move"
     },
     "activity": {
       "title": "{{title}}'s activity",
@@ -1243,7 +1244,17 @@
       "removing": "Removing...",
       "remove": "Remove",
       "adding": "Adding...",
-      "add": "Add"
+      "add": "Add",
+      "bySource": {
+        "consumeText": "These {{unit}} came from more than one location. Choose how many leave this custodian's hold from each, and how many of those were used up. Used-up units come off the location they were taken from and cannot be restored. Maximum: {{max}}.",
+        "releaseText": "These {{unit}} came from more than one location. Enter how many to release from each. Maximum: {{max}}.",
+        "unitsMax": "Units, max {{max}} {{unit}}",
+        "usedUp": "Of those, used up",
+        "lineMax": "{{label}}: max {{max}} {{unit}}",
+        "goBack": "{{quantity}} {{unit}} go back to where they came from.",
+        "willRemoveRest": "{{consumed}} of {{quantity}} {{unit}} will be removed from stock permanently; the remaining {{rest}} go back to where they came from.",
+        "atLeastOne": "Enter at least one unit."
+      }
     },
     "stock": {
       "shortBy": "{{label}} by {{count}}",
@@ -1310,7 +1321,8 @@
       "expectedBack": "Expected back",
       "expectedBackDate": ", expected back ",
       "backInService": "<b>{{title}}</b> goes back in service.",
-      "on": "on"
+      "on": "on",
+      "custodianAlt": "custodian"
     },
     "forms": {
       "assetModel": "Asset Model",
@@ -1432,7 +1444,8 @@
       "asset_other": "{{count}} assets",
       "fieldCount": "<b>{{label}}</b>: {{assets}}",
       "filling": "Filling...",
-      "fillBtn": "Fill empty fields on {{assets}}"
+      "fillBtn": "Fill empty fields on {{assets}}",
+      "nameExample": "e.g. MacBook Pro 16-inch"
     },
     "codes": {
       "addTo": "Add barcode to {{type}}",
@@ -1494,14 +1507,19 @@
       "close": "Close"
     },
     "barcodePref": {
-      "aria": "Preferred display code for this asset"
+      "aria": "Preferred display code for this asset",
+      "help": "<strong>Only needed if you want this asset to behave differently from the workspace default.</strong> Most assets should leave this on \"Workspace default\": it'll automatically use your workspace's <anchor>preferred display code setting</anchor>. Pick a specific barcode below to override that for this asset (useful when an asset has multiple barcodes of the same type and you want one in particular).",
+      "emptyIntro": "This asset has no barcodes yet, so there's nothing to override.",
+      "emptyHint": "Add a barcode in the section above and save the asset: it will become selectable here on your next edit.",
+      "workspaceDefault": "Workspace default"
     },
     "report": {
       "label": "What is wrong?",
       "placeholder": "For example: the battery does not charge.",
       "close": "Close",
       "sending": "Sending...",
-      "send": "Send"
+      "send": "Send",
+      "tellAudience": "Tell the {{audience}} of this workspace what is wrong with <strong>{{title}}</strong>."
     },
     "pages": {
       "addTitle": "Add to Existing Booking",
@@ -1532,7 +1550,26 @@
       "unplacedHint": "Units not placed at any location stay in the unplaced pool. Use the location's manage-assets picker to spread across multiple locations.",
       "multiNotice": "<b>Multi-placement notice:</b> This asset is currently placed at {{count}} locations. Saving will replace all placements with a single placement at the selected location. Use the location's manage-assets picker if you want to keep multiple placements.",
       "manage": "Manage placements",
-      "units": "units"
+      "units": "units",
+      "manageQtyText": "Spread this asset across one or more locations. Units not placed anywhere stay in the unplaced pool.",
+      "manageSingleText": "Set the single location this asset sits at.",
+      "notesNoPermission": "You are not allowed to view notes"
+    },
+    "oos": {
+      "description": "Nothing new can start on <strong>{{title}}</strong> (no custody, booking or check-out) until it is put back in service. Anything already running can still end.",
+      "reasonPlaceholder": "For example: the screen is cracked, sent for repair.",
+      "reasonHint": "Between {{min}} and {{max}} characters. Everyone who can see the asset can read it.",
+      "checkingImpact": "Checking which bookings hold this asset...",
+      "impactFailed": "Could not check which bookings hold this asset. Any that do are not changed, but cannot be reserved or checked out until it is back in service."
+    },
+    "reminderEmail": {
+      "title": "Asset Reminder Notice",
+      "intro": "Hi {{name}}, your asset reminder date has been reached. Please perform the required actions for this alert.",
+      "imageAlt": "asset",
+      "open": "Open asset page",
+      "ownerNote": "You are receiving this email because the original person was removed from workspace <b>{{workspace}}</b>.",
+      "sentTo": "This email was sent to <b>{{email}}</b> because it is part of the Shelf workspace <b>{{workspace}}</b>.",
+      "notMeant": "If you think you weren't supposed to have received this email please contact the owner of the workspace."
     }
   }
 }
