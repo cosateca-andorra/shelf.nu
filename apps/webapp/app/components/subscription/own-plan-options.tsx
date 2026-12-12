@@ -12,6 +12,8 @@
  * @see {@link file://./prices.tsx}
  * @see {@link file://./../../routes/_layout+/account-details.subscription.tsx}
  */
+import type { TFunction } from "i18next";
+import { useTranslation } from "react-i18next";
 import { Button } from "~/components/shared/button";
 import type { PriceWithProduct } from "./prices";
 import { WorkspacePlanBadge } from "./workspace-plans-table";
@@ -47,7 +49,7 @@ export function findYearlyPriceForTier(
  *
  * @param price - The yearly price to format
  */
-function formatYearlyFrom(price: PriceWithProduct | undefined) {
+function formatYearlyFrom(t: TFunction, price: PriceWithProduct | undefined) {
   if (!price || price.unit_amount == null) {
     return null;
   }
@@ -56,7 +58,7 @@ function formatYearlyFrom(price: PriceWithProduct | undefined) {
     currency: price.currency,
     maximumFractionDigits: 0,
   });
-  return `from ${amount}/yr`;
+  return t("settings.subscription.fromYear", { amount });
 }
 
 /**
@@ -79,14 +81,21 @@ export function OwnPlanOptions({
   showPersonalUpgrade?: boolean;
   onComparePlans: () => void;
 }) {
-  const teamPrice = formatYearlyFrom(findYearlyPriceForTier(prices, "tier_2"));
-  const plusPrice = formatYearlyFrom(findYearlyPriceForTier(prices, "tier_1"));
+  const { t } = useTranslation();
+  const teamPrice = formatYearlyFrom(
+    t,
+    findYearlyPriceForTier(prices, "tier_2")
+  );
+  const plusPrice = formatYearlyFrom(
+    t,
+    findYearlyPriceForTier(prices, "tier_1")
+  );
 
   return (
     <section>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-gray-600">
-          You don't pay for any subscriptions yet. Want something of your own?
+          {t("settings.subscription.noSubsYet")}
         </p>
         <Button
           type="button"
@@ -94,7 +103,7 @@ export function OwnPlanOptions({
           className="w-auto"
           onClick={onComparePlans}
         >
-          Compare all plans
+          {t("settings.subscription.compare")}
         </Button>
       </div>
 
@@ -102,17 +111,18 @@ export function OwnPlanOptions({
         <div className="flex flex-col gap-3 rounded border border-gray-300 bg-white p-4">
           <div className="flex items-center gap-2">
             <h4 className="font-semibold text-gray-900">
-              Start your own Team workspace
+              {t("settings.subscription.startOwnTeam")}
             </h4>
             <WorkspacePlanBadge label="Team" />
           </div>
           <p className="text-sm text-gray-600">
-            A new workspace that you own and pay for, with its own team members.
-            It doesn't change anything in {currentWorkspaceName}.
+            {t("settings.subscription.ownTeamHelp", {
+              name: currentWorkspaceName,
+            })}
           </p>
           <div className="mt-auto flex flex-wrap items-center gap-3">
             <Button type="button" variant="primary" onClick={onComparePlans}>
-              Start a Team workspace
+              {t("settings.subscription.startTeam")}
             </Button>
             {teamPrice ? (
               <span className="text-sm text-gray-500">{teamPrice}</span>
@@ -124,13 +134,14 @@ export function OwnPlanOptions({
           <div className="flex flex-col gap-3 rounded border border-gray-300 bg-white p-4">
             <div className="flex items-center gap-2">
               <h4 className="font-semibold text-gray-900">
-                Upgrade your personal workspace
+                {t("settings.subscription.upgradePersonal")}
               </h4>
               <WorkspacePlanBadge label="Plus" />
             </div>
             <p className="text-sm text-gray-600">
-              More features for the workspace only you use. Your access in{" "}
-              {currentWorkspaceName} stays the same.
+              {t("settings.subscription.personalHelp", {
+                name: currentWorkspaceName,
+              })}
             </p>
             <div className="mt-auto flex flex-wrap items-center gap-3">
               <Button
@@ -138,7 +149,7 @@ export function OwnPlanOptions({
                 variant="secondary"
                 onClick={onComparePlans}
               >
-                Upgrade to Plus
+                {t("settings.subscription.upgradeToPlus")}
               </Button>
               {plusPrice ? (
                 <span className="text-sm text-gray-500">{plusPrice}</span>

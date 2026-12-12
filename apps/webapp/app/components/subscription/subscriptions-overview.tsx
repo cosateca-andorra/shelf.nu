@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
 import { useMemo } from "react";
 import { InfoIcon } from "lucide-react";
+import { Trans, useTranslation } from "react-i18next";
 import { useRouteLoaderData } from "react-router";
 import type Stripe from "stripe";
+import { translateMessage } from "~/i18n";
 import type { loader as layoutLoader } from "~/routes/_layout+/_layout";
 import type { CustomerWithSubscriptions } from "~/utils/stripe.server";
 import { tw } from "~/utils/tw";
@@ -33,6 +35,7 @@ export function SubscriptionsOverview({
    * Pass the viewed user's organizations when rendering in admin context. */
   organizations?: { id: string; name: string }[];
 }) {
+  const { t } = useTranslation();
   // Separate subscriptions into workspace plans and addons
   const { workspaceSubscriptions, addonSubscriptions } = useMemo(() => {
     const workspace: Stripe.Subscription[] = [];
@@ -66,12 +69,7 @@ export function SubscriptionsOverview({
   }, [subscriptions, prices]);
 
   if (!customer) {
-    return (
-      <div>
-        Your account doesn't have a customer id. Please contact support to get
-        this issue resolved
-      </div>
-    );
+    return <div>{t("settings.subscription.noCustomer")}</div>;
   }
 
   // Calculate group totals (include all non-canceled subscriptions)
@@ -98,7 +96,7 @@ export function SubscriptionsOverview({
       {workspaceSubscriptions.length > 0 && (
         <div>
           <h4 className="mb-3 text-sm font-medium uppercase text-gray-500">
-            Workspace Subscriptions
+            {t("settings.subscription.workspaceSubs")}
           </h4>
           {workspaceSubscriptions.map((subscription) => (
             <SubscriptionBox
@@ -110,7 +108,7 @@ export function SubscriptionsOverview({
             />
           ))}
           <div className="mt-2 text-right font-medium">
-            Subtotal:{" "}
+            {t("settings.subscription.subtotal")}{" "}
             {new Intl.NumberFormat("en-US", {
               style: "currency",
               currency: "USD",
@@ -122,7 +120,7 @@ export function SubscriptionsOverview({
       {addonSubscriptions.length > 0 && (
         <div>
           <h4 className="mb-3 text-sm font-medium uppercase text-gray-500">
-            Add-ons
+            {t("settings.subscription.addons")}
           </h4>
           {addonSubscriptions.map((subscription) => (
             <SubscriptionBox
@@ -134,7 +132,7 @@ export function SubscriptionsOverview({
             />
           ))}
           <div className="mt-2 text-right font-medium">
-            Subtotal:{" "}
+            {t("settings.subscription.subtotal")}{" "}
             {new Intl.NumberFormat("en-US", {
               style: "currency",
               currency: "USD",
@@ -186,6 +184,7 @@ function Item({
   };
   organizations?: { id: string; name: string }[];
 }) {
+  const { t } = useTranslation();
   const interval = item.price?.recurring?.interval;
   const isLegacyPricing = item?.price?.metadata?.legacy === "true";
   const subscriptionPrice = findPriceById(prices, item.price.id);
@@ -205,8 +204,8 @@ function Item({
       return product.name;
     }
     // Last resort: use nickname from price or generic label
-    return item.price?.nickname || "Subscription";
-  }, [subscriptionPrice, item.price]);
+    return item.price?.nickname || t("settings.subscription.subscription");
+  }, [subscriptionPrice, item.price, t]);
 
   // Look up workspace name for addon subscriptions.
   // Prefer explicit organizations prop (used in admin context for the viewed user's orgs),
@@ -240,31 +239,43 @@ function Item({
     // Determine the display name based on tier or product name
     const displayName =
       planTier === "tier_2"
-        ? "Team plan"
+        ? t("settings.subscription.teamPlan")
         : planTier === "tier_1"
-        ? "Plus plan"
+        ? t("settings.subscription.plusPlan")
         : productName;
 
     const arr: { id: string; content: string | ReactNode }[] = [
       { id: "displayName", content: displayName },
       {
         id: "status",
-        content: formatSubscriptionStatus(subscription.status),
+        content: translateMessage(
+          t,
+          formatSubscriptionStatus(subscription.status)
+        ),
       },
       {
         id: "billing",
-        content: interval === "year" ? "Yearly billing" : "Monthly billing",
+        content:
+          interval === "year"
+            ? t("settings.subscription.yearlyBilling")
+            : t("settings.subscription.monthlyBilling"),
       },
     ];
     if (workspaceName) {
-      arr.push({ id: "workspace", content: `Workspace: ${workspaceName}` });
+      arr.push({
+        id: "workspace",
+        content: t("settings.subscription.workspaceName", {
+          name: workspaceName,
+        }),
+      });
     }
     if (isLegacyPricing) {
       arr.unshift({
         id: "legacyPricing",
         content: (
           <div className="flex items-center gap-1">
-            <span>Legacy pricing</span> <LegacyPricingTooltip />
+            <span>{t("settings.subscription.legacyPricing")}</span>{" "}
+            <LegacyPricingTooltip />
           </div>
         ),
       });
@@ -277,6 +288,7 @@ function Item({
     subscription.status,
     isLegacyPricing,
     workspaceName,
+    t,
   ]);
 
   return (
@@ -300,32 +312,42 @@ function Item({
           <div className="flex gap-2">
             {/* Start */}
             <div>
-              <span className="font-medium">ACQUIRED ON:</span>{" "}
+              <span className="font-medium">
+                {t("settings.subscription.acquiredOn")}
+              </span>{" "}
               <DateS date={new Date(subscription.created * 1000)} />
             </div>{" "}
             {/* End */}
             <div>
               {isTrial && (
                 <>
-                  <span className="font-medium">DAYS LEFT ON TRIAL:</span>{" "}
+                  <span className="font-medium">
+                    {t("settings.subscription.daysLeft")}
+                  </span>{" "}
                   {calculateDaysLeft(subscription.trial_end as number)}
                 </>
               )}
               {isActive && (
                 <>
-                  <span className="font-medium">RENEWS ON:</span>{" "}
+                  <span className="font-medium">
+                    {t("settings.subscription.renewsOn")}
+                  </span>{" "}
                   <DateS date={new Date(item.current_period_end * 1000)} />
                 </>
               )}
               {isPaused && (
                 <>
-                  <span className="font-medium">PAUSED ON:</span>{" "}
+                  <span className="font-medium">
+                    {t("settings.subscription.pausedOn")}
+                  </span>{" "}
                   <DateS date={new Date(item.current_period_end * 1000)} />
                 </>
               )}
             </div>
             <div>
-              <span className="font-medium">QUANTITY:</span>{" "}
+              <span className="font-medium">
+                {t("settings.subscription.quantity")}
+              </span>{" "}
               {(item?.quantity as number) || 1}
             </div>
           </div>
@@ -372,27 +394,28 @@ function SubscriptionCost({
   isTrial,
   trialEnded,
 }: SubscriptionCostProps) {
+  const { t } = useTranslation();
   /** Cost for singular price. To get the total we still need to multiply by quantity */
   if (trialEnded) {
     return (
       <>
-        <div>Trial ended</div>
+        <div>{t("settings.subscription.trialEnded")}</div>
 
         <div className="text-gray-500">
           <CustomerPortalForm
-            buttonText="Add payment"
+            buttonText={t("settings.subscription.addPayment")}
             buttonProps={{
               variant: "link",
               className: tw("font-normal underline"),
             }}
             className="inline"
           />{" "}
-          information to start subscription.
+          {t("settings.subscription.toStart")}
         </div>
       </>
     );
   }
-  if (isPaused) return <>Paused</>;
+  if (isPaused) return <>{t("settings.subscription.paused")}</>;
   return (
     <>
       <div>
@@ -405,7 +428,7 @@ function SubscriptionCost({
 
       {isTrial && (
         <div className="text-gray-500">
-          after trial ends <TrialPaymentTooltip />
+          {t("settings.subscription.afterTrial")} <TrialPaymentTooltip />
         </div>
       )}
     </>
@@ -413,6 +436,7 @@ function SubscriptionCost({
 }
 
 function TrialPaymentTooltip() {
+  const { t } = useTranslation();
   return (
     <TooltipProvider delayDuration={100}>
       <Tooltip>
@@ -423,11 +447,9 @@ function TrialPaymentTooltip() {
         </TooltipTrigger>
         <TooltipContent side="bottom" className="max-w-[300px]">
           <p className="text-sm">
-            You will not be automatically charged when your trial ends, unless
-            you have already added your payment information. To manage your
-            payment methods, please go to the{" "}
+            {t("settings.subscription.trialTooltip")}{" "}
             <CustomerPortalForm
-              buttonText="customer portal"
+              buttonText={t("settings.subscription.customerPortal")}
               className={tw("inline")}
               buttonProps={{
                 variant: "link",
@@ -452,18 +474,19 @@ function LegacyPricingTooltip() {
         </TooltipTrigger>
         <TooltipContent side="bottom" className="max-w-[300px]">
           <p>
-            You are on a{" "}
-            <Button
-              to="https://www.shelf.nu/legacy-plan-faq"
-              target="_blank"
-              variant="link"
-            >
-              legacy pricing plan
-            </Button>
-            . We have since updated our pricing plans. <br />
-            You can view the new pricing plans in the customer portal. If you
-            cancel your subscription, you will not be able to renew it. For any
-            questions - get in touch with support
+            <Trans
+              i18nKey="settings.subscription.legacyTooltip"
+              components={{
+                a: (
+                  <Button
+                    to="https://www.shelf.nu/legacy-plan-faq"
+                    target="_blank"
+                    variant="link"
+                  />
+                ),
+                br: <br />,
+              }}
+            />
           </p>
         </TooltipContent>
       </Tooltip>

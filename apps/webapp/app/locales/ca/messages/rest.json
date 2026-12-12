@@ -98,5 +98,13 @@
   "Find assets that haven't been booked or checked out recently.": "Troba els actius que no s'han reservat ni lliurat recentment.",
   "Breakdown of assets by category, location, and status for inventory planning.": "Desglossament dels actius per categoria, ubicació i estat per planificar l'inventari.",
   "Live view of all assets currently in custody and their assigned team members.": "Vista en directe de tots els actius en custòdia i dels membres de l'equip assignats.",
-  "Track audit sessions: completion rate, overdue audits, and assets found missing.": "Fes el seguiment de les sessions d'auditoria: taxa de compleció, auditories endarrerides i actius desapareguts."
+  "Track audit sessions: completion rate, overdue audits, and assets found missing.": "Fes el seguiment de les sessions d'auditoria: taxa de compleció, auditories endarrerides i actius desapareguts.",
+  "Active": "Activa",
+  "Past due": "Vençuda",
+  "Unpaid": "Sense pagar",
+  "Canceled": "Cancel·lada",
+  "Incomplete": "Incompleta",
+  "Expired": "Caducada",
+  "Trialing": "En prova",
+  "Paused": "En pausa"
 }
