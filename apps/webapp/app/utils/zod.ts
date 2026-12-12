@@ -101,8 +101,8 @@ export const stringToJSONSchema = z
 export const PASSWORD_MAX_LENGTH = 72;
 
 /** User-facing message shown when a password exceeds {@link PASSWORD_MAX_LENGTH}. */
-export const PASSWORD_MAX_LENGTH_MESSAGE =
-  "Password cannot be longer than 72 characters.";
+/** Translation key; the shared input shows it translated. */
+export const PASSWORD_MAX_LENGTH_MESSAGE = "validation.passwordMax";
 
 /**
  * Shared validation schema for password *setter* flows (signup, onboarding,
@@ -120,9 +120,7 @@ export const PASSWORD_MAX_LENGTH_MESSAGE =
  * @returns A `z.ZodString` schema with a `min(8)` check and a UTF-8 byte-length
  *   refinement capped at {@link PASSWORD_MAX_LENGTH}.
  */
-export function passwordSchema(
-  minMessage = "Your password is too short. Min 8 characters are required."
-) {
+export function passwordSchema(minMessage = "validation.passwordMin") {
   return z
     .string()
     .min(8, minMessage)

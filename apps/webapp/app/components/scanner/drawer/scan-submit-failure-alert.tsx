@@ -19,6 +19,7 @@
  * @see {@link file://./../../../utils/scan-submit-failure.ts}
  */
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useActionData } from "react-router";
 import { Button } from "~/components/shared/button";
 import { useDisabled } from "~/hooks/use-disabled";
@@ -26,6 +27,7 @@ import {
   retiredScanSubmitFailureAtom,
   unconfirmedScanSaveAtom,
 } from "~/hooks/use-scan-draft";
+import { translateMessage } from "~/i18n";
 import type { ScanSubmitFailureKind } from "~/utils/scan-submit-failure";
 import { getScanSubmitFailure } from "~/utils/scan-submit-failure";
 
@@ -111,6 +113,7 @@ export function ScanSubmitFailureAlert({
 }: {
   savedCheck?: ScanSavedCheck;
 }) {
+  const { t } = useTranslation();
   const answered = getScanSubmitFailure(useActionData());
   const retired = useAtomValue(retiredScanSubmitFailureAtom);
   // A failure whose list was emptied belongs to no list on screen.
@@ -136,9 +139,11 @@ export function ScanSubmitFailureAlert({
         role="alert"
         className="mx-3 mt-2 rounded border border-warning-300 bg-warning-25 px-3 py-2 text-[13px] text-warning-800"
       >
-        <p className="font-semibold">{RESTORED_UNCONFIRMED_HEADLINE}</p>
+        <p className="font-semibold">
+          {translateMessage(t, RESTORED_UNCONFIRMED_HEADLINE)}
+        </p>
         <p>
-          {RESTORED_UNCONFIRMED_ADVICE}
+          {translateMessage(t, RESTORED_UNCONFIRMED_ADVICE)}
           {savedCheck ? <SavedCheckLink savedCheck={savedCheck} /> : null}
         </p>
       </div>
@@ -150,11 +155,13 @@ export function ScanSubmitFailureAlert({
       role="alert"
       className="mx-3 mt-2 rounded border border-warning-300 bg-warning-25 px-3 py-2 text-[13px] text-warning-800"
     >
-      <p className="font-semibold">{HEADLINES[failure.kind]}</p>
+      <p className="font-semibold">
+        {translateMessage(t, HEADLINES[failure.kind])}
+      </p>
       <p>
         {failure.status === TOO_LARGE_STATUS
-          ? TOO_LARGE_ADVICE
-          : ADVICE[failure.kind]}
+          ? translateMessage(t, TOO_LARGE_ADVICE)
+          : translateMessage(t, ADVICE[failure.kind])}
         {savedCheck &&
         !earlierSaveUnconfirmed &&
         failure.kind !== "rejected" ? (
@@ -163,7 +170,7 @@ export function ScanSubmitFailureAlert({
       </p>
       {earlierSaveUnconfirmed ? (
         <p>
-          {EARLIER_UNCONFIRMED_ADVICE}
+          {translateMessage(t, EARLIER_UNCONFIRMED_ADVICE)}
           {savedCheck ? <SavedCheckLink savedCheck={savedCheck} /> : null}
         </p>
       ) : null}
@@ -176,6 +183,7 @@ export function ScanSubmitFailureAlert({
  * new tab so the scanner, and its list, stay where they are.
  */
 function SavedCheckLink({ savedCheck }: { savedCheck: ScanSavedCheck }) {
+  const { t } = useTranslation();
   return (
     <>
       {" "}
@@ -186,7 +194,7 @@ function SavedCheckLink({ savedCheck }: { savedCheck: ScanSavedCheck }) {
         rel="noreferrer"
         className="inline text-[13px] font-semibold text-warning-800 underline"
       >
-        {savedCheck.label}
+        {translateMessage(t, savedCheck.label)}
       </Button>
     </>
   );

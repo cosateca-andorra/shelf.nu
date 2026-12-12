@@ -14,6 +14,7 @@
  */
 
 import type { ColumnDef } from "@tanstack/react-table";
+import { useTranslation } from "react-i18next";
 
 import { useCurrentOrganization } from "~/hooks/use-current-organization";
 import type { OverdueItemRow, ReportKpi } from "~/modules/reports/types";
@@ -22,7 +23,12 @@ import { formatCurrency } from "~/utils/currency";
 import { tw } from "~/utils/tw";
 
 import { ReportEmptyState } from "./report-empty-state";
-import { ReportTable, CurrencyCell, DateCell } from "./report-table";
+import {
+  ReportTable,
+  CurrencyCell,
+  DateCell,
+  ReportDays,
+} from "./report-table";
 
 /**
  * Column definitions for the Overdue Items table, declared at module scope
@@ -91,7 +97,7 @@ const OVERDUE_ITEMS_COLUMNS: ColumnDef<OverdueItemRow>[] = [
               : "bg-yellow-100 text-yellow-700"
           )}
         >
-          {days} days
+          <ReportDays count={days} />
         </span>
       );
     },
@@ -128,6 +134,7 @@ export function OverdueItemsContent({
   totalRows,
   onRowClick,
 }: Props) {
+  const { t } = useTranslation();
   const currentOrganization = useCurrentOrganization();
   const { locale } = useHints();
   const columns = OVERDUE_ITEMS_COLUMNS;
@@ -162,16 +169,15 @@ export function OverdueItemsContent({
             </div>
             <div className="flex flex-col">
               <span className="text-sm font-medium text-gray-700">
-                {assetsAtRisk === 1 ? "Asset" : "Assets"} Outstanding
+                {t("pages.reports.assetsOutstanding", { count: assetsAtRisk })}
               </span>
               {totalOverdue > 0 ? (
                 <span className="text-xs text-gray-500">
-                  across {totalOverdue} overdue booking
-                  {totalOverdue !== 1 ? "s" : ""}
+                  {t("pages.reports.acrossOverdue", { count: totalOverdue })}
                 </span>
               ) : (
                 <span className="text-xs text-green-600">
-                  All assets returned on time
+                  {t("pages.reports.allOnTime")}
                 </span>
               )}
             </div>
@@ -181,7 +187,9 @@ export function OverdueItemsContent({
           {totalOverdue > 0 && (
             <div className="flex gap-6 border-t border-gray-100 pt-3 md:border-l md:border-t-0 md:pl-6 md:pt-0">
               <div className="flex flex-col">
-                <span className="text-xs text-gray-500">Total Value</span>
+                <span className="text-xs text-gray-500">
+                  {t("pages.reports.totalValue")}
+                </span>
                 <span className="text-lg font-medium text-gray-900">
                   {valueAtRisk > 0
                     ? formatCurrency({
@@ -193,9 +201,13 @@ export function OverdueItemsContent({
                 </span>
               </div>
               <div className="flex flex-col">
-                <span className="text-xs text-gray-500">Longest Overdue</span>
+                <span className="text-xs text-gray-500">
+                  {t("pages.reports.longestOverdue")}
+                </span>
                 <span className="text-lg font-medium text-red-600">
-                  {longestOverdue > 0 ? `${longestOverdue} days` : "—"}
+                  {longestOverdue > 0
+                    ? t("pages.reports.days", { count: longestOverdue })
+                    : "—"}
                 </span>
               </div>
             </div>
@@ -207,7 +219,7 @@ export function OverdueItemsContent({
       <div className="rounded border border-gray-200 bg-white">
         <div className="flex items-center gap-2 border-b border-gray-100 px-4 py-3 md:px-6">
           <h3 className="text-sm font-semibold text-gray-900">
-            Overdue Bookings
+            {t("pages.reports.overdueBookings")}
           </h3>
           <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
             {totalRows}
@@ -221,8 +233,8 @@ export function OverdueItemsContent({
           emptyContent={
             <ReportEmptyState
               reason="no_data"
-              title="No items waiting"
-              description="All items have been returned on schedule."
+              title={t("pages.reports.noWaiting")}
+              description={t("pages.reports.allReturned")}
             />
           }
         />

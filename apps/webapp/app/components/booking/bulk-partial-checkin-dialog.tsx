@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useAtomValue, useSetAtom } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useActionData, useLoaderData } from "react-router";
 import z from "zod";
 import {
@@ -148,6 +149,7 @@ export default function BulkPartialCheckinDialog({
 
   const [shouldClose, setShouldClose] = useState(false);
 
+  const { t } = useTranslation();
   const actionData = useActionData<BookingPageActionData>();
 
   // Clear the bulk selection once the action succeeds so the user does not need
@@ -192,10 +194,8 @@ export default function BulkPartialCheckinDialog({
         title={
           <div className="w-full">
             <div className={tw("mb-2")}>
-              <h4>Check in selected items</h4>
-              <p>
-                The following items will be checked in and marked as Available.
-              </p>
+              <h4>{t("bookings.bulkPartial.checkInSelected")}</h4>
+              <p>{t("bookings.bulkPartial.checkinText")}</p>
             </div>
           </div>
         }
@@ -224,9 +224,9 @@ export default function BulkPartialCheckinDialog({
 
           {skippedCount > 0 && (
             <p className="mb-3 rounded border border-warning-200 bg-warning-50 p-2 text-xs text-warning-800">
-              {skippedCount} selected item{skippedCount === 1 ? "" : "s"}{" "}
-              {skippedCount === 1 ? "is" : "are"} not eligible for check-in and
-              will be skipped.
+              {t("bookings.bulkPartial.skippedCheckin", {
+                count: skippedCount,
+              })}
             </p>
           )}
 
@@ -266,16 +266,20 @@ export default function BulkPartialCheckinDialog({
                             kitId: kit.id,
                             image: kit.mainImage,
                             imageExpiration: kit.mainImageExpiration,
-                            alt: `${kit.name} kit image`,
+                            alt: t("bookings.bulkPartial.kitImage", {
+                              name: kit.name,
+                            }),
                           }}
                           className="size-5"
                         />
                         <span className="text-sm font-medium">{kit.name}</span>
                         <span className="text-xs text-gray-500">
-                          ({kitAssets.length} assets)
+                          {t("bookings.bulkPartial.kitAssets", {
+                            count: kitAssets.length,
+                          })}
                         </span>
                         <span className="rounded bg-blue-50 px-2 py-1 text-xs font-medium text-blue-600">
-                          KIT
+                          {t("bookings.bulkPartial.kitBadge")}
                         </span>
                       </div>
 
@@ -295,7 +299,9 @@ export default function BulkPartialCheckinDialog({
                                 mainImageExpiration: asset.mainImageExpiration,
                                 assetModel: asset.assetModel ?? null,
                               }}
-                              alt={`${asset.title} main image`}
+                              alt={t("bookings.bulkPartial.mainImage", {
+                                name: asset.title,
+                              })}
                             />
                             <span className="font-medium">{asset.title}</span>
                             {asset.category && (
@@ -327,7 +333,9 @@ export default function BulkPartialCheckinDialog({
                               mainImageExpiration: asset.mainImageExpiration,
                               assetModel: asset.assetModel ?? null,
                             }}
-                            alt={`${asset.title} main image`}
+                            alt={t("bookings.bulkPartial.mainImage", {
+                              name: asset.title,
+                            })}
                           />
                           <span className="font-medium">{asset.title}</span>
                           {asset.category && (
@@ -357,7 +365,7 @@ export default function BulkPartialCheckinDialog({
               disabled={disabled}
               onClick={handleCloseDialog}
             >
-              Cancel
+              {t("bookings.menu.cancel")}
             </Button>
 
             {/* Submit button: a confirming CheckinDialog for an early final
@@ -375,7 +383,9 @@ export default function BulkPartialCheckinDialog({
                   to: booking.to,
                   from: booking.from,
                 }}
-                label={`Check in  item${totalSelectedItems !== 1 ? "s" : ""}`}
+                label={t("bookings.bulkPartial.checkInLabel", {
+                  count: totalSelectedItems,
+                })}
                 variant="primary"
                 disabled={disabled}
                 portalContainer={formElement || undefined}
@@ -393,7 +403,7 @@ export default function BulkPartialCheckinDialog({
                 name="intent"
                 value="partial-checkin"
               >
-                Check in items
+                {t("bookings.bulkPartial.checkInItems")}
               </Button>
             )}
           </div>

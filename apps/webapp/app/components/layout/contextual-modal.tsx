@@ -1,6 +1,7 @@
 import type { ReactNode, MouseEvent } from "react";
 import { useCallback, useEffect } from "react";
 import { AnimatePresence } from "framer-motion";
+import { useTranslation } from "react-i18next";
 import { Outlet, useMatches, useNavigate } from "react-router";
 import { handleActivationKeyPress } from "~/utils/keyboard";
 import { tw } from "~/utils/tw";
@@ -19,6 +20,7 @@ const Dialog = ({
   const matches = useMatches();
   const prevRoute = matches[matches.length - 2];
 
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const handleBackdropClose = useCallback(
     (e: MouseEvent<HTMLDivElement>) => {
@@ -64,7 +66,7 @@ const Dialog = ({
             className={
               "absolute right-4 top-[16px] leading-none text-gray-500 md:right-6 md:top-[26px]"
             }
-            aria-label="Close dialog"
+            aria-label={t("shared.dialog.close")}
           >
             <XIcon />
           </Button>

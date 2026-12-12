@@ -10,6 +10,7 @@
  * @see {@link file://./../../routes/_welcome+/select-plan.tsx}
  * @see {@link file://./../../modules/signup-intent/schema.ts}
  */
+import { useTranslation } from "react-i18next";
 import { Button } from "~/components/shared/button";
 import { useDisabled } from "~/hooks/use-disabled";
 import type { PlanIntent } from "~/modules/signup-intent/schema";
@@ -73,6 +74,7 @@ export function selectPlanTrialCopy({
  * workspace every account already has.
  */
 export function PersonalWorkspaceEscapeLink() {
+  const { t } = useTranslation();
   return (
     <p className="text-center text-sm text-gray-500">
       <Button
@@ -80,7 +82,7 @@ export function PersonalWorkspaceEscapeLink() {
         to="/assets"
         data-analytics="cta-continue-personal"
       >
-        Continue with a free Personal workspace instead
+        {t("pages.welcome.continuePersonal")}
       </Button>
     </p>
   );
@@ -107,6 +109,7 @@ export function SelectPlanSubmitButtons({
   noPriceSelected: boolean;
   freeTrialDays: number;
 }) {
+  const { t } = useTranslation();
   const disabled = useDisabled() || noPriceSelected;
 
   const trialButton = (primary: boolean) => (
@@ -120,8 +123,8 @@ export function SelectPlanSubmitButtons({
       data-analytics="cta-start-trial"
     >
       {primary
-        ? `Start ${freeTrialDays}-day free trial`
-        : `Start ${freeTrialDays}-day free trial instead`}
+        ? t("pages.welcome.startTrial", { days: freeTrialDays })
+        : t("pages.welcome.startTrialInstead", { days: freeTrialDays })}
     </Button>
   );
 
@@ -135,7 +138,9 @@ export function SelectPlanSubmitButtons({
       disabled={disabled}
       data-analytics="cta-subscribe"
     >
-      {primary ? "Subscribe to Team" : "Subscribe now instead"}
+      {primary
+        ? t("pages.welcome.subscribeTeam")
+        : t("pages.welcome.subscribeInstead")}
     </Button>
   );
 

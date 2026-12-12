@@ -1,4 +1,5 @@
 import type { Booking, TeamMember, User } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
 import { getPrimaryCustody } from "~/modules/custody/utils";
@@ -52,6 +53,7 @@ export function CustodyCard({
     | null;
   className?: string;
 }) {
+  const { t } = useTranslation();
   const roles = useOrganizationRoles();
   const canViewTeamMemberUsers = userHasPermission({
     roles,
@@ -81,12 +83,12 @@ export function CustodyCard({
               primaryCustody.custodian?.user?.profilePicture ||
               "/static/images/default_pfp.jpg"
             }
-            alt="custodian"
+            alt={t("assets.cards.custodianAlt")}
             className="size-10 rounded"
           />
           <div>
             <p className="">
-              In custody of{" "}
+              {t("assets.cards.inCustodyOf")}{" "}
               {canViewTeamMemberUsers && primaryCustody?.custodian?.userId ? (
                 <Button
                   to={`/settings/team/users/${primaryCustody.custodian.userId}/assets`}
@@ -105,7 +107,8 @@ export function CustodyCard({
               <span className="font-semibold">{}</span>
             </p>
             <span>
-              Since <DateS date={primaryCustody.createdAt} includeTime />
+              {t("assets.cards.since")}{" "}
+              <DateS date={primaryCustody.createdAt} includeTime />
             </span>
           </div>
         </div>
@@ -126,21 +129,22 @@ export function CustodyCard({
               booking.custodianUser?.profilePicture ??
               "/static/images/default_pfp.jpg"
             }
-            alt="custodian"
+            alt={t("assets.cards.custodianAlt")}
             className="size-10 rounded"
           />
           <div>
             <p className="">
-              In custody of{" "}
+              {t("assets.cards.inCustodyOf")}{" "}
               <span className="font-semibold">{teamMemberName} </span>
-              via
+              {t("assets.cards.via")}
             </p>
             <Link to={`/bookings/${booking.id}`} className="underline">
               {booking.name}
             </Link>
             <span>
               {" "}
-              Since <DateS date={booking.from} includeTime />
+              {t("assets.cards.since")}{" "}
+              <DateS date={booking.from} includeTime />
             </span>
           </div>
         </div>

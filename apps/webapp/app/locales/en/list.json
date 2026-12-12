@@ -1,0 +1,62 @@
+{
+  "empty": {
+    "noneFound": "No {{plural}} found",
+    "searchNoMatch": "Your search for \"{{search}}\" did not match any {{plural}} in the database.",
+    "searchArchivedOnly": "No archived {{plural}} match \"{{search}}\". Active {{plural}} are hidden from this view. Pick Active or All from the menu on the list title.",
+    "searchActiveOnly": "No active {{plural}} match \"{{search}}\". Archived {{plural}} are hidden from this view. Pick Archived from the menu on the list title.",
+    "searchActiveOnlyAskAdmin": "No active {{plural}} match \"{{search}}\". Archived {{plural}} are hidden from your view. Ask an admin to check.",
+    "filtersNoMatch": "No {{plural}} match the applied filters. Try adjusting or clearing your filters.",
+    "noneInDatabase": "No {{plural}} on database",
+    "createFirst": "What are you waiting for? Create your first {{singular}} now!",
+    "newItem": "New {{singular}}",
+    "clearAll": "Clear All",
+    "clearSearch": "Clear Search",
+    "clearFilters": "Clear Filters"
+  },
+  "pagination": {
+    "first": "Go to page 1",
+    "previous": "Go to previous page",
+    "next": "Go to next page",
+    "last": "Go to last page",
+    "page": "Page",
+    "of": "of",
+    "perPage": "{{plural}} per page",
+    "selectPerPage": "Select per page"
+  },
+  "title": {
+    "clearSelected": "Clear selected items",
+    "selected": "{{count}} selected",
+    "selectAll": "Select all {{total}} entries",
+    "outOf": "out of {{total}}"
+  },
+  "bulk": {
+    "selectAllOff": "Select all is off",
+    "nothingSelected": "Nothing is selected now.",
+    "onlyTicked_one": "Only the {{count}} ticked row on this page is selected now.",
+    "onlyTicked_other": "Only the {{count}} ticked rows on this page are selected now."
+  },
+  "columns": {
+    "options": "Adjust name column options",
+    "freeze": "Freeze column",
+    "unfreeze": "Unfreeze column",
+    "showImage": "Show asset image",
+    "hideImage": "Hide asset image"
+  },
+  "sort": {
+    "by": "Sort by:",
+    "ascending": "Ascending",
+    "descending": "Descending"
+  },
+  "search": {
+    "by": "Search by {{singular}}",
+    "clear": "Clear search"
+  },
+  "noItems": "No items",
+  "notFound": "Not found",
+  "recordNav": {
+    "previous": "Previous in list",
+    "next": "Next in list",
+    "noContextTitle": "Not opened from a list",
+    "noContextReason": "Open from a list to step through it"
+  }
+}

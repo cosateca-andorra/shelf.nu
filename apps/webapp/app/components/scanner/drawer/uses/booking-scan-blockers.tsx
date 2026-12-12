@@ -17,7 +17,7 @@ import type { BookingStatus } from "@prisma/client";
 import type { ScanListItems } from "~/atoms/qr-scanner";
 import { isQuantityTracked } from "~/modules/asset/utils";
 import type { AssetFromQr } from "~/routes/api+/get-scanned-item.$qrId";
-import type { BlockerConfig } from "../blockers-factory";
+import { blockerText, type BlockerConfig } from "../blockers-factory";
 import {
   archivedAssetIdsOf,
   archivedAssetsBlocker,
@@ -177,72 +177,42 @@ export function buildAddToBookingBlockers({
       id: "assets-checked-out",
       condition: bookingIsOut && checkedOutAssetsIds.length > 0,
       count: checkedOutAssetsIds.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s are" : " is"}`}</strong>{" "}
-          already checked out.
-        </>
-      ),
+      message: blockerText("scanner.blk.assetAlreadyOut"),
       onResolve: () => removeAssetsFromList(checkedOutAssetsIds),
     },
     {
       id: "qty-no-units",
       condition: noUnitsAvailableIds.length > 0,
       count: noUnitsAvailableIds.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s have" : " has"}`}</strong> no
-          units available.
-        </>
-      ),
+      message: blockerText("scanner.blk.assetNoUnits"),
       onResolve: () => removeAssetsFromList(noUnitsAvailableIds),
     },
     {
       id: "kits-checked-out",
       condition: bookingIsOut && qrIdsOfCheckedOutKits.length > 0,
       count: qrIdsOfCheckedOutKits.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} kit${count > 1 ? "s are" : " is"}`}</strong>{" "}
-          already checked out.
-        </>
-      ),
+      message: blockerText("scanner.blk.kitAlreadyOut"),
       onResolve: () => removeItemsFromList(qrIdsOfCheckedOutKits),
     },
     {
       id: "assets-unavailable",
       condition: unavailableAssetsIds.length > 0,
       count: unavailableAssetsIds.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s are" : " is"}`}</strong>{" "}
-          marked as <strong>unavailable</strong>.
-        </>
-      ),
+      message: blockerText("scanner.blk.assetMarkedUnavailable"),
       onResolve: () => removeAssetsFromList(unavailableAssetsIds),
     },
     {
       id: "assets-already-added",
       condition: assetsAlreadyAddedIds.length > 0,
       count: assetsAlreadyAddedIds.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s" : ""}`}</strong> already
-          added to the booking.
-        </>
-      ),
+      message: blockerText("scanner.blk.assetAddedToBooking"),
       onResolve: () => removeAssetsFromList(assetsAlreadyAddedIds),
     },
     {
       id: "assets-part-of-kit",
       condition: assetsPartOfKitIds.length > 0,
       count: assetsPartOfKitIds.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s" : ""} `}</strong> are part
-          of a kit.
-        </>
-      ),
+      message: blockerText("scanner.blk.assetPartOfKit"),
       description:
         "Note: Scan the kit QR to add them. The kit fulfils any reserved units its assets cover.",
       onResolve: () => removeAssetsFromList(assetsPartOfKitIds),
@@ -251,12 +221,7 @@ export function buildAddToBookingBlockers({
       id: "kits-with-unavailable-assets",
       condition: qrIdsOfKitsWithUnavailableAssets.length > 0,
       count: qrIdsOfKitsWithUnavailableAssets.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} kit${count > 1 ? "s have" : " has"} `}</strong>{" "}
-          unavailable assets inside {count > 1 ? "them" : "it"}.
-        </>
-      ),
+      message: blockerText("scanner.blk.kitUnavailableInside"),
       onResolve: () => removeItemsFromList(qrIdsOfKitsWithUnavailableAssets),
     },
     archivedAssetsBlocker(

@@ -1,5 +1,6 @@
 /* eslint-disable no-console */
 import { useEffect, useState } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { data, type LoaderFunctionArgs } from "react-router";
 import { Button } from "~/components/shared/button";
 import { supabaseClient } from "~/integrations/supabase/client";
@@ -24,6 +25,7 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
   }
 };
 export default function SecurityTest() {
+  const { t } = useTranslation();
   const [result, setResult] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -87,8 +89,8 @@ export default function SecurityTest() {
 
   return (
     <div style={{ padding: "20px", fontFamily: "monospace" }}>
-      <h2>🔒 Supabase Security Test</h2>
-      <p>Testing anonymous access to 'User' table...</p>
+      <h2>{t("admin.rlsTest.title")}</h2>
+      <p>{t("admin.rlsTest.intro")}</p>
 
       <Button
         type="button"
@@ -97,42 +99,43 @@ export default function SecurityTest() {
         className={"my-4 font-mono"}
         variant={"secondary"}
       >
-        {loading ? "Testing..." : "Run Security Test"}
+        {loading ? t("admin.rlsTest.testing") : t("admin.rlsTest.run")}
       </Button>
 
       <div className="whitespace-pre-wrap rounded border border-gray-300 bg-gray-50 p-4">
-        <strong>Result:</strong>
+        <strong>{t("admin.rlsTest.result")}</strong>
         <br />
-        {result || "Click button to test"}
+        {result || t("admin.rlsTest.clickToTest")}
       </div>
 
       <div className="mt-5 text-[14px] text-gray-600">
-        <h3>Understanding the Results:</h3>
+        <h3>{t("admin.rlsTest.understanding")}</h3>
         <ul>
           <li>
-            <strong>✅ Secure:</strong> Errors like "permission denied", "JWT
-            expired", or "insufficient privilege"
+            <Trans
+              i18nKey="admin.rlsTest.secure"
+              components={{ b: <strong /> }}
+            />
           </li>
           <li>
-            <strong>🤔 Likely Secure:</strong> No error but 0 records returned
-            (RLS probably working)
+            <Trans
+              i18nKey="admin.rlsTest.likelySecure"
+              components={{ b: <strong /> }}
+            />
           </li>
           <li>
-            <strong>🚨 Insecure:</strong> Actual data returned without
-            authentication
+            <Trans
+              i18nKey="admin.rlsTest.insecure"
+              components={{ b: <strong /> }}
+            />
           </li>
         </ul>
 
-        <h3 className="mt-2">Next Steps if you see 0 records:</h3>
+        <h3 className="mt-2">{t("admin.rlsTest.nextSteps")}</h3>
         <ol>
-          <li>
-            Check your Supabase dashboard - is RLS enabled on the User table?
-          </li>
-          <li>Verify records exist by querying as an authenticated user</li>
-          <li>
-            If count shows records exist but SELECT returns 0, RLS is working!
-            ✅
-          </li>
+          <li>{t("admin.rlsTest.stepDashboard")}</li>
+          <li>{t("admin.rlsTest.stepVerify")}</li>
+          <li>{t("admin.rlsTest.stepCount")}</li>
         </ol>
       </div>
     </div>

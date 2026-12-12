@@ -1,4 +1,5 @@
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
@@ -20,6 +21,7 @@ export const BulkAssignKitCustodySchema = z.object({
 });
 
 export default function BulkAssignCustodyDialog() {
+  const { t } = useTranslation();
   const zo = useZorm("BulkAssignKitCustody", BulkAssignKitCustodySchema);
 
   const assignsSelfOnly = useRoleAccess().custody.assign === "self";
@@ -33,12 +35,21 @@ export default function BulkAssignCustodyDialog() {
     <BulkUpdateDialogContent
       ref={zo.ref}
       type="assign-custody"
-      title={`${assignsSelfOnly ? "Take" : "Assign"} custody of kit`}
-      description={`${
-        knownInService ? "These kits are currently available. " : ""
-      }You're about to assign custody to ${
-        assignsSelfOnly ? "yourself" : "one of your team members"
-      }.`}
+      title={t(
+        assignsSelfOnly
+          ? "kits.dialog.takeCustodyTitle"
+          : "kits.dialog.assignCustodyTitle"
+      )}
+      description={t(
+        knownInService
+          ? "kits.dialog.custodyDescriptionAvailable"
+          : "kits.dialog.custodyDescription",
+        {
+          target: t(
+            assignsSelfOnly ? "kits.dialog.yourself" : "kits.dialog.teamMember"
+          ),
+        }
+      )}
       arrayFieldId="kitIds"
       actionUrl="/api/kits/bulk-actions"
     >
@@ -68,10 +79,10 @@ export default function BulkAssignCustodyDialog() {
                   custodyPurpose: "custody-assignment",
                 }}
                 fieldName="custodian"
-                contentLabel="Team members"
+                contentLabel={t("kits.dialog.teamMembers")}
                 initialDataKey="teamMembers"
                 countKey="totalTeamMembers"
-                placeholder="Select a team member"
+                placeholder={t("kits.dialog.selectTeamMember")}
                 closeOnSelect
                 transformItem={(item) => ({
                   ...item,
@@ -101,7 +112,7 @@ export default function BulkAssignCustodyDialog() {
               disabled={disabled}
               onClick={handleCloseDialog}
             >
-              Cancel
+              {t("kits.dialog.cancel")}
             </Button>
             <Button
               type="submit"
@@ -109,7 +120,7 @@ export default function BulkAssignCustodyDialog() {
               width="full"
               disabled={disabled}
             >
-              Confirm
+              {t("kits.dialog.confirm")}
             </Button>
           </div>
         </div>

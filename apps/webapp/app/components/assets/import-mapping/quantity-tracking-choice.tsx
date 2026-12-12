@@ -10,29 +10,31 @@
  * @see {@link file://./../import-content/flow.tsx} the flow that owns the answer
  * @see {@link file://./../../../modules/import-mapping/apply.ts} how it is applied
  */
+import { useTranslation } from "react-i18next";
 import type { QuantityTracking } from "~/modules/import-mapping/types";
 import { tw } from "~/utils/tw";
 
 /** The options, in the order they are listed. */
 const OPTIONS: Array<{
   value: QuantityTracking;
-  label: string;
-  hint: string;
+  /** Translation keys for the option's label and hint. */
+  labelKey: string;
+  hintKey: string;
 }> = [
   {
     value: "INDIVIDUAL",
-    label: "Individual assets",
-    hint: "One asset per row. Every quantity must be 1.",
+    labelKey: "assets.mapping.qtyIndividual",
+    hintKey: "assets.mapping.qtyIndividualHint",
   },
   {
     value: "TWO_WAY",
-    label: "Stock, returned after use",
-    hint: "Each row is tracked by quantity and checked back in after use.",
+    labelKey: "assets.mapping.qtyTwoWay",
+    hintKey: "assets.mapping.qtyTwoWayHint",
   },
   {
     value: "ONE_WAY",
-    label: "Stock, used up",
-    hint: "Each row is tracked by quantity and consumed when checked out.",
+    labelKey: "assets.mapping.qtyOneWay",
+    hintKey: "assets.mapping.qtyOneWayHint",
   },
 ];
 
@@ -49,14 +51,14 @@ export function QuantityTrackingChoice({
   value: QuantityTracking | null;
   onChange: (value: QuantityTracking) => void;
 }) {
+  const { t } = useTranslation();
   return (
     <fieldset className="mt-4 rounded border border-gray-200 p-4">
       <legend className="px-1 text-[14px] font-medium text-gray-900">
-        How should these rows be tracked?
+        {t("assets.mapping.howTracked")}
       </legend>
       <p className="mb-3 text-[14px] text-gray-600">
-        Your file has a quantity column but no type column. Pick how its rows
-        come into Shelf.
+        {t("assets.mapping.qtyIntro")}
       </p>
       <div className="flex flex-col gap-2">
         {OPTIONS.map((option) => {
@@ -86,10 +88,10 @@ export function QuantityTrackingChoice({
                   htmlFor={id}
                   className="block cursor-pointer text-[14px] font-medium text-gray-900"
                 >
-                  {option.label}
+                  {t(option.labelKey)}
                 </label>
                 <p id={`${id}-hint`} className="text-xs text-gray-600">
-                  {option.hint}
+                  {t(option.hintKey)}
                 </p>
               </div>
             </div>

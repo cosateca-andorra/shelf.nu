@@ -1,4 +1,5 @@
 import { AssetStatus, BarcodeType, type Prisma } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import type {
   MetaFunction,
   LoaderFunctionArgs,
@@ -29,6 +30,7 @@ import { db } from "~/database/db.server";
 import { useRecordNavigation } from "~/hooks/use-list-context";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
 import { usePosition } from "~/hooks/use-position";
+import { getT } from "~/i18n.server";
 import { createBarcode } from "~/modules/barcode/service.server";
 import {
   validateBarcodeValue,
@@ -300,6 +302,7 @@ export const handle = {
 export async function action({ context, request, params }: ActionFunctionArgs) {
   const authSession = context.getSession();
   const { userId } = authSession;
+  const t = getT(request);
 
   const { kitId } = getParams(params, z.object({ kitId: z.string() }), {
     additionalData: { userId },
@@ -357,8 +360,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         await deleteKit({ id: kitId, organizationId, actorUserId: userId });
 
         sendNotification({
-          title: "Kit deleted",
-          message: "Your kit has been deleted successfully",
+          title: t("kits.detail.deletedTitle"),
+          message: t("kits.detail.deletedMessage"),
           icon: { name: "trash", variant: "error" },
           senderId: authSession.userId,
         });
@@ -418,8 +421,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
             if (assetKitIds.length === 0) {
               throw new ShelfError({
                 cause: null,
-                message:
-                  "This asset is no longer in this kit. Please refresh the page.",
+                message: t("kits.detail.assetNotInKit"),
                 additionalData: { kitId, assetId, userId },
                 label: "Kit",
                 status: 400,
@@ -555,8 +557,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Asset removed",
-          message: "Your asset has been removed from the kit",
+          title: t("kits.detail.assetRemovedTitle"),
+          message: t("kits.detail.assetRemovedMessage"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -597,8 +599,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
           });
 
           sendNotification({
-            title: "Barcode added",
-            message: "Barcode has been added to your kit successfully",
+            title: t("kits.detail.barcodeAddedTitle"),
+            message: t("kits.detail.barcodeAddedMessage"),
             icon: { name: "success", variant: "success" },
             senderId: authSession.userId,
           });
@@ -640,8 +642,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "QR Relinked",
-          message: "A new qr code has been linked to your kit.",
+          title: t("kits.detail.qrRelinkedTitle"),
+          message: t("kits.detail.qrRelinkedMessage"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -662,6 +664,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
 
 export default function KitDetails() {
   usePosition();
+  const { t } = useTranslation();
   const { kit, currentBooking, qrObj, lastScan, userId, currentOrganization } =
     useLoaderData<typeof loader>();
   const roles = useOrganizationRoles();
@@ -672,9 +675,9 @@ export default function KitDetails() {
   );
 
   const items = [
-    { to: "assets", content: "Assets" },
-    { to: "overview", content: "Overview" },
-    { to: "bookings", content: "Bookings" },
+    { to: "assets", content: t("kits.detail.tabs.assets") },
+    { to: "overview", content: t("kits.detail.tabs.overview") },
+    { to: "bookings", content: t("kits.detail.tabs.bookings") },
   ];
 
   const matches = useMatches();

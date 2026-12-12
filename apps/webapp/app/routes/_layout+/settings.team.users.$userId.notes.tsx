@@ -12,6 +12,7 @@
  * @see {@link file://./settings.team.users.$userId.note.tsx} for the create/delete action route
  * @see {@link file://./../../components/user/notes/index.tsx} for the UserNotes container component
  */
+import { useTranslation } from "react-i18next";
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
 import { data, useLoaderData } from "react-router";
 import { z } from "zod";
@@ -21,6 +22,7 @@ import TextualDivider from "~/components/shared/textual-divider";
 import { UserNotes } from "~/components/user/notes";
 import { db } from "~/database/db.server";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
+import { getT } from "~/i18n.server";
 import { getLinkTitles } from "~/modules/link-preview/service.server";
 import { getTeamMemberNotes } from "~/modules/team-member-note/service.server";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
@@ -41,6 +43,7 @@ const paramsSchema = z.object({ userId: z.string() });
  * Server-side permission check ensures only ADMIN/OWNER can access.
  */
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
   /** The user whose notes we're loading — NOT the authenticated admin */
@@ -66,7 +69,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     if (!teamMember) {
       throw new ShelfError({
         cause: null,
-        message: "User not found in this workspace",
+        message: t("settings.member.notFound"),
         status: 404,
         additionalData: { targetUserId, organizationId },
         label: "Team Member Note",
@@ -86,7 +89,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     });
 
     const header: HeaderData = {
-      title: "Notes",
+      title: t("settings.member.notes"),
     };
 
     return payload({
@@ -114,6 +117,7 @@ export const handle = {
  * the current admin can perform, then renders the UserNotes container.
  */
 export default function UserNotesPage() {
+  const { t } = useTranslation();
   const { notes, linkTitles } = useLoaderData<typeof loader>();
   const roles = useOrganizationRoles();
   const canReadNotes = userHasPermission({
@@ -136,7 +140,10 @@ export default function UserNotesPage() {
     <div className="mt-4 w-full">
       {canReadNotes ? (
         <>
-          <TextualDivider text="Notes" className="mb-8 lg:hidden" />
+          <TextualDivider
+            text={t("settings.member.notes")}
+            className="mb-8 lg:hidden"
+          />
           <UserNotes
             notes={notes}
             linkTitles={linkTitles}
@@ -150,8 +157,8 @@ export default function UserNotesPage() {
             <div className="mb-4 inline-flex size-8 items-center justify-center rounded-full bg-primary-100 p-2 text-primary-600">
               <NoPermissionsIcon />
             </div>
-            <h5>Insufficient permissions</h5>
-            <p>You are not allowed to view user notes</p>
+            <h5>{t("assets.activity.noPermissionTitle")}</h5>
+            <p>{t("settings.member.notesNoPermission")}</p>
           </div>
         </div>
       )}

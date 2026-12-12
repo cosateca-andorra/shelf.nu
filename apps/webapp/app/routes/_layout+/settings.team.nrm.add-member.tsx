@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { data, redirect, useActionData, useNavigation } from "react-router";
 import { useZorm } from "react-zorm";
@@ -8,6 +9,7 @@ import { UserIcon } from "~/components/icons/library";
 import { Button } from "~/components/shared/button";
 import { db } from "~/database/db.server";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
+import { getT } from "~/i18n.server";
 import styles from "~/styles/layout/custom-modal.css?url";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
 
@@ -52,7 +54,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
 export const NewOrEditMemberSchema = z.object({
   // Trim BEFORE the length check: `" "` is one character, so it satisfies
   // `min(1)` and is then stored as the empty string.
-  name: z.string().trim().min(1, "Name is required"),
+  name: z.string().trim().min(1, "settings.validation.nameRequired"),
 });
 
 /**
@@ -61,6 +63,7 @@ export const NewOrEditMemberSchema = z.object({
  * @returns A redirect to the non-registered members list, or the failure with its status
  */
 export async function action({ context, request }: ActionFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -84,8 +87,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: "Successfully added a new team member",
-      message: "You are now able to give this team member custody over assets.",
+      title: t("settings.nrm.addedTitle"),
+      message: t("settings.nrm.addedMessage"),
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });
@@ -102,6 +105,7 @@ export function links() {
 }
 
 export default function AddMember() {
+  const { t } = useTranslation();
   const zo = useZorm("NewMember", NewOrEditMemberSchema);
 
   const actionData = useActionData<typeof action>();
@@ -118,20 +122,17 @@ export default function AddMember() {
           <UserIcon />
         </div>
         <div className="mb-5">
-          <h4>Add team member</h4>
-          <p>
-            Team members are added to your environment but do not have an
-            account to log in with.
-          </p>
+          <h4>{t("settings.nrm.addTitle")}</h4>
+          <p>{t("settings.nrm.addText")}</p>
         </div>
         <Form method="post" ref={zo.ref}>
           <Input
             ref={nameInputRef}
             name={zo.fields.name()}
             type="text"
-            label="Name"
+            label={t("settings.nrm.colName")}
             className="mb-8"
-            placeholder="Enter team member’s name"
+            placeholder={t("settings.nrm.namePlaceholder")}
             required
             error={zo.errors.name()?.message}
             disabled={disabled}
@@ -142,7 +143,7 @@ export default function AddMember() {
             type="submit"
             disabled={disabled}
           >
-            Add team member
+            {t("settings.nrm.addTitle")}
           </Button>
         </Form>
         {actionData?.error && (

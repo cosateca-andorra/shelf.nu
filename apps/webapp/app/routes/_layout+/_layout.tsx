@@ -2,6 +2,7 @@ import type { Prisma } from "@prisma/client";
 import { Roles } from "@prisma/client";
 import { useAtom } from "jotai";
 import { ScanBarcodeIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import type {
   LinksFunction,
   LoaderFunctionArgs,
@@ -421,6 +422,7 @@ export const meta: MetaFunction<typeof loader> = ({ error }) => {
 };
 
 export default function App() {
+  const { t } = useTranslation();
   useCrisp();
   useRememberListFilters();
   const {
@@ -468,19 +470,19 @@ export default function App() {
           ) : workspaceSwitching ? (
             <div className="flex size-full flex-col items-center justify-center text-center">
               <Spinner />
-              <p className="mt-2">Activating workspace...</p>
+              <p className="mt-2">{t("pages.layout.activating")}</p>
             </div>
           ) : (
             <>
               <header className="flex items-center justify-between border-b bg-white py-4 md:hidden">
-                <Link to="." title="Home" className="block h-8">
+                <Link to="." title={t("nav.home")} className="block h-8">
                   <ShelfMobileLogo />
                 </Link>
                 <div className="flex items-center space-x-2">
                   <CommandPaletteButton variant="icon" />
                   <NavLink
                     to="/scanner"
-                    title="Scan QR Code"
+                    title={t("pages.layout.scanQr")}
                     className={({ isActive }) =>
                       tw(
                         "relative flex items-center justify-center px-2 transition",

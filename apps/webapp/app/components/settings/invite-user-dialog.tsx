@@ -12,22 +12,21 @@
 import type { ReactElement } from "react";
 import { cloneElement, useCallback, useEffect, useState } from "react";
 import { UserIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
 import { useCurrentOrganization } from "~/hooks/use-current-organization";
 import useFetcherWithReset from "~/hooks/use-fetcher-with-reset";
 import { useRoleAccess } from "~/hooks/use-role-access";
+import { translateMessage } from "~/i18n";
 import { INVITABLE_ROLES, isInvitableRole } from "~/modules/invite/roles";
+import { roleDescription, roleLabel } from "~/modules/user/role-labels";
 import { isFormProcessing } from "~/utils/form";
 import { getValidationErrors } from "~/utils/http";
 import type { DataOrErrorResponse } from "~/utils/http.server";
 import { validEmail } from "~/utils/misc";
 import { canInviteRole } from "~/utils/permissions/membership-access";
 import type { OrganizationRole } from "~/utils/permissions/role-access";
-import {
-  ROLE_DESCRIPTIONS,
-  ROLE_LABELS,
-} from "~/utils/permissions/role-access";
 import { RolesHelpLink } from "./roles-help-link";
 import Input from "../forms/input";
 import {
@@ -61,14 +60,14 @@ export const InviteUserFormSchema = z.object({
   email: z
     .string()
     .transform((email) => email.toLowerCase())
-    .refine(validEmail, { message: "Please enter a valid email" }),
+    .refine(validEmail, { message: "settings.validation.validEmail" }),
   teamMemberId: z.string().optional(),
   // The invitable list is shared with the CSV import and resend paths. OWNER
   // is never in it, and that exclusion is a security control.
   role: z.preprocess(
     (value) => String(value).trim().toUpperCase(),
     z.custom<OrganizationRole>((value) => isInvitableRole(value), {
-      message: "Please select a role",
+      message: "settings.validation.selectRole",
     })
   ),
   inviteMessage: z.string().max(1000).optional(),
@@ -81,6 +80,7 @@ export default function InviteUserDialog({
   open = false,
   onClose,
 }: InviteUserDialogProps) {
+  const { t } = useTranslation();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [messageCharCount, setMessageCharCount] = useState(0);
   const organization = useCurrentOrganization();
@@ -145,11 +145,8 @@ export default function InviteUserDialog({
         >
           <div className="px-6 py-4">
             <div className="mb-5">
-              <h4>Invite team members</h4>
-              <p>
-                Invite a user to this workspace. Make sure to give them the
-                proper role.
-              </p>
+              <h4>{t("settings.invite.title")}</h4>
+              <p>{t("settings.invite.description")}</p>
             </div>
 
             <fetcher.Form
@@ -167,7 +164,9 @@ export default function InviteUserDialog({
               </When>
 
               <SelectGroup>
-                <SelectLabel className="pl-0">Workspace</SelectLabel>
+                <SelectLabel className="pl-0">
+                  {t("settings.invite.workspace")}
+                </SelectLabel>
                 <Select name="organizationId" defaultValue={organization.id}>
                   <div className="flex h-10 w-full items-center justify-between truncate rounded-md border border-gray-300 bg-transparent px-3.5 py-3 text-[16px] text-gray-500 placeholder:text-gray-500 focus:border-primary-300 focus:outline-none focus:ring-2 focus:ring-primary-25 focus:ring-offset-2 disabled:opacity-50  [&_span]:max-w-full [&_span]:truncate">
                     <SelectValue />
@@ -186,7 +185,7 @@ export default function InviteUserDialog({
                         <div className="flex max-w-full items-center gap-2 truncate">
                           <Image
                             imageId={organization.imageId}
-                            alt="img"
+                            alt=""
                             className="size-6 rounded-[2px] object-cover"
                             updatedAt={organization.updatedAt}
                           />
@@ -202,10 +201,14 @@ export default function InviteUserDialog({
               </SelectGroup>
 
               <SelectGroup>
-                <SelectLabel className="pl-0">Role</SelectLabel>
+                <SelectLabel className="pl-0">
+                  {t("settings.common.role")}
+                </SelectLabel>
                 <Select name="role">
                   <SelectTrigger>
-                    <SelectValue placeholder="Select user role" />
+                    <SelectValue
+                      placeholder={t("settings.invite.selectRole")}
+                    />
                   </SelectTrigger>
                   <SelectContent
                     position="popper"
@@ -218,11 +221,11 @@ export default function InviteUserDialog({
                           value={role}
                           key={role}
                           className="p-2"
-                          description={ROLE_DESCRIPTIONS[role]}
+                          description={roleDescription(t, role)}
                         >
                           <div className="flex items-center gap-2">
                             <div className=" ml-px block text-sm lowercase text-gray-900 first-letter:uppercase">
-                              {ROLE_LABELS[role]}
+                              {roleLabel(t, role)}
                             </div>
                           </div>
                         </SelectItem>
@@ -239,8 +242,12 @@ export default function InviteUserDialog({
                 }
               >
                 <p className="-mt-1 text-sm text-error-500">
-                  {validationErrors?.role?.message ||
-                    zo.errors?.role()?.message}
+                  {translateMessage(
+                    t,
+                    validationErrors?.role?.message ||
+                      zo.errors?.role()?.message ||
+                      ""
+                  )}
                 </p>
               </When>
               {/* After the role error, so the error stays directly under the picker. */}
@@ -257,8 +264,8 @@ export default function InviteUserDialog({
                     zo.errors.email()?.message
                   }
                   icon="mail"
-                  label={"Email address"}
-                  placeholder="zaans@huisje.com"
+                  label={t("settings.invite.email")}
+                  placeholder={t("shared.examples.email")}
                   required
                 />
               </div>
@@ -268,7 +275,7 @@ export default function InviteUserDialog({
                   htmlFor="inviteMessage"
                   className="mb-2 block text-sm font-medium text-gray-700"
                 >
-                  Personal Message (Optional)
+                  {t("settings.invite.personalMessage")}
                 </label>
                 <textarea
                   id="inviteMessage"
@@ -278,12 +285,14 @@ export default function InviteUserDialog({
                   disabled={disabled}
                   aria-describedby="inviteMessage-helper"
                   className="block w-full rounded-md border border-gray-300 px-3.5 py-2 text-sm text-gray-900 placeholder:text-gray-500 focus:border-primary-300 focus:outline-none focus:ring-2 focus:ring-primary-25 focus:ring-offset-2 disabled:opacity-50"
-                  placeholder="Add a personal note to help them understand why you're inviting them to this workspace..."
+                  placeholder={t("settings.invite.messagePlaceholder")}
                   onChange={(e) => setMessageCharCount(e.target.value.length)}
                 />
                 <div id="inviteMessage-helper" className="mt-1">
                   <span className="text-xs text-gray-500">
-                    {messageCharCount} / 1000 characters
+                    {t("settings.invite.characters", {
+                      count: messageCharCount,
+                    })}
                   </span>
                   <When
                     truthy={
@@ -294,8 +303,12 @@ export default function InviteUserDialog({
                     }
                   >
                     <p className="text-sm text-error-500">
-                      {validationErrors?.inviteMessage?.message ||
-                        zo.errors.inviteMessage()?.message}
+                      {translateMessage(
+                        t,
+                        validationErrors?.inviteMessage?.message ||
+                          zo.errors.inviteMessage()?.message ||
+                          ""
+                      )}
                     </p>
                   </When>
                 </div>
@@ -316,7 +329,7 @@ export default function InviteUserDialog({
                   disabled={disabled}
                   onClick={closeDialog}
                 >
-                  Cancel
+                  {t("settings.common.cancel")}
                 </Button>
                 <Button
                   type="submit"
@@ -324,7 +337,7 @@ export default function InviteUserDialog({
                   width="full"
                   disabled={disabled}
                 >
-                  Send Invite
+                  {t("settings.invite.send")}
                 </Button>
               </div>
             </fetcher.Form>

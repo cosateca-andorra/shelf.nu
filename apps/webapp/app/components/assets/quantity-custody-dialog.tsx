@@ -21,6 +21,7 @@
 
 import type { ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { Link, useFetcher } from "react-router";
 import DynamicSelect from "~/components/dynamic-select/dynamic-select";
 import Input from "~/components/forms/input";
@@ -37,6 +38,7 @@ import {
 } from "~/components/shared/modal";
 import { useDisabled } from "~/hooks/use-disabled";
 import { useFetcherOutcomeSinceOpen } from "~/hooks/use-fetcher-error-since-open";
+import { translateMessage } from "~/i18n";
 import type { CustodySourceSummary } from "~/modules/asset/custody-source";
 import { defaultAssignSourceOption } from "~/modules/asset/custody-source";
 import { isFormProcessing } from "~/utils/form";
@@ -116,7 +118,8 @@ export function QuantityCustodyDialog({
   const disabled = useDisabled(fetcher);
   const formRef = useRef<HTMLFormElement>(null);
 
-  const unitLabel = unitOfMeasure || "units";
+  const { t } = useTranslation();
+  const unitLabel = unitOfMeasure || t("assets.quantity.units");
   const isSubmitting = isFormProcessing(fetcher.state);
 
   /**
@@ -186,20 +189,13 @@ export function QuantityCustodyDialog({
 
       <AlertDialogContent onEscapeKeyDown={() => setOpen(false)}>
         <AlertDialogHeader>
-          <AlertDialogTitle>Assign Quantity Custody</AlertDialogTitle>
+          <AlertDialogTitle>
+            {t("assets.quantity.assignTitle")}
+          </AlertDialogTitle>
           <AlertDialogDescription>
-            {showSource ? (
-              <>
-                Assign a quantity of this asset to a team member. Select who
-                receives custody, where the units come from, and how many{" "}
-                {unitLabel} to assign.
-              </>
-            ) : (
-              <>
-                Assign a quantity of this asset to a team member. Select who
-                receives custody and how many {unitLabel} to assign.
-              </>
-            )}
+            {showSource
+              ? t("assets.quantity.assignWithSource", { unit: unitLabel })
+              : t("assets.quantity.assignNoSource", { unit: unitLabel })}
           </AlertDialogDescription>
         </AlertDialogHeader>
 
@@ -208,19 +204,25 @@ export function QuantityCustodyDialog({
             role="alert"
             className="rounded border border-error-300 bg-error-25 p-4 text-sm text-error-700"
           >
-            {serverErrorMessage}
+            {translateMessage(t, serverErrorMessage)}
           </div>
         ) : null}
 
         {inKit ? (
           <div className="rounded border border-blue-200 bg-blue-50 p-3 text-xs text-blue-900">
             <p>
-              This asset is part of kit{" "}
-              <Link to={`/kits/${inKit.id}`} className="font-medium underline">
-                {inKit.name}
-              </Link>
-              . Operator custody you assign here is tracked separately from the
-              kit's allocation — the kit's "in kit" count is unaffected.
+              <Trans
+                i18nKey="assets.quantity.partOfKit"
+                values={{ name: inKit.name }}
+                components={{
+                  kit: (
+                    <Link
+                      to={`/kits/${inKit.id}`}
+                      className="font-medium underline"
+                    />
+                  ),
+                }}
+              />
             </p>
           </div>
         ) : null}
@@ -251,10 +253,10 @@ export function QuantityCustodyDialog({
                   custodyPurpose: "custody-assignment",
                 }}
                 fieldName="teamMemberSelect"
-                contentLabel="Team members"
+                contentLabel={t("assets.quantity.teamMembers")}
                 initialDataKey="teamMembers"
                 countKey="totalTeamMembers"
-                placeholder="Select a team member"
+                placeholder={t("assets.quantity.selectMember")}
                 allowClear
                 closeOnSelect
                 transformItem={(item) => ({
@@ -272,7 +274,7 @@ export function QuantityCustodyDialog({
             {showSource ? (
               <CustodySourceSelect
                 id={`assign-custody-source-${assetId}`}
-                label="From location"
+                label={t("assets.quantity.fromLocation")}
                 options={sourceOptions}
                 value={sourceValue}
                 onChange={setPickedSource}
@@ -284,9 +286,11 @@ export function QuantityCustodyDialog({
             <Input
               name="quantity"
               type="number"
-              label={`Quantity (${unitLabel})`}
+              label={t("assets.quantity.quantityUnit", { unit: unitLabel })}
               placeholder={
-                maxQuantity != null ? `Max: ${maxQuantity}` : "Enter quantity"
+                maxQuantity != null
+                  ? t("assets.quantity.maxPlaceholder", { max: maxQuantity })
+                  : t("assets.quantity.enterQuantity")
               }
               min={1}
               max={maxQuantity ?? undefined}
@@ -297,8 +301,8 @@ export function QuantityCustodyDialog({
             <Input
               name="note"
               inputType="textarea"
-              label="Note (optional)"
-              placeholder="Reason for assignment..."
+              label={t("assets.quantity.noteOptional")}
+              placeholder={t("assets.quantity.reasonAssign")}
               rows={2}
             />
           </div>
@@ -306,12 +310,14 @@ export function QuantityCustodyDialog({
           <AlertDialogFooter className="mt-4 gap-2">
             <AlertDialogCancel asChild>
               <Button type="button" variant="secondary" disabled={isSubmitting}>
-                Cancel
+                {t("assets.cancel")}
               </Button>
             </AlertDialogCancel>
 
             <Button type="submit" variant="primary" disabled={disabled}>
-              {isSubmitting ? "Assigning..." : "Assign"}
+              {isSubmitting
+                ? t("assets.quantity.assigning")
+                : t("assets.quantity.assign")}
             </Button>
           </AlertDialogFooter>
         </fetcher.Form>

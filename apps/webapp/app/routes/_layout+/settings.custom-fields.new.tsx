@@ -8,6 +8,7 @@ import {
   CustomFieldSubmissionSchema,
 } from "~/components/custom-fields/form";
 import Header from "~/components/layout/header";
+import { getT } from "~/i18n.server";
 import { getCategoriesForCreateAndEdit } from "~/modules/asset/service.server";
 
 import { createCustomField } from "~/modules/custom-field/service.server";
@@ -75,6 +76,7 @@ export const handle = {
 };
 
 export async function action({ context, request }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -121,8 +123,8 @@ export async function action({ context, request }: LoaderFunctionArgs) {
     });
 
     sendNotification({
-      title: "Custom Field created",
-      message: "Your Custom Field has been created successfully",
+      title: t("settings.customFields.createdTitle"),
+      message: t("settings.customFields.created"),
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });

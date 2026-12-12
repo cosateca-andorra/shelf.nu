@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Form, useActionData, useFetcher } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
 import { useDisabled } from "~/hooks/use-disabled";
 import { useUserData } from "~/hooks/use-user-data";
+import { translateMessage } from "~/i18n";
 import type { action } from "~/routes/_layout+/account-details.general";
 import Input from "../forms/input";
 import { PenIcon } from "../icons/library";
@@ -21,18 +23,17 @@ export const createChangeEmailSchema = (
       type: z.literal("initiateEmailChange"),
       email: z
         .string()
-        .email("Please enter a valid email")
+        .email("settings.validation.validEmailNoDot")
         .refine(
           (email) =>
             // Show error if domain is in ssoDomains list
             !ssoDomains?.length || !ssoDomains.includes(email.split("@")[1]),
           {
-            message:
-              "The email's domain is not allowed for security reasons. For more information, please get in touch with support.",
+            message: "settings.validation.domainNotAllowed",
           }
         )
         .refine((email) => email.toLowerCase() !== currentEmail.toLowerCase(), {
-          message: "New email must be different from your current email",
+          message: "settings.validation.emailDifferent",
         }),
       confirmEmail: z.string(),
     })
@@ -40,7 +41,7 @@ export const createChangeEmailSchema = (
       if (newEmail !== confirmEmail) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: "Emails do not match",
+          message: "settings.validation.emailsMismatch",
           path: ["confirmEmail"],
         });
       }
@@ -51,8 +52,8 @@ const OTPVerificationSchema = z.object({
   type: z.literal("verifyEmailChange"),
   otp: z
     .string()
-    .min(6, "Code must be 6 digits")
-    .max(6, "Code must be 6 digits"),
+    .min(6, "settings.validation.code6")
+    .max(6, "settings.validation.code6"),
 });
 
 interface FormState {
@@ -61,6 +62,7 @@ interface FormState {
 }
 
 export const ChangeEmailForm = ({ currentEmail }: { currentEmail: string }) => {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [formState, setFormState] = useState<FormState>({
     isAwaitingOtp: false,
@@ -151,13 +153,13 @@ export const ChangeEmailForm = ({ currentEmail }: { currentEmail: string }) => {
             <div>
               <h4 className="font-medium">
                 {formState.isAwaitingOtp
-                  ? "Verify Email Change"
-                  : "Change Email Address"}
+                  ? t("settings.email.verifyTitle")
+                  : t("settings.email.changeTitle")}
               </h4>
               <p className="text-sm text-gray-500">
                 {formState.isAwaitingOtp
-                  ? `Enter the verification code sent to ${formState.newEmail}`
-                  : `Current email: ${currentEmail}`}
+                  ? t("settings.email.enterCode", { email: formState.newEmail })
+                  : t("settings.email.current", { email: currentEmail })}
               </p>
             </div>
           }
@@ -172,10 +174,10 @@ export const ChangeEmailForm = ({ currentEmail }: { currentEmail: string }) => {
                   name={emailZo.fields.email()}
                   type="email"
                   autoComplete="email"
-                  placeholder="zaans@huisje.com"
+                  placeholder={t("shared.examples.email")}
                   disabled={disabled}
                   className="w-full"
-                  label="New email address"
+                  label={t("settings.email.new")}
                   error={emailZo.errors.email()?.message}
                 />
 
@@ -183,10 +185,10 @@ export const ChangeEmailForm = ({ currentEmail }: { currentEmail: string }) => {
                   name={emailZo.fields.confirmEmail()}
                   type="email"
                   autoComplete="email"
-                  placeholder="zaans@huisje.com"
+                  placeholder={t("shared.examples.email")}
                   disabled={disabled}
                   className="w-full"
-                  label="Confirm new email"
+                  label={t("settings.email.confirmNew")}
                   error={emailZo.errors.confirmEmail()?.message}
                 />
 
@@ -198,7 +200,7 @@ export const ChangeEmailForm = ({ currentEmail }: { currentEmail: string }) => {
                     actionData?.error?.additionalData?.validationErrors
                   ).map((error) => (
                     <div key={error.message} className="text-error-500">
-                      {error.message}
+                      {translateMessage(t, error.message)}
                     </div>
                   ))
                 ) : serverError ? ( // Other server errors
@@ -212,7 +214,7 @@ export const ChangeEmailForm = ({ currentEmail }: { currentEmail: string }) => {
                     disabled={disabled}
                     variant="secondary"
                   >
-                    Cancel
+                    {t("settings.common.cancel")}
                   </Button>
                   <Button
                     type="submit"
@@ -220,7 +222,9 @@ export const ChangeEmailForm = ({ currentEmail }: { currentEmail: string }) => {
                     name="intent"
                     value="initiateEmailChange"
                   >
-                    {disabled ? "Updating..." : "Update email"}
+                    {disabled
+                      ? t("settings.email.updating")
+                      : t("settings.email.update")}
                   </Button>
                 </div>
               </div>
@@ -239,14 +243,17 @@ export const ChangeEmailForm = ({ currentEmail }: { currentEmail: string }) => {
                   ref={otpInputRef}
                   name={otpZo.fields.otp()}
                   type="text"
-                  placeholder="Enter 6-digit code"
+                  placeholder={t("settings.email.codePlaceholder")}
                   disabled={disabled}
                   className="w-full"
-                  label="Verification code"
+                  label={t("settings.email.code")}
                   maxLength={6}
                   defaultValue=""
                   error={
-                    otpZo.errors.otp()?.message || actionData?.error?.message
+                    otpZo.errors.otp()?.message ||
+                    (isOtpInvalidError
+                      ? t("settings.account.invalidCode")
+                      : actionData?.error?.message)
                   }
                 />
 
@@ -258,7 +265,7 @@ export const ChangeEmailForm = ({ currentEmail }: { currentEmail: string }) => {
                     disabled={disabled}
                     variant="secondary"
                   >
-                    Cancel
+                    {t("settings.common.cancel")}
                   </Button>
                   <Button
                     type="submit"
@@ -266,7 +273,9 @@ export const ChangeEmailForm = ({ currentEmail }: { currentEmail: string }) => {
                     name="intent"
                     value="verifyEmailChange"
                   >
-                    {disabled ? "Verifying..." : "Verify"}
+                    {disabled
+                      ? t("settings.email.verifying")
+                      : t("settings.email.verify")}
                   </Button>
                 </div>
               </div>
@@ -286,13 +295,14 @@ function ResendCodeForm({
   formState: FormState;
 }) {
   /** We need to use fetcher because this is placed within the other form. This just makes it easier to send the data */
+  const { t } = useTranslation();
   const fetcher = useFetcher<typeof action>({ key: "resendOtp" });
   const localDisabled = useDisabled(fetcher);
   return formState.newEmail ? (
     <div className="flex items-center justify-center gap-2">
       {/* @ts-expect-error */}
       {fetcher?.data?.success ? (
-        <div className="text-success-500">Code has been resent.</div>
+        <div className="text-success-500">{t("settings.email.resent")}</div>
       ) : null}
       <Button
         variant="block-link-gray"
@@ -311,7 +321,9 @@ function ResendCodeForm({
           });
         }}
       >
-        {localDisabled ? "Sending code..." : "Resend code"}
+        {localDisabled
+          ? t("settings.email.sending")
+          : t("settings.email.resend")}
       </Button>
     </div>
   ) : null;

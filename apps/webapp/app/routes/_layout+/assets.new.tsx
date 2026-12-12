@@ -1,5 +1,6 @@
 import { TagUseFor } from "@prisma/client";
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
 import { data, redirect, redirectDocument, useLoaderData } from "react-router";
 import { dynamicTitleAtom } from "~/atoms/dynamic-title-atom";
@@ -11,6 +12,7 @@ import {
 } from "~/components/assets/form";
 import Header from "~/components/layout/header";
 import { useSearchParams } from "~/hooks/search-params";
+import { getT } from "~/i18n.server";
 import { estimateNextSequentialId } from "~/modules/asset/sequential-id.server";
 import {
   bulkCreateAssetsFromModel,
@@ -143,6 +145,7 @@ export const handle = {
 };
 
 export async function action({ context, request }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -293,8 +296,10 @@ export async function action({ context, request }: LoaderFunctionArgs) {
       });
 
       sendNotification({
-        title: "Assets created",
-        message: `${result.createdAssetIds.length} assets created.`,
+        title: t("assets.new.bulkCreatedTitle"),
+        message: t("assets.new.bulkCreatedMessage", {
+          count: result.createdAssetIds.length,
+        }),
         icon: { name: "success", variant: "success" },
         senderId: authSession.userId,
       });
@@ -375,8 +380,8 @@ export async function action({ context, request }: LoaderFunctionArgs) {
     await Promise.all(postCreationTasks);
 
     sendNotification({
-      title: "Asset created",
-      message: "Your asset has been created successfully",
+      title: t("assets.new.createdTitle"),
+      message: t("assets.new.createdMessage"),
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });
@@ -394,6 +399,7 @@ export async function action({ context, request }: LoaderFunctionArgs) {
 }
 
 export default function NewAssetPage() {
+  const { t } = useTranslation();
   const title = useAtomValue(dynamicTitleAtom);
   const { nextSequentialId, referer } = useLoaderData<typeof loader>();
   const [searchParams] = useSearchParams();
@@ -412,7 +418,11 @@ export default function NewAssetPage() {
     <div className="relative">
       <Header
         title={
-          title ? title : bulkMode ? "Bulk create assets" : "Untitled Asset"
+          title
+            ? title
+            : bulkMode
+            ? t("assets.new.bulkTitle")
+            : t("assets.new.untitled")
         }
       />
       <div>

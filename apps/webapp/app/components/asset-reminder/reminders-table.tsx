@@ -1,11 +1,13 @@
 import { useCallback, useState } from "react";
 import type { Prisma } from "@prisma/client";
 import { RepeatIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { Trans } from "react-i18next";
 import { useParams } from "react-router";
 import colors from "tailwindcss/colors";
 import type { ASSET_REMINDER_INCLUDE_FIELDS } from "~/modules/asset-reminder/fields";
 import { describeRecurrence } from "~/modules/asset-reminder/recurrence";
-import { REMINDERS_SORTING_OPTIONS } from "~/modules/asset-reminder/sort-options";
+import type { REMINDERS_SORTING_OPTIONS } from "~/modules/asset-reminder/sort-options";
 import { ArchivedBadge } from "../assets/archived-badge";
 import { OutOfServiceChip } from "../assets/out-of-service-chip";
 import { List } from "../list";
@@ -39,9 +41,19 @@ const REMINDER_STATUS_COLORS: Record<ReminderStatus, string> = {
   "Not sent": colors.gray["500"],
 };
 
+/** Translation key of each status label. The status itself stays the value the code compares. */
+const REMINDER_STATUS_KEYS: Record<ReminderStatus, string> = {
+  Pending: "pages.reminders.status.pending",
+  Sending: "pages.reminders.status.sending",
+  "Reminder sent": "pages.reminders.status.sent",
+  Paused: "pages.reminders.status.paused",
+  "Not sent": "pages.reminders.status.notSent",
+};
+
 export default function RemindersTable({
   isAssetReminderPage,
 }: RemindersTableProps) {
+  const { t } = useTranslation();
   const [isReminderDialogOpen, setIsReminderDialogOpen] = useState(false);
   const { assetId } = useParams<{ assetId: string }>();
 
@@ -58,8 +70,16 @@ export default function RemindersTable({
   }, []);
 
   const emptyStateTitle = isAssetReminderPage
-    ? "No reminders for this asset"
-    : "No reminders created yet.";
+    ? t("pages.reminders.empty.forAsset")
+    : t("pages.reminders.empty.none");
+
+  /** The sort control's labels, in the current language. */
+  const sortingOptions = {
+    name: t("pages.reminders.sort.name"),
+    alertDateTime: t("pages.reminders.sort.alertDateTime"),
+    createdAt: t("pages.reminders.sort.createdAt"),
+    updatedAt: t("pages.reminders.sort.updatedAt"),
+  } satisfies Record<keyof typeof REMINDERS_SORTING_OPTIONS, string>;
 
   return (
     <ListContentWrapper className="mb-4">
@@ -67,7 +87,7 @@ export default function RemindersTable({
         slots={{
           "right-of-search": (
             <SortBy
-              sortingOptions={REMINDERS_SORTING_OPTIONS}
+              sortingOptions={sortingOptions}
               defaultSortingBy="alertDateTime"
             />
           ),
@@ -81,33 +101,34 @@ export default function RemindersTable({
           title: emptyStateTitle,
           text: (
             <p>
-              What are you waiting for? Create your first{" "}
-              {isAssetReminderPage ? (
-                <Button
-                  type="button"
-                  variant="link"
-                  onClick={() => {
-                    setIsReminderDialogOpen(true);
-                  }}
-                >
-                  reminder
-                </Button>
-              ) : (
-                "reminder"
-              )}{" "}
-              now!
+              <Trans
+                i18nKey="pages.reminders.empty.prompt"
+                components={{
+                  reminder: isAssetReminderPage ? (
+                    <Button
+                      type="button"
+                      variant="link"
+                      onClick={() => {
+                        setIsReminderDialogOpen(true);
+                      }}
+                    />
+                  ) : (
+                    <span />
+                  ),
+                }}
+              />
             </p>
           ),
         }}
         headerChildren={
           <>
-            <Th>Message</Th>
+            <Th>{t("pages.reminders.columns.message")}</Th>
             <When truthy={!isAssetReminderPage}>
-              <Td>Asset</Td>
+              <Td>{t("pages.reminders.columns.asset")}</Td>
             </When>
-            <Th>Alert Date</Th>
-            <Th>Status</Th>
-            <Th>Users</Th>
+            <Th>{t("pages.reminders.columns.alertDate")}</Th>
+            <Th>{t("pages.reminders.columns.status")}</Th>
+            <Th>{t("pages.reminders.columns.users")}</Th>
           </>
         }
         extraItemComponentProps={{ isAssetReminderPage }}
@@ -134,6 +155,7 @@ function ListContent({
   };
   extraProps: { isAssetReminderPage: boolean };
 }) {
+  const { t } = useTranslation();
   /**
    * For an ACTIVE recurring reminder, alertDateTime is always the next
    * occurrence (the worker advances it in place), so it reads like a one-shot
@@ -145,7 +167,7 @@ function ListContent({
     assetArchivedAt: item.asset.archivedAt,
     deliveryPending: item.deliveryPending,
   });
-  const recurrenceLabel = describeRecurrence(item);
+  const recurrenceLabel = describeRecurrence(item, t);
 
   return (
     <>
@@ -181,7 +203,9 @@ function ListContent({
         ) : null}
       </Td>
       <Td>
-        <Badge color={REMINDER_STATUS_COLORS[status]}>{status}</Badge>
+        <Badge color={REMINDER_STATUS_COLORS[status]}>
+          {t(REMINDER_STATUS_KEYS[status])}
+        </Badge>
       </Td>
       <Td>
         <ReminderTeamMembers

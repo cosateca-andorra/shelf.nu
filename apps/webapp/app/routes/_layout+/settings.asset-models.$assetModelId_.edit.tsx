@@ -20,6 +20,7 @@ import AssetModelForm, {
 } from "~/components/asset-model/form";
 import { LinkedAssetsFillCard } from "~/components/asset-model/linked-assets-fill-card";
 import { db } from "~/database/db.server";
+import { getT } from "~/i18n.server";
 import { getCategoriesForCreateAndEdit } from "~/modules/asset/service.server";
 import type { AssetModelDefaults } from "~/modules/asset-model/defaults";
 import {
@@ -114,6 +115,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export async function action({ context, request, params }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
   const { assetModelId: id } = getParams(
@@ -217,8 +219,8 @@ export async function action({ context, request, params }: LoaderFunctionArgs) {
     });
 
     sendNotification({
-      title: "Asset model updated",
-      message: "Your asset model has been updated successfully",
+      title: t("settings.assetModels.updatedTitle"),
+      message: t("settings.assetModels.updated"),
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });

@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Category } from "@prisma/client";
 import { PencilIcon, Trash2Icon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "~/components/shared/button";
 import When from "~/components/when/when";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
@@ -24,6 +25,7 @@ export default function CategoryQuickActions({
   category,
 }: CategoryQuickActionsProps) {
   const roles = useOrganizationRoles();
+  const { t } = useTranslation();
 
   return (
     <div className={tw("flex items-center gap-2", className)} style={style}>
@@ -39,8 +41,8 @@ export default function CategoryQuickActions({
           variant="secondary"
           className={"p-2"}
           to={`${category.id}/edit`}
-          aria-label="Edit category"
-          tooltip="Edit category"
+          aria-label={t("pages.categories.quick.edit")}
+          tooltip={t("pages.categories.quick.edit")}
         >
           <PencilIcon className="size-4" />
         </Button>
@@ -61,8 +63,8 @@ export default function CategoryQuickActions({
               size="sm"
               variant="secondary"
               className={"p-2"}
-              aria-label="Delete category"
-              tooltip="Delete category"
+              aria-label={t("pages.categories.quick.delete")}
+              tooltip={t("pages.categories.quick.delete")}
             >
               <Trash2Icon className="size-4" />
             </Button>

@@ -1,6 +1,7 @@
 import type { Prisma } from "@prisma/client";
 import { archivedAssetsLeftOut } from "@shelf/labels";
 import { CalendarCheck } from "lucide-react";
+import { Trans, useTranslation } from "react-i18next";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import {
   data,
@@ -16,6 +17,7 @@ import { Button } from "~/components/shared/button";
 import { DateS } from "~/components/shared/date";
 
 import { db } from "~/database/db.server";
+import { translateMessage } from "~/i18n";
 import {
   ADDABLE_BOOKING_STATUSES,
   isAddableBooking,
@@ -322,6 +324,7 @@ export function links() {
 }
 
 export default function ExistingBooking() {
+  const { t } = useTranslation();
   const { ids } = useLoaderData<typeof loader>();
 
   const actionData = useActionData<typeof action>();
@@ -334,12 +337,8 @@ export default function ExistingBooking() {
           <CalendarCheck />
         </div>
         <div className="mb-5">
-          <h3>Add to Existing Booking</h3>
-          <div>
-            You can add a kit to Draft, Reserved, Ongoing or Overdue bookings.
-            Kits added to an ongoing booking stay available until you check them
-            out.
-          </div>
+          <h3>{t("kits.pick.addExistingTitle")}</h3>
+          <div>{t("kits.pick.addExistingText")}</div>
         </div>
         {ids?.map((item, i) => (
           <input key={item} type="hidden" name={`kitIds[${i}]`} value={item} />
@@ -359,7 +358,7 @@ export default function ExistingBooking() {
             contentLabel=" Existing Bookings"
             initialDataKey="bookings"
             countKey="bookingCount"
-            placeholder="Select a Booking"
+            placeholder={t("kits.pick.selectBooking")}
             allowClear
             closeOnSelect
             required={true}
@@ -381,17 +380,16 @@ export default function ExistingBooking() {
             }
           />
           <div className="mt-2 text-gray-500">
-            <span className="font-medium text-gray-600">Draft</span>,{" "}
-            <span className="font-medium text-gray-600">Reserved</span>,{" "}
-            <span className="font-medium text-gray-600">Ongoing</span> and{" "}
-            <span className="font-medium text-gray-600">Overdue</span> bookings
-            are visible
+            <Trans
+              i18nKey="kits.pick.visible"
+              components={{ b: <span className="font-medium text-gray-600" /> }}
+            />
           </div>
         </div>
         {actionData?.error && (
           <div>
             <div className="text-red-500">
-              {actionData?.error?.message || ""}
+              {translateMessage(t, actionData?.error?.message || "")}
             </div>
           </div>
         )}
@@ -399,7 +397,7 @@ export default function ExistingBooking() {
         <div className="mb-8"></div>
         <div className="flex gap-3">
           <Button to=".." variant="secondary" width="full" disabled={disabled}>
-            Cancel
+            {t("kits.dialog.cancel")}
           </Button>
           <Button
             type="submit"
@@ -407,7 +405,7 @@ export default function ExistingBooking() {
             width="full"
             disabled={disabled}
           >
-            Confirm
+            {t("kits.dialog.confirm")}
           </Button>
         </div>
       </div>

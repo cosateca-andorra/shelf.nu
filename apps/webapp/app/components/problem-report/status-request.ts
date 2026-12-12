@@ -14,8 +14,10 @@
  * @see {@link file://./status-region.tsx}
  */
 import { useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { useFetcher, useRevalidator } from "react-router";
 import { useDisabled } from "~/hooks/use-disabled";
+import { translateMessage } from "~/i18n";
 import type { ProblemReportStatusIntent } from "./status";
 import { problemReportStatusMessage } from "./status";
 
@@ -54,6 +56,7 @@ export function useProblemReportStatusRequest({
   onChanged,
   onRefused,
 }: StatusRequestCallbacks) {
+  const { t } = useTranslation();
   const fetcher = useFetcher<StatusResponse>();
   const disabled = useDisabled(fetcher);
   /** What the request in flight asked for; the report's state flips on reload. */
@@ -64,7 +67,10 @@ export function useProblemReportStatusRequest({
 
   const data = fetcher.data;
   const refusal = data?.error
-    ? data.error.message || "The issue could not be updated. Try again."
+    ? translateMessage(
+        t,
+        data.error.message || "pages.issues.status.updateFailed"
+      )
     : null;
 
   useEffect(() => {
@@ -76,12 +82,17 @@ export function useProblemReportStatusRequest({
     if (data.error) {
       void revalidate();
       onRefused(
-        data.error.message || "The issue could not be updated. Try again."
+        translateMessage(
+          t,
+          data.error.message || "pages.issues.status.updateFailed"
+        )
       );
       return;
     }
-    onChanged(problemReportStatusMessage(sentIntent.current, !!data.changed));
-  }, [fetcher.state, data, onChanged, onRefused, revalidate]);
+    onChanged(
+      problemReportStatusMessage(sentIntent.current, !!data.changed, t)
+    );
+  }, [fetcher.state, data, onChanged, onRefused, revalidate, t]);
 
   return {
     fetcher,

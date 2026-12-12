@@ -23,6 +23,8 @@
  * @see {@link file://./../../../../modules/booking-model-request/service.server.ts} — the transactional guard the hint anticipates
  */
 import { useId, useState } from "react";
+import type { TFunction } from "i18next";
+import { useTranslation } from "react-i18next";
 import { Button } from "~/components/shared/button";
 import { numberInputWheelGuard } from "~/utils/number-input-wheel-guard";
 
@@ -73,16 +75,19 @@ export type ModelQuantityRowsProps = {
  * leading "0 already reserved" is noise, and `alreadyReserved` is absent or
  * zero for exactly that case.
  *
+ * @param args.t - The translation function
  * @param args.quantity - Units the user is adding
  * @param args.alreadyReserved - Units the chosen booking already reserves
  * @param args.available - Units free in the chosen booking's window
  * @returns The hint text, or `null` when no window is known
  */
 function buildQuantityHint({
+  t,
   quantity,
   alreadyReserved,
   available,
 }: {
+  t: TFunction;
   quantity: number;
   alreadyReserved?: number;
   available?: number;
@@ -93,10 +98,14 @@ function buildQuantityHint({
 
   const reserved = alreadyReserved ?? 0;
   const projectedTotal = reserved + quantity;
-  const projection = `adding ${quantity} → ${projectedTotal} of ${available} available`;
+  const projection = t("assets.modelBooking.hintAdding", {
+    quantity,
+    total: projectedTotal,
+    available,
+  });
 
   return reserved > 0
-    ? `${reserved} already reserved · ${projection}`
+    ? t("assets.modelBooking.hintReserved", { reserved, projection })
     : projection;
 }
 
@@ -164,12 +173,14 @@ function ModelQuantityRowItem({
   onChange: (assetModelId: string, quantity: number) => void;
   onRemove: (assetModelId: string) => void;
 }) {
+  const { t } = useTranslation();
   const [draft, setDraft] = useState<string | null>(null);
   const inputId = `${idPrefix}model-quantity-${row.assetModelId}`;
   const nameId = `${idPrefix}model-name-${row.assetModelId}`;
   const hintId = `${idPrefix}model-hint-${row.assetModelId}`;
 
   const hint = buildQuantityHint({
+    t,
     quantity,
     alreadyReserved: row.alreadyReserved,
     available: row.available,
@@ -195,7 +206,7 @@ function ModelQuantityRowItem({
         {/* `Add`, on every row and in full view: the one word that says the
             number joins the reservation instead of replacing it. */}
         <label htmlFor={inputId} className="text-sm font-medium text-gray-700">
-          Add
+          {t("assets.modelBooking.add")}
         </label>
         <input
           id={inputId}
@@ -250,7 +261,7 @@ function ModelQuantityRowItem({
           type="button"
           variant="secondary"
           icon="x"
-          label={`Remove ${row.name}`}
+          label={t("assets.modelBooking.remove", { name: row.name })}
           onClick={() => onRemove(row.assetModelId)}
         />
       </div>

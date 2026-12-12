@@ -1,5 +1,6 @@
 import { BookingStatus } from "@prisma/client";
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
 import {
   redirect,
@@ -29,6 +30,7 @@ import { useBookingSettings } from "~/hooks/use-booking-settings";
 import { useDisabled } from "~/hooks/use-disabled";
 import { useRecordNavigation } from "~/hooks/use-list-context";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
+import { getT } from "~/i18n.server";
 import { getBookingHeaderData } from "~/modules/booking/service.server";
 import { setSelectedOrganizationIdCookie } from "~/modules/organization/context.server";
 import type { RouteHandleWithName } from "~/modules/types";
@@ -66,6 +68,7 @@ export const AvailabilityForBookingFormSchema = z.object({
 });
 
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
   const { bookingId } = getParams(params, z.object({ bookingId: z.string() }), {
@@ -112,7 +115,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     if (!canSeeBooking({ access, booking, userId })) {
       throw new ShelfError({
         cause: null,
-        message: "You are not authorized to view this booking",
+        message: t("bookings.detail.notAuthorized"),
         additionalData: { bookingId, organizationId },
         status: 403,
         label: "Booking",
@@ -165,19 +168,20 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 export const shouldRevalidate = skipRevalidationOnClientViewChange;
 
 export default function AssetDetailsPage() {
+  const { t } = useTranslation();
   const name = useAtomValue(dynamicTitleAtom);
   const hasName = name !== "";
   const { booking } = useLoaderData<typeof loader>();
   const roles = useOrganizationRoles();
 
   const items = [
-    { to: "overview", content: "Overview" },
+    { to: "overview", content: t("bookings.detail.tabOverview") },
     ...(userHasPermission({
       roles,
       entity: PermissionEntity.bookingNote,
       action: PermissionAction.read,
     })
-      ? [{ to: "activity", content: "Activity" }]
+      ? [{ to: "activity", content: t("bookings.detail.tabActivity") }]
       : []),
   ];
   const matches = useMatches();
@@ -252,6 +256,7 @@ const AddToCalendar = ({
   /** Only the booking status is needed to decide if the action is allowed. */
   booking: { status: BookingStatus };
 }) => {
+  const { t } = useTranslation();
   const disabled = useDisabled();
   const isArchived = booking.status === BookingStatus.ARCHIVED;
   return (
@@ -268,16 +273,16 @@ const AddToCalendar = ({
               icon="calendar"
               className={"whitespace-nowrap"}
             >
-              Add to calendar
+              {t("bookings.detail.addToCalendar")}
             </Button>
           </TooltipTrigger>
           <TooltipContent side="bottom">
             <p className="text-xs">
               {isArchived
-                ? "Archived bookings can't be added to a calendar"
+                ? t("bookings.detail.calendarArchived")
                 : disabled
-                ? "Not possible to add to calendar due to booking status"
-                : "Download this booking as a calendar event"}
+                ? t("bookings.detail.calendarBlocked")
+                : t("bookings.detail.calendarDownload")}
             </p>
           </TooltipContent>
         </Tooltip>

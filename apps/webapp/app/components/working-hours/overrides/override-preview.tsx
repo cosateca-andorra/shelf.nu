@@ -1,5 +1,6 @@
 import type { WorkingHoursOverride } from "@prisma/client";
 import { TrashIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { Button } from "~/components/shared/button";
 import { DateS } from "~/components/shared/date";
@@ -13,11 +14,12 @@ interface OverridePreviewProps {
 }
 
 export function OverridePreview({ override }: OverridePreviewProps) {
+  const { t } = useTranslation();
   const deleteFetcher = useFetcher();
   const disabled = useDisabled(deleteFetcher);
 
   const handleDelete = () => {
-    if (window.confirm("Are you sure you want to delete this override?")) {
+    if (window.confirm(t("bookings.hours.confirmDelete"))) {
       void deleteFetcher.submit(
         {
           intent: "deleteOverride",
@@ -61,7 +63,9 @@ export function OverridePreview({ override }: OverridePreviewProps) {
                 : "bg-red-100 text-red-800"
             )}
           >
-            {override.isOpen ? "Open" : "Closed"}
+            {override.isOpen
+              ? t("bookings.hours.open")
+              : t("bookings.hours.closed")}
           </span>
         </div>
         <div className="mt-1 flex items-center gap-4 text-sm text-gray-600">
@@ -71,7 +75,7 @@ export function OverridePreview({ override }: OverridePreviewProps) {
               closeTime={override.closeTime || undefined}
             />
           ) : (
-            <span>Closed all day</span>
+            <span>{t("bookings.hours.closedAllDay")}</span>
           )}
           {override.reason && (
             <>
@@ -86,7 +90,7 @@ export function OverridePreview({ override }: OverridePreviewProps) {
         variant="secondary"
         disabled={disabled}
         onClick={handleDelete}
-        title="Delete override"
+        title={t("bookings.hours.deleteOverride")}
       >
         <TrashIcon className="size-4" />
       </Button>

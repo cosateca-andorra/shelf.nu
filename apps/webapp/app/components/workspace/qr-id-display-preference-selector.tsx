@@ -9,6 +9,7 @@ import {
   PopoverTrigger,
 } from "@radix-ui/react-popover";
 import { CheckIcon, ChevronDownIcon, SearchIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { AssetCodeBadge } from "~/components/assets/asset-code-badge";
 import { handleActivationKeyPress } from "~/utils/keyboard";
 import { tw } from "~/utils/tw";
@@ -42,15 +43,14 @@ type Option = {
 const BASE_OPTIONS: Option[] = [
   {
     value: "QR_ID",
-    label: "QR Code ID",
-    description: "Shelf-generated — every asset has one (e.g., abc123xyz)",
+    label: "settings.qrSelector.qrId",
+    description: "settings.qrSelector.qrIdDesc",
     exampleValue: "abc123xyz",
   },
   {
     value: "SAM_ID",
-    label: "SAM ID",
-    description:
-      "Sequential Asset Marker — short, human-readable (e.g., SAM-0001)",
+    label: "settings.qrSelector.samId",
+    description: "settings.qrSelector.samIdDesc",
     exampleValue: "SAM-0001",
   },
 ];
@@ -60,32 +60,31 @@ const BARCODE_OPTIONS: Option[] = [
   {
     value: "Code128",
     label: "Code 128",
-    description: "Most flexible: letters + numbers + symbols (e.g., ABC-123)",
+    description: "settings.qrSelector.code128Desc",
     exampleValue: "ABC-123",
   },
   {
     value: "Code39",
     label: "Code 39",
-    description: "Letters and numbers only, no symbols (e.g., ABC123)",
+    description: "settings.qrSelector.code39Desc",
     exampleValue: "ABC123",
   },
   {
     value: "DataMatrix",
     label: "DataMatrix",
-    description: "2D matrix code, supports any characters (e.g., ABC-123)",
+    description: "settings.qrSelector.dataMatrixDesc",
     exampleValue: "ABC-123",
   },
   {
     value: "ExternalQR",
-    label: "External QR",
-    description:
-      "Third-party QR codes — URLs or text (e.g., https://example.com)",
+    label: "settings.qrSelector.externalQr",
+    description: "settings.qrSelector.externalQrDesc",
     exampleValue: "https://example.com",
   },
   {
     value: "EAN13",
     label: "EAN-13",
-    description: "Retail barcodes, exactly 13 digits (e.g., 9780201379624)",
+    description: "settings.qrSelector.ean13Desc",
     exampleValue: "9780201379624",
   },
 ];
@@ -96,6 +95,9 @@ export default function QrIdDisplayPreferenceSelector({
   name,
   canUseBarcodes = false,
 }: QrIdDisplayPreferenceSelectorProps) {
+  const { t } = useTranslation();
+  /** Option text is a translation key; plain text passes through unchanged. */
+  const tr = (text: string) => t(text, { defaultValue: text });
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   // Available options depend on the org's barcode add-on. Computed once per
@@ -128,9 +130,11 @@ export default function QrIdDisplayPreferenceSelector({
 
     return availableOptions.filter(
       (option) =>
-        option.label.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        option.description.toLowerCase().includes(searchQuery.toLowerCase())
+        tr(option.label).toLowerCase().includes(searchQuery.toLowerCase()) ||
+        tr(option.description).toLowerCase().includes(searchQuery.toLowerCase())
     );
+    // `tr` only changes with the language, which remounts the page.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchQuery, availableOptions]);
 
   // Keep `selectedIndex` aligned with the currently-resolved selection in the
@@ -234,10 +238,10 @@ export default function QrIdDisplayPreferenceSelector({
           >
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="truncate text-sm font-medium text-gray-900">
-                {selectedOption?.label}
+                {tr(selectedOption?.label)}
               </span>
               <span className="truncate text-xs text-gray-500">
-                {selectedOption?.description}
+                {tr(selectedOption?.description)}
               </span>
             </span>
             <ChevronDownIcon className="size-4 shrink-0 text-gray-500" />
@@ -262,7 +266,7 @@ export default function QrIdDisplayPreferenceSelector({
             <div className="flex items-center border-b">
               <SearchIcon className="ml-4 size-4 text-gray-500" />
               <input
-                placeholder="Search options..."
+                placeholder={t("settings.qrSelector.search")}
                 className="border-0 px-4 py-2 pl-2 text-[14px] focus:border-0 focus:ring-0"
                 value={searchQuery}
                 onChange={(event) => {
@@ -273,7 +277,7 @@ export default function QrIdDisplayPreferenceSelector({
                 // accessible name. The placeholder alone is not a substitute
                 // for screen readers — `aria-label` gives the same visible
                 // text a non-visual equivalent.
-                aria-label="Search display code preferences"
+                aria-label={t("settings.qrSelector.searchAria")}
               />
             </div>
             {filteredOptions.map((option, index) => {
@@ -309,10 +313,10 @@ export default function QrIdDisplayPreferenceSelector({
                 >
                   <div className="flex min-w-0 flex-1 flex-col">
                     <span className="text-sm font-medium text-gray-900">
-                      {option.label}
+                      {tr(option.label)}
                     </span>
                     <span className="text-xs text-gray-500">
-                      {option.description}
+                      {tr(option.description)}
                     </span>
                   </div>
                   <When truthy={isSelected}>
@@ -323,7 +327,7 @@ export default function QrIdDisplayPreferenceSelector({
             })}
             {filteredOptions.length === 0 && (
               <div className="px-4 py-2 text-sm text-gray-500">
-                No options found
+                {t("settings.qrSelector.none")}
               </div>
             )}
           </PopoverContent>
@@ -341,7 +345,7 @@ export default function QrIdDisplayPreferenceSelector({
         className="flex items-center gap-2 text-xs text-gray-500"
         aria-live="polite"
       >
-        <span>List rows will look like:</span>
+        <span>{t("settings.qrSelector.preview")}</span>
         <AssetCodeBadge
           value={selectedOption.exampleValue}
           // Drive the preview off the RESOLVED `selectedOption.value`, not the

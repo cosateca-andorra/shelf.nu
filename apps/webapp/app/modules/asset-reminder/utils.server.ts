@@ -3,6 +3,7 @@ import { DateTime, IANAZone } from "luxon";
 import { redirect } from "react-router";
 import { z } from "zod";
 import { createSetReminderSchema } from "~/components/asset-reminder/set-or-edit-reminder-dialog";
+import { getT } from "~/i18n.server";
 import { checkExhaustiveSwitch } from "~/utils/check-exhaustive-switch";
 import { getClientHint } from "~/utils/client-hints";
 import { DATE_TIME_FORMAT } from "~/utils/constants";
@@ -73,7 +74,7 @@ export function resolveReminderPayloadDates({
       message: "Please select a date in the future",
       additionalData: {
         [VALIDATION_ERROR]: {
-          alertDateTime: { message: "Please select a date in the future" },
+          alertDateTime: { message: "pages.reminders.validation.futureDate" },
         },
       },
       label: "Asset Reminder",
@@ -111,7 +112,7 @@ export function resolveReminderPayloadDates({
       message: "End date must be on or after the reminder date",
       additionalData: {
         [VALIDATION_ERROR]: {
-          endsAt: { message: "End date must be on or after the reminder date" },
+          endsAt: { message: "pages.reminders.validation.endsBeforeAlert" },
         },
       },
       label: "Asset Reminder",
@@ -236,9 +237,10 @@ export async function resolveRemindersActions({
         organizationId,
       });
 
+      const t = getT(request);
       sendNotification({
-        title: "Reminder updated",
-        message: "Your asset reminder has been updated successfully",
+        title: t("pages.reminders.notifications.updatedTitle"),
+        message: t("pages.reminders.notifications.updatedMessage"),
         icon: { name: "success", variant: "success" },
         senderId: userId,
       });
@@ -251,9 +253,10 @@ export async function resolveRemindersActions({
 
       await deleteAssetReminder({ id, organizationId });
 
+      const t = getT(request);
       sendNotification({
-        title: "Reminder deleted",
-        message: "Your asset reminder has been deleted successfully",
+        title: t("pages.reminders.notifications.deletedTitle"),
+        message: t("pages.reminders.notifications.deletedMessage"),
         icon: { name: "trash", variant: "error" },
         senderId: userId,
       });

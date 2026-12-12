@@ -1,4 +1,5 @@
 import { AreaChart } from "@tremor/react";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { ClientOnly } from "remix-utils/client-only";
 import type { loader } from "~/routes/_layout+/home";
@@ -8,6 +9,7 @@ import { Button } from "../shared/button";
 
 export default function AssetGrowthChart() {
   const { assetGrowthData, totalAssets } = useLoaderData<typeof loader>();
+  const { t } = useTranslation();
 
   // Build short month labels: "Mar '25"
   const chartData = assetGrowthData.map(
@@ -22,10 +24,10 @@ export default function AssetGrowthChart() {
       <div className="flex items-center justify-between border-b px-4 py-3 md:px-6">
         <div className="flex items-center gap-3">
           <span className="text-[14px] font-semibold text-gray-900">
-            Asset growth
+            {t("pages.home.growth.title")}
           </span>
           <span className="rounded-full bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-600">
-            12 months
+            {t("pages.home.growth.period")}
           </span>
         </div>
         <div className="flex items-center gap-2">
@@ -34,7 +36,7 @@ export default function AssetGrowthChart() {
             variant="block-link-gray"
             className="!mt-0 text-xs"
           >
-            View all
+            {t("pages.home.viewAll")}
           </Button>
         </div>
       </div>
@@ -62,10 +64,10 @@ export default function AssetGrowthChart() {
           </ClientOnly>
         ) : (
           <DashboardEmptyState
-            text="No assets yet"
-            subText="Create assets to see your growth trend here."
+            text={t("pages.home.noAssetsYet")}
+            subText={t("pages.home.growth.emptyText")}
             ctaTo="/assets/new"
-            ctaText="Create an asset"
+            ctaText={t("pages.home.createAsset")}
           />
         )}
       </div>

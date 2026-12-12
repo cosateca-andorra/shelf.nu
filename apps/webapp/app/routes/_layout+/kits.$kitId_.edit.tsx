@@ -11,6 +11,7 @@ import KitsForm, { NewKitFormSchema } from "~/components/kits/form";
 import Header from "~/components/layout/header";
 import type { HeaderData } from "~/components/layout/header/types";
 import { Button } from "~/components/shared/button";
+import { getT } from "~/i18n.server";
 import {
   getCategoriesForCreateAndEdit,
   getLocationsForCreateAndEdit,
@@ -201,8 +202,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     }
 
     sendNotification({
-      title: "Kit updated",
-      message: "Your kit has been updated successfully",
+      title: getT(request)("kits.edit.updatedTitle"),
+      message: getT(request)("kits.edit.updatedMessage"),
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });

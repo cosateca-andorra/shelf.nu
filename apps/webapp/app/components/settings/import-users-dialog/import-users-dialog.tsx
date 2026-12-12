@@ -1,6 +1,7 @@
 import type { ChangeEvent, ReactElement } from "react";
 import { cloneElement, useState } from "react";
 import { UploadIcon } from "lucide-react";
+import { Trans, useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import type { z } from "zod";
 import useFetcherWithReset from "~/hooks/use-fetcher-with-reset";
@@ -37,6 +38,7 @@ export default function ImportUsersDialog({
   className,
   trigger,
 }: ImportUsersDialogProps) {
+  const { t } = useTranslation();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File>();
   const [error, setError] = useState<string>("");
@@ -65,7 +67,7 @@ export default function ImportUsersDialog({
 
     const file = event.target.files?.[0];
     if (file?.type !== "text/csv") {
-      setError("Invalid file type. Please select a CSV file.");
+      setError(t("settings.importUsers.invalidType"));
       return;
     }
 
@@ -85,7 +87,9 @@ export default function ImportUsersDialog({
         // No width/margin classes here on purpose: the actions row that
         // renders this owns the layout (see settings.team.users).
         <Button type="button" variant="secondary" onClick={openDialog}>
-          <span className="whitespace-nowrap">Import Users</span>
+          <span className="whitespace-nowrap">
+            {t("settings.importUsers.button")}
+          </span>
         </Button>
       )}
 
@@ -112,68 +116,62 @@ export default function ImportUsersDialog({
             />
           ) : (
             <div className="px-6 pb-4 pt-2">
-              <h3>Invite Users via CSV Upload</h3>
+              <h3>{t("settings.importUsers.title")}</h3>
               <p>
-                Invite multiple users to your organization by uploading a CSV
-                file. To get started,{" "}
-                <Button
-                  variant="link"
-                  to="/static/shelf.nu-example-import-users-from-content.csv"
-                  target="_blank"
-                  download
-                >
-                  download our CSV template.
-                </Button>
+                <Trans
+                  i18nKey="settings.importUsers.intro"
+                  components={{
+                    template: (
+                      <Button
+                        variant="link"
+                        to="/static/shelf.nu-example-import-users-from-content.csv"
+                        target="_blank"
+                        download
+                      />
+                    ),
+                  }}
+                />
               </p>
               <WarningBox className="my-4">
-                <>
-                  <strong>IMPORTANT</strong>: Use the provided template to
-                  ensure proper formatting. Uploading incorrectly formatted
-                  files may cause errors.
-                </>
+                <Trans
+                  i18nKey="settings.importUsers.important"
+                  components={{ b: <strong /> }}
+                />
               </WarningBox>
-              <h4>Base Rules and Limitations</h4>
+              <h4>{t("settings.importUsers.rules")}</h4>
               <ul className="list-inside list-disc">
                 <li>
-                  You must use <b>, (comma)</b> as a delimiter in your CSV file.
+                  <Trans
+                    i18nKey="settings.importUsers.ruleDelimiter"
+                    components={{ b: <b /> }}
+                  />
                 </li>
                 <li>
                   {/* Derived from the invitable roles: exactly the values the
                       CSV role column accepts, most privileged first. */}
-                  Only valid roles are <b>{INVITABLE_ROLES.join(", ")}</b>.
+                  <Trans
+                    i18nKey="settings.importUsers.ruleRoles"
+                    values={{ roles: INVITABLE_ROLES.join(", ") }}
+                    components={{ b: <b /> }}
+                  />
                 </li>
+                <li>{t("settings.importUsers.ruleRows")}</li>
+                <li>{t("settings.importUsers.ruleEmail")}</li>
                 <li>
-                  Each row represents a new user to be invited. Every email must
-                  be a valid address and appear only once.
-                </li>
-                <li>
-                  Invited users will receive an email with a link to join the
-                  organization.
-                </li>
-                <li>
-                  <b>Optional</b>: You can populate the <b>teamMemberId</b>{" "}
-                  column if you want the user to get linked to an existing NRM.
+                  <Trans
+                    i18nKey="settings.importUsers.ruleOptional"
+                    components={{ b: <b /> }}
+                  />
                 </li>
               </ul>
 
-              <h4 className="mt-2">Extra Considerations</h4>
+              <h4 className="mt-2">{t("settings.importUsers.extra")}</h4>
               <ul className="mb-4 list-inside list-disc">
-                <li>
-                  The first row of the sheet will be ignored. Use it for column
-                  headers as in the provided template.
-                </li>
-                <li>
-                  The whole file is checked before anyone is invited. If any row
-                  has a problem, nothing is imported and every problem row is
-                  listed so you can fix the file and upload it again.
-                </li>
+                <li>{t("settings.importUsers.extraHeader")}</li>
+                <li>{t("settings.importUsers.extraAll")}</li>
               </ul>
 
-              <p className="mb-4">
-                Once you've uploaded your file, a summary of the processed
-                invitations will be displayed, along with any errors
-                encountered.
-              </p>
+              <p className="mb-4">{t("settings.importUsers.summary")}</p>
 
               <fetcher.Form
                 action="/api/settings/import-users"
@@ -182,7 +180,7 @@ export default function ImportUsersDialog({
               >
                 <Input
                   inputType="textarea"
-                  label="Enter your message to user"
+                  label={t("settings.importUsers.message")}
                   name="message"
                   className="mb-2"
                   disabled={disabled}
@@ -192,7 +190,7 @@ export default function ImportUsersDialog({
                 <Input
                   type="file"
                   name="file"
-                  label="Select a csv file"
+                  label={t("settings.importUsers.selectCsv")}
                   required
                   accept=".csv"
                   className="mb-2"
@@ -216,7 +214,7 @@ export default function ImportUsersDialog({
                 </When>
 
                 <Button type="submit" disabled={!selectedFile || disabled}>
-                  Import now
+                  {t("settings.importUsers.now")}
                 </Button>
               </fetcher.Form>
             </div>

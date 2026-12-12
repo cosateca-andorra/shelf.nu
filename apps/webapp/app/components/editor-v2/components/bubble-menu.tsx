@@ -1,4 +1,5 @@
 import { Bold, Italic, Link as LinkIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import type { BubbleState } from "../types";
 import { ToolbarButton } from "./toolbar";
@@ -22,6 +23,7 @@ export function BubbleMenu({
   italicActive,
   linkActive,
 }: BubbleMenuProps) {
+  const { t } = useTranslation();
   if (!state.visible) {
     return null;
   }
@@ -34,24 +36,24 @@ export function BubbleMenu({
         top: `${state.top}px`,
       }}
       role="toolbar"
-      aria-label="Inline formatting"
+      aria-label={t("shared.editor.inline")}
     >
       <ToolbarButton
-        label="Bold"
+        label={t("shared.editor.bold")}
         icon={<Bold size={16} aria-hidden="true" />}
         onClick={onBold}
         active={boldActive}
         isToggle
       />
       <ToolbarButton
-        label="Italic"
+        label={t("shared.editor.italic")}
         icon={<Italic size={16} aria-hidden="true" />}
         onClick={onItalic}
         active={italicActive}
         isToggle
       />
       <ToolbarButton
-        label="Link"
+        label={t("shared.editor.link")}
         icon={<LinkIcon size={16} aria-hidden="true" />}
         onClick={onLink}
         active={linkActive}

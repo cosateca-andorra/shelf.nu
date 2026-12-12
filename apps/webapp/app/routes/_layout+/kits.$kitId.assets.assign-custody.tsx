@@ -6,7 +6,7 @@ import {
   NoteType,
 } from "@prisma/client";
 import { kitWithoutActiveAssetsReason } from "@shelf/labels";
-import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
+import { Trans, useTranslation } from "react-i18next";
 import {
   data,
   redirect,
@@ -15,6 +15,7 @@ import {
   useLoaderData,
   useNavigation,
 } from "react-router";
+import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
 import { Form } from "~/components/custom-form";
@@ -24,6 +25,8 @@ import { Button } from "~/components/shared/button";
 import { WarningBox } from "~/components/shared/warning-box";
 import { db } from "~/database/db.server";
 import { useRoleAccess } from "~/hooks/use-role-access";
+import { translateMessage } from "~/i18n";
+import { getT } from "~/i18n.server";
 import { recordEvents } from "~/modules/activity-event/service.server";
 import { lockAssetsForArchiveGuard } from "~/modules/asset/archive-lock.server";
 import {
@@ -74,6 +77,7 @@ export const meta = () => [{ title: appendToMetaTitle("Assign kit custody") }];
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
   const authSession = context.getSession();
   const { userId } = authSession;
+  const t = getT(request);
 
   const { kitId } = getParams(params, z.object({ kitId: z.string() }), {
     additionalData: {
@@ -140,7 +144,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
 
     if (!kit.assetKits.some((ak) => !ak.asset.archivedAt)) {
       sendNotification({
-        title: "Cannot assign custody at this time.",
+        title: t("kits.assignCustody.cannotTitle"),
         message: kitWithoutActiveAssetsReason({
           hasArchivedAssets: kit.assetKits.length > 0,
           action: "custody",
@@ -167,8 +171,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     );
     if (someUnavailableAsset) {
       sendNotification({
-        title: "Cannot assign custody at this time.",
-        message: "One of the asset in kit is not available",
+        title: t("kits.assignCustody.cannotTitle"),
+        message: t("kits.assignCustody.assetNotAvailable"),
         icon: { name: "trash", variant: "error" },
         senderId: userId,
       });
@@ -194,8 +198,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       .catch((cause) => {
         throw new ShelfError({
           cause,
-          message:
-            "Something went wrong while fetching team members. Please try again or contact support.",
+          message: t("kits.list.teamMembersError"),
           label: "Kit",
         });
       });
@@ -208,9 +211,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     // crash the modal.
     if (access.custody.assign === "self" && teamMembers.length === 0) {
       sendNotification({
-        title: "Cannot take custody",
-        message:
-          "You don't have a team member profile in this workspace, so custody can't be assigned to you. Please contact your workspace admin.",
+        title: t("kits.assignCustody.cannotTakeTitle"),
+        message: t("kits.assignCustody.noProfile"),
         icon: { name: "x", variant: "error" },
         senderId: userId,
       });
@@ -234,6 +236,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
 export async function action({ context, request, params }: ActionFunctionArgs) {
   const authSession = context.getSession();
   const { userId } = authSession;
+  const t = getT(request);
 
   const { kitId } = getParams(params, z.object({ kitId: z.string() }), {
     additionalData: { userId },
@@ -255,7 +258,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
       AssignCustodySchema,
       {
         additionalData: { userId, kitId },
-        message: "Please select a team member",
+        message: t("kits.assignCustody.selectMember"),
       }
     );
 
@@ -290,8 +293,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     }).catch((cause) => {
       throw new ShelfError({
         cause,
-        title: "Team member not found",
-        message: "The selected team member could not be found.",
+        title: t("kits.assignCustody.memberNotFoundTitle"),
+        message: t("kits.assignCustody.memberNotFound"),
         additionalData: { userId, kitId, custodianId },
         label: "Kit",
         status: 404,
@@ -301,8 +304,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     if (assignsSelfOnly && custodianTeamMember.userId !== user.id) {
       throw new ShelfError({
         cause: null,
-        title: "Action not allowed",
-        message: "Self user can only assign custody to themselves only.",
+        title: t("kits.assignCustody.notAllowedTitle"),
+        message: t("kits.assignCustody.selfOnly"),
         additionalData: { userId, kitId, custodianId },
         label: "Kit",
       });
@@ -491,9 +494,11 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     }
 
     sendNotification({
-      title: `‘${kit.name}’ is now in custody of ${custodianName}`,
-      message:
-        "Remember, this kit will be unavailable until it is manually checked in.",
+      title: t("kits.assignCustody.doneTitle", {
+        kit: kit.name,
+        custodian: custodianName,
+      }),
+      message: t("kits.assignCustody.doneMessage"),
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });
@@ -510,6 +515,7 @@ export function links() {
 }
 
 export default function GiveKitCustody() {
+  const { t } = useTranslation();
   const navigation = useNavigation();
   const disabled = isFormProcessing(navigation.state);
   const actionData = useActionData<typeof action>();
@@ -525,7 +531,8 @@ export default function GiveKitCustody() {
   const holdsOutOfService =
     outOfServiceKitMembers(kit.assetKits.map((ak) => ak.asset)).length > 0;
   const zo = useZorm("BulkAssignCustody", AssignCustodySchema);
-  const error = zo.errors.custodian()?.message || actionData?.error?.message;
+  const rawError = zo.errors.custodian()?.message || actionData?.error?.message;
+  const error = rawError ? translateMessage(t, rawError) : rawError;
 
   return (
     <Form method="post" ref={zo.ref}>
@@ -535,12 +542,16 @@ export default function GiveKitCustody() {
         </div>
 
         <div className="mb-5">
-          <h4>{assignsSelfOnly ? "Take" : "Assign"} custody of kit</h4>
+          <h4>
+            {assignsSelfOnly
+              ? t("kits.assignCustody.takeHeading")
+              : t("kits.assignCustody.assignHeading")}
+          </h4>
           <p>
-            {holdsOutOfService ? "" : "This kit is currently available. "}
-            You're about to assign custody to{" "}
-            {assignsSelfOnly ? "yourself" : "one of your team members"}. All the
-            assets in this kit will also be assigned the same custody.
+            {holdsOutOfService ? "" : `${t("kits.assignCustody.available")} `}
+            {assignsSelfOnly
+              ? t("kits.assignCustody.aboutToSelf")
+              : t("kits.assignCustody.aboutToMember")}
           </p>
         </div>
 
@@ -567,10 +578,10 @@ export default function GiveKitCustody() {
               custodyPurpose: "custody-assignment",
             }}
             fieldName="custodian"
-            contentLabel="Team members"
+            contentLabel={t("kits.assignCustody.teamMembers")}
             initialDataKey="teamMembers"
             countKey="totalTeamMembers"
-            placeholder="Select a team member"
+            placeholder={t("kits.assignCustody.selectMemberPlaceholder")}
             closeOnSelect
             transformItem={(item) => ({
               ...item,
@@ -588,24 +599,24 @@ export default function GiveKitCustody() {
 
         {hasBookings ? (
           <WarningBox className="-mt-4 mb-8">
-            <>
-              Kit is part of an{" "}
-              <Link
-                to={`/bookings/${kit.assetKits[0]?.asset.bookingAssets[0]?.booking.id}`}
-                className="underline"
-                target="_blank"
-              >
-                upcoming booking
-              </Link>
-              . You will not be able to check-out your booking if this kit has
-              custody.
-            </>
+            <Trans
+              i18nKey="kits.assignCustody.bookingWarning"
+              components={{
+                anchor: (
+                  <Link
+                    to={`/bookings/${kit.assetKits[0]?.asset.bookingAssets[0]?.booking.id}`}
+                    className="underline"
+                    target="_blank"
+                  />
+                ),
+              }}
+            />
           </WarningBox>
         ) : null}
 
         <div className="flex gap-3">
           <Button to=".." variant="secondary" width="full" disabled={disabled}>
-            Cancel
+            {t("kits.assignCustody.cancel")}
           </Button>
           <Button
             variant="primary"
@@ -613,7 +624,7 @@ export default function GiveKitCustody() {
             type="submit"
             disabled={disabled}
           >
-            Confirm
+            {t("kits.assignCustody.confirm")}
           </Button>
         </div>
       </div>

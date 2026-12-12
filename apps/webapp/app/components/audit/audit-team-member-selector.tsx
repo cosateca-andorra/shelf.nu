@@ -12,6 +12,7 @@
 import type { CSSProperties } from "react";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { CheckIcon, UserIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "~/components/shared/button";
 import { Separator } from "~/components/shared/separator";
 import When from "~/components/when/when";
@@ -71,6 +72,7 @@ export default function AuditTeamMemberSelector({
   defaultSelected,
   disabled = false,
 }: AuditTeamMemberSelectorProps) {
+  const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState("");
   // Lazy initializer avoids a false-positive derived-state lint: after mount this
   // state is user-controlled via the selector, so it must NOT re-sync with the prop.
@@ -182,7 +184,7 @@ export default function AuditTeamMemberSelector({
         <UserIcon className="size-4 text-gray-500" />
         <input
           type="text"
-          placeholder="Find team members"
+          placeholder={t("audits.team.find")}
           className="flex-1 border-none p-0 focus:border-none focus:ring-0"
           value={searchQuery}
           onChange={(event) => {
@@ -201,7 +203,9 @@ export default function AuditTeamMemberSelector({
             onClick={handleAssignToSelf}
             disabled={isSubmitting}
           >
-            {isSelfSelected ? "Remove me" : "Assign to self"}
+            {isSelfSelected
+              ? t("audits.team.removeMe")
+              : t("audits.team.assignSelf")}
           </Button>
         </div>
       )}
@@ -212,7 +216,9 @@ export default function AuditTeamMemberSelector({
 
       <When truthy={selectedIds.length > 0}>
         <p className="px-3 pb-2 text-sm text-gray-600">
-          <span className="font-medium">Selected ({selectedIds.length}):</span>{" "}
+          <span className="font-medium">
+            {t("audits.team.selected", { count: selectedIds.length })}
+          </span>{" "}
           {selectedNames}
         </p>
       </When>
@@ -245,7 +251,7 @@ export default function AuditTeamMemberSelector({
       <When truthy={!isLoading}>
         {teamMembers.length === 0 ? (
           <div className="p-6 text-center text-sm text-gray-500">
-            No team members available
+            {t("audits.team.none")}
           </div>
         ) : (
           teamMembers.map((teamMember) => {

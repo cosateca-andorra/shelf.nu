@@ -16,8 +16,11 @@ import {
   PopoverPortal,
   PopoverTrigger,
 } from "@radix-ui/react-popover";
+import type { TFunction } from "i18next";
+import { useTranslation } from "react-i18next";
 import { ChevronRight } from "~/components/icons/library";
 import { Button } from "~/components/shared/button";
+import { translateMessage } from "~/i18n";
 import { IMPORT_FIELDS, getImportField } from "~/modules/import-mapping/fields";
 import type { ColumnTarget } from "~/modules/import-mapping/types";
 import {
@@ -103,16 +106,17 @@ function suggestCustomFieldName(source: string): string {
  * @param target - The column's current destination
  * @returns Plain-language text, for example "Custom field: Serial number (Single-line text)"
  */
-export function describeTarget(target: ColumnTarget): string {
+export function describeTarget(t: TFunction, target: ColumnTarget): string {
   switch (target.kind) {
     case "field":
-      return getImportField(target.name).label;
+      return translateMessage(t, getImportField(target.name).label);
     case "customField":
-      return `Custom field: ${target.name || "unnamed"} (${
-        FIELD_TYPE_NAME[target.type]
-      })`;
+      return t("assets.mapping.customField", {
+        name: target.name || t("assets.mapping.unnamed"),
+        type: translateMessage(t, FIELD_TYPE_NAME[target.type]),
+      });
     case "skip":
-      return "Skip";
+      return t("assets.mapping.skip");
   }
 }
 
@@ -146,6 +150,7 @@ export function TargetSelect({
   invalid?: boolean;
   describedBy?: string;
 }) {
+  const { t } = useTranslation();
   const [{ open, query, activeIndex }, dispatch] = useReducer(
     pickerReducer,
     CLOSED_PICKER
@@ -158,16 +163,16 @@ export function TargetSelect({
         canUseBarcodes
     ).map((field) => ({
       key: `field:${field.name}`,
-      label: field.label,
-      hint: field.hint,
+      label: translateMessage(t, field.label),
+      hint: translateMessage(t, field.hint),
       target: { kind: "field", name: field.name },
     }));
     return [
       ...fields,
       {
         key: "customField",
-        label: "Custom field...",
-        hint: "Keep this column as a custom field",
+        label: t("assets.mapping.customFieldOpt"),
+        hint: t("assets.mapping.customFieldHint"),
         target: {
           kind: "customField",
           name:
@@ -180,12 +185,12 @@ export function TargetSelect({
       },
       {
         key: "skip",
-        label: "Skip",
-        hint: "Do not import this column",
+        label: t("assets.mapping.skip"),
+        hint: t("assets.mapping.skipHint"),
         target: { kind: "skip" },
       },
     ];
-  }, [canUseBarcodes, source, value]);
+  }, [canUseBarcodes, source, value, t]);
 
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -225,9 +230,10 @@ export function TargetSelect({
         <Button
           type="button"
           variant="secondary"
-          aria-label={`Shelf field for column ${source}: ${describeTarget(
-            value
-          )}`}
+          aria-label={t("assets.mapping.ariaTarget", {
+            source,
+            target: describeTarget(t, value),
+          })}
           aria-describedby={describedBy}
           className={tw(
             "w-full justify-start whitespace-nowrap font-normal [&_span]:max-w-full [&_span]:truncate",
@@ -235,7 +241,7 @@ export function TargetSelect({
           )}
         >
           <ChevronRight className="inline-block shrink-0 rotate-90" />
-          <span className="ml-2">{describeTarget(value)}</span>
+          <span className="ml-2">{describeTarget(t, value)}</span>
         </Button>
       </PopoverTrigger>
       <PopoverPortal>
@@ -244,9 +250,9 @@ export function TargetSelect({
           className="z-[999999] mt-2 max-h-[360px] w-[320px] overflow-auto rounded-md border border-gray-200 bg-white shadow-md"
         >
           <input
-            aria-label="Search Shelf fields"
+            aria-label={t("assets.mapping.searchFieldsAria")}
             aria-controls={listId}
-            placeholder="Search fields..."
+            placeholder={t("assets.mapping.searchFields")}
             className="w-full border-0 border-b border-gray-200 px-4 py-2 text-[14px] focus:ring-0"
             value={query}
             onChange={(event) =>
@@ -254,7 +260,11 @@ export function TargetSelect({
             }
             onKeyDown={handleKeyDown}
           />
-          <div id={listId} role="listbox" aria-label="Shelf fields">
+          <div
+            id={listId}
+            role="listbox"
+            aria-label={t("assets.mapping.fieldsAria")}
+          >
             {visible.map((option, index) => {
               const selected =
                 option.target.kind === value.kind &&
@@ -288,7 +298,7 @@ export function TargetSelect({
             })}
             {visible.length === 0 ? (
               <div className="px-4 py-2 text-[14px] text-gray-500">
-                No fields found
+                {t("assets.mapping.noFields")}
               </div>
             ) : null}
           </div>

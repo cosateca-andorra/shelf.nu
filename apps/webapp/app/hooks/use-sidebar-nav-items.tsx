@@ -21,6 +21,7 @@ import {
   UsersRoundIcon,
   type LucideIcon,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { UpgradeMessage } from "~/components/marketing/upgrade-message";
 import When from "~/components/when/when";
@@ -66,6 +67,8 @@ type LabelNavItem = Omit<BaseNavItem, "Icon"> & {
 
 type ButtonNavItem = BaseNavItem & {
   type: "button";
+  /** Stable identity: `title` is translated, so the sidebar matches on this. */
+  id: "updates" | "feedback";
   onClick: () => void;
 };
 
@@ -91,6 +94,7 @@ export function useSidebarNavItems() {
     unreadUpdatesCount,
     pendingApprovalCount,
   } = useLoaderData<typeof loader>();
+  const { t } = useTranslation();
   const roles = useOrganizationRoles();
   const currentOrganization = useCurrentOrganization();
   // Lists open on their remembered filters, so the loader need not redirect.
@@ -120,18 +124,16 @@ export function useSidebarNavItems() {
     return {
       reason: (
         <div>
-          <h5>Disabled</h5>
-          <p>
-            Booking is a premium feature only available for Team workspaces.
-          </p>
+          <h5>{t("nav.bookingsDisabled.title")}</h5>
+          <p>{t("nav.bookingsDisabled.premium")}</p>
 
           <When truthy={!!subscription} fallback={<UpgradeMessage />}>
-            <p>Please switch to your team workspace to access this feature.</p>
+            <p>{t("nav.bookingsDisabled.switchWorkspace")}</p>
           </When>
         </div>
       ),
     };
-  }, [canUseBookings, subscription]);
+  }, [canUseBookings, subscription, t]);
 
   /**
    * Personal workspaces can't invite registered users. Rather than hide the
@@ -143,76 +145,76 @@ export function useSidebarNavItems() {
       return false;
     }
 
-    return { reason: "Inviting users is available on Team workspaces" };
-  }, [isPersonalOrganization]);
+    return { reason: t("nav.inviteDisabled") };
+  }, [isPersonalOrganization, t]);
 
   const topMenuItems: NavItem[] = [
     {
       type: "child",
-      title: "Admin Dashboard",
+      title: t("nav.adminDashboard"),
       to: "/admin-dashboard/users",
       Icon: ChartLineIcon,
       hidden: !isAdmin,
     },
     {
       type: "label",
-      title: "Asset management",
+      title: t("nav.assetManagement"),
     },
     {
       type: "child",
-      title: "Home",
+      title: t("nav.home"),
       to: "/home",
       Icon: HomeIcon,
       hidden: !can("home"),
     },
     {
       type: "child",
-      title: "Assets",
+      title: t("nav.assets"),
       to: withListFilters("/assets"),
       Icon: PackageOpenIcon,
     },
     {
       type: "child",
-      title: "Kits",
+      title: t("nav.kits"),
       to: withListFilters("/kits"),
       Icon: Package,
     },
     {
       type: "child",
-      title: "Categories",
+      title: t("nav.categories"),
       to: "/categories",
       Icon: BoxesIcon,
       hidden: !can("categories"),
     },
     {
       type: "child",
-      title: "Tags",
+      title: t("nav.tags"),
       to: "/tags",
       Icon: TagsIcon,
       hidden: !can("tags"),
     },
     {
       type: "child",
-      title: "Locations",
+      title: t("nav.locations"),
       to: "/locations",
       Icon: MapPinIcon,
       hidden: !can("locations"),
     },
     {
       type: "child",
-      title: "Audits",
+      title: t("nav.audits"),
       to: "/audits",
       Icon: ClipboardCheckIcon,
       hidden: !can("audits"),
     },
     {
       type: "parent",
-      title: "Bookings",
+      title: t("nav.bookings"),
       Icon: CalendarRangeIcon,
       disabled: bookingDisabled,
       children: [
         {
-          title: "View Bookings",
+          title: t("nav.viewBookings"),
           to: withListFilters("/bookings"),
           disabled: bookingDisabled,
           // Requests waiting for this viewer's decision; the layout loader
@@ -223,7 +225,7 @@ export function useSidebarNavItems() {
           },
         },
         {
-          title: "Calendar",
+          title: t("nav.calendar"),
           to: "/calendar",
           disabled: bookingDisabled,
         },
@@ -231,14 +233,14 @@ export function useSidebarNavItems() {
     },
     {
       type: "child",
-      title: "Reminders",
+      title: t("nav.reminders"),
       Icon: AlarmClockIcon,
       hidden: !can("reminders"),
       to: "/reminders",
     },
     {
       type: "child",
-      title: "Issues",
+      title: t("nav.issues"),
       Icon: MessageSquareWarningIcon,
       // A Personal workspace has one person and Report an issue is refused
       // there, so its list could only ever be empty.
@@ -247,36 +249,36 @@ export function useSidebarNavItems() {
     },
     {
       type: "child",
-      title: "Reports",
+      title: t("nav.reports"),
       Icon: FileBarChartIcon,
       hidden: !can("reports"),
       to: "/reports",
     },
     {
       type: "label",
-      title: "Organization",
+      title: t("nav.organization"),
       hidden: !(showTeam || showWorkspaceSettings),
     },
     {
       type: "parent",
-      title: "Team",
+      title: t("nav.team"),
       Icon: UsersRoundIcon,
       hidden: !showTeam,
       children: [
         {
-          title: "Users",
+          title: t("nav.users"),
           to: "/settings/team/users",
           disabled: teamInviteDisabled,
           hidden: !teamTabsAnyWorkspace.includes("users"),
         },
         {
-          title: "Pending invites",
+          title: t("nav.pendingInvites"),
           to: "/settings/team/invites",
           disabled: teamInviteDisabled,
           hidden: !teamTabsAnyWorkspace.includes("invites"),
         },
         {
-          title: "Non-registered members",
+          title: t("nav.nrm"),
           to: "/settings/team/nrm",
           hidden: !teamTabsAnyWorkspace.includes("nrm"),
         },
@@ -284,28 +286,28 @@ export function useSidebarNavItems() {
     },
     {
       type: "parent",
-      title: "Workspace settings",
+      title: t("nav.workspaceSettings"),
       Icon: SettingsIcon,
       hidden: !showWorkspaceSettings,
       children: [
         {
-          title: "General",
+          title: t("nav.general"),
           to: "/settings/general",
           hidden: !settingsTabs.includes("general"),
         },
         {
-          title: "Bookings",
+          title: t("nav.bookings"),
           to: "/settings/bookings",
           // Team-workspace only: the tab list already drops it in a personal one.
           hidden: !settingsTabs.includes("bookings"),
         },
         {
-          title: "Custom fields",
+          title: t("nav.customFields"),
           to: "/settings/custom-fields",
           hidden: !settingsTabs.includes("custom-fields"),
         },
         {
-          title: "Asset models",
+          title: t("nav.assetModels"),
           to: "/settings/asset-models",
           hidden: !settingsTabs.includes("asset-models"),
         },
@@ -316,20 +318,21 @@ export function useSidebarNavItems() {
   const bottomMenuItems: NavItem[] = [
     {
       type: "child",
-      title: "Asset labels",
+      title: t("nav.assetLabels"),
       to: `https://store.shelf.nu/?ref=shelf_webapp_sidebar`,
       Icon: QrCodeIcon,
       target: "_blank",
     },
     {
       type: "child",
-      title: "QR Scanner",
+      title: t("nav.qrScanner"),
       to: "/scanner",
       Icon: ScanBarcodeIcon,
     },
     {
       type: "button",
-      title: "Updates",
+      id: "updates",
+      title: t("nav.updates"),
       Icon: BellIcon,
       badge: {
         show: (unreadUpdatesCount || 0) > 0,
@@ -341,7 +344,8 @@ export function useSidebarNavItems() {
     },
     {
       type: "button",
-      title: "Questions/Feedback",
+      id: "feedback",
+      title: t("nav.feedback"),
       Icon: MessageCircleIcon,
       onClick: () => {
         // Handled by FeedbackNavItem in sidebar-nav.tsx

@@ -16,6 +16,7 @@
 import type React from "react";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { getI18n } from "react-i18next";
 import { createRoutesStub } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DeleteAssetModel } from "~/components/asset-model/delete-asset-model";
@@ -350,26 +351,34 @@ describe("categories and tags nobody uses", () => {
   });
 
   it("describe what uses them in plain words", () => {
+    // why: the English instance the test setup registers is the real translator.
+    const t = getI18n().t;
     expect(
-      describeCategoryUsage({
-        assets: 3,
-        kits: 1,
-        customFields: 0,
-        assetModelDefaults: 2,
-      })
+      describeCategoryUsage(
+        {
+          assets: 3,
+          kits: 1,
+          customFields: 0,
+          assetModelDefaults: 2,
+        },
+        t
+      )
     ).toBe("3 assets, 1 kit and 2 asset models");
     expect(
-      describeCategoryUsage({
-        assets: 0,
-        kits: 0,
-        customFields: 1,
-        assetModelDefaults: 0,
-      })
+      describeCategoryUsage(
+        {
+          assets: 0,
+          kits: 0,
+          customFields: 1,
+          assetModelDefaults: 0,
+        },
+        t
+      )
     ).toBe("1 custom field");
-    expect(describeTagUsage({ assets: 1, bookings: 4 })).toBe(
+    expect(describeTagUsage({ assets: 1, bookings: 4 }, t)).toBe(
       "1 asset and 4 bookings"
     );
-    expect(describeTagUsage({ assets: 0, bookings: 0 })).toBeNull();
+    expect(describeTagUsage({ assets: 0, bookings: 0 }, t)).toBeNull();
   });
 });
 

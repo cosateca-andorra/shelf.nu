@@ -19,6 +19,7 @@ import { data, redirect } from "react-router";
 import { z } from "zod";
 import { MarkdownNoteSchema } from "~/components/notes/markdown-note-form";
 import { db } from "~/database/db.server";
+import { getT } from "~/i18n.server";
 import {
   createTeamMemberNote,
   deleteTeamMemberNote,
@@ -53,6 +54,7 @@ export function loader({ params }: LoaderFunctionArgs) {
  * before proceeding, ensuring workspace-scoped note creation.
  */
 export async function action({ context, request, params }: ActionFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
   /** The user the note is about — NOT the authenticated admin */
@@ -94,8 +96,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Note created",
-          message: "Your note has been created successfully",
+          title: t("settings.me.noteCreatedTitle"),
+          message: t("settings.me.noteCreatedMessage"),
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -131,8 +133,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Note deleted",
-          message: "Your note has been deleted successfully",
+          title: t("settings.me.noteDeletedTitle"),
+          message: t("settings.me.noteDeletedMessage"),
           icon: { name: "trash", variant: "error" },
           senderId: userId,
         });

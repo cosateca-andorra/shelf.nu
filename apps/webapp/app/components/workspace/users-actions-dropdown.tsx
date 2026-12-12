@@ -13,6 +13,7 @@
  */
 import { useState, type ReactNode } from "react";
 import type { InviteStatuses, OrganizationRoles, User } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import {
   LogoutIcon,
@@ -33,12 +34,13 @@ import { useCurrentOrganization } from "~/hooks/use-current-organization";
 import { useDisabled } from "~/hooks/use-disabled";
 import { useRoleAccess } from "~/hooks/use-role-access";
 import { useUserData } from "~/hooks/use-user-data";
+import { roleLabel } from "~/modules/user/role-labels";
 import { emailMatchesDomains } from "~/utils/misc";
 import {
   canInviteRole,
   roleChangeRequiresOwner,
 } from "~/utils/permissions/membership-access";
-import { ROLE_LABELS, isWorkspaceOwner } from "~/utils/permissions/role-access";
+import { isWorkspaceOwner } from "~/utils/permissions/role-access";
 import { ChangeRoleDialog } from "./change-role-dialog";
 import { LogoutUserDialog } from "./logout-user-dialog";
 import { RevokeAccessDialog } from "./revoke-access-dialog";
@@ -81,6 +83,7 @@ export function TeamUsersActionsDropdown({
   /** The member's full membership, for the change-role preview. */
   roles: OrganizationRoles[];
 }) {
+  const { t } = useTranslation();
   const fetcher = useFetcher();
   const disabled = useDisabled(fetcher);
   const { ref, open, setOpen } = useControlledDropdownMenu();
@@ -144,7 +147,7 @@ export function TeamUsersActionsDropdown({
               variant="tertiary"
               width="full"
               className="border-0 pr-0"
-              aria-label="Actions Trigger"
+              aria-label={t("settings.users.actions")}
             >
               {disabled ? <Spinner className="size-4" /> : <VerticalDotsIcon />}
             </Button>
@@ -179,13 +182,15 @@ export function TeamUsersActionsDropdown({
                   disabled={
                     !canResend
                       ? {
-                          reason: `Only the workspace owner can grant the ${ROLE_LABELS[roleEnum]} role.`,
+                          reason: t("settings.users.onlyOwnerGrant", {
+                            role: roleLabel(t, roleEnum),
+                          }),
                         }
                       : disabled
                   }
                 >
                   <span className="flex items-center gap-2">
-                    <RefreshIcon /> Resend invite
+                    <RefreshIcon /> {t("settings.users.resend")}
                   </span>
                 </Button>
                 <Button
@@ -198,7 +203,7 @@ export function TeamUsersActionsDropdown({
                   disabled={disabled}
                 >
                   <span className="flex items-center gap-2">
-                    <UserXIcon /> Cancel invite
+                    <UserXIcon /> {t("settings.users.cancelInvite")}
                   </span>
                 </Button>
               </>
@@ -212,15 +217,16 @@ export function TeamUsersActionsDropdown({
                   width="full"
                   disabled={
                     isCurrentUser
-                      ? { reason: "You cannot change your own role" }
+                      ? { reason: t("settings.users.cannotChangeOwnRole") }
                       : isSSO
                       ? {
-                          reason:
-                            "This user is managed via SSO. Role changes must be made through your identity provider.",
+                          reason: t("settings.users.managedViaSso"),
                         }
                       : needsOwner
                       ? {
-                          reason: `Only the workspace owner can change the role of a member with the ${ROLE_LABELS[roleEnum]} role.`,
+                          reason: t("settings.users.onlyOwnerChange", {
+                            role: roleLabel(t, roleEnum),
+                          }),
                         }
                       : disabled
                   }
@@ -230,7 +236,7 @@ export function TeamUsersActionsDropdown({
                   }}
                 >
                   <span className="flex items-center gap-2">
-                    <PenIcon /> Change role
+                    <PenIcon /> {t("settings.users.changeRole")}
                   </span>
                 </Button>
                 <Button
@@ -241,14 +247,16 @@ export function TeamUsersActionsDropdown({
                   disabled={
                     isCurrentUser
                       ? {
-                          reason: "You cannot revoke your own access",
+                          reason: t("settings.users.cannotRevokeOwn"),
                         }
                       : // Mirrors the change-role control above, and the server
                       // guard in `resolveUserAction`. Revoking is the stronger
                       // action of the two, so it cannot be the looser one.
                       needsOwner
                       ? {
-                          reason: `Only the workspace owner can revoke access for a member with the ${ROLE_LABELS[roleEnum]} role.`,
+                          reason: t("settings.users.onlyOwnerRevoke", {
+                            role: roleLabel(t, roleEnum),
+                          }),
                         }
                       : disabled
                   }
@@ -258,7 +266,7 @@ export function TeamUsersActionsDropdown({
                   }}
                 >
                   <span className="flex items-center gap-2">
-                    <RemoveUserIcon /> Revoke access
+                    <RemoveUserIcon /> {t("settings.users.revokeAccess")}
                   </span>
                 </Button>
                 {canBeLoggedOut ? (
@@ -269,12 +277,12 @@ export function TeamUsersActionsDropdown({
                     width="full"
                     disabled={
                       isCurrentUser
-                        ? { reason: "You cannot log yourself out from here" }
+                        ? { reason: t("settings.users.cannotLogoutSelf") }
                         : // Mirrors `assertCanLogoutMember`. Admins may log
                         // out other admins, so only the owner is off limits.
                         isWorkspaceOwner(roles)
                         ? {
-                            reason: "The workspace owner cannot be logged out",
+                            reason: t("settings.users.ownerNoLogout"),
                           }
                         : disabled
                     }
@@ -284,7 +292,7 @@ export function TeamUsersActionsDropdown({
                     }}
                   >
                     <span className="flex items-center gap-2">
-                      <LogoutIcon /> Log out of Shelf
+                      <LogoutIcon /> {t("settings.users.logout")}
                     </span>
                   </Button>
                 ) : null}

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { TierId } from "@prisma/client";
 import type { Organization } from "@prisma/client";
+import { Trans, useTranslation } from "react-i18next";
 import type { LoaderFunctionArgs } from "react-router";
 import type { MetaFunction } from "react-router";
 import { useLoaderData } from "react-router";
@@ -18,6 +19,7 @@ import { Table, Td, Th } from "~/components/table";
 import { WorkspaceActionsDropdown } from "~/components/workspace/workspace-actions-dropdown";
 import { db } from "~/database/db.server";
 import { useUserData } from "~/hooks/use-user-data";
+import { getT } from "~/i18n.server";
 import { getSelectedOrganization } from "~/modules/organization/context.server";
 import { getUserTierLimit } from "~/modules/tier/service.server";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
@@ -29,6 +31,7 @@ import { tw } from "~/utils/tw";
 import type { UserNameFields } from "~/utils/user";
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -79,9 +82,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       .catch((cause) => {
         throw new ShelfError({
           cause,
-          title: "User not found",
-          message:
-            "The user you are trying to access does not exist or you do not have permission to access it.",
+          title: t("settings.workspaces.userNotFound"),
+          message: t("settings.workspaces.userNotFoundMsg"),
           additionalData: { userId, organizationId },
           label: "Settings",
         });
@@ -114,7 +116,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       items: organizations,
       totalItems: organizations.length,
       modelName,
-      title: "Workspace",
+      title: t("settings.workspaces.title"),
     });
   } catch (cause) {
     const reason = makeShelfError(cause, { userId });
@@ -127,6 +129,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export default function WorkspacePage() {
+  const { t } = useTranslation();
   const {
     items: organizations,
     canCreateMoreOrganizations,
@@ -136,17 +139,19 @@ export default function WorkspacePage() {
   const user = useUserData();
 
   let upgradeMessage: string | ReactNode = (
-    <>
-      You are currently able to have a maximum of {tierLimit.maxOrganizations}{" "}
-      workspaces. If you want to create more than{" "}
-      {tierLimit.maxOrganizations - 1} Team workspaces, please get in touch with{" "}
-      <CrispButton variant="link">sales</CrispButton>.
-    </>
+    <Trans
+      i18nKey="settings.workspaces.maxReached"
+      values={{
+        max: tierLimit.maxOrganizations,
+        teamMax: tierLimit.maxOrganizations - 1,
+      }}
+      components={{ sales: <CrispButton variant="link" /> }}
+    />
   );
   if (tier.id === TierId.free || tier.id === TierId.tier_1) {
     upgradeMessage = (
       <>
-        You cannot create a workspace on a {tier.name} subscription.{" "}
+        {t("settings.workspaces.cannotCreate", { tier: tier.name })}{" "}
         <UpgradeMessage />
       </>
     );
@@ -156,12 +161,14 @@ export default function WorkspacePage() {
     <div>
       <div className="w-full">
         <div className="mb-2.5 flex items-center justify-between bg-white md:rounded md:border md:border-gray-200 md:px-6 md:py-5">
-          <h2 className=" text-lg text-gray-900">Workspaces</h2>
+          <h2 className=" text-lg text-gray-900">
+            {t("settings.workspaces.heading")}
+          </h2>
 
           <Button
             to="new"
             role="link"
-            aria-label="new workspace"
+            aria-label={t("settings.workspaces.ariaNew")}
             data-test-id="createNewWorkspaceButton"
             variant="primary"
             disabled={
@@ -172,18 +179,22 @@ export default function WorkspacePage() {
                 : false
             }
           >
-            New workspace
+            {t("settings.workspaces.new")}
           </Button>
         </div>
         <div className="flex-1 overflow-x-auto rounded border bg-white">
           <Table>
             <ListHeader>
-              <Th className="whitespace-nowrap">Owner</Th>
-              <Th>Type</Th>
-              <Th>Assets</Th>
-              <Th>Locations</Th>
-              <Th className="whitespace-nowrap">Team members</Th>
-              <Th>Actions</Th>
+              <Th className="whitespace-nowrap">
+                {t("settings.workspaces.owner")}
+              </Th>
+              <Th>{t("settings.workspaces.type")}</Th>
+              <Th>{t("settings.workspaces.assets")}</Th>
+              <Th>{t("settings.workspaces.locations")}</Th>
+              <Th className="whitespace-nowrap">
+                {t("settings.workspaces.members")}
+              </Th>
+              <Th>{t("settings.workspaces.actions")}</Th>
             </ListHeader>
             <tbody>
               {organizations.map((org) => (
@@ -193,7 +204,9 @@ export default function WorkspacePage() {
                       id: org.id,
                       name:
                         org.type === "PERSONAL"
-                          ? `${user?.firstName}'s workspace`
+                          ? t("settings.workspaces.personalName", {
+                              name: user?.firstName,
+                            })
                           : org.name,
                       image:
                         org.type === "PERSONAL"
@@ -238,6 +251,7 @@ const OrganizationRow = ({
     };
   };
 }) => {
+  const { t } = useTranslation();
   const { currentOrganizationId, userId } = useLoaderData<typeof loader>();
   return (
     <>
@@ -266,14 +280,14 @@ const OrganizationRow = ({
                 {currentOrganizationId === item?.id ? (
                   <span className="ml-2">
                     <Badge color={"#0dec5d"} withDot={false}>
-                      current
+                      {t("settings.workspaces.current")}
                     </Badge>
                   </span>
                 ) : null}
                 {item.enabledSso && (
                   <span className="ml-2">
                     <Badge color={"#3ba361"} withDot={false}>
-                      SSO enabled
+                      {t("settings.workspaces.sso")}
                     </Badge>
                   </span>
                 )}

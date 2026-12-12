@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { LoaderFunctionArgs } from "react-router";
 import { data, Link, useLoaderData } from "react-router";
 import { z } from "zod";
@@ -59,29 +60,32 @@ export const loader = async ({ context, params }: LoaderFunctionArgs) => {
 
 export default function AdminOrgQrCodes() {
   const { members } = useLoaderData<typeof loader>();
+  const { t } = useTranslation();
   return (
     <>
       <div className="flex justify-between">
         <div className="flex items-end gap-3">
-          <h2>Members</h2>
-          <span>{members.length} total members</span>
+          <h2>{t("admin.members.title")}</h2>
+          <span>{t("admin.members.total", { count: members.length })}</span>
         </div>
       </div>
       <Table className="mt-5">
         <thead className="bg-gray-100">
           <tr className="font-semibold">
-            <th className="border-b p-4 text-left text-gray-600 md:px-6">ID</th>
             <th className="border-b p-4 text-left text-gray-600 md:px-6">
-              Name
+              {t("assets.columnLabels.id")}
             </th>
             <th className="border-b p-4 text-left text-gray-600 md:px-6">
-              Email
+              {t("pages.shared.name")}
             </th>
             <th className="border-b p-4 text-left text-gray-600 md:px-6">
-              Role
+              {t("auth.fields.emailShort")}
             </th>
             <th className="border-b p-4 text-left text-gray-600 md:px-6">
-              Created At
+              {t("settings.common.role")}
+            </th>
+            <th className="border-b p-4 text-left text-gray-600 md:px-6">
+              {t("admin.common.createdAt")}
             </th>
           </tr>
         </thead>

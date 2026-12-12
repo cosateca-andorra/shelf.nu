@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { Form, useNavigation } from "react-router";
 import { useScannerCameraId } from "~/hooks/use-scanner-camera-id";
+import { translateMessage } from "~/i18n";
 import { isFormProcessing } from "~/utils/form";
 import Icon from "../icons/icon";
 import { ArrowLeftIcon, ArrowRightIcon } from "../icons/library";
@@ -34,6 +36,7 @@ export function RelinkQrCodeDialog({
   itemLabel = "item",
   actionData,
 }: RelinkQrCodeDialogProps) {
+  const { t } = useTranslation();
   const [currentState, setCurrentState] = useState<CurrentState>("initial");
   const [newQrId, setNewQrId] = useState<string>();
   const [errorMessage, setErrorMessage] = useState("");
@@ -102,7 +105,7 @@ export function RelinkQrCodeDialog({
           <>
             <When truthy={currentState === "initial"}>
               <div>
-                <h3>Change QR Code</h3>
+                <h3>{t("assets.qrRelink.change")}</h3>
                 <p className="text-gray-600">{itemName}</p>
               </div>
             </When>
@@ -168,10 +171,14 @@ export function RelinkQrCodeDialog({
                 up height when the viewport is short. */}
             <div className="flex shrink-0 items-center justify-center gap-4 p-4">
               <div className="flex-1 truncate text-right">
-                <p className="uppercase text-gray-500">Current code</p>
+                <p className="uppercase text-gray-500">
+                  {t("assets.qrRelink.currentCode")}
+                </p>
                 <p
                   className="truncate font-medium"
-                  title={currentQrId ? currentQrId : "Not linked yet"}
+                  title={
+                    currentQrId ? currentQrId : t("assets.qrRelink.notLinked")
+                  }
                 >
                   {currentQrId ? currentQrId : "Not linked yet"}
                 </p>
@@ -180,10 +187,12 @@ export function RelinkQrCodeDialog({
                 <ArrowRightIcon />
               </div>
               <div className="flex-1 truncate">
-                <p className="uppercase text-gray-500">New code</p>
+                <p className="uppercase text-gray-500">
+                  {t("assets.qrRelink.newCode")}
+                </p>
                 <p
                   className="truncate font-medium"
-                  title={newQrId ? newQrId : "Scan a QR code to link..."}
+                  title={newQrId ? newQrId : t("assets.qrRelink.scanToLink")}
                 >
                   {newQrId ? newQrId : "Scan a QR code to link..."}
                 </p>
@@ -192,7 +201,7 @@ export function RelinkQrCodeDialog({
 
             <When truthy={!!errorMessage}>
               <p className="mt-4 px-8 text-center text-sm text-error-500">
-                {errorMessage}
+                {translateMessage(t, errorMessage)}
               </p>
             </When>
 
@@ -221,7 +230,7 @@ export function RelinkQrCodeDialog({
                   }
                 }}
               >
-                Rescan
+                {t("assets.qrRelink.rescan")}
               </Button>
               <Button
                 type="button"
@@ -231,7 +240,7 @@ export function RelinkQrCodeDialog({
                   setCurrentState("qr-selected");
                 }}
               >
-                Link
+                {t("assets.qrRelink.link")}
               </Button>
             </div>
           </>
@@ -239,11 +248,13 @@ export function RelinkQrCodeDialog({
         <When truthy={currentState === "qr-selected"}>
           <div className="p-6">
             <div className="mb-5">
-              <h3>Change QR code</h3>
+              <h3>{t("assets.qrRelink.changeLower")}</h3>
               <p>
-                Are you sure you want to relink the code for{" "}
-                <span className="font-bold">{itemName}</span>? The current code
-                will become unlinked.
+                <Trans
+                  i18nKey="assets.qrRelink.sure"
+                  values={{ name: itemName }}
+                  components={{ b: <span className="font-bold" /> }}
+                />
               </p>
             </div>
 
@@ -252,8 +263,12 @@ export function RelinkQrCodeDialog({
                 <ArrowLeftIcon />
               </div>
               <div>
-                <p className="uppercase text-gray-600">Current code</p>
-                <p className="font-medium">{currentQrId ?? "N/A"}</p>
+                <p className="uppercase text-gray-600">
+                  {t("assets.qrRelink.currentCode")}
+                </p>
+                <p className="font-medium">
+                  {currentQrId ?? t("assets.qrRelink.na")}
+                </p>
               </div>
             </div>
             <div className="flex items-center gap-2.5 rounded border border-gray-200 p-2">
@@ -261,14 +276,16 @@ export function RelinkQrCodeDialog({
                 <ArrowRightIcon />
               </div>
               <div>
-                <p className="uppercase text-gray-600">New code</p>
+                <p className="uppercase text-gray-600">
+                  {t("assets.qrRelink.newCode")}
+                </p>
                 <p className="font-medium">{newQrId}</p>
               </div>
             </div>
 
             <When truthy={!!errorMessage}>
               <p className="mt-4 px-8 text-center text-sm text-error-500">
-                {errorMessage}
+                {translateMessage(t, errorMessage)}
               </p>
             </When>
 
@@ -283,7 +300,7 @@ export function RelinkQrCodeDialog({
                   setErrorMessage("");
                 }}
               >
-                Rescan
+                {t("assets.qrRelink.rescan")}
               </Button>
               <Form method="post" className="flex-1">
                 <input type="hidden" value={newQrId} name="newQrId" />
@@ -294,7 +311,7 @@ export function RelinkQrCodeDialog({
                   type="submit"
                   disabled={isSubmitting}
                 >
-                  Confirm
+                  {t("assets.qrRelink.confirm")}
                 </Button>
               </Form>
             </div>

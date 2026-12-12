@@ -18,6 +18,7 @@
  */
 
 import type { ColumnDef } from "@tanstack/react-table";
+import { useTranslation } from "react-i18next";
 
 import { ReportEmptyState } from "~/components/reports/report-empty-state";
 import {
@@ -121,6 +122,7 @@ export function AssetUtilizationContent({
   totalRows,
   onRowClick,
 }: Props) {
+  const { t } = useTranslation();
   // Stable reference is guaranteed by `ASSET_UTILIZATION_COLUMNS` living at
   // module scope (see its JSDoc for why that matters).
   const columns = ASSET_UTILIZATION_COLUMNS;
@@ -142,7 +144,7 @@ export function AssetUtilizationContent({
                   {avgUtilization}%
                 </span>
                 <span className="text-sm font-medium text-gray-500">
-                  average usage
+                  {t("pages.reports.averageUsage")}
                 </span>
               </div>
               <div className="h-2 w-48 overflow-hidden rounded-full bg-gray-200">
@@ -157,13 +159,17 @@ export function AssetUtilizationContent({
           {/* Supporting stats */}
           <div className="flex gap-6 border-t border-gray-100 pt-3 md:border-l md:border-t-0 md:pl-6 md:pt-0">
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500">Total Assets</span>
+              <span className="text-xs text-gray-500">
+                {t("pages.reports.totalAssets")}
+              </span>
               <span className="text-lg font-medium text-gray-900">
                 {totalRows}
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500">Total Booking Days</span>
+              <span className="text-xs text-gray-500">
+                {t("pages.reports.totalBookingDays")}
+              </span>
               <span className="text-lg font-medium text-gray-900">
                 {kpis.find((k) => k.id === "total_booking_days")?.value || "0"}
               </span>
@@ -175,13 +181,9 @@ export function AssetUtilizationContent({
         <div className="border-t border-gray-100 bg-gray-50 px-4 py-3 md:px-6">
           <p className="text-xs text-gray-500">
             <span className="font-medium text-gray-700">
-              How it's calculated:
+              {t("pages.reports.howCalculated")}
             </span>{" "}
-            For individual assets, usage rate = days booked ÷ days in the period
-            × 100. For quantity-tracked pools, Days Booked counts booked time
-            in the period, rounded up to whole days, while usage rate weights
-            booked unit-days against historical pool capacity so the rate tops
-            out at 100%.
+            {t("pages.reports.utilizationHelp")}
           </p>
         </div>
       </div>
@@ -190,7 +192,7 @@ export function AssetUtilizationContent({
       <div className="overflow-hidden rounded border border-gray-200 bg-white">
         <div className="flex items-center gap-2 border-b border-gray-100 px-4 py-3 md:px-6">
           <h3 className="text-sm font-semibold text-gray-900">
-            Asset Usage Rates
+            {t("pages.reports.assetUsageRates")}
           </h3>
           <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
             {totalRows}
@@ -203,8 +205,8 @@ export function AssetUtilizationContent({
           emptyContent={
             <ReportEmptyState
               reason="no_data"
-              title="No usage data"
-              description="No booking activity to calculate usage rates."
+              title={t("pages.reports.noUsage")}
+              description={t("pages.reports.noUsageDesc")}
             />
           }
         />

@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import type { Currency, Prisma } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import {
   data,
   redirect,
@@ -21,6 +22,7 @@ import {
 import { AUDIT_ADDON, BARCODE_ADDON } from "~/config/addon-copy";
 import { config } from "~/config/shelf.config";
 import { useSearchParams } from "~/hooks/search-params";
+import { translateMessage } from "~/i18n";
 import { getAuditAddonPrices } from "~/modules/audit/addon.server";
 import { getBarcodeAddonPrices } from "~/modules/barcode/addon.server";
 import { parsePlanIntentFromSearchParams } from "~/modules/signup-intent/schema";
@@ -116,6 +118,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
 export default function SelectPlan() {
   const { prices, auditPrices, barcodePrices, planIntent } =
     useLoaderData<typeof loader>();
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   // Someone sent here by their signup link never saw the Personal/Team
   // question, so the page offers the way back and leads with what they asked
@@ -188,14 +191,21 @@ export default function SelectPlan() {
 
     let footnote = "";
     if (interval === "year") {
-      footnote = "Billed annually per workspace";
+      footnote = t("pages.selectPlan.billedAnnually");
     } else if (interval === "month") {
-      footnote = "Billed monthly per workspace";
+      footnote = t("pages.selectPlan.billedMonthly");
     }
 
     return {
-      label: interval === "year" ? "Annual" : "Monthly",
-      price: `${formattedPrice}/${interval === "year" ? "yr" : "mo"}`,
+      label:
+        interval === "year"
+          ? t("pages.selectPlan.annual")
+          : t("pages.selectPlan.monthly"),
+      price: `${formattedPrice}/${
+        interval === "year"
+          ? t("pages.selectPlan.yr")
+          : t("pages.selectPlan.mo")
+      }`,
       footnote,
     };
   };
@@ -214,28 +224,31 @@ export default function SelectPlan() {
   const totalAmount = teamPriceAmount + auditPriceAmount + barcodePriceAmount;
   const isYearly = selectedPlan === "year";
 
-  const billingLabel = isYearly ? "yr" : "mo";
+  const billingLabel = isYearly
+    ? t("pages.selectPlan.yr")
+    : t("pages.selectPlan.mo");
 
   const selectedAddons = [
-    auditPriceToBill && "Audits",
-    barcodePriceToBill && "Barcodes",
+    auditPriceToBill && translateMessage(t, "Audits"),
+    barcodePriceToBill && t("pages.selectPlan.barcodes"),
   ].filter(Boolean);
   const trialText =
     selectedAddons.length > 0
-      ? `You won't be charged during the trial. After ${
-          config.freeTrialDays
-        } days, continue on Team + ${selectedAddons.join(
-          " + "
-        )} or change plans.`
-      : `You won't be charged during the trial. After ${config.freeTrialDays} days, continue on Team or change plans.`;
-  const subscribeText = `Subscribe to start right away, or try Team free for ${config.freeTrialDays} days first.`;
+      ? t("pages.selectPlan.trialWithAddons", {
+          days: config.freeTrialDays,
+          addons: selectedAddons.join(" + "),
+        })
+      : t("pages.selectPlan.trialText", { days: config.freeTrialDays });
+  const subscribeText = t("pages.selectPlan.subscribeText", {
+    days: config.freeTrialDays,
+  });
 
   return (
     <div className="flex flex-col items-center p-4 sm:p-6">
       <ShelfSymbolLogo className="my-4 size-8 md:mt-0" />
       <div className="mb-8 text-center">
         <h3 className="text-2xl font-semibold text-gray-900">
-          Select your payment plan
+          {t("pages.selectPlan.title")}
         </h3>
         <p className="mt-3 text-base text-gray-600">{trialCopy.subheading}</p>
       </div>
@@ -247,9 +260,11 @@ export default function SelectPlan() {
       >
         <fieldset
           className="flex items-center justify-between gap-2"
-          aria-label="Billing interval"
+          aria-label={t("pages.selectPlan.billingInterval")}
         >
-          <legend className="sr-only">Choose billing interval</legend>
+          <legend className="sr-only">
+            {t("pages.selectPlan.chooseInterval")}
+          </legend>
           {(Object.keys(planPrices) as BillingInterval[]).map((interval) => {
             const price = planPrices[interval];
             if (!price) return null;
@@ -286,7 +301,7 @@ export default function SelectPlan() {
                         " absolute right-2 top-2 bg-orange-100 text-orange-700"
                       )}
                     >
-                      Save 54%
+                      {t("pages.selectPlan.save54")}
                     </Tag>
                   ) : null}
                   <span className="text-sm font-semibold text-primary-700">
@@ -309,10 +324,10 @@ export default function SelectPlan() {
         <section className="space-y-4">
           <div>
             <h3 className="text-lg font-semibold text-gray-900">
-              Optional add-ons
+              {t("pages.selectPlan.addons")}
             </h3>
             <p className="mt-1 text-sm text-gray-600">
-              Advanced capabilities for migrations & IT environments.
+              {t("pages.selectPlan.addonsHelp")}
             </p>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
@@ -365,7 +380,7 @@ export default function SelectPlan() {
                       <div className="flex-1">
                         <div className="flex items-center gap-2">
                           <h4 className="text-base font-semibold text-gray-900">
-                            {AUDIT_ADDON.label}
+                            {translateMessage(t, AUDIT_ADDON.label)}
                           </h4>
                           {trialCopy.addonTrialTag ? (
                             <Tag className="whitespace-nowrap bg-primary-50 text-primary-700">
@@ -376,7 +391,7 @@ export default function SelectPlan() {
                       </div>
                     </div>
                     <p className="text-sm text-gray-600">
-                      {AUDIT_ADDON.description}
+                      {translateMessage(t, AUDIT_ADDON.description)}
                     </p>
                     {activeAuditPrice ? (
                       <div className="mt-1">
@@ -385,11 +400,15 @@ export default function SelectPlan() {
                             activeAuditPrice.unit_amount || 0,
                             activeAuditPrice.currency
                           )}
-                          /{isYearly ? "yr" : "mo"}
+                          /
+                          {isYearly
+                            ? t("pages.selectPlan.yr")
+                            : t("pages.selectPlan.mo")}
                         </span>
                         <p className="text-xs text-gray-500">
-                          Billed {isYearly ? "annually" : "monthly"} per
-                          workspace
+                          {isYearly
+                            ? t("pages.selectPlan.billedAnnually")
+                            : t("pages.selectPlan.billedMonthly")}
                         </p>
                       </div>
                     ) : null}
@@ -447,7 +466,7 @@ export default function SelectPlan() {
                       <div className="flex-1">
                         <div className="flex items-center gap-2">
                           <h4 className="text-base font-semibold text-gray-900">
-                            {BARCODE_ADDON.label}
+                            {translateMessage(t, BARCODE_ADDON.label)}
                           </h4>
                           {trialCopy.addonTrialTag ? (
                             <Tag className="whitespace-nowrap bg-primary-50 text-primary-700">
@@ -458,7 +477,7 @@ export default function SelectPlan() {
                       </div>
                     </div>
                     <p className="text-sm text-gray-600">
-                      {BARCODE_ADDON.description}
+                      {translateMessage(t, BARCODE_ADDON.description)}
                     </p>
                     {activeBarcodePrice ? (
                       <div className="mt-1">
@@ -467,11 +486,15 @@ export default function SelectPlan() {
                             activeBarcodePrice.unit_amount || 0,
                             activeBarcodePrice.currency
                           )}
-                          /{isYearly ? "yr" : "mo"}
+                          /
+                          {isYearly
+                            ? t("pages.selectPlan.yr")
+                            : t("pages.selectPlan.mo")}
                         </span>
                         <p className="text-xs text-gray-500">
-                          Billed {isYearly ? "annually" : "monthly"} per
-                          workspace
+                          {isYearly
+                            ? t("pages.selectPlan.billedAnnually")
+                            : t("pages.selectPlan.billedMonthly")}
                         </p>
                       </div>
                     ) : null}
@@ -486,24 +509,25 @@ export default function SelectPlan() {
         <section className="space-y-4">
           <div>
             <h3 className="text-lg font-semibold text-gray-900">
-              Enterprise integrations
+              {t("pages.selectPlan.enterprise")}
             </h3>
           </div>
           <Card className="flex flex-col gap-3">
             <div>
               <h4 className="text-base font-semibold text-gray-900">
-                SSO Integration (Team only)
+                {t("pages.selectPlan.sso")}
               </h4>
               <div className="mt-1">
-                <GrayBadge className="whitespace-nowrap">Paid add-on</GrayBadge>
+                <GrayBadge className="whitespace-nowrap">
+                  {t("pages.selectPlan.paidAddon")}
+                </GrayBadge>
               </div>
             </div>
             <p className="text-sm text-gray-600">
-              Single sign-on for your organization; centralized identity &
-              access.
+              {t("pages.selectPlan.ssoHelp")}
             </p>
             <p className="text-xs text-gray-500">
-              Available for Team workspaces. Pricing provided during evaluation.
+              {t("pages.selectPlan.ssoAvail")}
             </p>
           </Card>
         </section>
@@ -512,7 +536,7 @@ export default function SelectPlan() {
         {activePrice && (
           <section className="rounded-xl border border-gray-200 bg-gray-50 p-5">
             <h3 className="mb-3 text-sm font-semibold text-gray-700">
-              Cost summary{" "}
+              {t("pages.selectPlan.costSummary")}{" "}
               <span className="font-normal text-gray-600">
                 {trialCopy.costSummaryNote}
               </span>
@@ -520,7 +544,11 @@ export default function SelectPlan() {
             <div className="space-y-2 text-sm">
               <div className="flex items-center justify-between">
                 <span className="text-gray-600">
-                  Team ({isYearly ? "yearly" : "monthly"})
+                  {t("pages.selectPlan.teamPeriod", {
+                    period: isYearly
+                      ? t("pages.selectPlan.yearly")
+                      : t("pages.selectPlan.monthlyLower"),
+                  })}
                 </span>
                 <span className="font-medium text-gray-900">
                   {fmtPrice(teamPriceAmount, teamPriceCurrency)}/{billingLabel}
@@ -529,7 +557,11 @@ export default function SelectPlan() {
               {auditPriceToBill ? (
                 <div className="flex items-center justify-between">
                   <span className="text-gray-600">
-                    Audits ({isYearly ? "yearly" : "monthly"})
+                    {t("pages.selectPlan.audits", {
+                      period: isYearly
+                        ? t("pages.selectPlan.yearly")
+                        : t("pages.selectPlan.monthlyLower"),
+                    })}
                   </span>
                   <span className="font-medium text-gray-900">
                     {fmtPrice(auditPriceAmount, auditPriceToBill.currency)}/
@@ -540,7 +572,11 @@ export default function SelectPlan() {
               {barcodePriceToBill ? (
                 <div className="flex items-center justify-between">
                   <span className="text-gray-600">
-                    Barcodes ({isYearly ? "yearly" : "monthly"})
+                    {t("pages.selectPlan.barcodesPeriod", {
+                      period: isYearly
+                        ? t("pages.selectPlan.yearly")
+                        : t("pages.selectPlan.monthlyLower"),
+                    })}
                   </span>
                   <span className="font-medium text-gray-900">
                     {fmtPrice(barcodePriceAmount, barcodePriceToBill.currency)}/
@@ -550,7 +586,9 @@ export default function SelectPlan() {
               ) : null}
               <div className="border-t border-gray-200 pt-2">
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold text-gray-900">Total</span>
+                  <span className="font-semibold text-gray-900">
+                    {t("pages.selectPlan.total")}
+                  </span>
                   <span className="font-semibold text-gray-900">
                     {fmtPrice(totalAmount, teamPriceCurrency)}/{billingLabel}
                   </span>
@@ -558,7 +596,7 @@ export default function SelectPlan() {
                 {isYearly && (
                   <p className="mt-1 text-right text-xs text-gray-500">
                     {fmtPrice(Math.round(totalAmount / 12), teamPriceCurrency)}
-                    /mo effective rate
+                    {t("pages.selectPlan.effective")}
                   </p>
                 )}
               </div>
@@ -599,7 +637,7 @@ export default function SelectPlan() {
       </Form>
 
       <Button variant="link" to="/welcome" className="mt-4">
-        Back
+        {t("pages.selectPlan.back")}
       </Button>
     </div>
   );

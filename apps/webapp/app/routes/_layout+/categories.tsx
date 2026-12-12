@@ -1,4 +1,6 @@
 import type { Category } from "@prisma/client";
+import { useTranslation } from "react-i18next";
+import { Trans } from "react-i18next";
 import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
@@ -19,6 +21,7 @@ import { Badge } from "~/components/shared/badge";
 import { Button } from "~/components/shared/button";
 import { Th, Td } from "~/components/table";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
+import { getT } from "~/i18n.server";
 import { buildAssetIndexFilterHref } from "~/modules/asset-index-settings/filter-href";
 import { getAssetIndexModeForUser } from "~/modules/asset-index-settings/service.server";
 import {
@@ -53,6 +56,7 @@ import { requirePermission } from "~/utils/roles.server";
 export async function loader({ context, request }: LoaderFunctionArgs) {
   const authSession = context.getSession();
   const { userId } = authSession;
+  const t = getT(request);
 
   try {
     const { organizationId, access } = await requirePermission({
@@ -87,7 +91,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     const totalPages = Math.ceil(totalCategories / perPage);
 
     const header: HeaderData = {
-      title: "Categories",
+      title: t("nav.categories"),
     };
     const modelName = {
       singular: "category",
@@ -151,9 +155,10 @@ export async function action({ context, request }: ActionFunctionArgs) {
 
     await deleteCategory({ id, organizationId });
 
+    const t = getT(request);
     sendNotification({
-      title: "Category deleted",
-      message: "Your category has been deleted successfully",
+      title: t("pages.categories.notifications.deletedTitle"),
+      message: t("pages.categories.notifications.deletedMessage"),
       icon: { name: "trash", variant: "error" },
       senderId: userId,
     });
@@ -166,11 +171,16 @@ export async function action({ context, request }: ActionFunctionArgs) {
 }
 
 export const handle = {
-  breadcrumb: () => <Link to="/categories">Categories</Link>,
+  breadcrumb: () => (
+    <Link to="/categories">
+      <Trans i18nKey="nav.categories" />
+    </Link>
+  ),
 };
 export const ErrorBoundary = () => <ErrorContent />;
 
 export default function CategoriesPage() {
+  const { t } = useTranslation();
   const roles = useOrganizationRoles();
   // The bulk menu offers Delete only.
   const showBulkActions = userHasPermission({
@@ -185,10 +195,10 @@ export default function CategoriesPage() {
         <Button
           to="new"
           role="link"
-          aria-label={`new category`}
+          aria-label={t("pages.categories.newAria")}
           data-test-id="createNewCategory"
         >
-          New category
+          {t("pages.categories.newButton")}
         </Button>
       </Header>
       <ListContentWrapper>
@@ -197,17 +207,17 @@ export default function CategoriesPage() {
         <List
           bulkActions={showBulkActions ? <BulkActionsDropdown /> : undefined}
           customEmptyStateContent={{
-            title: "No categories yet",
-            text: "Categories help you organize assets by type. Create categories to group and filter your inventory.",
+            title: t("pages.categories.empty.title"),
+            text: t("pages.categories.empty.text"),
             newButtonRoute: "/categories/new",
-            newButtonContent: "Create your first category",
+            newButtonContent: t("pages.categories.empty.cta"),
           }}
           ItemComponent={CategoryItem}
           headerChildren={
             <>
-              <Th>Description</Th>
-              <Th>Assets</Th>
-              <Th>Actions</Th>
+              <Th>{t("pages.shared.description")}</Th>
+              <Th>{t("nav.assets")}</Th>
+              <Th>{t("pages.shared.actions")}</Th>
             </>
           }
         />
@@ -229,12 +239,16 @@ const CategoryItem = ({
     };
   };
 }) => {
+  const { t } = useTranslation();
   const { assetIndexMode } = useLoaderData<typeof loader>();
   const assetCount = item._count.assets;
 
   return (
     <>
-      <Td title={`Category: ${item.name}`} className="w-1/4">
+      <Td
+        title={t("pages.categories.item.title", { name: item.name })}
+        className="w-1/4"
+      >
         <Badge color={item.color} withDot={false}>
           {item.name}
         </Badge>
@@ -257,9 +271,10 @@ const CategoryItem = ({
             value: item.id,
           })}
           variant="link-gray"
-          aria-label={`View ${assetCount} ${
-            assetCount === 1 ? "asset" : "assets"
-          } in ${item.name}`}
+          aria-label={t("pages.categories.item.viewAssets", {
+            count: assetCount,
+            name: item.name,
+          })}
         >
           {assetCount}
         </Button>

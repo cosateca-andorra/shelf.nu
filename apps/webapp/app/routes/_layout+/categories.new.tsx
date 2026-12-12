@@ -3,6 +3,7 @@ import { data, redirect } from "react-router";
 import NewCategoryForm, {
   NewCategoryFormSchema,
 } from "~/components/category/new-category-form";
+import { getT } from "~/i18n.server";
 
 import { createCategory } from "~/modules/category/service.server";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
@@ -14,8 +15,6 @@ import {
   PermissionEntity,
 } from "~/utils/permissions/permission.data";
 import { requirePermission } from "~/utils/roles.server";
-
-const title = "New category";
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
   const authSession = context.getSession();
@@ -29,8 +28,9 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       action: PermissionAction.create,
     });
 
+    const t = getT(request);
     const header = {
-      title,
+      title: t("pages.categories.newTitle"),
     };
 
     return payload({ header });
@@ -70,9 +70,10 @@ export async function action({ context, request }: LoaderFunctionArgs) {
       organizationId,
     });
 
+    const t = getT(request);
     sendNotification({
-      title: "Category created",
-      message: "Your category has been created successfully",
+      title: t("pages.categories.notifications.createdTitle"),
+      message: t("pages.categories.notifications.createdMessage"),
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });

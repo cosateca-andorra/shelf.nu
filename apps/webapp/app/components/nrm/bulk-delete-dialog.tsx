@@ -1,4 +1,5 @@
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
@@ -25,6 +26,7 @@ export const BulkDeleteNRMSchema = z.object({
 });
 
 export default function BulkDeleteDialog() {
+  const { t } = useTranslation();
   const { totalItems } = useLoaderData<typeof loader>();
 
   const zo = useZorm("BulkDeleteNRMs", BulkDeleteNRMSchema);
@@ -36,14 +38,10 @@ export default function BulkDeleteDialog() {
     : selectedNRMs.length;
 
   /** The dialog's words for `count` items, re-read after a refused count. */
-  const describe = (count: number) => {
-    const noun =
-      count === 1 ? "non-registered member" : "non-registered members";
-    return {
-      title: `Delete ${count} ${noun}`,
-      description: `This deletes ${count} ${noun}. Their past bookings and activity are kept. A member who holds custody of an asset or kit cannot be deleted. This cannot be undone.`,
-    };
-  };
+  const describe = (count: number) => ({
+    title: t("settings.nrm.bulkDeleteTitle", { count }),
+    description: t("settings.nrm.bulkDeleteDescription", { count }),
+  });
 
   return (
     <BulkUpdateDialogContent

@@ -16,7 +16,9 @@
  * @see {@link file://./../../routes/api+/audits.$auditId.findings.ts} Next pages
  */
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
+import type { TFunction } from "i18next";
 import { Maximize2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { AuditPhoto } from "~/components/audit/audit-photo";
 import { MarkdownViewer } from "~/components/markdown/markdown-viewer";
 import { Button } from "~/components/shared/button";
@@ -91,6 +93,7 @@ export function AuditFindings({
   firstPage: AuditFindingsPage;
   auditWide: AuditWideFindings;
 }) {
+  const { t } = useTranslation();
   const paging = useFindingsPaging(auditId, firstPage);
   const { totalFindings } = paging.state;
   const hasFindings =
@@ -102,21 +105,18 @@ export function AuditFindings({
     <div className="flex min-w-0 flex-col">
       <div className="mb-4 flex items-center gap-2">
         <h2 className="flex items-center gap-1 text-lg font-semibold">
-          Findings
+          {t("audits.findings.title")}
           <InfoTooltip
             iconClassName="size-4"
             content={
               <p className="mb-3 text-sm text-gray-600">
-                The condition notes and photos people recorded while auditing,
-                grouped by the asset they were recorded against. Notes about the
-                audit itself, such as a completion note, appear first. System
-                activity lives on the Activity tab.
+                {t("audits.findings.tip")}
               </p>
             }
           />
           {totalFindings > 0 && (
             <span className="ml-1 text-sm font-normal text-gray-500">
-              {assetCountLabel(totalFindings)}
+              {assetCountLabel(t, totalFindings)}
             </span>
           )}
         </h2>
@@ -135,7 +135,7 @@ export function AuditFindings({
             />
           ) : (
             <div className="flex flex-1 items-center justify-center px-4 py-6 text-center text-sm text-gray-500">
-              Nothing was recorded during this audit
+              {t("audits.findings.empty")}
             </div>
           )}
         </div>
@@ -247,6 +247,7 @@ function ExpandedFindingsSheet({
   paging: FindingsPaging;
   auditWide: AuditWideFindings;
 }) {
+  const { t } = useTranslation();
   const { totalFindings } = paging.state;
 
   return (
@@ -257,23 +258,23 @@ function ExpandedFindingsSheet({
           variant="secondary"
           size="xs"
           className="ml-auto"
-          aria-label="Expand findings"
+          aria-label={t("audits.findings.expandAria")}
         >
           <span className="flex items-center gap-1.5">
             <Maximize2 className="size-3.5" aria-hidden />
-            Expand
+            {t("audits.findings.expand")}
           </span>
         </Button>
       </SheetTrigger>
       <SheetContent className="flex w-full flex-col gap-0 bg-white p-0 sm:max-w-2xl">
         <SheetHeader className="border-b px-6 py-4 pr-12">
-          <SheetTitle>Findings</SheetTitle>
+          <SheetTitle>{t("audits.findings.title")}</SheetTitle>
           <SheetDescription className="text-sm text-gray-600">
             {totalFindings > 0
-              ? `${assetCountLabel(
-                  totalFindings
-                )} with notes or photos from this audit`
-              : "Notes and photos about this audit"}
+              ? t("audits.findings.sheetWith", {
+                  assets: assetCountLabel(t, totalFindings),
+                })
+              : t("audits.findings.sheetNone")}
           </SheetDescription>
         </SheetHeader>
         <FindingsList
@@ -300,6 +301,7 @@ function FindingsList({
   auditWide: AuditWideFindings;
   variant: FindingsVariant;
 }) {
+  const { t } = useTranslation();
   const { state, isLoading, failed, loadMore } = paging;
   const [scrollRoot, setScrollRoot] = useState<HTMLElement | null>(null);
   const expanded = variant === "expanded";
@@ -317,7 +319,7 @@ function FindingsList({
           )}
         >
           <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-500">
-            About this audit
+            {t("audits.findings.aboutAudit")}
           </h3>
           {auditWide.notes.map((note) => (
             <div key={note.id}>
@@ -335,7 +337,9 @@ function FindingsList({
           ))}
           <PhotoStrip
             images={auditWide.images}
-            altFor={(image) => image.description || "General audit image"}
+            altFor={(image) =>
+              image.description || t("audits.findings.generalImage")
+            }
             variant={variant}
           />
         </section>
@@ -380,6 +384,7 @@ function NextPageFooter({
   remaining: number;
   onLoadMore: () => void;
 }) {
+  const { t } = useTranslation();
   const [footer, setFooter] = useState<HTMLElement | null>(null);
 
   // A new observer reports the footer's current state straight away, and the
@@ -408,20 +413,22 @@ function NextPageFooter({
       {isLoading ? (
         <>
           <Spinner className="size-4" />
-          <span className="text-gray-500">Loading more findings</span>
+          <span className="text-gray-500">
+            {t("audits.findings.loadingMore")}
+          </span>
         </>
       ) : failed ? (
         <>
           <span role="alert" className="text-error-600">
-            Could not load more findings.
+            {t("audits.findings.loadFailed")}
           </span>
           <Button type="button" variant="link" size="xs" onClick={onLoadMore}>
-            Try again
+            {t("audits.findings.tryAgain")}
           </Button>
         </>
       ) : (
         <Button type="button" variant="link" size="xs" onClick={onLoadMore}>
-          Load more ({remaining} left)
+          {t("audits.findings.loadMore", { count: remaining })}
         </Button>
       )}
     </div>
@@ -436,6 +443,7 @@ function FindingRow({
   finding: AssetFinding;
   variant: FindingsVariant;
 }) {
+  const { t } = useTranslation();
   const { assetName, images, notes } = finding;
   const expanded = variant === "expanded";
 
@@ -479,7 +487,9 @@ function FindingRow({
 
       <PhotoStrip
         images={images}
-        altFor={(image) => image.description || `Photo of ${assetName}`}
+        altFor={(image) =>
+          image.description || t("audits.findings.photoOf", { name: assetName })
+        }
         variant={variant}
       />
     </div>
@@ -488,9 +498,10 @@ function FindingRow({
 
 /** Who wrote a note, and when. */
 function NoteByline({ note }: { note: FindingNote }) {
+  const { t } = useTranslation();
   return (
     <p className="mt-0.5 text-xs text-gray-500">
-      {resolveUserDisplayName(note.user) || "Unknown"} &middot;{" "}
+      {resolveUserDisplayName(note.user) || t("audits.list.unknown")} &middot;{" "}
       <DateS date={note.createdAt} includeTime />
     </p>
   );
@@ -529,6 +540,6 @@ function PhotoStrip({
 }
 
 /** "1 asset" or "N assets". */
-function assetCountLabel(count: number) {
-  return `${count} ${count === 1 ? "asset" : "assets"}`;
+function assetCountLabel(t: TFunction, count: number) {
+  return t("audits.findings.assets", { count });
 }

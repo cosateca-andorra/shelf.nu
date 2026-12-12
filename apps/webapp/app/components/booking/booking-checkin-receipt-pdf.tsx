@@ -18,7 +18,9 @@
 import type { ReactNode, RefObject } from "react";
 import { useRef, useState } from "react";
 import type { Booking } from "@prisma/client";
+import type { TFunction } from "i18next";
 import { ReceiptTextIcon } from "lucide-react";
+import { Trans, useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { useReactToPrint } from "react-to-print";
 import { Button } from "~/components/shared/button";
@@ -110,6 +112,7 @@ export const BookingCheckinReceiptPDF = ({
   assetOrder?: PdfAssetOrder;
   trigger?: BookingActionTriggerVariant;
 }) => {
+  const { t } = useTranslation();
   const componentRef = useRef<HTMLDivElement>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   /** When the dialog was last opened; stamped into the file name. */
@@ -148,7 +151,7 @@ export const BookingCheckinReceiptPDF = ({
           for a phone-width menu. */}
       <BookingActionTrigger
         variant={trigger}
-        label="Generate check-in receipt"
+        label={t("bookings.receipt.generate")}
         icon={<ReceiptTextIcon className="size-4" />}
         className={
           trigger === "menu-item" ? "hidden text-left md:block" : undefined
@@ -163,15 +166,14 @@ export const BookingCheckinReceiptPDF = ({
           className="h-dvh w-full md:h-[calc(100vh-4rem)] md:w-[90%] md:py-0"
           title={
             <div className="mx-auto w-full max-w-[210mm] border p-4 text-center">
-              <h3>Generate check-in receipt for "{booking?.name}"</h3>
-              <p>
-                You can either preview or download the PDF. It lists every
-                booked item and what came back.
-              </p>
+              <h3>
+                {t("bookings.receipt.generateFor", { name: booking?.name })}
+              </h3>
+              <p>{t("bookings.receipt.intro")}</p>
               {!isFetchingReceipt && (
                 <div className="mt-4">
                   <Button type="button" onClick={handlePrint}>
-                    Download PDF
+                    {t("bookings.pdf.download")}
                   </Button>
                 </div>
               )}
@@ -182,7 +184,7 @@ export const BookingCheckinReceiptPDF = ({
             <div className="grow">
               {isFetchingReceipt ? (
                 <div className="flex h-full flex-col items-center justify-center gap-2">
-                  <div>Generating receipt preview...</div>
+                  <div>{t("bookings.receipt.generatingPreview")}</div>
                   <div>
                     <Spinner />
                   </div>
@@ -202,7 +204,7 @@ export const BookingCheckinReceiptPDF = ({
                 variant="secondary"
                 onClick={handleCloseDialog}
               >
-                Cancel
+                {t("bookings.pdf.cancel")}
               </Button>
             </div>
           </div>
@@ -213,7 +215,7 @@ export const BookingCheckinReceiptPDF = ({
       {trigger === "menu-item" && (
         <BookingActionTrigger
           variant="menu-item"
-          label="Generate check-in receipt"
+          label={t("bookings.receipt.generate")}
           icon={<ReceiptTextIcon className="size-4" />}
           className="block text-left md:hidden"
           disabled={disabled}
@@ -256,15 +258,24 @@ function DispositionPill({
  * tints above, and the sheet is read on paper.
  */
 function ReturnedCell({ row }: { row: CheckinReceiptViewRow }) {
+  const { t } = useTranslation();
   if (row.state === "NEVER_CHECKED_OUT") {
-    return <span className="text-gray-500">Never checked out</span>;
+    return (
+      <span className="text-gray-500">
+        {t("bookings.receipt.neverCheckedOut")}
+      </span>
+    );
   }
 
   if (!row.isQuantityTracked) {
     return row.state === "RETURNED" ? (
-      <DispositionPill tone="returned">Returned</DispositionPill>
+      <DispositionPill tone="returned">
+        {t("bookings.receipt.returned")}
+      </DispositionPill>
     ) : (
-      <DispositionPill tone="out">Still out</DispositionPill>
+      <DispositionPill tone="out">
+        {t("bookings.receipt.stillOut")}
+      </DispositionPill>
     );
   }
 
@@ -272,22 +283,28 @@ function ReturnedCell({ row }: { row: CheckinReceiptViewRow }) {
     <div className="flex flex-wrap gap-1">
       <When truthy={row.returned > 0}>
         <DispositionPill tone="returned">
-          {row.returned} returned
+          {t("bookings.receipt.countReturned", { count: row.returned })}
         </DispositionPill>
       </When>
       <When truthy={row.consumed > 0}>
         <DispositionPill tone="consumed">
-          {row.consumed} consumed
+          {t("bookings.receipt.countConsumed", { count: row.consumed })}
         </DispositionPill>
       </When>
       <When truthy={row.lost > 0}>
-        <DispositionPill tone="lost">{row.lost} lost</DispositionPill>
+        <DispositionPill tone="lost">
+          {t("bookings.receipt.countLost", { count: row.lost })}
+        </DispositionPill>
       </When>
       <When truthy={row.damaged > 0}>
-        <DispositionPill tone="damaged">{row.damaged} damaged</DispositionPill>
+        <DispositionPill tone="damaged">
+          {t("bookings.receipt.countDamaged", { count: row.damaged })}
+        </DispositionPill>
       </When>
       <When truthy={row.stillOut > 0}>
-        <DispositionPill tone="out">{row.stillOut} still out</DispositionPill>
+        <DispositionPill tone="out">
+          {t("bookings.receipt.countStillOut", { count: row.stillOut })}
+        </DispositionPill>
       </When>
     </div>
   );
@@ -336,18 +353,24 @@ function TotalsLine({
 /**
  * The units a removed slice accounted for, as one phrase per non-zero
  * category ("4 returned, 1 lost").
+ *
+ * @param line - One removed slice's counts
+ * @param t - The translate function of the rendering component
  */
 function describeRemovedLine(
-  line: CheckinReceiptView["removedFromBooking"][number]
+  line: CheckinReceiptView["removedFromBooking"][number],
+  t: TFunction
 ) {
-  return [
-    [line.returned, "returned"],
-    [line.consumed, "consumed"],
-    [line.lost, "lost"],
-    [line.damaged, "damaged"],
-  ]
-    .filter(([count]) => Number(count) > 0)
-    .map(([count, label]) => `${count} ${label}`)
+  return (
+    [
+      [line.returned, "bookings.receipt.countReturned"],
+      [line.consumed, "bookings.receipt.countConsumed"],
+      [line.lost, "bookings.receipt.countLost"],
+      [line.damaged, "bookings.receipt.countDamaged"],
+    ] as const
+  )
+    .filter(([count]) => count > 0)
+    .map(([count, key]) => t(key, { count }))
     .join(", ");
 }
 
@@ -366,28 +389,30 @@ function RemovedFromBookingSection({
 }: {
   lines: CheckinReceiptView["removedFromBooking"];
 }) {
+  const { t } = useTranslation();
   if (lines.length === 0) return null;
   return (
     <div data-section="removed-from-booking" className="mt-6">
-      <h3 className="mb-1 text-sm font-semibold">Removed from booking</h3>
+      <h3 className="mb-1 text-sm font-semibold">
+        {t("bookings.receipt.removedTitle")}
+      </h3>
       <p className="mb-2 text-xs text-gray-500">
-        Checked in before these items were taken off the booking. Not counted in
-        the totals above.
+        {t("bookings.receipt.removedText")}
       </p>
       <table className="w-full table-fixed border-collapse border border-gray-300">
         <thead>
           <tr>
             <th className="w-[30%] border-b border-r border-gray-300 p-2.5 text-left text-xs font-medium">
-              Name
+              {t("bookings.receipt.name")}
             </th>
             <th className="border-b border-r border-gray-300 p-2.5 text-left text-xs font-medium">
-              Checked in
+              {t("bookings.receipt.checkedIn")}
             </th>
             <th className="border-b border-r border-gray-300 px-1.5 py-2.5 text-left text-xs font-medium">
-              Last returned on
+              {t("bookings.receipt.lastReturnedOn")}
             </th>
             <th className="border-b border-gray-300 p-2.5 text-left text-xs font-medium">
-              Checked in by
+              {t("bookings.receipt.checkedInBy")}
             </th>
           </tr>
         </thead>
@@ -401,7 +426,7 @@ function RemovedFromBookingSection({
                 {line.title}
               </td>
               <td className="border-r border-gray-300 p-2.5 text-sm text-gray-600">
-                {describeRemovedLine(line)}
+                {describeRemovedLine(line, t)}
               </td>
               <td className="break-words border-r border-gray-300 px-1.5 py-2.5 font-mono text-xs text-gray-600">
                 {line.lastReturnedOn}
@@ -437,6 +462,7 @@ export const BookingCheckinReceiptPreview = ({
   componentRef: RefObject<HTMLDivElement | null>;
   pdfMeta: CheckinReceiptView | null;
 }) => {
+  const { t } = useTranslation();
   if (!pdfMeta) return null;
 
   const { booking, organization, rows, totals } = pdfMeta;
@@ -486,7 +512,7 @@ export const BookingCheckinReceiptPreview = ({
               <h3 className="m-0 p-0 text-gray-600">{organization?.name}</h3>
             </div>
             <h1 className="mt-0.5 text-xl font-medium">
-              Check-in receipt for {booking?.name}
+              {t("bookings.receipt.title", { name: booking?.name })}
             </h1>
           </div>
           <div className="flex shrink-0 flex-col items-end gap-2">
@@ -495,21 +521,32 @@ export const BookingCheckinReceiptPreview = ({
               {pdfMeta.stamp}
             </span>
             <div className="text-sm text-gray-500">
-              Printed <DateS date={new Date()} />
+              <Trans
+                i18nKey="bookings.receipt.printed"
+                components={{ date: <DateS date={new Date()} /> }}
+              />
             </div>
           </div>
         </div>
 
         <section className="mb-5 mt-2.5 border border-gray-300">
-          <ReceiptFact label="Booking">{booking?.name}</ReceiptFact>
-          <ReceiptFact label="Custodian">{custodianName}</ReceiptFact>
-          <ReceiptFact label="Planned period">{plannedPeriod}</ReceiptFact>
+          <ReceiptFact label={t("bookings.receipt.booking")}>
+            {booking?.name}
+          </ReceiptFact>
+          <ReceiptFact label={t("bookings.receipt.custodian")}>
+            {custodianName}
+          </ReceiptFact>
+          <ReceiptFact label={t("bookings.receipt.plannedPeriod")}>
+            {plannedPeriod}
+          </ReceiptFact>
 
           <When truthy={!!pdfMeta.checkedOutAt}>
-            <ReceiptFact label="Checked out">
+            <ReceiptFact label={t("bookings.receipt.checkedOut")}>
               {pdfMeta.checkedOutAt}
               <When truthy={!!pdfMeta.checkedOutByName}>
-                {` by ${pdfMeta.checkedOutByName}`}
+                {t("bookings.receipt.checkedOutBy", {
+                  name: pdfMeta.checkedOutByName,
+                })}
               </When>
             </ReceiptFact>
           </When>
@@ -519,7 +556,13 @@ export const BookingCheckinReceiptPreview = ({
                 actually came back: a booking whose every unit was written off
                 as consumed, lost or damaged closed at this moment without
                 anything being returned, and the row must not say otherwise. */}
-            <ReceiptFact label={anyReturned ? "Returned" : "Accounted for"}>
+            <ReceiptFact
+              label={
+                anyReturned
+                  ? t("bookings.receipt.returned")
+                  : t("bookings.receipt.accountedFor")
+              }
+            >
               {pdfMeta.returnedAt}
               <When truthy={!!pdfMeta.latenessNote}>
                 {" · "}
@@ -535,7 +578,7 @@ export const BookingCheckinReceiptPreview = ({
           </When>
 
           <When truthy={pdfMeta.checkedInByNames.length > 0}>
-            <ReceiptFact label="Checked in by">
+            <ReceiptFact label={t("bookings.receipt.checkedInBy")}>
               {pdfMeta.checkedInByNames.join(", ")}
             </ReceiptFact>
           </When>
@@ -544,18 +587,22 @@ export const BookingCheckinReceiptPreview = ({
               mixed return says it per row instead. Nothing when no row
               recorded a method. */}
           <When truthy={!!pdfMeta.checkedInHow}>
-            <ReceiptFact label="Check-in method">
+            <ReceiptFact label={t("bookings.receipt.checkInMethod")}>
               {pdfMeta.checkedInHow}
             </ReceiptFact>
           </When>
 
           <When truthy={!!booking.description}>
-            <ReceiptFact label="Description">{booking.description}</ReceiptFact>
+            <ReceiptFact label={t("bookings.receipt.description")}>
+              {booking.description}
+            </ReceiptFact>
           </When>
 
           <When truthy={booking.tags.length > 0}>
             <div className="flex items-center border-b border-gray-300 p-2 last:border-b-0">
-              <span className="min-w-[150px] text-sm font-medium">Tags</span>
+              <span className="min-w-[150px] text-sm font-medium">
+                {t("bookings.receipt.tags")}
+              </span>
               <div className="flex flex-wrap items-center gap-2">
                 {booking.tags.map((tag) => (
                   <GrayBadge key={tag.id}>{tag.name}</GrayBadge>
@@ -573,25 +620,25 @@ export const BookingCheckinReceiptPreview = ({
                 #
               </th>
               <th className="border-b border-r border-gray-300 p-2.5 text-left text-xs font-medium">
-                Name
+                {t("bookings.receipt.name")}
               </th>
               <th className="border-b border-r border-gray-300 px-1.5 py-2.5 text-left text-xs font-medium">
-                Qty
+                {t("bookings.receipt.qty")}
               </th>
               <th className="border-b border-r border-gray-300 p-2.5 text-left text-xs font-medium">
-                Kit
+                {t("bookings.receipt.kit")}
               </th>
               <th className="border-b border-r border-gray-300 p-2.5 text-left text-xs font-medium">
-                Code
+                {t("bookings.receipt.code")}
               </th>
               <th className="border-b border-r border-gray-300 p-2.5 text-left text-xs font-medium">
-                Returned
+                {t("bookings.receipt.returned")}
               </th>
               <th className="border-b border-r border-gray-300 px-1.5 py-2.5 text-left text-xs font-medium">
-                Checked in on
+                {t("bookings.receipt.checkedInOn")}
               </th>
               <th className="border-b border-gray-300 p-2.5 text-left text-xs font-medium">
-                Checked in by
+                {t("bookings.receipt.checkedInBy")}
               </th>
             </tr>
           </thead>
@@ -621,7 +668,7 @@ export const BookingCheckinReceiptPreview = ({
                       indistinguishable from a live kit member. */}
                   <When truthy={row.isRemovedFromKit}>
                     <span className="mt-1 block text-xs text-gray-500">
-                      Removed from kit, kept as a record of what was booked
+                      {t("bookings.pdf.removedFromKit")}
                     </span>
                   </When>
                 </td>
@@ -654,14 +701,36 @@ export const BookingCheckinReceiptPreview = ({
         {/* Every line prints, zeros included: a zero is evidence that nothing
             was lost, and a missing line reads as a number nobody checked. */}
         <div className="ml-auto mt-3 grid w-[250px] grid-cols-[1fr_auto] gap-x-6 gap-y-0.5 text-sm tabular-nums">
-          <TotalsLine label="Items booked" value={totals.itemsBooked} />
-          <TotalsLine label="Units sent out" value={totals.unitsSentOut} />
-          <TotalsLine label="Returned" value={totals.returned} />
-          <TotalsLine label="Consumed" value={totals.consumed} />
-          <TotalsLine label="Lost" value={totals.lost} />
-          <TotalsLine label="Damaged" value={totals.damaged} />
+          <TotalsLine
+            label={t("bookings.receipt.totals.itemsBooked")}
+            value={totals.itemsBooked}
+          />
+          <TotalsLine
+            label={t("bookings.receipt.totals.unitsSentOut")}
+            value={totals.unitsSentOut}
+          />
+          <TotalsLine
+            label={t("bookings.receipt.totals.returned")}
+            value={totals.returned}
+          />
+          <TotalsLine
+            label={t("bookings.receipt.totals.consumed")}
+            value={totals.consumed}
+          />
+          <TotalsLine
+            label={t("bookings.receipt.totals.lost")}
+            value={totals.lost}
+          />
+          <TotalsLine
+            label={t("bookings.receipt.totals.damaged")}
+            value={totals.damaged}
+          />
           <div className="col-span-2 my-1 border-t border-black" />
-          <TotalsLine label="Still out" value={totals.stillOut} isSum />
+          <TotalsLine
+            label={t("bookings.receipt.totals.stillOut")}
+            value={totals.stillOut}
+            isSum
+          />
         </div>
 
         <RemovedFromBookingSection lines={pdfMeta.removedFromBooking} />
@@ -669,19 +738,18 @@ export const BookingCheckinReceiptPreview = ({
         <div className="mt-8 grid grid-cols-2 gap-6">
           <div className="border-t border-gray-400 pt-1.5 text-xs text-gray-600">
             {anyReturned
-              ? "Returned by (custodian)"
-              : "Confirmed by (custodian)"}{" "}
-            · name, signature, date
+              ? t("bookings.receipt.signReturnedBy")
+              : t("bookings.receipt.signConfirmedBy")}
           </div>
           <div className="border-t border-gray-400 pt-1.5 text-xs text-gray-600">
-            {anyReturned ? "Received by" : "Recorded by"} · name, signature,
-            date
+            {anyReturned
+              ? t("bookings.receipt.signReceivedBy")
+              : t("bookings.receipt.signRecordedBy")}
           </div>
         </div>
 
         <div className="mt-4 text-xs text-gray-400">
-          Times are the recorded check-in moments, in the printing user's date
-          format. Generated by Shelf.
+          {t("bookings.receipt.footer")}
         </div>
       </div>
     </div>

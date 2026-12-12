@@ -12,6 +12,7 @@
  */
 import type { AssetModel, Currency } from "@prisma/client";
 import { useAtomValue } from "jotai";
+import { Trans, useTranslation } from "react-i18next";
 import { useActionData, useLoaderData } from "react-router";
 import { useZorm } from "react-zorm";
 import {
@@ -69,6 +70,7 @@ type AssetModelFormProps = {
  * @returns The page form
  */
 export default function AssetModelForm({ assetModel }: AssetModelFormProps) {
+  const { t } = useTranslation();
   const zo = useZorm("AssetModelForm", AssetModelFormSchema);
   // Page form submits via navigation, so the disabled state must watch the
   // router's navigation state — not a fetcher.
@@ -126,11 +128,13 @@ export default function AssetModelForm({ assetModel }: AssetModelFormProps) {
         {/* -- Top action bar (visible on md+) -- */}
         <div className="flex items-start justify-between border-b pb-5">
           <div>
-            <h2 className="mb-1 text-[18px] font-semibold">Asset model</h2>
+            <h2 className="mb-1 text-[18px] font-semibold">
+              {t("assets.amodel.formTitle")}
+            </h2>
             <p>
               {assetModel
-                ? "Edit the details of your asset model."
-                : "Define a reusable template for your assets."}
+                ? t("assets.amodel.formEdit")
+                : t("assets.amodel.formNew")}
             </p>
           </div>
           <div className="hidden flex-1 justify-end gap-2 md:flex">
@@ -146,13 +150,13 @@ export default function AssetModelForm({ assetModel }: AssetModelFormProps) {
         >
           <Input
             ref={nameInputRef}
-            label="Name"
+            label={t("assets.amodel.name")}
             hideLabel
             name={zo.fields.name()}
             disabled={disabled}
             error={validationErrors?.name?.message || zo.errors.name()?.message}
             className="w-full"
-            placeholder="e.g. MacBook Pro 16-inch"
+            placeholder={t("assets.amodel.nameExample")}
             defaultValue={assetModel?.name || ""}
             required={true}
           />
@@ -160,27 +164,27 @@ export default function AssetModelForm({ assetModel }: AssetModelFormProps) {
 
         {/* -- Description -- */}
         <FormRow
-          rowLabel="Description"
-          subHeading="A short description of this asset model. Maximum 1000 characters."
+          rowLabel={t("assets.amodel.description")}
+          subHeading={t("assets.amodel.descriptionHint")}
           className="border-b-0 pb-[10px]"
         >
           <Input
             inputType="textarea"
             maxLength={1000}
-            label="Description"
+            label={t("assets.amodel.description")}
             hideLabel
             name={zo.fields.description()}
             disabled={disabled}
             className="w-full"
-            placeholder="Add a description for this asset model."
+            placeholder={t("assets.amodel.descriptionPlaceholder")}
             defaultValue={assetModel?.description || ""}
           />
         </FormRow>
 
         {/* -- Default Category -- */}
         <FormRow
-          rowLabel="Default category"
-          subHeading="Fills an asset's empty category when it joins this model."
+          rowLabel={t("assets.amodel.defaultCategory")}
+          subHeading={t("assets.amodel.defaultCategoryHint")}
           className="border-b-0 pb-[10px]"
         >
           <DynamicSelect
@@ -188,8 +192,8 @@ export default function AssetModelForm({ assetModel }: AssetModelFormProps) {
             defaultValue={assetModel?.defaultCategoryId ?? undefined}
             model={{ name: "category", queryKey: "name" }}
             triggerWrapperClassName="flex flex-col !gap-0 justify-start items-start [&_.inner-label]:w-full [&_.inner-label]:text-left"
-            contentLabel="Categories"
-            label="Category"
+            contentLabel={t("assets.amodel.categories")}
+            label={t("assets.amodel.category")}
             hideLabel
             fieldName="defaultCategoryId"
             initialDataKey="categories"
@@ -202,14 +206,14 @@ export default function AssetModelForm({ assetModel }: AssetModelFormProps) {
 
         {/* -- Default Valuation -- */}
         <FormRow
-          rowLabel="Default valuation"
-          subHeading="Fills an asset's empty value when it joins this model."
+          rowLabel={t("assets.amodel.defaultValuation")}
+          subHeading={t("assets.amodel.defaultValuationHint")}
           className="border-b-0 py-[10px]"
         >
           <div className="relative w-full">
             <Input
               type="number"
-              label="Default valuation"
+              label={t("assets.amodel.defaultValuation")}
               inputClassName="pl-[70px] valuation-input"
               hideLabel
               name={zo.fields.defaultValuation()}
@@ -232,13 +236,13 @@ export default function AssetModelForm({ assetModel }: AssetModelFormProps) {
 
         {/* -- Image -- */}
         <FormRow
-          rowLabel="Image"
-          subHeading="Uploaded once and shown on every asset of this model that has no image of its own."
+          rowLabel={t("assets.amodel.image")}
+          subHeading={t("assets.amodel.imageHint")}
           className="border-b-0 pt-[10px]"
         >
           <ImageFileField
             name="image"
-            label="Image"
+            label={t("assets.amodel.image")}
             currentImage={
               assetModel?.image ? (
                 // `imageUrl` is required alongside `withPreview`: the preview
@@ -247,13 +251,13 @@ export default function AssetModelForm({ assetModel }: AssetModelFormProps) {
                 <ImageWithPreview
                   imageUrl={assetModel.image}
                   thumbnailUrl={assetModel.thumbnailImage ?? assetModel.image}
-                  alt={`${assetModel.name} image`}
+                  alt={t("assets.amodel.imageAlt", { name: assetModel.name })}
                   className={IMAGE_FIELD_PICTURE_CLASSES}
                   withPreview
                 />
               ) : null
             }
-            previewAlt="Asset model image"
+            previewAlt={t("assets.amodel.previewAlt")}
             validateFileAtom={assetModelImageValidateFileAtom}
             hint={IMAGE_HINT_8MB}
             belowInput={
@@ -262,12 +266,11 @@ export default function AssetModelForm({ assetModel }: AssetModelFormProps) {
               // resolves the new URL on its next render.
               <When truthy={Boolean(assetModel?._count?.assets)}>
                 <p className="mt-2 text-[12px] text-gray-500">
-                  Used by <b>{assetModel?._count?.assets}</b>{" "}
-                  {assetModel?._count?.assets === 1 ? "asset" : "assets"} that
-                  {assetModel?._count?.assets === 1
-                    ? " doesn't"
-                    : " don't"}{" "}
-                  have an image of their own.
+                  <Trans
+                    i18nKey="assets.amodel.usedBy"
+                    count={assetModel?._count?.assets ?? 0}
+                    components={{ b: <b /> }}
+                  />
                 </p>
               </When>
             }
@@ -304,18 +307,19 @@ export default function AssetModelForm({ assetModel }: AssetModelFormProps) {
  * Cancel + Save buttons shared between top and bottom of the form.
  */
 function Actions({ disabled }: { disabled: boolean }) {
+  const { t } = useTranslation();
   return (
     <>
       {/* Save is first in DOM so Enter triggers it */}
       <Button type="submit" disabled={disabled} className="order-last">
-        {disabled ? "Saving..." : "Save"}
+        {disabled ? t("assets.amodel.saving") : t("assets.amodel.save")}
       </Button>
       <Button
         variant="secondary"
         to="/settings/asset-models"
         disabled={disabled}
       >
-        Cancel
+        {t("assets.cancel")}
       </Button>
     </>
   );

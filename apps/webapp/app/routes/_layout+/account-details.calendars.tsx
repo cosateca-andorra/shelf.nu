@@ -12,13 +12,16 @@
  * @see {@link file://./../../components/calendar/calendar-feed-controls.tsx}
  * @see {@link file://./account-details.tsx}
  */
+import { Trans, useTranslation } from "react-i18next";
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
 import { data, useLoaderData } from "react-router";
 import CalendarFeedControls from "~/components/calendar/calendar-feed-controls";
 import { ErrorContent } from "~/components/errors";
 import { Card } from "~/components/shared/card";
 import { GrayBadge } from "~/components/shared/gray-badge";
+import { getT } from "~/i18n.server";
 import { getMemberCalendarFeeds } from "~/modules/calendar-subscription/service.server";
+import { roleLabel } from "~/modules/user/role-labels";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
 import { makeShelfError } from "~/utils/error";
 import { payload, error } from "~/utils/http.server";
@@ -26,7 +29,6 @@ import {
   PermissionAction,
   PermissionEntity,
 } from "~/utils/permissions/permission.data";
-import { ROLE_LABELS } from "~/utils/permissions/role-access";
 import { requirePermission } from "~/utils/roles.server";
 
 /**
@@ -38,6 +40,7 @@ import { requirePermission } from "~/utils/roles.server";
  *   data (via `requirePermission`).
  */
 export async function loader({ context, request }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
   try {
@@ -48,7 +51,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       action: PermissionAction.read,
     });
 
-    const title = "Calendars";
+    const title = t("settings.calendars.title");
     const feeds = await getMemberCalendarFeeds({ userId });
 
     return payload({ title, feeds });
@@ -73,6 +76,7 @@ export const handle = {
  * workspace with bookings enabled yet.
  */
 export default function CalendarsSettings() {
+  const { t } = useTranslation();
   const { feeds } = useLoaderData<typeof loader>();
 
   return (
@@ -83,25 +87,22 @@ export default function CalendarsSettings() {
         {/* Intro: what calendar feeds are + the privacy warning. */}
         <div className="border-b border-gray-200 px-4 py-5 md:px-6">
           <h3 className="text-text-lg font-semibold text-gray-900">
-            Calendars
+            {t("settings.calendars.title")}
           </h3>
           <p className="mt-1 text-sm text-gray-600">
-            Subscribe your external calendar (Google, Apple or Outlook) to a
-            live feed of your Shelf bookings, per workspace. Calendars refresh
-            on their app’s own schedule (often a few hours). Keep these links
-            private — anyone with one can see those bookings.
+            {t("settings.calendars.intro")}
           </p>
         </div>
 
         {/* Workspaces: one row per workspace that can have a booking calendar. */}
         <section className="px-4 py-5 md:px-6">
           <h4 className="mb-1 text-xs font-medium uppercase tracking-wide text-gray-500">
-            Workspaces
+            {t("settings.calendars.workspaces")}
           </h4>
 
           {feeds.length === 0 ? (
             <p className="py-4 text-sm text-gray-500">
-              You don’t have any workspaces with bookings yet.
+              {t("settings.calendars.none")}
             </p>
           ) : (
             <div className="mt-3 flex flex-col gap-3">
@@ -114,7 +115,7 @@ export default function CalendarsSettings() {
                     <h5 className="text-sm font-semibold text-gray-900">
                       {feed.name}
                     </h5>
-                    <GrayBadge>{ROLE_LABELS[feed.role]}</GrayBadge>
+                    <GrayBadge>{roleLabel(t, feed.role)}</GrayBadge>
                   </div>
                   <CalendarFeedControls
                     organizationId={feed.organizationId}
@@ -131,9 +132,10 @@ export default function CalendarsSettings() {
         {feeds.length > 0 ? (
           <div className="border-t border-gray-100 bg-gray-50 px-4 py-3 md:px-6">
             <p className="text-xs text-gray-500">
-              In Google Calendar: <strong>Other calendars → From URL</strong>,
-              then paste a link. Regenerating creates a new link and stops the
-              old one.
+              <Trans
+                i18nKey="settings.calendars.howTo"
+                components={{ b: <strong /> }}
+              />
             </p>
           </div>
         ) : null}

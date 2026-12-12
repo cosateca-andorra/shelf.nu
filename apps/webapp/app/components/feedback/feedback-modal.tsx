@@ -8,6 +8,7 @@ import {
   TriangleAlertIcon,
   XIcon,
 } from "lucide-react";
+import { Trans, useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { useZorm } from "react-zorm";
 import { useDisabled } from "~/hooks/use-disabled";
@@ -65,8 +66,12 @@ const INITIAL_FEEDBACK_STATE: FeedbackState = {
 };
 
 const TYPE_OPTIONS = [
-  { value: "issue", label: "Issue", Icon: TriangleAlertIcon },
-  { value: "idea", label: "Idea", Icon: LightbulbIcon },
+  {
+    value: "issue",
+    label: "shared.feedback.type.issue",
+    Icon: TriangleAlertIcon,
+  },
+  { value: "idea", label: "shared.feedback.type.idea", Icon: LightbulbIcon },
 ] as const;
 
 /** Issue/Idea selector rendered as two toggle buttons */
@@ -77,9 +82,12 @@ function TypeToggle({
   value: "issue" | "idea";
   onChange: (value: "issue" | "idea") => void;
 }) {
+  const { t } = useTranslation();
   return (
     <fieldset>
-      <legend className="mb-2 text-sm font-medium text-gray-700">Type</legend>
+      <legend className="mb-2 text-sm font-medium text-gray-700">
+        {t("shared.feedback.type.legend")}
+      </legend>
       <div className="flex gap-2">
         {TYPE_OPTIONS.map(({ value: option, label, Icon }) => (
           <button
@@ -95,7 +103,7 @@ function TypeToggle({
             aria-pressed={value === option}
           >
             <Icon className="size-4" />
-            {label}
+            {t(label)}
           </button>
         ))}
       </div>
@@ -119,24 +127,28 @@ function ScreenshotField({
   onFileChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onRemove: () => void;
 }) {
+  const { t } = useTranslation();
   return (
     <div>
       <p className="mb-2 text-sm font-medium text-gray-700">
-        Screenshot <span className="font-normal text-gray-500">(optional)</span>
+        <Trans
+          i18nKey="shared.feedback.screenshot.label"
+          components={{ opt: <span className="font-normal text-gray-500" /> }}
+        />
       </p>
 
       {previewUrl && screenshot ? (
         <div className="relative inline-block">
           <img
             src={previewUrl}
-            alt="Screenshot preview"
+            alt={t("shared.feedback.screenshot.previewAlt")}
             className="h-24 rounded-lg border border-gray-200 object-cover"
           />
           <button
             type="button"
             onClick={onRemove}
             className="absolute -right-2 -top-2 rounded-full border border-gray-200 bg-white p-0.5 shadow-sm hover:bg-gray-50"
-            aria-label="Remove screenshot"
+            aria-label={t("shared.feedback.screenshot.remove")}
           >
             <XIcon className="size-3.5 text-gray-500" />
           </button>
@@ -148,7 +160,7 @@ function ScreenshotField({
           className="flex items-center gap-2 rounded-lg border border-dashed border-gray-300 px-4 py-3 text-sm text-gray-600 transition-colors hover:border-gray-400 hover:bg-gray-50"
         >
           <ImageIcon className="size-4" />
-          Attach a screenshot
+          {t("shared.feedback.screenshot.attach")}
         </button>
       )}
 
@@ -159,7 +171,7 @@ function ScreenshotField({
         accept="image/png,image/jpeg,image/webp"
         onChange={onFileChange}
         className="hidden"
-        aria-label="Upload screenshot"
+        aria-label={t("shared.feedback.screenshot.upload")}
       />
 
       {fileError ? (
@@ -224,6 +236,7 @@ export default function FeedbackModal({
   onClose,
   errorContext,
 }: FeedbackModalProps) {
+  const { t } = useTranslation();
   const fetcher = useFetcher<DataOrErrorResponse>();
   const disabled = useDisabled(fetcher);
   const zo = useZorm("Feedback", feedbackSchema);
@@ -318,7 +331,7 @@ export default function FeedbackModal({
       const maxMB = DEFAULT_MAX_IMAGE_UPLOAD_SIZE / (1024 * 1024);
       dispatch({
         type: "set_file_error",
-        message: `File size exceeds the ${maxMB}MB limit`,
+        message: t("shared.feedback.screenshot.tooLarge", { max: maxMB }),
       });
       if (fileInputRef.current) {
         fileInputRef.current.value = "";
@@ -357,12 +370,14 @@ export default function FeedbackModal({
         title={
           <div className="-mb-3 w-full pb-4">
             <h3 className="text-lg font-semibold text-gray-900">
-              {errorContext ? "Report this issue" : "Share feedback"}
+              {errorContext
+                ? t("shared.feedback.titleReport")
+                : t("shared.feedback.titleShare")}
             </h3>
             <p className="text-sm text-gray-600">
               {errorContext
-                ? "Tell us what happened. The technical details are included automatically."
-                : "What would you like to share?"}
+                ? t("shared.feedback.subtitleReport")
+                : t("shared.feedback.subtitleShare")}
             </p>
           </div>
         }
@@ -384,9 +399,11 @@ export default function FeedbackModal({
                 />
               </svg>
             </div>
-            <p className="text-lg font-semibold text-gray-900">Thank you!</p>
+            <p className="text-lg font-semibold text-gray-900">
+              {t("shared.feedback.thanks")}
+            </p>
             <p className="text-sm text-gray-600">
-              Your feedback has been submitted.
+              {t("shared.feedback.submitted")}
             </p>
           </div>
         ) : (
@@ -451,27 +468,29 @@ export default function FeedbackModal({
               so they only need to describe what they were doing */}
               {errorContext ? (
                 <InlineBanner tone="info">
-                  The error details
                   {errorContext.traceId
-                    ? ` (trace id ${errorContext.traceId})`
+                    ? t("shared.feedback.errorDetailsTrace", {
+                        id: errorContext.traceId,
+                      })
                     : errorContext.sentryEventId
-                    ? ` (error id ${errorContext.sentryEventId})`
-                    : ""}{" "}
-                  are attached to your report automatically.
+                    ? t("shared.feedback.errorDetailsEvent", {
+                        id: errorContext.sentryEventId,
+                      })
+                    : t("shared.feedback.errorDetails")}
                 </InlineBanner>
               ) : null}
 
               {/* Message textarea */}
               <Input
                 inputType="textarea"
-                label="Message"
+                label={t("shared.feedback.message")}
                 name={zo.fields.message()}
                 placeholder={
                   errorContext
-                    ? "What were you trying to do when this error happened?"
+                    ? t("shared.feedback.placeholderError")
                     : feedbackType === "issue"
-                    ? "Tell us about the issue you're experiencing..."
-                    : "Share your idea for improving Shelf..."
+                    ? t("shared.feedback.placeholderIssue")
+                    : t("shared.feedback.placeholderIdea")
                 }
                 rows={5}
                 maxLength={5000}
@@ -495,8 +514,7 @@ export default function FeedbackModal({
               {/* The error variant discloses this in its banner instead */}
               {!errorContext ? (
                 <p className="text-xs text-gray-500">
-                  Your current page and browser details are included
-                  automatically to help us debug.
+                  {t("shared.feedback.autoIncluded")}
                 </p>
               ) : null}
             </div>
@@ -520,12 +538,14 @@ export default function FeedbackModal({
                   className="flex items-center gap-1.5 text-sm text-gray-500 transition-colors hover:text-gray-700"
                 >
                   <MessageCircleIcon className="size-4" />
-                  Chat with us
+                  {t("shared.feedback.chat")}
                 </button>
               ) : null}
 
               <Button type="submit" disabled={disabled}>
-                {disabled ? "Sending..." : "Send feedback"}
+                {disabled
+                  ? t("shared.feedback.sending")
+                  : t("shared.feedback.send")}
               </Button>
             </div>
           </fetcher.Form>

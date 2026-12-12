@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { LoaderFunctionArgs } from "react-router";
 import { data } from "react-router";
 import { z } from "zod";
@@ -91,11 +92,12 @@ export const loader = async ({
 };
 
 export default function AdminOrgQrAssets() {
+  const { t } = useTranslation();
   return (
     <>
       <div className="flex justify-between">
         <div className="flex items-end gap-3">
-          <h2>Assets</h2>
+          <h2>{t("nav.assets")}</h2>
         </div>
       </div>
       <AssetsList disableBulkActions />

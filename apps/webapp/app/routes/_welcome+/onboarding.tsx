@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Prisma } from "@prisma/client";
 import { ChevronDownIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
@@ -30,6 +31,7 @@ import When from "~/components/when/when";
 import { config } from "~/config/shelf.config";
 import { sendEmail } from "~/emails/mail.server";
 import { onboardingEmailText } from "~/emails/onboarding-email";
+import { getT } from "~/i18n.server";
 import {
   getAuthUserById,
   signInWithEmail,
@@ -110,20 +112,18 @@ function createOnboardingSchema({
   const shouldCollectBusinessIntel = collectBusinessIntel && !createdWithInvite;
   return z
     .object({
-      username: z
-        .string()
-        .min(4, { message: "Must be at least 4 characters long" }),
-      firstName: z.string().min(1, { message: "First name is required" }),
-      lastName: z.string().min(1, { message: "Last name is required" }),
+      username: z.string().min(4, { message: "validation.usernameMin" }),
+      firstName: z.string().min(1, { message: "validation.firstNameRequired" }),
+      lastName: z.string().min(1, { message: "validation.lastNameRequired" }),
       // When the user already has a password (e.g. signed up via email/pass),
       // the field is optional and unconstrained — they are not setting one here.
       // Only the setter branch enforces the 8–72 char bounds.
       password: userSignedUpWithPassword
         ? z.string().optional()
-        : passwordSchema("Password is too short. Minimum 8 characters."),
+        : passwordSchema("validation.passwordTooShort"),
       confirmPassword: userSignedUpWithPassword
         ? z.string().optional()
-        : passwordSchema("Password is too short. Minimum 8 characters."),
+        : passwordSchema("validation.passwordTooShort"),
       referralSource: shouldCollectBusinessIntel
         ? z.string().min(5, "Field is required.")
         : z.string().optional().nullable(),
@@ -137,14 +137,11 @@ function createOnboardingSchema({
       timeline: optionalTrimmedField,
     })
     .superRefine(
-      (
-        { password, confirmPassword, jobTitle, teamSize, companyName },
-        ctx
-      ) => {
+      ({ password, confirmPassword, jobTitle, teamSize, companyName }, ctx) => {
         if (password !== confirmPassword) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            message: "Password and confirm password must match",
+            message: "validation.passwordsMatch",
             path: ["confirmPassword"],
           });
         }
@@ -279,9 +276,9 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       createdWithInvite,
     });
 
-    const title = "Set up your account";
-    const subHeading =
-      "You are almost ready to use Shelf. We just need some basic information to get you started.";
+    const t = getT(request);
+    const title = t("onboarding.title");
+    const subHeading = t("onboarding.subHeading");
 
     return data(
       payload({
@@ -546,6 +543,7 @@ export default function Onboarding() {
   });
 
   const zo = useZorm("NewQuestionWizardScreen", OnboardingFormSchema);
+  const { t } = useTranslation();
   const actionData = useActionData<typeof action>();
   const navigation = useNavigation();
   const disabled = isFormProcessing(navigation.state);
@@ -588,23 +586,23 @@ export default function Onboarding() {
 
         <div className="md:flex md:gap-6">
           <Input
-            label="First name"
+            label={t("onboarding.firstName")}
             autoComplete="given-name"
             required
             data-test-id="firstName"
             type="text"
-            placeholder="Zaans"
+            placeholder={t("shared.examples.firstName")}
             name={zo.fields.firstName()}
             error={zo.errors.firstName()?.message}
             className="mb-5 md:mb-0 md:flex-1"
           />
           <Input
-            label="Last name"
+            label={t("onboarding.lastName")}
             autoComplete="family-name"
             required
             data-test-id="lastName"
             type="text"
-            placeholder="Huisje"
+            placeholder={t("shared.examples.lastName")}
             name={zo.fields.lastName()}
             error={zo.errors.lastName()?.message}
             className="md:flex-1"
@@ -612,7 +610,7 @@ export default function Onboarding() {
         </div>
         <div>
           <Input
-            label="Username"
+            label={t("onboarding.username")}
             addOn="shelf.nu/"
             autoComplete="username"
             required
@@ -632,7 +630,7 @@ export default function Onboarding() {
           <>
             <PasswordInput
               required
-              label="Password"
+              label={t("auth.fields.password")}
               placeholder="********"
               data-test-id="password"
               name={zo.fields.password()}
@@ -648,7 +646,7 @@ export default function Onboarding() {
 
             <PasswordInput
               required
-              label="Confirm password"
+              label={t("onboarding.confirmPassword")}
               data-test-id="confirmPassword"
               placeholder="********"
               name={zo.fields.confirmPassword()}
@@ -668,22 +666,22 @@ export default function Onboarding() {
           <>
             <Input
               required
-              label="How did you hear about us?"
-              placeholder="Twitter, Reddit, ChatGPT, Google, etc..."
+              label={t("pages.onboarding.hearAbout")}
+              placeholder={t("pages.onboarding.hearPlaceholder")}
               name={zo.fields.referralSource()}
               defaultValue={referralSourceDefault}
               error={zo.errors.referralSource()?.message}
             />
 
             <SelectWithOther
-              label="What's your role?"
+              label={t("pages.onboarding.role")}
               name={zo.fields.jobTitle()}
               options={ROLE_OPTIONS}
               required
               error={zo.errors.jobTitle()?.message}
               defaultValue={jobTitleDefault}
-              otherInputLabel="Specify your role"
-              otherInputPlaceholder="Tell us about your role"
+              otherInputLabel={t("pages.onboarding.roleSpecify")}
+              otherInputPlaceholder={t("pages.onboarding.roleTell")}
               onValueChange={(value) => {
                 setIsPersonalUse(value === "Personal use");
               }}
@@ -691,21 +689,21 @@ export default function Onboarding() {
 
             <When truthy={!isPersonalUse && requireCompanyName}>
               <SelectWithOther
-                label="How many people will use this?"
+                label={t("pages.onboarding.peopleCount")}
                 name={zo.fields.teamSize()}
                 options={TEAM_SIZE_OPTIONS}
                 required
                 error={zo.errors.teamSize()?.message}
                 defaultValue={teamSizeDefault}
-                otherInputLabel="Specify team size"
-                otherInputPlaceholder="Enter your team size"
+                otherInputLabel={t("pages.onboarding.teamSizeSpecify")}
+                otherInputPlaceholder={t("pages.onboarding.teamSizeEnter")}
               />
             </When>
 
             <When truthy={!isPersonalUse && requireCompanyName}>
               <Input
-                label="Company/Organization"
-                placeholder="Shelf Inc."
+                label={t("pages.onboarding.company")}
+                placeholder={t("shared.examples.company")}
                 name={zo.fields.companyName()}
                 error={zo.errors.companyName()?.message}
                 defaultValue={companyNameDefault}
@@ -731,9 +729,9 @@ export default function Onboarding() {
                 className="flex w-full items-center justify-between rounded-md border border-gray-200 bg-gray-50 px-4 py-3 text-left font-medium text-gray-700 hover:bg-gray-100"
               >
                 <span>
-                  Help us customize Shelf
+                  {t("pages.onboarding.customize")}
                   <span className="ml-1 text-sm font-normal text-gray-500">
-                    (optional)
+                    {t("pages.onboarding.optional")}
                   </span>
                 </span>
                 <ChevronDownIcon
@@ -747,32 +745,29 @@ export default function Onboarding() {
             <CollapsibleContent>
               <div className="mt-4 grid gap-5 md:grid-cols-2">
                 <SelectWithOther
-                  label="What will you primarily track?"
+                  label={t("pages.onboarding.primaryTrack")}
                   name={zo.fields.primaryUseCase()}
                   options={PRIMARY_USE_CASE_OPTIONS}
                   defaultValue={businessIntel?.primaryUseCase ?? null}
-                  otherInputLabel="Tell us what you'll track"
-                  otherInputPlaceholder="Describe your use case"
-                  placeholder="Select an option"
+                  otherInputLabel={t("pages.onboarding.trackTell")}
+                  otherInputPlaceholder={t("pages.onboarding.useCase")}
                 />
                 <SelectWithOther
-                  label="How do you currently track assets?"
+                  label={t("pages.onboarding.currentTrack")}
                   name={zo.fields.currentSolution()}
                   options={CURRENT_SOLUTION_OPTIONS}
                   defaultValue={businessIntel?.currentSolution ?? null}
-                  otherInputLabel="Share your current solution"
-                  otherInputPlaceholder="Let us know what you use today"
-                  placeholder="Select an option"
+                  otherInputLabel={t("pages.onboarding.solutionShare")}
+                  otherInputPlaceholder={t("pages.onboarding.solutionToday")}
                 />
                 <div className="md:col-span-2">
                   <SelectWithOther
-                    label="When do you need this working?"
+                    label={t("pages.onboarding.timeline")}
                     name={zo.fields.timeline()}
                     options={TIMELINE_OPTIONS}
                     defaultValue={businessIntel?.timeline ?? null}
-                    otherInputLabel="Specify your timeline"
-                    otherInputPlaceholder="Tell us about your timeline"
-                    placeholder="Select an option"
+                    otherInputLabel={t("pages.onboarding.timelineSpecify")}
+                    otherInputPlaceholder={t("pages.onboarding.timelineTell")}
                   />
                 </div>
               </div>
@@ -787,7 +782,7 @@ export default function Onboarding() {
             width="full"
             disabled={disabled}
           >
-            Submit
+            {t("onboarding.submit")}
           </Button>
         </div>
       </Form>

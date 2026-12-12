@@ -158,6 +158,16 @@
       }
     },
     {
+      // Text the user sees goes through t(). Warn, not error: upstream syncs bring
+      // untranslated strings, and the warning list is the to-translate list.
+      // Emails and tests are not translated.
+      "files": ["app/**/*.tsx"],
+      "excludedFiles": ["app/emails/**", "**/*.test.tsx"],
+      "rules": {
+        "local-rules/no-untranslated-jsx-text": "warn"
+      }
+    },
+    {
       "files": ["**/*.test.ts", "**/*.test.tsx"],
       "globals": {
         "vi": "readonly",

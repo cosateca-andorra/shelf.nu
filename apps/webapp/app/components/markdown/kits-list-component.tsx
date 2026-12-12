@@ -4,6 +4,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@radix-ui/react-popover";
+import { useTranslation } from "react-i18next";
 import { AssetImage } from "~/components/assets/asset-image/component";
 import KitImage from "~/components/kits/kit-image";
 import { Button } from "~/components/shared/button";
@@ -59,6 +60,7 @@ export function KitsListComponent({
   ids,
   action: _action,
 }: KitsListComponentProps) {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
 
   // Use useApiQuery hook for fetching kits
@@ -77,8 +79,7 @@ export function KitsListComponent({
   };
 
   // Determine the text to display
-  const kitText = count === 1 ? "kit" : "kits";
-  const displayText = `${count} ${kitText}`;
+  const displayText = t("shared.markdown.kits", { count });
 
   // For single kit, show direct link instead of popover
   if (count === 1 && data?.kits?.[0]) {
@@ -114,7 +115,9 @@ export function KitsListComponent({
         {isLoading && (
           <div className="flex items-center justify-center py-4">
             <Spinner className="size-4" />
-            <span className="ml-2 text-sm text-gray-500">Loading kits...</span>
+            <span className="ml-2 text-sm text-gray-500">
+              {t("shared.markdown.loadingKits")}
+            </span>
           </div>
         )}
 
@@ -142,10 +145,14 @@ export function KitsListComponent({
                     {kit.name}
                   </Button>
                   <span className="text-xs text-gray-500">
-                    ({kit.assets.length} assets)
+                    (
+                    {t("shared.markdown.kitAssets", {
+                      count: kit.assets.length,
+                    })}
+                    )
                   </span>
                   <span className="rounded bg-blue-50 px-2 py-1 text-xs font-medium text-blue-600">
-                    KIT
+                    {t("shared.markdown.kitBadge")}
                   </span>
                 </div>
 
@@ -197,12 +204,14 @@ export function KitsListComponent({
 
         {!isLoading && error && (
           <div className="py-2 text-sm text-gray-500">
-            Failed to load kit details
+            {t("shared.markdown.kitsFailed")}
           </div>
         )}
 
         {!isLoading && data?.kits.length === 0 && (
-          <div className="py-2 text-sm text-gray-500">No kits found</div>
+          <div className="py-2 text-sm text-gray-500">
+            {t("shared.markdown.noKits")}
+          </div>
         )}
       </PopoverContent>
     </Popover>

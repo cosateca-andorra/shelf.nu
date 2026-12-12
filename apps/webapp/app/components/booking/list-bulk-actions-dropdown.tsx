@@ -1,11 +1,13 @@
 import { useMemo, useState } from "react";
 import { useAtomValue } from "jotai";
 import { ChevronRight, PackageCheck, PackageMinus } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { useHydrated } from "remix-utils/use-hydrated";
 import { selectedBulkItemsAtom } from "~/atoms/list";
 import { useBookingBulkActions } from "~/hooks/use-booking-bulk-actions";
 import { useControlledDropdownMenu } from "~/hooks/use-controlled-dropdown-menu";
+import { translateMessage } from "~/i18n";
 import {
   describeCheckoutDisabled,
   makeCheckoutEligibility,
@@ -32,13 +34,15 @@ import {
 import { MobileDropdownStyles } from "../shared/mobile-dropdown-styles";
 
 export default function ListBulkActionsDropdown() {
+  const { t } = useTranslation();
   const isHydrated = useHydrated();
 
   if (!isHydrated) {
     return (
       <Button variant="secondary" to="#">
         <span className="flex items-center gap-2">
-          Actions <ChevronRight className="chev rotate-90" />
+          {t("bookings.bulkPartial.actions")}{" "}
+          <ChevronRight className="chev rotate-90" />
         </span>
       </Button>
     );
@@ -52,6 +56,7 @@ export default function ListBulkActionsDropdown() {
 }
 
 function ConditionalDropdown() {
+  const { t } = useTranslation();
   const selectedItems = useAtomValue(selectedBulkItemsAtom);
   const {
     booking,
@@ -123,12 +128,12 @@ function ConditionalDropdown() {
     );
   const partialCheckinDisabled =
     selectedAssets.length === 0
-      ? { reason: "Select one or more assets to check in." }
+      ? { reason: t("bookings.bulkPartial.selectToCheckIn") }
       : checkInEligibleCount === 0
       ? {
           reason: allSelectedAlreadyCheckedIn
-            ? "All selected items are already checked in. Select items that are still checked out."
-            : "None of the selected items are checked out, so there's nothing to check in.",
+            ? t("bookings.bulkPartial.allAlreadyIn")
+            : t("bookings.bulkPartial.noneOut"),
         }
       : false;
 
@@ -140,17 +145,20 @@ function ConditionalDropdown() {
     partialCheckinDetails,
     remainingToCheckOutByAsset,
   });
-  const partialCheckoutDisabled = describeCheckoutDisabled(
+  const checkoutDisabledReason = describeCheckoutDisabled(
     selectedAssets as AssetWithStatus[],
     checkoutEligibility
   );
+  // The helper's reasons are English sentences; the catalog translates them.
+  const partialCheckoutDisabled = checkoutDisabledReason
+    ? { reason: translateMessage(t, checkoutDisabledReason.reason) }
+    : false;
 
   // Mirror per-row Remove: can't remove items from a finished booking.
   const removeDisabled = canRemove
     ? false
     : {
-        reason:
-          "Can't remove items from a completed, archived or cancelled booking.",
+        reason: t("bookings.bulkPartial.cannotRemove"),
       };
 
   const {
@@ -213,7 +221,9 @@ function ConditionalDropdown() {
           disabled={actionsButtonDisabled}
         >
           <Button type="button" variant="secondary">
-            <span className="flex items-center gap-2">Actions</span>
+            <span className="flex items-center gap-2">
+              {t("bookings.bulkPartial.actions")}
+            </span>
           </Button>
         </DropdownMenuTrigger>
 
@@ -225,7 +235,9 @@ function ConditionalDropdown() {
           disabled={actionsButtonDisabled}
           type="button"
         >
-          <span className="flex items-center gap-2">Actions</span>
+          <span className="flex items-center gap-2">
+            {t("bookings.bulkPartial.actions")}
+          </span>
         </Button>
 
         <MobileDropdownStyles open={open} />
@@ -258,7 +270,7 @@ function ConditionalDropdown() {
                   disabled={partialCheckoutDisabled}
                 >
                   <PackageMinus className="mr-2 inline size-5" />
-                  <span>Check out selected items</span>
+                  <span>{t("bookings.bulkPartial.checkOutSelected")}</span>
                 </Button>
               </DropdownMenuItem>
             )}
@@ -282,7 +294,7 @@ function ConditionalDropdown() {
                   disabled={partialCheckinDisabled}
                 >
                   <PackageCheck className="mr-2 inline size-5" />
-                  <span>Check in selected items</span>
+                  <span>{t("bookings.bulkPartial.checkInSelected")}</span>
                 </Button>
               </DropdownMenuItem>
             )}
@@ -295,7 +307,7 @@ function ConditionalDropdown() {
               >
                 <BulkUpdateDialogTrigger
                   type="trash"
-                  label="Remove assets/kits"
+                  label={t("bookings.bulkPartial.removeAssetsKits")}
                   onClick={closeMenu}
                   disabled={removeDisabled}
                 />

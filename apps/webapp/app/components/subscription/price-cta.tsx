@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { config } from "~/config/shelf.config";
 import { useDisabled } from "~/hooks/use-disabled";
@@ -8,6 +9,7 @@ import { Button } from "../shared/button";
 
 export const PriceCta = ({ price }: { price: PriceType }) => {
   const { usedFreeTrial } = useLoaderData<typeof loader>();
+  const { t } = useTranslation();
   const disabled = useDisabled();
 
   if (price.id === "free") return null;
@@ -30,7 +32,7 @@ export const PriceCta = ({ price }: { price: PriceType }) => {
           value="subscribe"
           disabled={disabled}
         >
-          Upgrade to {price.product.name}
+          {t("settings.subscription.upgradeTo", { name: price.product.name })}
         </Button>
 
         {isTeamSubscriptionColumn && !usedFreeTrial && (
@@ -43,8 +45,10 @@ export const PriceCta = ({ price }: { price: PriceType }) => {
             disabled={disabled}
           >
             {disabled
-              ? "Starting trial..."
-              : `Start ${config.freeTrialDays} day free trial`}
+              ? t("settings.subscription.startingTrial")
+              : t("settings.subscription.startTrial", {
+                  days: config.freeTrialDays,
+                })}
           </Button>
         )}
       </Form>

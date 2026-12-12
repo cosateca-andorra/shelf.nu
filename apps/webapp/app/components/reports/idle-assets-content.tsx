@@ -17,15 +17,19 @@
  */
 
 import type { ColumnDef } from "@tanstack/react-table";
+import { useTranslation } from "react-i18next";
 
 import { ReportEmptyState } from "~/components/reports/report-empty-state";
 import {
   AssetCell,
   CurrencyCell,
   DateCell,
+  ReportDays,
   ReportTable,
+  ReportText,
 } from "~/components/reports/report-table";
 import { useCurrentOrganization } from "~/hooks/use-current-organization";
+import { translateMessage } from "~/i18n";
 import type { IdleAssetRow, ReportKpi } from "~/modules/reports/types";
 import { useHints } from "~/utils/client-hints";
 import { formatCurrency } from "~/utils/currency";
@@ -66,7 +70,7 @@ const IDLE_ASSETS_COLUMNS: ColumnDef<IdleAssetRow>[] = [
               : "bg-yellow-100 text-yellow-700"
           )}
         >
-          {days} days
+          <ReportDays count={days} />
         </span>
       );
     },
@@ -78,7 +82,9 @@ const IDLE_ASSETS_COLUMNS: ColumnDef<IdleAssetRow>[] = [
       row.original.lastBookedAt ? (
         <DateCell date={row.original.lastBookedAt} />
       ) : (
-        <span className="text-gray-400">Never</span>
+        <span className="text-gray-400">
+          <ReportText text="Never" />
+        </span>
       ),
   },
   {
@@ -131,6 +137,7 @@ export function IdleAssetsContent({
   timeframeLabel,
   onRowClick,
 }: Props) {
+  const { t } = useTranslation();
   const currentOrganization = useCurrentOrganization();
   const { locale } = useHints();
 
@@ -172,10 +179,10 @@ export function IdleAssetsContent({
             </div>
             <div className="flex flex-col">
               <span className="text-sm font-medium text-gray-700">
-                Unused Assets
+                {t("pages.reports.unusedAssets")}
               </span>
               <span className="text-xs text-gray-500">
-                {idlePercentage}% of inventory
+                {t("pages.reports.ofInventory", { percent: idlePercentage })}
               </span>
             </div>
           </div>
@@ -183,7 +190,9 @@ export function IdleAssetsContent({
           {/* Supporting stats */}
           <div className="flex gap-6 border-t border-gray-100 pt-3 md:border-l md:border-t-0 md:pl-6 md:pt-0">
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500">Total Value</span>
+              <span className="text-xs text-gray-500">
+                {t("pages.reports.totalValue")}
+              </span>
               <span className="text-lg font-medium text-gray-900">
                 {totalIdleValue > 0
                   ? formatCurrency({
@@ -201,7 +210,9 @@ export function IdleAssetsContent({
       {/* Data table */}
       <div className="overflow-hidden rounded border border-gray-200 bg-white">
         <div className="flex items-center gap-2 border-b border-gray-100 px-4 py-3 md:px-6">
-          <h3 className="text-sm font-semibold text-gray-900">Unused Assets</h3>
+          <h3 className="text-sm font-semibold text-gray-900">
+            {t("pages.reports.unusedAssets")}
+          </h3>
           <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
             {totalRows}
           </span>
@@ -213,10 +224,12 @@ export function IdleAssetsContent({
           emptyContent={
             <ReportEmptyState
               reason="no_data"
-              title="No idle assets"
-              description={`All your assets have been used within the selected threshold${
-                timeframeLabel ? ` (${timeframeLabel.toLowerCase()})` : ""
-              }.`}
+              title={t("pages.reports.noIdle")}
+              description={t("pages.reports.noIdleDesc", {
+                timeframe: timeframeLabel
+                  ? ` (${translateMessage(t, timeframeLabel).toLowerCase()})`
+                  : "",
+              })}
             />
           }
         />

@@ -1,0 +1,16 @@
+{
+  "title": "Configura el teu compte",
+  "subHeading": "Ja gairebé pots fer servir Shelf. Només necessitem algunes dades bàsiques per començar.",
+  "firstName": "Nom",
+  "lastName": "Cognom",
+  "username": "Nom d'usuari",
+  "confirmPassword": "Confirma la contrasenya",
+  "submit": "Envia",
+  "ssoPending": {
+    "metaTitle": "Pendent d'assignar un espai de treball",
+    "title": "Cap espai de treball assignat",
+    "body": "Ara mateix no tens accés a cap espai de treball de Shelf. Normalment vol dir que l'administrador encara no te n'ha assignat cap.",
+    "contact": "Contacta amb l'administrador de sistemes per demanar accés. Quan hagi actualitzat les teves assignacions de grup, tanca la sessió i torna-la a iniciar perquè els canvis tinguin efecte.",
+    "logOut": "Tanca la sessió"
+  }
+}

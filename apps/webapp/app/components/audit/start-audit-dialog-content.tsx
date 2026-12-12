@@ -17,6 +17,7 @@
 
 import type { ChangeEvent } from "react";
 import { useEffect, useId, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 
 import AuditTeamMemberSelector from "~/components/audit/audit-team-member-selector";
@@ -98,6 +99,7 @@ export function StartAuditDialogContent({
   dueDateError,
   assigneeError,
 }: StartAuditDialogContentProps) {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const isNavigating = useDisabled();
   const formDisabled = disabled || isNavigating;
@@ -128,8 +130,8 @@ export function StartAuditDialogContent({
         <div className="py-4 pr-6">
           <Input
             name={nameField}
-            label="Audit name"
-            placeholder="Quarterly warehouse audit"
+            label={t("audits.start.name")}
+            placeholder={t("audits.start.namePlaceholder")}
             error={nameError}
             required
             disabled={formDisabled}
@@ -138,8 +140,8 @@ export function StartAuditDialogContent({
 
           <Input
             name={descriptionField}
-            label="Description"
-            placeholder="Add context that will help auditors (optional)."
+            label={t("audits.start.description")}
+            placeholder={t("audits.start.descriptionPlaceholder")}
             inputType="textarea"
             rows={5}
             maxLength={AUDIT_DESCRIPTION_MAX_LENGTH}
@@ -160,7 +162,7 @@ export function StartAuditDialogContent({
           <DateTimePicker
             mode="datetime"
             name={dueDateField}
-            label="Due date"
+            label={t("audits.start.dueDate")}
             error={dueDateError}
             disabled={formDisabled}
             className="mt-4"
@@ -170,10 +172,11 @@ export function StartAuditDialogContent({
         {/* Right column: Team member selector */}
         <div className="!border-r">
           <Separator className="md:hidden" />
-          <p className="p-3 pb-0 font-medium">Select assignees (optional).</p>
+          <p className="p-3 pb-0 font-medium">
+            {t("audits.start.selectAssignees")}
+          </p>
           <p className="border-b p-3 ">
-            {AUDIT_ANY_PERFORMER_SENTENCE} Choosing assignees also lets those
-            people perform it, including several at different times.
+            {AUDIT_ANY_PERFORMER_SENTENCE} {t("audits.start.assigneesNote")}
           </p>
           <AuditTeamMemberSelector
             error={assigneeError}
@@ -190,10 +193,10 @@ export function StartAuditDialogContent({
           disabled={formDisabled}
           onClick={handleCloseDialog}
         >
-          Cancel
+          {t("audits.common.cancel")}
         </Button>
         <Button type="submit" variant="primary" disabled={formDisabled}>
-          Create audit
+          {t("audits.start.create")}
         </Button>
       </div>
     </>

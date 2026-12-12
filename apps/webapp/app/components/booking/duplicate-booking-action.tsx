@@ -10,6 +10,7 @@
 import { forwardRef } from "react";
 import type { HTMLAttributes } from "react";
 import { CopyIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { BookingActionTrigger } from "./booking-action-trigger";
 import type { BookingActionTriggerVariant } from "./booking-action-trigger";
 
@@ -36,12 +37,17 @@ export const DuplicateBookingAction = forwardRef<
   { booking, trigger = "menu-item", ...rest },
   ref
 ) {
+  const { t } = useTranslation();
   return (
     <BookingActionTrigger
       {...rest}
       ref={ref}
       variant={trigger}
-      label={trigger === "menu-item" ? "Duplicate booking" : "Duplicate"}
+      label={
+        trigger === "menu-item"
+          ? t("bookings.menu.duplicateBooking")
+          : t("bookings.menu.duplicate")
+      }
       icon={<CopyIcon className="size-4" />}
       to={`/bookings/${booking.id}/overview/duplicate`}
     />

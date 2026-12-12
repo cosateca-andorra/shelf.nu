@@ -22,6 +22,7 @@ import {
   urlShortener,
 } from "./middleware";
 import { BUILD_ASSETS_PATH, missingBuildAsset } from "./missing-build-asset";
+import { mobileMessagesInEnglish } from "./mobile-messages";
 import {
   calendarFeedGuard,
   contactOwnerGuard,
@@ -173,6 +174,12 @@ export default createHonoServer<ServerEnv>({
      * an over-limit request is refused early.
      */
     server.use("*", mobileApiGuard());
+
+    /**
+     * Mobile error messages leave in English: validation messages are
+     * translation keys, and the companion app shows them as received.
+     */
+    server.use("*", mobileMessagesInEnglish());
 
     /**
      * Calendar iCal feed rate limit. The feed is public (secret-token auth, in

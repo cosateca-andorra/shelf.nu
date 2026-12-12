@@ -19,10 +19,15 @@ const MAX_NAMED_ITEMS = 3;
  * stop.
  *
  * @param names - The names to list, in display order
+ * @param more - Optional renderer for the "and N more" tail, so callers can translate it
  * @returns The rendered list, or an empty string for no names
  */
-export function formatNameList(names: string[]): string {
+export function formatNameList(
+  names: string[],
+  more?: (shown: string, hiddenCount: number) => string
+): string {
   const shown = names.slice(0, MAX_NAMED_ITEMS).join(", ");
   const hiddenCount = names.length - MAX_NAMED_ITEMS;
-  return hiddenCount > 0 ? `${shown} and ${hiddenCount} more` : shown;
+  if (hiddenCount <= 0) return shown;
+  return more ? more(shown, hiddenCount) : `${shown} and ${hiddenCount} more`;
 }

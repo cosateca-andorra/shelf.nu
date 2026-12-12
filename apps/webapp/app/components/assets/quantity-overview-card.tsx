@@ -18,6 +18,7 @@ import type React from "react";
 import type { ConsumptionType } from "@prisma/client";
 import { ASSET_QUANTITY_FIGURE_LABELS } from "@shelf/labels";
 import { TriangleAlertIcon } from "lucide-react";
+import { Trans, useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { Button } from "~/components/shared/button";
 import { Card } from "~/components/shared/card";
@@ -28,6 +29,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "~/components/shared/tooltip";
+import { translateMessage } from "~/i18n";
 import type { CustodySourceSummary } from "~/modules/asset/custody-source";
 import { tw } from "~/utils/tw";
 import { QuickAdjustDialog } from "./quick-adjust-dialog";
@@ -166,7 +168,7 @@ function OverviewRow({
   label,
   value,
   warning,
-  warningMessage = "Low stock — the workspace owner will be notified.",
+  warningMessage,
   labelTooltip,
 }: {
   label: string;
@@ -175,6 +177,8 @@ function OverviewRow({
   warningMessage?: string;
   labelTooltip?: React.ReactNode;
 }) {
+  const { t } = useTranslation();
+  const warningText = warningMessage ?? t("assets.quantity.lowStock");
   return (
     <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3 last:border-b-0">
       <span className="flex items-center gap-1.5 text-[14px] text-gray-600">
@@ -193,7 +197,7 @@ function OverviewRow({
               <TooltipTrigger asChild>
                 <button
                   type="button"
-                  aria-label={warningMessage}
+                  aria-label={warningText}
                   className="flex items-center rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                 >
                   <TriangleAlertIcon
@@ -203,7 +207,7 @@ function OverviewRow({
                 </button>
               </TooltipTrigger>
               <TooltipContent side="left">
-                <p className="text-xs">{warningMessage}</p>
+                <p className="text-xs">{warningText}</p>
               </TooltipContent>
             </Tooltip>
           </TooltipProvider>
@@ -245,6 +249,7 @@ export function QuantityOverviewCard({
   className,
   custodySources,
 }: QuantityOverviewCardProps) {
+  const { t } = useTranslation();
   const qty = quantity ?? 0;
   const unit = unitOfMeasure || null;
   const reserved = reservedQuantity ?? 0;
@@ -300,17 +305,17 @@ export function QuantityOverviewCard({
   /** Human-readable behavior label */
   const behaviorLabel =
     consumptionType === "ONE_WAY"
-      ? "Used up (one-way)"
+      ? t("assets.quantity.oneWay")
       : consumptionType === "TWO_WAY"
-      ? "Returnable (two-way)"
-      : "—";
+      ? t("assets.quantity.twoWay")
+      : "-";
 
   return (
     <Card className={tw("my-3 p-0", className)}>
       {/* Header */}
       <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
         <h3 className="text-[14px] font-semibold text-gray-900">
-          Quantity Overview
+          {t("assets.quantity.overview")}
         </h3>
         {canUpdate ? (
           <QuickAdjustDialog
@@ -320,7 +325,7 @@ export function QuantityOverviewCard({
             sources={custodySources}
             trigger={
               <Button type="button" variant="secondary" size="sm">
-                Adjust
+                {t("assets.quantity.adjust")}
               </Button>
             }
           />
@@ -338,29 +343,36 @@ export function QuantityOverviewCard({
       {overCommitment ? (
         <div className="border-b border-gray-100 px-4 py-3">
           <p className="text-[14px] text-gray-600">
-            At the busiest point ahead, bookings need{" "}
-            <span className="font-medium text-gray-900">
-              {formatWithUnit(overCommitment.peak, unit)}
-            </span>
-            {overCommitment.held > 0
-              ? ` on top of ${formatWithUnit(
-                  overCommitment.held,
-                  unit
-                )} in custody or kits,`
-              : ""}{" "}
-            and you own {formatWithUnit(qty, unit)}: promised{" "}
-            <span className="font-medium text-gray-900">
-              {formatWithUnit(overCommitment.shortBy, unit)}
-            </span>{" "}
-            more than you have.
+            <Trans
+              i18nKey="assets.quantity.overCommit"
+              values={{
+                peak: formatWithUnit(overCommitment.peak, unit),
+                held:
+                  overCommitment.held > 0
+                    ? t("assets.quantity.overHeld", {
+                        held: formatWithUnit(overCommitment.held, unit),
+                      })
+                    : "",
+                owned: formatWithUnit(qty, unit),
+                short: formatWithUnit(overCommitment.shortBy, unit),
+              }}
+              components={{
+                b: <span className="font-medium text-gray-900" />,
+              }}
+            />
             {overCommitment.booking ? (
               <>
                 {" "}
-                The biggest upcoming booking,{" "}
-                <span className="font-medium text-gray-900">
-                  {overCommitment.booking.name}
-                </span>
-                , asks for {formatWithUnit(overCommitment.booking.units, unit)}.
+                <Trans
+                  i18nKey="assets.quantity.biggest"
+                  values={{
+                    name: overCommitment.booking.name,
+                    units: formatWithUnit(overCommitment.booking.units, unit),
+                  }}
+                  components={{
+                    b: <span className="font-medium text-gray-900" />,
+                  }}
+                />
               </>
             ) : null}
           </p>
@@ -369,7 +381,7 @@ export function QuantityOverviewCard({
               to={`/bookings/${overCommitment.booking.id}`}
               className="mt-1 inline-block text-[14px] text-gray-700 underline decoration-gray-300 underline-offset-2 hover:text-gray-900 hover:decoration-gray-500"
             >
-              Open booking
+              {t("assets.quantity.openBooking")}
             </Link>
           ) : null}
         </div>
@@ -377,11 +389,11 @@ export function QuantityOverviewCard({
 
       {/* Detail rows */}
       <OverviewRow
-        label={ASSET_QUANTITY_FIGURE_LABELS.TOTAL}
+        label={translateMessage(t, ASSET_QUANTITY_FIGURE_LABELS.TOTAL)}
         value={formatWithUnit(qty, unit)}
       />
       <OverviewRow
-        label={ASSET_QUANTITY_FIGURE_LABELS.FREE_NOW}
+        label={translateMessage(t, ASSET_QUANTITY_FIGURE_LABELS.FREE_NOW)}
         value={formatWithUnit(available, unit)}
         warning={isLowStock}
       />
@@ -391,7 +403,10 @@ export function QuantityOverviewCard({
           to any kit. The detailed per-kit breakdown lives in the dedicated
           "Included in kits" card. */}
       {inKits > 0 ? (
-        <OverviewRow label="In kits" value={formatWithUnit(inKits, unit)} />
+        <OverviewRow
+          label={t("assets.quantity.inKits")}
+          value={formatWithUnit(inKits, unit)}
+        />
       ) : null}
       {/* "In locations" mirrors "In kits": only renders when > 0 so
           assets with no placements stay uncluttered. Always sits next
@@ -400,12 +415,15 @@ export function QuantityOverviewCard({
           "Placed at locations" card. */}
       {inLocations > 0 ? (
         <OverviewRow
-          label="In locations"
+          label={t("assets.quantity.inLocations")}
           value={formatWithUnit(inLocations, unit)}
         />
       ) : null}
       {inLocations > 0 && unplaced > 0 ? (
-        <OverviewRow label="Unplaced" value={formatWithUnit(unplaced, unit)} />
+        <OverviewRow
+          label={t("assets.quantity.unplaced")}
+          value={formatWithUnit(unplaced, unit)}
+        />
       ) : null}
       {/* Over-placed is the negative side of the same residual. It gets its
           own row rather than a negative "Unplaced" because the number is not
@@ -413,28 +431,31 @@ export function QuantityOverviewCard({
           needs a human to say which location actually lost the units. */}
       {overPlacedBy > 0 ? (
         <OverviewRow
-          label="Over-placed"
+          label={t("assets.quantity.overPlaced")}
           value={formatWithUnit(overPlacedBy, unit)}
           warning
-          warningMessage={`Locations claim ${formatWithUnit(
-            overPlacedBy,
-            unit
-          )} more than this asset's total. Open "Manage placements" and lower the location that lost them.`}
+          warningMessage={t("assets.quantity.overPlacedMsg", {
+            amount: formatWithUnit(overPlacedBy, unit),
+          })}
         />
       ) : null}
-      <OverviewRow label="In custody" value={formatWithUnit(inCustody, unit)} />
+      <OverviewRow
+        label={t("assets.quantity.inCustody")}
+        value={formatWithUnit(inCustody, unit)}
+      />
       {reserved > 0 ? (
         <OverviewRow
-          label="Reserved (bookings)"
+          label={t("assets.quantity.reservedBookings")}
           value={formatWithUnit(reserved, unit)}
           labelTooltip={
             <InfoTooltip
               content={
                 <p className="text-xs">
-                  {reserved} {unit || "units"} reserved across {bookingCount}{" "}
-                  upcoming {bookingCount === 1 ? "booking" : "bookings"}. These
-                  are committed for future dates and don&apos;t reduce
-                  what&apos;s physically on the shelf now.
+                  {t("assets.quantity.reservedTip", {
+                    reserved,
+                    unit: unit || t("assets.quantity.units"),
+                    count: bookingCount,
+                  })}
                 </p>
               }
             />
@@ -443,18 +464,24 @@ export function QuantityOverviewCard({
       ) : null}
       {checkedOut > 0 ? (
         <OverviewRow
-          label="Checked out (bookings)"
+          label={t("assets.quantity.checkedOutBookings")}
           value={formatWithUnit(checkedOut, unit)}
         />
       ) : null}
-      <OverviewRow label="Unit of measure" value={unit ?? "—"} />
+      <OverviewRow
+        label={t("assets.quantity.unitOfMeasure")}
+        value={unit ?? "-"}
+      />
       {minQuantity != null ? (
         <OverviewRow
-          label="Min quantity (alert)"
+          label={t("assets.quantity.minQuantity")}
           value={formatWithUnit(minQuantity, unit)}
         />
       ) : null}
-      <OverviewRow label="Behavior" value={behaviorLabel} />
+      <OverviewRow
+        label={t("assets.quantity.behavior")}
+        value={behaviorLabel}
+      />
     </Card>
   );
 }

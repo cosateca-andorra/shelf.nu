@@ -35,6 +35,7 @@ import {
   PopoverPortal,
   PopoverTrigger,
 } from "@radix-ui/react-popover";
+import { useTranslation } from "react-i18next";
 import { useActionData, useFetcher } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
@@ -215,6 +216,7 @@ export function MoveUnitsDialog({
   onOpenChange: controlledOnOpenChange,
   actionUrl,
 }: MoveUnitsDialogProps) {
+  const { t } = useTranslation();
   const [internalOpen, setInternalOpen] = useState(false);
   const isControlled = controlledOpen !== undefined;
   const open = isControlled ? controlledOpen : internalOpen;
@@ -578,7 +580,10 @@ export function MoveUnitsDialog({
                 }
               />
               <p id={quantityHelperId} className="text-xs text-gray-500">
-                Max: {maxQuantity} {unitLabel}
+                {t("bookings.adjust.max", {
+                  max: maxQuantity,
+                  unit: unitLabel,
+                })}
               </p>
             </div>
           </div>
@@ -586,7 +591,7 @@ export function MoveUnitsDialog({
           <AlertDialogFooter className="mt-4 gap-2">
             <AlertDialogCancel asChild>
               <Button type="button" variant="secondary" disabled={isSubmitting}>
-                Cancel
+                {t("assets.cancel")}
               </Button>
             </AlertDialogCancel>
 

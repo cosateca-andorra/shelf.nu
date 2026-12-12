@@ -1,4 +1,6 @@
 import type { Tag } from "@prisma/client";
+import { useTranslation } from "react-i18next";
+import { Trans } from "react-i18next";
 import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
@@ -24,6 +26,7 @@ import BulkActionsDropdown from "~/components/tag/bulk-actions-dropdown";
 import TagQuickActions from "~/components/tag/tag-quick-actions";
 import TagUseForFilter from "~/components/tag/tag-use-for-filter";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
+import { getT } from "~/i18n.server";
 
 import {
   assertTagDeleteConfirmed,
@@ -48,7 +51,6 @@ import {
   parseData,
 } from "~/utils/http.server";
 import { getParamsValues } from "~/utils/list";
-import { formatEnum } from "~/utils/misc";
 import {
   PermissionAction,
   PermissionEntity,
@@ -59,6 +61,7 @@ import { requirePermission } from "~/utils/roles.server";
 export async function loader({ context, request }: LoaderFunctionArgs) {
   const authSession = context.getSession();
   const { userId } = authSession;
+  const t = getT(request);
 
   try {
     const { organizationId } = await requirePermission({
@@ -84,7 +87,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     const totalPages = Math.ceil(totalTags / perPage);
 
     const header: HeaderData = {
-      title: "Tags",
+      title: t("nav.tags"),
     };
     const modelName = {
       singular: "tag",
@@ -149,9 +152,10 @@ export async function action({ context, request }: ActionFunctionArgs) {
 
     await deleteTag({ id, organizationId });
 
+    const t = getT(request);
     sendNotification({
-      title: "Tag deleted",
-      message: "Your tag has been deleted successfully",
+      title: t("pages.tags.notifications.deletedTitle"),
+      message: t("pages.tags.notifications.deletedMessage"),
       icon: { name: "trash", variant: "error" },
       senderId: userId,
     });
@@ -164,11 +168,16 @@ export async function action({ context, request }: ActionFunctionArgs) {
 }
 
 export const handle = {
-  breadcrumb: () => <Link to="/tags">Tags</Link>,
+  breadcrumb: () => (
+    <Link to="/tags">
+      <Trans i18nKey="nav.tags" />
+    </Link>
+  ),
 };
 export const ErrorBoundary = () => <ErrorContent />;
 
 export default function CategoriesPage() {
+  const { t } = useTranslation();
   const roles = useOrganizationRoles();
   // The bulk menu offers Delete only.
   const showBulkActions = userHasPermission({
@@ -183,10 +192,10 @@ export default function CategoriesPage() {
         <Button
           to="new"
           role="link"
-          aria-label={`new tag`}
+          aria-label={t("pages.tags.newAria")}
           data-test-id="createNewTag"
         >
-          New tag
+          {t("pages.tags.newButton")}
         </Button>
       </Header>
       <ListContentWrapper>
@@ -199,19 +208,19 @@ export default function CategoriesPage() {
         <List
           bulkActions={showBulkActions ? <BulkActionsDropdown /> : undefined}
           customEmptyStateContent={{
-            title: "No tags yet",
-            text: "Tags let you label assets with flexible keywords. Create tags to add custom metadata to your inventory.",
+            title: t("pages.tags.empty.title"),
+            text: t("pages.tags.empty.text"),
             newButtonRoute: "/tags/new",
-            newButtonContent: "Create your first tag",
+            newButtonContent: t("pages.tags.empty.cta"),
           }}
           ItemComponent={TagItem}
           headerChildren={
             <>
-              <Th>Description</Th>
-              <Th>Use for</Th>
-              <Th>Assets</Th>
-              <Th>Bookings</Th>
-              <Th>Actions</Th>
+              <Th>{t("pages.shared.description")}</Th>
+              <Th>{t("pages.tags.useForLabel")}</Th>
+              <Th>{t("nav.assets")}</Th>
+              <Th>{t("nav.bookings")}</Th>
+              <Th>{t("pages.shared.actions")}</Th>
             </>
           }
         />
@@ -226,50 +235,58 @@ const TagItem = ({
   item: Pick<Tag, "id" | "description" | "name" | "useFor" | "color"> & {
     _count: { assets: number; bookings: number };
   };
-}) => (
-  <>
-    <Td className="w-1/4 text-left" title={`Tag: ${item.name}`}>
-      <TagBadge color={item.color ?? undefined} withDot={false}>
-        {item.name}
-      </TagBadge>
-    </Td>
-    <Td className="max-w-62 md:w-3/4">
-      {item.description ? (
-        <LineBreakText
-          className="md:w-3/4"
-          text={item.description}
-          numberOfLines={3}
-          charactersPerLine={60}
+}) => {
+  const { t } = useTranslation();
+  return (
+    <>
+      <Td
+        className="w-1/4 text-left"
+        title={t("pages.tags.item.title", { name: item.name })}
+      >
+        <TagBadge color={item.color ?? undefined} withDot={false}>
+          {item.name}
+        </TagBadge>
+      </Td>
+      <Td className="max-w-62 md:w-3/4">
+        {item.description ? (
+          <LineBreakText
+            className="md:w-3/4"
+            text={item.description}
+            numberOfLines={3}
+            charactersPerLine={60}
+          />
+        ) : null}
+      </Td>
+      <Td>
+        <div className="flex min-w-32 items-center gap-2">
+          {item.useFor && item.useFor.length > 0 ? (
+            item.useFor.map((useFor) => (
+              <GrayBadge key={useFor}>
+                {t(`pages.tags.useFor.${useFor}`)}
+              </GrayBadge>
+            ))
+          ) : (
+            <GrayBadge>{t("pages.tags.useFor.ALL")}</GrayBadge>
+          )}
+        </div>
+      </Td>
+      <Td>
+        <CountLink
+          count={item._count.assets}
+          to={buildAssetsFilterHref({ tag: item.id })}
+          label={t("pages.tags.item.viewAssets", { name: item.name })}
         />
-      ) : null}
-    </Td>
-    <Td>
-      <div className="flex min-w-32 items-center gap-2">
-        {item.useFor && item.useFor.length > 0 ? (
-          item.useFor.map((useFor) => (
-            <GrayBadge key={useFor}>{formatEnum(useFor)}</GrayBadge>
-          ))
-        ) : (
-          <GrayBadge>All</GrayBadge>
-        )}
-      </div>
-    </Td>
-    <Td>
-      <CountLink
-        count={item._count.assets}
-        to={buildAssetsFilterHref({ tag: item.id })}
-        label={`View the assets tagged ${item.name}`}
-      />
-    </Td>
-    <Td>
-      <CountLink
-        count={item._count.bookings}
-        to={buildBookingsFilterHref({ tag: item.id })}
-        label={`View the bookings tagged ${item.name}`}
-      />
-    </Td>
-    <Td className="text-left">
-      <TagQuickActions tag={item} />
-    </Td>
-  </>
-);
+      </Td>
+      <Td>
+        <CountLink
+          count={item._count.bookings}
+          to={buildBookingsFilterHref({ tag: item.id })}
+          label={t("pages.tags.item.viewBookings", { name: item.name })}
+        />
+      </Td>
+      <Td className="text-left">
+        <TagQuickActions tag={item} />
+      </Td>
+    </>
+  );
+};

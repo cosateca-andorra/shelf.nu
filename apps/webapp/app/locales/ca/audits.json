@@ -1,0 +1,491 @@
+{
+  "model": {
+    "singular": "auditoria",
+    "plural": "auditories"
+  },
+  "status": {
+    "PENDING": "Pendent",
+    "ACTIVE": "Activa",
+    "COMPLETED": "Completada",
+    "CANCELLED": "Cancel·lada",
+    "ARCHIVED": "Arxivada",
+    "OVERDUE": "Endarrerida"
+  },
+  "assetStatus": {
+    "PENDING": "No escanejat",
+    "FOUND": "Trobat",
+    "MISSING": "Falta",
+    "UNEXPECTED": "Inesperat"
+  },
+  "filter": {
+    "all": "Totes",
+    "ariaLabel": "Filtra per estat de l'auditoria",
+    "placeholder": "Filtra per estat"
+  },
+  "sort": {
+    "name": "Nom",
+    "createdAt": "Data de creació",
+    "dueDate": "Data límit"
+  },
+  "list": {
+    "title": "Auditories",
+    "searchTitle": "Cerca auditories",
+    "searchText": "Cerca auditories pel nom o la descripció.",
+    "col": {
+      "status": "Estat",
+      "description": "Descripció",
+      "createdBy": "Creada per",
+      "assignees": "Assignades a",
+      "dueDate": "Data límit",
+      "created": "Creada",
+      "started": "Iniciada",
+      "completed": "Completada",
+      "expected": "Esperats",
+      "found": "Trobats",
+      "unexpected": "Inesperats"
+    },
+    "notScannedTip": "Actius esperats que no s'han escanejat. Quan l'auditoria es completa, es mostren com a «{{missing}}» a la seva vista general.",
+    "assetChip": "Actiu:",
+    "removeAssetFilter": "Elimina el filtre d'actiu",
+    "unknown": "Desconegut",
+    "viewExpected": "Mostra els actius esperats de {{name}}",
+    "viewFound": "Mostra els actius trobats de {{name}}",
+    "viewUnexpected": "Mostra els actius inesperats de {{name}}",
+    "viewPending": "Mostra els actius amb estat «{{status}}» de {{name}}"
+  },
+  "bulk": {
+    "actions": "Accions",
+    "archive": "Arxiva",
+    "delete": "Elimina",
+    "noArchivePermission": "No tens permís per arxivar auditories.",
+    "notArchivable": "Algunes de les auditories seleccionades no estan completades ni cancel·lades. Només pots arxivar auditories completades o cancel·lades.",
+    "noDeletePermission": "No tens permís per eliminar auditories.",
+    "notArchived": "Algunes de les auditories seleccionades no estan arxivades. Només es poden eliminar auditories arxivades.",
+    "filterArchivedFirst": "Filtra la llista per estat = Arxivada abans d'utilitzar Selecciona-ho tot per eliminar."
+  },
+  "new": {
+    "button": "Nova auditoria",
+    "title": "Crea una auditoria nova",
+    "intro": "Les auditories t'ajuden a verificar l'inventari d'actius comprovant que els actius esperats són a les ubicacions assignades. Tria com vols crear l'auditoria:",
+    "assetsTitle": "Des de la llista d'actius (mode avançat)",
+    "assetsText": "Selecciona actius concrets de l'inventari per incloure'ls a l'auditoria. Ideal per a comprovacions dirigides d'elements concrets. Per començar, utilitza el menú d'accions de la pàgina d'actius.",
+    "assetsGo": "Ves als actius",
+    "locationsTitle": "Des d'ubicacions",
+    "locationsText": "Audita els actius d'una o més ubicacions. Ideal per a inventaris sala per sala o per zones. Selecciona les ubicacions a la pàgina d'ubicacions i tria Accions → Crea una auditoria.",
+    "locationsGo": "Ves a les ubicacions",
+    "kitsTitle": "Des de kits",
+    "kitsText": "Audita els actius d'un o més kits. Perfecte per verificar que el contingut dels kits és complet. Selecciona kits a la pàgina de kits i tria Accions → Crea una auditoria.",
+    "kitsGo": "Ves als kits"
+  },
+  "filterContent": {
+    "ALL": {
+      "label": "Tots els actius",
+      "title": "Cap actiu",
+      "text": "Aquesta auditoria no té cap actiu."
+    },
+    "EXPECTED": {
+      "label": "Actius esperats",
+      "title": "Cap actiu esperat",
+      "text": "Aquesta auditoria no té cap actiu assignat."
+    },
+    "FOUND": {
+      "label": "Actius trobats",
+      "title": "Cap actiu trobat",
+      "text": "Encara no s'ha escanejat cap actiu. Comença a escanejar per veure aquí els actius trobats."
+    },
+    "MISSING": {
+      "label": "Actius que falten",
+      "title": "Cap actiu no hi és",
+      "text": "S'han trobat tots els actius esperats. Bona feina!"
+    },
+    "PENDING": {
+      "label": "Actius no escanejats",
+      "title": "No queda res per escanejar",
+      "text": "S'han trobat tots els actius esperats. Bona feina!"
+    },
+    "UNEXPECTED": {
+      "label": "Actius inesperats",
+      "title": "Cap actiu inesperat",
+      "text": "No s'ha escanejat cap actiu inesperat en aquesta auditoria."
+    }
+  },
+  "unassignedDetail": "El propietari, els administradors i els gestors de l'espai de treball poden fer aquesta auditoria perquè no té cap persona assignada.",
+  "overview": {
+    "title": "Vista general",
+    "headerTitle": "{{name}} · Vista general",
+    "statistics": "Estadístiques",
+    "expected": "Esperats",
+    "info": "Informació de l'auditoria",
+    "status": "Estat",
+    "created": "Creada",
+    "dueDate": "Data límit",
+    "started": "Iniciada",
+    "completed": "Completada",
+    "createdBy": "Creada per",
+    "assignedTo": "Assignada a",
+    "notAssigned": "Sense assignar",
+    "unknown": "Desconegut",
+    "auditStatus": "Estat a l'auditoria",
+    "location": "Ubicació",
+    "category": "Categoria",
+    "tags": "Etiquetes",
+    "custodian": "Custodi",
+    "custodianTip": "El membre de l'equip que té actualment la custòdia d'aquest actiu.",
+    "viewAll": "Mostra-ho tot"
+  },
+  "detail": {
+    "tabOverview": "Vista general",
+    "tabActivity": "Activitat",
+    "continueScanning": "Continua escanejant",
+    "startScanning": "Comença a escanejar",
+    "notAllowedTitle": "No permès",
+    "notAllowedEdit": "No tens permís per editar aquesta auditoria.",
+    "accessDeniedTitle": "Accés denegat",
+    "notAssigned": "No tens assignada aquesta auditoria."
+  },
+  "actions": {
+    "actions": "Accions",
+    "edit": "Edita els detalls",
+    "cancel": "Cancel·la l'auditoria",
+    "archive": "Arxiva",
+    "duplicate": "Duplica l'auditoria",
+    "delete": "Elimina",
+    "receipt": "Descarrega el rebut",
+    "close": "Tanca"
+  },
+  "cancelDialog": {
+    "title": "Cancel·la {{name}}",
+    "text": "Segur que vols cancel·lar aquesta auditoria? Aquesta acció no es pot desfer."
+  },
+  "archiveDialog": {
+    "title": "Arxiva {{name}}",
+    "text": "Segur que vols arxivar aquesta auditoria? Les auditories arxivades s'amaguen de la llista per defecte, però es poden trobar amb el filtre d'estat. Aquesta acció no es pot desfer."
+  },
+  "deleteDialog": {
+    "title": "Elimina «{{name}}»",
+    "text": "Això eliminarà definitivament aquesta auditoria i totes les seves dades (escanejos, notes i imatges). Aquesta acció no es pot desfer.",
+    "deleting": "Eliminant..."
+  },
+  "common": {
+    "cancel": "Cancel·la"
+  },
+  "complete": {
+    "button": "Completa l'auditoria",
+    "completing": "Completant...",
+    "confirm": "Estàs a punt de completar l'auditoria <b>{{name}}</b>. Aquesta acció no es pot desfer.",
+    "nothingScanned": "No s'ha escanejat cap actiu. Si la completes ara, tots els <b>{{count}}</b> actius esperats es marcaran com a que falten.",
+    "summary": "Resum de l'auditoria",
+    "expected": "Esperats:",
+    "found": "Trobats:",
+    "missing": "Que falten:",
+    "unexpected": "Inesperats:",
+    "noteLabel": "Nota de finalització (opcional)",
+    "noteHelp": "Afegeix qualsevol observació final o nota sobre aquesta auditoria.",
+    "notePlaceholder": "Afegeix aquí les notes de finalització..."
+  },
+  "start": {
+    "name": "Nom de l'auditoria",
+    "namePlaceholder": "Auditoria trimestral del magatzem",
+    "description": "Descripció",
+    "descriptionPlaceholder": "Afegeix context que ajudi els auditors (opcional).",
+    "dueDate": "Data límit",
+    "selectAssignees": "Selecciona els assignats (opcional).",
+    "assigneesNote": "Si tries assignats, aquestes persones també podran fer-la, fins i tot diverses en moments diferents.",
+    "create": "Crea l'auditoria"
+  },
+  "edit": {
+    "title": "Edita els detalls de l'auditoria",
+    "subtitle": "Actualitza el nom, la descripció, la data límit i els assignats d'aquesta auditoria.",
+    "activeTitle": "Auditoria activa",
+    "activeText": "Aquesta auditoria és activa. Si elimines un assignat, perd l'accés per escanejar-la immediatament.",
+    "selectAssignees": "Selecciona els assignats (opcional)",
+    "saving": "Desant...",
+    "save": "Desa els canvis"
+  },
+  "duplicate": {
+    "title": "Duplica l'auditoria: {{name}}",
+    "about": "Estàs a punt de duplicar l'auditoria <b>{{name}}</b>.",
+    "willCreate": "Es crearà una auditoria nova anomenada <b>{{name}} (Copy)</b> amb la mateixa descripció, els mateixos actius i els assignats que encara són a l'espai de treball. No es copiaran les notes, els escanejos, les imatges ni la data límit.",
+    "dropped": "{{dropped}} de {{total}} actius de l'auditoria original ja no existeixen i no s'inclouran.",
+    "allGone": "Cap dels actius originals existeix ja. No es pot duplicar aquesta auditoria.",
+    "duplicating": "Duplicant...",
+    "confirm": "Confirma"
+  },
+  "context": {
+    "nameRequired": "El nom de l'auditoria és obligatori",
+    "descriptionTooLong": "La descripció ha de tenir 1000 caràcters o menys",
+    "dueDateFuture": "La data límit ha de ser futura",
+    "assets_one": "1 actiu",
+    "assets_other": "{{count}} actius",
+    "startLocation": "Inicia una auditoria per a {{assets}} a «{{name}}».",
+    "startKit": "Inicia una auditoria per a {{assets}} al kit «{{name}}».",
+    "startUser": "Inicia una auditoria per a {{assets}} en custòdia de {{name}}.",
+    "start": "Inicia una auditoria per a {{assets}}.",
+    "createAudit": "Crea una auditoria",
+    "includeChildren": "Inclou els actius de les ubicacions filles",
+    "creating": "Creant..."
+  },
+  "bulkArchive": {
+    "title": "Arxiva ({{count}}) auditories",
+    "text": "Segur que vols arxivar totes ({{count}}) les auditories? Les auditories arxivades s'amaguen de la llista per defecte, però es poden trobar amb el filtre d'estat. Aquesta acció no es pot desfer.",
+    "confirm": "Confirma"
+  },
+  "bulkDelete": {
+    "title_one": "Elimina {{count}} auditoria",
+    "title_other": "Elimina {{count}} auditories",
+    "text_one": "Això elimina definitivament {{count}} auditoria arxivada amb tots els seus escanejos, notes i imatges. No es pot desfer.",
+    "text_other": "Això elimina definitivament {{count}} auditories arxivades amb tots els seus escanejos, notes i imatges. No es pot desfer."
+  },
+  "bulkRemove": {
+    "title_one": "Elimina {{count}} actiu de l'auditoria",
+    "title_other": "Elimina {{count}} actius de l'auditoria",
+    "text_one": "Segur que vols eliminar {{count}} actiu seleccionat de l'auditoria? Aquesta acció no es pot desfer.",
+    "text_other": "Segur que vols eliminar {{count}} actius seleccionats de l'auditoria? Aquesta acció no es pot desfer."
+  },
+  "removeAsset": {
+    "button": "Elimina de l'auditoria",
+    "title": "Elimina {{title}} de l'auditoria",
+    "text": "Segur que vols eliminar aquest actiu de l'auditoria? Aquesta acció no es pot desfer.",
+    "confirm": "Elimina"
+  },
+  "row": {
+    "addComment": "Afegeix un comentari",
+    "addImage": "Afegeix una imatge",
+    "actionsTrigger": "Obre les accions"
+  },
+  "count": {
+    "update": "Actualitza el recompte",
+    "howMany": "Quants n'has trobat?",
+    "expected": "{{title}} es fa un seguiment per quantitat. Se n'esperen {{quantity}}.",
+    "noneExpected": "{{title}} es fa un seguiment per quantitat. Aquí no se n'espera cap. Compta les unitats que has trobat.",
+    "notOnList": "{{title}} es fa un seguiment per quantitat i no és a la llista d'aquesta auditoria. Compta les unitats que has trobat.",
+    "soFar": "Comptades fins ara: {{count}}.",
+    "unitsFound": "Unitats trobades",
+    "invalid": "Introdueix un nombre enter, 0 o més.",
+    "discard": "Descarta l'escaneig",
+    "allHere": "Hi són totes ({{count}})",
+    "save": "Desa el recompte"
+  },
+  "selector": {
+    "placeholder": "Selecciona una auditoria",
+    "search": "Cerca auditories...",
+    "unassigned": "Sense assignar",
+    "createdBy": "Creada per: {{name}}",
+    "assignee_one": "Assignat: {{names}}",
+    "assignee_other": "Assignats: {{names}}",
+    "expectedAssets": "Actius esperats: {{count}}",
+    "loading": "Carregant auditories...",
+    "noneFound": "No s'ha trobat cap auditoria",
+    "nonePending": "No hi ha cap auditoria pendent"
+  },
+  "findings": {
+    "title": "Troballes",
+    "tip": "Les notes d'estat i les fotos que s'han registrat durant l'auditoria, agrupades per l'actiu al qual es refereixen. Les notes sobre l'auditoria en si, com la nota de finalització, apareixen primer. L'activitat del sistema és a la pestanya Activitat.",
+    "assets_one": "{{count}} actiu",
+    "assets_other": "{{count}} actius",
+    "empty": "No s'ha registrat res durant aquesta auditoria",
+    "expandAria": "Amplia les troballes",
+    "expand": "Amplia",
+    "sheetWith": "{{assets}} amb notes o fotos d'aquesta auditoria",
+    "sheetNone": "Notes i fotos sobre aquesta auditoria",
+    "aboutAudit": "Sobre aquesta auditoria",
+    "generalImage": "Imatge general de l'auditoria",
+    "loadingMore": "Carregant més troballes",
+    "loadFailed": "No s'han pogut carregar més troballes.",
+    "tryAgain": "Torna-ho a provar",
+    "loadMore": "Carrega'n més (en queden {{count}})",
+    "photoOf": "Foto de {{name}}"
+  },
+  "drawer": {
+    "close": "Tanca",
+    "title": "Auditoria: {{name}} • {{found}}/{{expected}} trobats",
+    "titleUnexpected": " • {{count}} inesperats",
+    "unitsCounted": "Unitats comptades:",
+    "notCounted": " • {{count}} sense comptar",
+    "notOnList": "{{count}} fora de la llista",
+    "savingScans": "Desant escanejos: en queden {{count}}",
+    "progress": "Progrés de l'auditoria: {{found}} de {{expected}} actius trobats",
+    "emptyExpanded": "Encara no s'ha escanejat cap actiu. Comença a escanejar per auditar ({{context}}).",
+    "emptyCollapsed": "Escaneja actius per auditar ({{context}})...",
+    "auditName": "Auditoria: <b>{{name}}</b>",
+    "summary": "Esperats: {{expected}} • Trobats: {{found}} • Inesperats: {{unexpected}}",
+    "pending": "Pendents",
+    "refused": "El servidor ha rebutjat eliminar un escaneig: {{reason}} Recarrega per veure l'auditoria tal com és abans de completar-la.",
+    "refusedTitle": "El servidor ha rebutjat eliminar un escaneig.",
+    "refusedBody": "{{message}} La llista pot estar desactualitzada fins que recarreguis.",
+    "unsaved": "Alguns escanejos o recomptes encara no s'han desat: espera'ls, o si recarregues ara es perdran.",
+    "reload": "Recarrega"
+  },
+  "contextTypes": {
+    "location": "ubicació",
+    "kit": "kit",
+    "user": "custòdia",
+    "selection": "selecció"
+  },
+  "expectedList": {
+    "auditing": "Auditant: <b>{{name}}</b>",
+    "summary": "Esperats: {{expected}} • Trobats: {{found}} • Que falten: {{missing}}",
+    "unexpected": " • Inesperats: {{count}}",
+    "start": "Comença a escanejar actius per iniciar l'auditoria ({{context}}).",
+    "keepGoing_one": "Continua escanejant! Queda {{count}} actiu.",
+    "keepGoing_other": "Continua escanejant! Queden {{count}} actius.",
+    "heading": "Actius esperats ({{count}})",
+    "none": "Aquesta auditoria no té actius esperats.",
+    "unexpectedScanned_one": "⚠️ S'ha escanejat {{count}} actiu inesperat",
+    "unexpectedScanned_other": "⚠️ S'han escanejat {{count}} actius inesperats",
+    "unexpectedNote": "Aquests actius no s'esperaven en aquesta auditoria, però s'han escanejat."
+  },
+  "itemRow": {
+    "expected": "Esperat",
+    "expectedTitle": "Actiu esperat",
+    "expectedText": "Segons els registres, aquest actiu pertany a aquesta auditoria.",
+    "unexpected": "Inesperat",
+    "unexpectedTitle": "Actiu inesperat",
+    "unexpectedText": "Aquest actiu no s'esperava en el context d'aquesta auditoria.",
+    "asset": "actiu",
+    "kit": "kit",
+    "pending": "Pendent",
+    "pendingTitle": "Escaneig pendent",
+    "pendingText": "S'espera aquest actiu però encara no s'ha escanejat.",
+    "editCount": "Edita el recompte"
+  },
+  "scan": {
+    "alreadyScanned": "Ja escanejat",
+    "alreadyScannedText": "L'actiu «{{title}}» ja s'ha escanejat",
+    "back": "Auditoria"
+  },
+  "history": {
+    "completed": "Completada el <date/>",
+    "inProgress": "En curs",
+    "due": "Venç el <date/>",
+    "scheduled": "Programada",
+    "upcoming": "Properes",
+    "recent": "Recents",
+    "viewAll": "Mostra totes les auditories"
+  },
+  "blockers": {
+    "kitsScanned_one": "S'ha escanejat <b>{{count}} kit</b>.",
+    "kitsScanned_other": "S'han escanejat <b>{{count}} kits</b>.",
+    "invalidCodes_one": "<b>{{count}} codi QR</b> no és vàlid.",
+    "invalidCodes_other": "<b>{{count}} codis QR</b> no són vàlids."
+  },
+  "images": {
+    "addPhotos": "Afegeix fotos (opcional)",
+    "count": "{{count}}/{{max}} imatges",
+    "hint": "Afegeix fins a {{max}} fotos per documentar la finalització d'aquesta auditoria.",
+    "uploading": "Pujant les imatges...",
+    "alt": "Imatge de l'auditoria",
+    "altAudit": "Auditoria",
+    "tooMany_one": "Només pots pujar {{count}} imatge més",
+    "tooMany_other": "Només pots pujar {{count}} imatges més",
+    "badType": "Els tipus de fitxer permesos són: PNG, JPG o JPEG",
+    "tooBig": "La mida màxima del fitxer és de 4 MB",
+    "attachTitle": "Adjunta imatges a la nota",
+    "uploadTitle": "Puja imatges",
+    "close": "Tanca",
+    "selected": "Imatges seleccionades ({{count}}/{{max}})",
+    "canAdd_one": "Pots afegir {{count}} imatge més",
+    "canAdd_other": "Pots afegir {{count}} imatges més",
+    "selectedAlt": "Seleccionada",
+    "addMore": "Afegeix més imatges",
+    "maxAllowed": "Màxim {{count}} imatges permeses",
+    "addMoreShort": "Afegeix-ne més",
+    "noteLabel": "Nota (opcional)",
+    "noteHint": "Afegeix una nota per acompanyar aquestes imatges.",
+    "notePlaceholder": "Afegeix una nota sobre aquestes imatges...",
+    "existingNote": "Les imatges s'afegiran a la nota existent.",
+    "cancel": "Cancel·la",
+    "submitting": "Pujant...",
+    "deleteConfirm": "Segur que vols eliminar aquesta imatge?",
+    "addingNote": "Afegint la nota...",
+    "addNote": "Afegeix la nota"
+  },
+  "team": {
+    "find": "Cerca membres de l'equip",
+    "removeMe": "Treu-me",
+    "assignSelf": "Assigna'm",
+    "selected": "Seleccionats ({{count}}):",
+    "none": "No hi ha cap membre de l'equip disponible"
+  },
+  "bulkActions": {
+    "noItems": "No hi ha cap element seleccionat",
+    "confirm": "Confirma"
+  },
+  "notes": {
+    "deleteNote": "Elimina la nota",
+    "exportCsv": "Exporta l'activitat en CSV",
+    "emptyAlt": "Il·lustració de cap nota",
+    "emptyTitle": "Cap activitat",
+    "emptyText": "La teva auditoria `{{name}}` encara no té cap activitat<br />registrada."
+  },
+  "unlock": {
+    "title": "Desbloqueja {{label}}",
+    "features": "Què obtens amb les auditories",
+    "selectPlan": "Selecciona el teu pla",
+    "monthly": "Mensual",
+    "yearly": "Anual",
+    "billedMonthly": "Facturació mensual",
+    "billedAnnually": "Facturació anual de {{price}}",
+    "save": "Estalvia un {{percent}}%",
+    "perMonth": "/mes",
+    "perWorkspace": "per espai de treball",
+    "trialEnded": "La prova d'Auditories ha acabat",
+    "addPaymentText": "Afegeix un mètode de pagament per continuar utilitzant les auditories.",
+    "yourPlan": "El teu pla:",
+    "billedAnnuallyYear": "(facturació anual de {{price}}/any)",
+    "billedMonthlyParen": "(facturació mensual)",
+    "addPayment": "Afegeix un mètode de pagament per continuar",
+    "consent": "Entenc que, un cop acabada la prova gratuïta de 7 dies, el meu mètode de pagament es cobrarà automàticament a la tarifa de subscripció habitual. Puc cancel·lar en qualsevol moment abans que acabi la prova per evitar el cobrament.",
+    "enabling": "Activant...",
+    "enableFree": "Activa gratis durant 7 dies",
+    "redirecting": "Redirigint...",
+    "subscribeYearly": "Subscriu-te anualment ({{price}}/any)",
+    "subscribeMonthly": "Subscriu-te mensualment ({{price}}/mes)"
+  },
+  "route": {
+    "insufficientTitle": "Permisos insuficients",
+    "insufficientText": "No tens permís per veure l'activitat de l'auditoria",
+    "notePlaceholder": "Afegeix una nota...",
+    "notes": "Notes",
+    "noNotes": "Encara no hi ha cap nota",
+    "images": "Imatges",
+    "activity": "Activitat",
+    "duplicatedMessage": "S'ha creat l'auditoria «{{name}}».",
+    "keptQty": "L'auditoria n'ha conservat {{count}}.",
+    "countNotSaved": "No s'ha desat el recompte",
+    "scanGone": "Aquest escaneig ja no és a l'auditoria."
+  },
+  "receipt": {
+    "title": "Genera el comprovant de l'auditoria \"{{name}}\"",
+    "previewHint": "Pots previsualitzar el comprovant i després descarregar el PDF.",
+    "downloadPdf": "Descarrega el PDF",
+    "generating": "S'està generant la previsualització del comprovant...",
+    "loadFailed": "No hem pogut carregar la previsualització del comprovant.",
+    "tryAgain": "Tanca el diàleg i torna-ho a provar.",
+    "close": "Tanca",
+    "logo": "logotip",
+    "heading": "Comprovant de l'auditoria {{name}}",
+    "auditName": "Nom de l'auditoria",
+    "status": "Estat",
+    "createdBy": "Creada per",
+    "assignedTo": "Assignada a",
+    "created": "Creada",
+    "dueDate": "Data de venciment",
+    "started": "Iniciada",
+    "completed": "Completada",
+    "description": "Descripció",
+    "statistics": "Estadístiques",
+    "expected": "Previstos",
+    "findings": "Observacions",
+    "aboutAudit": "Sobre aquesta auditoria",
+    "assets": "Actius",
+    "image": "Imatge",
+    "name": "Nom",
+    "category": "Categoria",
+    "location": "Ubicació",
+    "quantity": "Quantitat",
+    "code": "Codi",
+    "activityLog": "Registre d'activitat",
+    "footer": "Generat el <date/> | Amb la tecnologia de shelf.nu"
+  }
+}

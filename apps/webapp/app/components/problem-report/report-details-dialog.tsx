@@ -14,6 +14,8 @@
  *
  * @see {@link file://./reports-table.tsx}
  */
+import { useTranslation } from "react-i18next";
+import { Trans } from "react-i18next";
 import { Button } from "~/components/shared/button";
 import { DateS } from "~/components/shared/date";
 import {
@@ -57,6 +59,7 @@ export function ProblemReportDetailsDialog({
   returnFocusTo,
   request,
 }: ProblemReportDetailsDialogProps) {
+  const { t } = useTranslation();
   const resolved = report.resolvedAt !== null;
   const resolverName = report.resolvedBy
     ? resolveUserDisplayName(report.resolvedBy)
@@ -79,9 +82,13 @@ export function ProblemReportDetailsDialog({
         }}
       >
         <AlertDialogHeader>
-          <AlertDialogTitle>Issue</AlertDialogTitle>
+          <AlertDialogTitle>{t("pages.issues.dialog.title")}</AlertDialogTitle>
           <AlertDialogDescription>
-            Reported on <strong>{report.asset.title}</strong>
+            <Trans
+              i18nKey="pages.issues.dialog.reportedOn"
+              values={{ asset: report.asset.title }}
+              components={{ strong: <strong /> }}
+            />
           </AlertDialogDescription>
         </AlertDialogHeader>
 
@@ -90,13 +97,13 @@ export function ProblemReportDetailsDialog({
             stay in view. It takes focus so the arrow keys can scroll it. */}
         <div
           role="region"
-          aria-label="Issue details"
+          aria-label={t("pages.issues.dialog.details")}
           // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- why: a scroll area must be focusable to be scrolled by keyboard
           tabIndex={0}
           className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
         >
           <dl className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 text-sm">
-            <dt className="text-gray-500">Asset</dt>
+            <dt className="text-gray-500">{t("pages.issues.columns.asset")}</dt>
             <dd>
               <Button
                 to={`/assets/${report.asset.id}/overview`}
@@ -106,20 +113,30 @@ export function ProblemReportDetailsDialog({
                 {report.asset.title}
               </Button>
             </dd>
-            <dt className="text-gray-500">Reported by</dt>
+            <dt className="text-gray-500">
+              {t("pages.issues.columns.reportedBy")}
+            </dt>
             <dd>
               <ProblemReportReporter reporter={report.reporter} />
             </dd>
-            <dt className="text-gray-500">Reported</dt>
+            <dt className="text-gray-500">
+              {t("pages.issues.columns.reported")}
+            </dt>
             <dd>
               <DateS date={report.createdAt} includeTime />
             </dd>
-            <dt className="text-gray-500">Status</dt>
+            <dt className="text-gray-500">
+              {t("pages.issues.columns.status")}
+            </dt>
             <dd className="flex flex-wrap items-center gap-2">
               <ProblemReportStatusBadge resolved={resolved} />
               {report.resolvedAt ? (
                 <span className="text-gray-600">
-                  {resolverName ? `by ${resolverName}, ` : null}
+                  {resolverName
+                    ? t("pages.issues.dialog.resolvedBy", {
+                        name: resolverName,
+                      })
+                    : null}
                   <DateS date={report.resolvedAt} includeTime />
                 </span>
               ) : null}
@@ -128,7 +145,7 @@ export function ProblemReportDetailsDialog({
 
           <div>
             <h4 className="mb-1 text-sm font-medium text-gray-700">
-              What is wrong
+              {t("pages.issues.dialog.whatIsWrong")}
             </h4>
             <p className="whitespace-pre-wrap break-words rounded border bg-gray-50 p-3 text-sm text-gray-900">
               {report.content}
@@ -140,7 +157,7 @@ export function ProblemReportDetailsDialog({
           {/* The cancel element is what the modal focuses when it opens. */}
           <AlertDialogCancel asChild>
             <Button type="button" variant="secondary">
-              Close
+              {t("pages.shared.close")}
             </Button>
           </AlertDialogCancel>
           <ProblemReportStatusButton

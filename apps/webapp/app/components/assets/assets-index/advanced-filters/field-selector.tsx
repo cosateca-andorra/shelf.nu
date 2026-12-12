@@ -7,17 +7,16 @@ import {
   PopoverContent,
 } from "@radix-ui/react-popover";
 import { Search } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { ChevronRight } from "~/components/icons/library";
 import { Button } from "~/components/shared/button";
 import { filterQueryableColumns } from "~/modules/asset/last-audit-date-access";
-import {
-  parseColumnName,
-  type Column,
-} from "~/modules/asset-index-settings/helpers";
+import { type Column } from "~/modules/asset-index-settings/helpers";
 import type { AssetIndexLoaderData } from "~/routes/_layout+/assets._index";
 import { handleActivationKeyPress } from "~/utils/keyboard";
 import { tw } from "~/utils/tw";
+import { useColumnLabel } from "../use-column-label";
 import { getAvailableColumns, getUIFieldType } from "./helpers";
 import type { Filter } from "./schema";
 
@@ -30,6 +29,8 @@ export function FieldSelector({
   filters: Filter[];
   setFilter: (name: string) => void;
 }) {
+  const { t } = useTranslation();
+  const columnLabel = useColumnLabel();
   const { settings, lastAuditDateAccess } =
     useLoaderData<AssetIndexLoaderData>();
   // Same rule as the filter popover: a column the caller cannot query is not offered.
@@ -59,11 +60,9 @@ export function FieldSelector({
     if (!searchQuery) return baseAvailableColumns;
 
     return baseAvailableColumns.filter((column) =>
-      parseColumnName(column.name)
-        .toLowerCase()
-        .includes(searchQuery.toLowerCase())
+      columnLabel(column.name).toLowerCase().includes(searchQuery.toLowerCase())
     );
-  }, [baseAvailableColumns, searchQuery]);
+  }, [baseAvailableColumns, searchQuery, columnLabel]);
 
   const handleSearch = (event: ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(event.target.value);
@@ -108,8 +107,8 @@ export function FieldSelector({
   };
 
   const displayText = filter.isNew
-    ? "Select column"
-    : parseColumnName(fieldName);
+    ? t("assets.advancedFilter.selectColumnLabel")
+    : columnLabel(fieldName);
 
   return (
     <Popover>
@@ -134,7 +133,7 @@ export function FieldSelector({
             <Search className="ml-4 size-4 text-gray-500" />
             <input
               ref={searchInputRef}
-              placeholder="Search column..."
+              placeholder={t("assets.advancedFilter.searchColumn")}
               className="border-0 px-4 py-2 pl-2 text-[14px] focus:border-0 focus:ring-0"
               value={searchQuery}
               onChange={handleSearch}
@@ -165,17 +164,15 @@ export function FieldSelector({
               onClick={() => setFilter(column.name)}
               onKeyDown={handleActivationKeyPress(() => setFilter(column.name))}
             >
-              <span className="font-medium">
-                {parseColumnName(column.name)}
-              </span>
+              <span className="font-medium">{columnLabel(column.name)}</span>
               <span className="ml-2 font-normal text-gray-500">
-                {getUIFieldType({ column, friendlyName: true })}
+                {t(`assets.fieldTypes.${getUIFieldType({ column })}`)}
               </span>
             </div>
           ))}
           {filteredColumns.length === 0 && (
             <div className="px-4 py-2 text-[14px] text-gray-500">
-              No columns found
+              {t("assets.advancedFilter.noColumns")}
             </div>
           )}
         </PopoverContent>

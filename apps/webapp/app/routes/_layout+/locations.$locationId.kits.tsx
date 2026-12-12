@@ -1,4 +1,5 @@
 import type { Prisma } from "@prisma/client";
+import { Trans, useTranslation } from "react-i18next";
 import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
@@ -30,6 +31,7 @@ import When from "~/components/when/when";
 import { useCurrentOrganization } from "~/hooks/use-current-organization";
 import { hasGetAllValue } from "~/hooks/use-model-filters";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
+import { getT } from "~/i18n.server";
 import { CurrentSearchParamsSchema } from "~/modules/asset/utils.server";
 import { resolveDisplayCode } from "~/modules/barcode/display";
 import { outOfServiceKitMembers } from "~/modules/kit/out-of-service-members";
@@ -171,6 +173,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
 }
 
 export async function action({ context, request, params }: ActionFunctionArgs) {
+  const t = getT(request);
   const { userId } = context.getSession();
   const { locationId } = getParams(params, paramsSchema);
 
@@ -246,7 +249,9 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
 
         sendNotification({
           title: "Kits removed",
-          message: `${resolvedKitIds.length} kit(s) and their assets removed from this location`,
+          message: t("locations.route.kitsRemoved", {
+            count: resolvedKitIds.length,
+          }),
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -264,6 +269,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
 }
 
 export default function LocationKits() {
+  const { t } = useTranslation();
   const roles = useOrganizationRoles();
   const { locationId } = useParams<z.infer<typeof paramsSchema>>();
   const userRoleCanManageKits = userHasPermission({
@@ -294,7 +300,7 @@ export default function LocationKits() {
                   <DynamicDropdown
                     trigger={
                       <div className="flex items-center gap-2">
-                        Custodian
+                        {t("locations.route.custodian")}
                         <ChevronRight className="rotate-90" />
                       </div>
                     }
@@ -306,8 +312,8 @@ export default function LocationKits() {
                       // A read FILTER — the workspace custody override governs.
                       custodyPurpose: "custody-filter",
                     }}
-                    label="Filter by custodian"
-                    placeholder="Search team members"
+                    label={t("kits.list.filterByCustodian")}
+                    placeholder={t("kits.list.searchTeamMembers")}
                     initialDataKey="teamMembers"
                     countKey="totalTeamMembers"
                     renderItem={(item) => resolveTeamMemberName(item, true)}
@@ -330,7 +336,7 @@ export default function LocationKits() {
                   to={`/locations/${locationId}/scan-assets-kits`}
                   width="full"
                 >
-                  Scan
+                  {t("locations.route.scan")}
                 </Button>
                 <Button
                   to="manage-kits"
@@ -338,7 +344,7 @@ export default function LocationKits() {
                   width="full"
                   className="whitespace-nowrap"
                 >
-                  Add kits
+                  {t("locations.route.addKits")}
                 </Button>
               </div>
             </When>
@@ -357,19 +363,19 @@ export default function LocationKits() {
           }
           headerChildren={
             <>
-              <Th>Category</Th>
+              <Th>{t("kits.pick.colCategory")}</Th>
               <Th className="flex items-center gap-1 whitespace-nowrap md:border-b-0">
-                Custodian{" "}
+                {t("locations.route.custodian")}{" "}
                 <InfoTooltip
                   iconClassName="size-4"
                   content={
                     <>
-                      <h6>Kit custody</h6>
+                      <h6>{t("locations.route.kitCustodyTitle")}</h6>
                       <p>
-                        This column shows if a user has custody of the kit
-                        either via direct assignment or via a booking. If you
-                        see <GrayBadge>private</GrayBadge> that means you don't
-                        have the permissions to see who has custody of the kit.
+                        <Trans
+                          i18nKey="locations.route.kitCustodyText"
+                          components={{ badge: <GrayBadge /> }}
+                        />
                       </p>
                     </>
                   }

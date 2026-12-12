@@ -12,6 +12,7 @@ import { data, redirect } from "react-router";
 import AssetModelForm, {
   AssetModelFormSchema,
 } from "~/components/asset-model/form";
+import { getT } from "~/i18n.server";
 import { getCategoriesForCreateAndEdit } from "~/modules/asset/service.server";
 import {
   getModelDefaultFieldOptions,
@@ -74,6 +75,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export async function action({ context, request }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -158,8 +160,8 @@ export async function action({ context, request }: LoaderFunctionArgs) {
     }
 
     sendNotification({
-      title: "Asset model created",
-      message: "Your asset model has been created successfully",
+      title: t("settings.assetModels.createdTitle"),
+      message: t("settings.assetModels.created"),
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });

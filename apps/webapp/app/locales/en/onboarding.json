@@ -1,0 +1,16 @@
+{
+  "title": "Set up your account",
+  "subHeading": "You are almost ready to use Shelf. We just need some basic information to get you started.",
+  "firstName": "First name",
+  "lastName": "Last name",
+  "username": "Username",
+  "confirmPassword": "Confirm password",
+  "submit": "Submit",
+  "ssoPending": {
+    "metaTitle": "Workspace Assignment Pending",
+    "title": "No workspace assigned",
+    "body": "You don't currently have access to any workspace in Shelf. This usually means your administrator hasn't assigned you to one yet.",
+    "contact": "Contact your IT administrator to request access. Once they've updated your group assignments, log out and log back in for the changes to take effect.",
+    "logOut": "Log out"
+  }
+}

@@ -10,6 +10,7 @@
  * into the corresponding index page or report.
  */
 import { Prisma } from "@prisma/client";
+import { Trans } from "react-i18next";
 import type {
   MetaFunction,
   LoaderFunctionArgs,
@@ -33,6 +34,7 @@ import UpcomingReminders from "~/components/home/upcoming-reminders";
 import Header from "~/components/layout/header";
 import type { HeaderData } from "~/components/layout/header/types";
 import { db } from "~/database/db.server";
+import { getT } from "~/i18n.server";
 import { ASSET_MODEL_IMAGE_SELECT } from "~/modules/asset/image-select";
 import { getUpcomingRemindersForHomePage } from "~/modules/asset-reminder/service.server";
 import { getBookings } from "~/modules/booking/service.server";
@@ -61,6 +63,7 @@ import { requirePermission } from "~/utils/roles.server";
 export async function loader({ context, request }: LoaderFunctionArgs) {
   const authSession = context.getSession();
   const { userId } = authSession;
+  const t = getT(request);
 
   try {
     const { organizationId, currentOrganization, organizations, role } =
@@ -401,7 +404,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       });
 
     const header: HeaderData = {
-      title: "Home",
+      title: t("nav.home"),
     };
 
     return payload({
@@ -452,7 +455,11 @@ export const meta: MetaFunction<typeof loader> = () => [
 export const links: LinksFunction = () => [{ rel: "stylesheet", href: styles }];
 
 export const handle = {
-  breadcrumb: () => <Link to="/home">Home</Link>,
+  breadcrumb: () => (
+    <Link to="/home">
+      <Trans i18nKey="nav.home" />
+    </Link>
+  ),
 };
 
 export default function HomePage() {

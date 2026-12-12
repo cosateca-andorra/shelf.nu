@@ -10,6 +10,7 @@
  * @see {@link file://./../../../routes/_layout+/assets.$assetId.activity.tsx} loader
  * @see {@link file://./../../../modules/note/service.server.ts} getPaginatedAndFilterableAssetNotes
  */
+import { Trans, useTranslation } from "react-i18next";
 import { useFetcher, useLoaderData } from "react-router";
 import { StatusFilter } from "~/components/booking/status-filter";
 import { LinkTitlesProvider } from "~/components/links/link-titles-context";
@@ -46,6 +47,7 @@ import { Note } from "./note";
  * same grants server-side.
  */
 export const Notes = () => {
+  const { t } = useTranslation();
   const { asset, items, search, hasNotes, page, linkTitles } =
     useLoaderData<typeof loader>();
   const [searchParams] = useSearchParams();
@@ -134,7 +136,7 @@ export const Notes = () => {
             download
             reloadDocument
           >
-            Export activity CSV
+            {t("assets.notes.exportCsv")}
           </Button>
         ) : null}
       </Filters>
@@ -180,10 +182,12 @@ export const Notes = () => {
       ) : hasActiveFilters ? (
         <div className="flex h-[300px] items-center justify-center">
           <div className="flex flex-col items-center justify-center p-[16px] text-center md:p-[50px]">
-            <h4>No matching activity</h4>
+            <h4>{t("assets.notes.noMatchTitle")}</h4>
             <p>
-              No notes match your current search or filter. <br />
-              Try adjusting them to see more.
+              <Trans
+                i18nKey="assets.notes.noMatchText"
+                components={{ br: <br /> }}
+              />
             </p>
           </div>
         </div>
@@ -192,13 +196,16 @@ export const Notes = () => {
           <div className="flex flex-col items-center justify-center p-[16px] text-center md:p-[50px]">
             <img
               src="/static/images/no-notes.svg"
-              alt="Graphic for no notes"
+              alt={t("assets.notes.graphic")}
               className="mb-6 w-[172px]"
             />
-            <h4>No Notes</h4>
+            <h4>{t("assets.notes.noNotes")}</h4>
             <p>
-              Your asset `{asset?.title}` has no notes <br />
-              attached to it.
+              <Trans
+                i18nKey="assets.notes.noNotesText"
+                values={{ title: asset?.title }}
+                components={{ br: <br /> }}
+              />
             </p>
           </div>
         </div>

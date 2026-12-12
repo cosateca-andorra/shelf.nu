@@ -1,4 +1,5 @@
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { useZorm } from "react-zorm";
 import z from "zod";
@@ -9,6 +10,7 @@ import {
 } from "~/atoms/list";
 import useApiQuery from "~/hooks/use-api-query";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
+import { translateMessage } from "~/i18n";
 import { isSelectingAllItems } from "~/utils/list";
 import {
   PermissionAction,
@@ -28,6 +30,7 @@ export const BulkAddToAuditSchema = z.object({
 });
 
 export default function BulkAddToAuditDialog() {
+  const { t } = useTranslation();
   const zo = useZorm("BulkAddToAudit", BulkAddToAuditSchema);
 
   const { totalItems } = useLoaderData<IndexResponse>();
@@ -59,10 +62,10 @@ export default function BulkAddToAuditDialog() {
     <BulkUpdateDialogContent
       ref={zo.ref}
       type="add-to-audit"
-      title="Add assets to existing audit"
-      description={`Add ${displayCount} asset${
-        displayCount === 1 ? "" : "s"
-      } to a pending audit. Select an audit below.`}
+      title={t("assets.bulkDialogs.audit.title")}
+      description={t("assets.bulkDialogs.audit.description", {
+        count: displayCount,
+      })}
       actionUrl="/api/audits/add-assets"
       arrayFieldId="assetIds"
       skipCloseOnSuccess={true}
@@ -81,14 +84,15 @@ export default function BulkAddToAuditDialog() {
               <>
                 <div className="mb-6 rounded-md border border-success-200 bg-success-50 p-4">
                   <p className="text-sm font-medium text-success-900">
-                    Successfully added {fetcherData.addedCount} asset
-                    {fetcherData.addedCount === 1 ? "" : "s"} to the audit!
+                    {t("assets.bulkDialogs.audit.added", {
+                      count: fetcherData.addedCount,
+                    })}
                   </p>
                   {fetcherData.skippedCount > 0 && (
                     <p className="mt-2 text-sm text-success-700">
-                      {fetcherData.skippedCount} asset
-                      {fetcherData.skippedCount === 1 ? " was" : "s were"}{" "}
-                      already in the audit and skipped.
+                      {t("assets.bulkDialogs.audit.skipped", {
+                        count: fetcherData.skippedCount,
+                      })}
                     </p>
                   )}
                 </div>
@@ -99,7 +103,7 @@ export default function BulkAddToAuditDialog() {
                     width="full"
                     onClick={handleCloseDialog}
                   >
-                    Close
+                    {t("assets.bulkDialogs.audit.close")}
                   </Button>
                   {selectedAuditId && (
                     <Button
@@ -108,7 +112,7 @@ export default function BulkAddToAuditDialog() {
                       to={`/audits/${selectedAuditId}/overview`}
                       onClick={handleCloseDialog}
                     >
-                      View audit
+                      {t("assets.bulkDialogs.audit.view")}
                     </Button>
                   )}
                 </div>
@@ -119,10 +123,10 @@ export default function BulkAddToAuditDialog() {
               <>
                 <div className="mb-6 rounded-md border border-gray-200 bg-gray-50 p-4">
                   <p className="text-sm text-gray-600">
-                    There are no pending audits you can add assets to.
+                    {t("assets.bulkDialogs.audit.none")}
                     {canCreateAudit
                       ? null
-                      : " Ask an administrator to assign you to an audit."}
+                      : t("assets.bulkDialogs.audit.askAdmin")}
                   </p>
                 </div>
                 <div className="flex gap-3">
@@ -132,7 +136,9 @@ export default function BulkAddToAuditDialog() {
                     width="full"
                     onClick={handleCloseDialog}
                   >
-                    {canCreateAudit ? "Cancel" : "Close"}
+                    {canCreateAudit
+                      ? t("assets.cancel")
+                      : t("assets.bulkDialogs.audit.close")}
                   </Button>
                   {canCreateAudit ? (
                     <Button
@@ -141,7 +147,7 @@ export default function BulkAddToAuditDialog() {
                       to="/audits"
                       onClick={handleCloseDialog}
                     >
-                      Create new audit
+                      {t("assets.bulkDialogs.audit.create")}
                     </Button>
                   ) : null}
                 </div>
@@ -153,11 +159,19 @@ export default function BulkAddToAuditDialog() {
                   <AuditSelector
                     name={zo.fields.auditId()}
                     audits={data?.audits || []}
-                    placeholder={isLoading ? "Loading..." : "Select an audit"}
-                    isLoading={isLoading}
-                    error={
-                      zo.errors.auditId()?.message || error || fetcherError
+                    placeholder={
+                      isLoading
+                        ? t("assets.bulkDialogs.audit.loading")
+                        : t("assets.bulkDialogs.audit.select")
                     }
+                    isLoading={isLoading}
+                    error={translateMessage(
+                      t,
+                      zo.errors.auditId()?.message ||
+                        (error ? String(error) : "") ||
+                        fetcherError ||
+                        ""
+                    )}
                   />
                 </div>
 
@@ -169,7 +183,7 @@ export default function BulkAddToAuditDialog() {
                     disabled={disabled}
                     onClick={handleCloseDialog}
                   >
-                    Cancel
+                    {t("assets.cancel")}
                   </Button>
                   <Button
                     type="submit"
@@ -177,7 +191,9 @@ export default function BulkAddToAuditDialog() {
                     width="full"
                     disabled={disabled}
                   >
-                    {disabled ? "Adding..." : "Add to audit"}
+                    {disabled
+                      ? t("assets.bulkDialogs.audit.adding")
+                      : t("assets.bulkDialogs.audit.add")}
                   </Button>
                 </div>
               </>

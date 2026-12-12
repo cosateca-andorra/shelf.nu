@@ -8,35 +8,40 @@
  *
  * @see {@link file://./../../../routes/_layout+/assets._index.tsx}
  */
+import type { TFunction } from "i18next";
+
 /**
  * Builds the asset index's empty-state content.
  *
+ * @param args.t - The translation function
  * @param args.archivedView - The `archived` search param (`"archived"`, `"all"` or none)
  * @param args.canImportAssets - Whether this member may import, from the loader
  * @returns The `customContent` the asset index passes to `EmptyState`
  */
 export function assetsEmptyStateContent({
+  t,
   archivedView,
   canImportAssets,
 }: {
+  t: TFunction;
   archivedView: string | null;
   canImportAssets: boolean;
 }) {
   if (archivedView === "archived") {
     return {
-      title: "Nothing archived",
-      text: "Archiving hides an asset from your lists and reports without deleting it. Its history, ID and QR code stay intact, and you can reinstate it at any time.",
+      title: t("assets.empty.archivedTitle"),
+      text: t("assets.empty.archivedText"),
     };
   }
 
   return {
-    title: "No assets yet",
-    text: "Assets are the core of your inventory. Create your first asset to start tracking equipment, devices, or anything your team manages.",
+    title: t("assets.empty.title"),
+    text: t("assets.empty.text"),
     newButtonRoute: "/assets/new",
-    newButtonContent: "Create your first asset",
+    newButtonContent: t("assets.empty.create"),
     // The import page refuses members whose plan or role cannot import.
     secondaryButton: canImportAssets
-      ? { route: "/assets/import", content: "Import a spreadsheet" }
+      ? { route: "/assets/import", content: t("assets.empty.import") }
       : undefined,
   };
 }

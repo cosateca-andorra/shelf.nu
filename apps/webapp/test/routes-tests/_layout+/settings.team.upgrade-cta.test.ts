@@ -44,6 +44,8 @@ vi.mock("~/modules/tier/service.server", () => ({
 // encoding how the cookie is stored.
 const cookiesMock = vi.hoisted(() => ({
   userPrefs: { parse: vi.fn(async () => ({}) as Record<string, unknown>) },
+  // why: `getT` reads the language cookie; no cookie means the default language.
+  getCookie: vi.fn(() => undefined),
 }));
 vi.mock("~/utils/cookies.server", () => cookiesMock);
 

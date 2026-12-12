@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
 import { MAX_LIST_ITEMS } from "~/utils/zod";
@@ -12,6 +13,7 @@ export const BulkCategoryUpdateSchema = z.object({
 });
 
 export default function BulkCategoryUpdateDialog() {
+  const { t } = useTranslation();
   const zo = useZorm("BulkCategoryUpdate", BulkCategoryUpdateSchema);
 
   return (
@@ -26,18 +28,18 @@ export default function BulkCategoryUpdateDialog() {
             <DynamicSelect
               disabled={disabled}
               model={{ name: "category", queryKey: "name" }}
-              placeholder="Uncategorized"
+              placeholder={t("assets.filters.uncategorized")}
               initialDataKey="categories"
               countKey="totalCategories"
               fieldName="category"
-              contentLabel="Categories"
+              contentLabel={t("assets.filters.categories")}
               closeOnSelect
               allowClear
               extraContent={({ onItemCreated, closePopover }) => (
                 <InlineEntityCreationDialog
                   type="category"
-                  title="Create new category"
-                  buttonLabel="Create new category"
+                  title={t("assets.bulk.createCategory")}
+                  buttonLabel={t("assets.bulk.createCategory")}
                   onCreated={(created) => {
                     if (created?.type !== "category") return;
                     const category = created.entity;
@@ -70,7 +72,7 @@ export default function BulkCategoryUpdateDialog() {
               disabled={disabled}
               onClick={handleCloseDialog}
             >
-              Cancel
+              {t("assets.cancel")}
             </Button>
             <Button
               type="submit"
@@ -78,7 +80,7 @@ export default function BulkCategoryUpdateDialog() {
               width="full"
               disabled={disabled}
             >
-              Confirm
+              {t("assets.confirm")}
             </Button>
           </div>
         </div>

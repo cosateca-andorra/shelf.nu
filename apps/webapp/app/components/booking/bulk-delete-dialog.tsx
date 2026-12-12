@@ -1,4 +1,5 @@
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
@@ -20,6 +21,7 @@ export const BulkDeleteBookingSchema = z.object({
 });
 
 export default function BulkDeleteDialog() {
+  const { t } = useTranslation();
   const { totalItems } = useLoaderData<BookingsIndexLoaderData>();
 
   const zo = useZorm("BulkDeleteBookings", BulkDeleteBookingSchema);
@@ -31,13 +33,10 @@ export default function BulkDeleteDialog() {
     : selectedBookings.length;
 
   /** The dialog's words for `count` items, re-read after a refused count. */
-  const describe = (count: number) => {
-    const noun = count === 1 ? "booking" : "bookings";
-    return {
-      title: `Delete ${count} ${noun}`,
-      description: `This permanently deletes ${count} ${noun} with their notes, model reservations and check-in and check-out history. Assets on an ongoing or overdue booking become available. This cannot be undone.`,
-    };
-  };
+  const describe = (count: number) => ({
+    title: t("bookings.bulk.deleteTitle", { count }),
+    description: t("bookings.bulk.deleteText", { count }),
+  });
 
   return (
     <BulkUpdateDialogContent

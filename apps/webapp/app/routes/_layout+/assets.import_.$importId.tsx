@@ -8,6 +8,7 @@
  * @see {@link file://./../../modules/asset-import/service.server.ts}
  */
 import { useMemo } from "react";
+import { Trans } from "react-i18next";
 import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
@@ -17,6 +18,7 @@ import { data, Link, useLoaderData } from "react-router";
 import { z } from "zod";
 import { ImportProgress } from "~/components/assets/import-content/import-progress";
 import Header from "~/components/layout/header";
+import { getT } from "~/i18n.server";
 import {
   getAssetImportDetails,
   resumeAssetImport,
@@ -43,6 +45,7 @@ export const loader = async ({
   request,
   params,
 }: LoaderFunctionArgs) => {
+  const t = getT(request);
   const { userId } = context.getSession();
 
   try {
@@ -61,7 +64,7 @@ export const loader = async ({
     });
 
     return payload({
-      header: { title: "Import progress" },
+      header: { title: t("assets.importPage.progressTitle") },
       import: importDetails,
     });
   } catch (cause) {
@@ -113,7 +116,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 export const handle = {
   breadcrumb: (match: { data?: { import?: { id?: string } } }) => (
     <Link to={`/assets/import/${match.data?.import?.id ?? ""}`}>
-      Import progress
+      <Trans i18nKey="assets.importPage.progressTitle" />
     </Link>
   ),
 };

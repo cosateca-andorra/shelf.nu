@@ -11,10 +11,12 @@
  */
 import { useState } from "react";
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
 import { bulkDialogAtom } from "~/atoms/bulk-update-dialog";
 import useApiQuery from "~/hooks/use-api-query";
+import { translateMessage } from "~/i18n";
 import type { BulkSettableCustomField } from "~/modules/asset/bulk-custom-field.server";
 import { MAX_LIST_ITEMS } from "~/utils/zod";
 import { BulkUpdateDialogContent } from "../bulk-update-dialog/bulk-update-dialog";
@@ -45,6 +47,7 @@ type CustomFieldsResponse = { customFields: BulkSettableCustomField[] };
  * comes from the bulk-update dialog atoms.
  */
 export default function BulkCustomFieldUpdateDialog() {
+  const { t } = useTranslation();
   const zo = useZorm("BulkCustomFieldUpdate", BulkCustomFieldUpdateSchema);
   const isOpen = useAtomValue(bulkDialogAtom)["custom-field"] === true;
   const [fieldId, setFieldId] = useState<string>("");
@@ -75,8 +78,8 @@ export default function BulkCustomFieldUpdateDialog() {
       ref={zo.ref}
       type="custom-field"
       arrayFieldId="assetIds"
-      title="Set custom field"
-      description="Pick a field and a value. By default only assets without a value for that field are filled."
+      title={t("assets.bulkDialogs.cf.title")}
+      description={t("assets.bulkDialogs.cf.description")}
     >
       {({ disabled, handleCloseDialog, fetcherError }) => (
         <div className="modal-content-wrapper">
@@ -86,7 +89,7 @@ export default function BulkCustomFieldUpdateDialog() {
                 className="mb-1 block text-sm font-medium text-gray-700"
                 htmlFor="bulk-cf-field"
               >
-                Custom field
+                {t("assets.bulkDialogs.cf.field")}
               </label>
               <Select
                 name="customFieldId"
@@ -96,7 +99,11 @@ export default function BulkCustomFieldUpdateDialog() {
               >
                 <SelectTrigger id="bulk-cf-field">
                   <SelectValue
-                    placeholder={isLoading ? "Loading..." : "Pick a field"}
+                    placeholder={
+                      isLoading
+                        ? t("assets.bulkDialogs.cf.loading")
+                        : t("assets.bulkDialogs.cf.pickField")
+                    }
                   />
                 </SelectTrigger>
                 <SelectContent
@@ -115,14 +122,17 @@ export default function BulkCustomFieldUpdateDialog() {
               </Select>
               {zo.errors.customFieldId()?.message ? (
                 <p className="text-sm text-error-500">
-                  {zo.errors.customFieldId()?.message}
+                  {translateMessage(
+                    t,
+                    zo.errors.customFieldId()?.message ?? ""
+                  )}
                 </p>
               ) : null}
               {field && field.categories.length > 0 ? (
                 <p className="mt-1 text-[12px] text-gray-500">
-                  Only for assets in:{" "}
-                  {field.categories.map((c) => c.name).join(", ")}. Other assets
-                  are skipped.
+                  {t("assets.bulkDialogs.cf.onlyIn", {
+                    names: field.categories.map((c) => c.name).join(", "),
+                  })}
                 </p>
               ) : null}
             </div>
@@ -132,7 +142,7 @@ export default function BulkCustomFieldUpdateDialog() {
 
             <fieldset>
               <legend className="mb-1 text-sm font-medium text-gray-700">
-                Assets that already have a value
+                {t("assets.bulkDialogs.cf.alreadyHave")}
               </legend>
               <label className="flex items-center gap-2 text-sm text-gray-700">
                 <input
@@ -143,7 +153,7 @@ export default function BulkCustomFieldUpdateDialog() {
                   onChange={() => setMode("EMPTY_ONLY")}
                   disabled={disabled}
                 />
-                Leave them as they are (only fill empty fields)
+                {t("assets.bulkDialogs.cf.leave")}
               </label>
               <label className="flex items-center gap-2 text-sm text-gray-700">
                 <input
@@ -154,12 +164,14 @@ export default function BulkCustomFieldUpdateDialog() {
                   onChange={() => setMode("REPLACE")}
                   disabled={disabled}
                 />
-                Replace their value
+                {t("assets.bulkDialogs.cf.replace")}
               </label>
             </fieldset>
 
             {fetcherError ? (
-              <p className="text-sm text-error-500">{fetcherError}</p>
+              <p className="text-sm text-error-500">
+                {translateMessage(t, fetcherError)}
+              </p>
             ) : null}
           </div>
 
@@ -171,7 +183,7 @@ export default function BulkCustomFieldUpdateDialog() {
               disabled={disabled}
               onClick={handleCloseDialog}
             >
-              Cancel
+              {t("assets.cancel")}
             </Button>
             <Button
               type="submit"
@@ -179,7 +191,7 @@ export default function BulkCustomFieldUpdateDialog() {
               width="full"
               disabled={disabled || !field}
             >
-              Confirm
+              {t("assets.confirm")}
             </Button>
           </div>
         </div>
@@ -193,7 +205,8 @@ export default function BulkCustomFieldUpdateDialog() {
  * asset form uses: dates as `YYYY-MM-DD`, a yes/no field as `on` or `off`.
  */
 function ValueInput({ field }: { field: BulkSettableCustomField }) {
-  const label = `Value for ${field.name}`;
+  const { t } = useTranslation();
+  const label = t("assets.bulkDialogs.cf.valueFor", { name: field.name });
 
   switch (field.type) {
     case "OPTION":
@@ -201,8 +214,8 @@ function ValueInput({ field }: { field: BulkSettableCustomField }) {
       const options =
         field.type === "BOOLEAN"
           ? [
-              { value: "on", label: "Yes" },
-              { value: "off", label: "No" },
+              { value: "on", label: t("assets.bulkDialogs.cf.yes") },
+              { value: "off", label: t("assets.bulkDialogs.cf.no") },
             ]
           : field.options.filter((o) => o).map((o) => ({ value: o, label: o }));
       return (
@@ -216,7 +229,7 @@ function ValueInput({ field }: { field: BulkSettableCustomField }) {
           {/* Required: an unanswered yes/no would otherwise post as "No". */}
           <Select name="value" required>
             <SelectTrigger id="bulk-cf-value">
-              <SelectValue placeholder="Pick a value" />
+              <SelectValue placeholder={t("assets.bulkDialogs.cf.pickValue")} />
             </SelectTrigger>
             <SelectContent
               position="popper"

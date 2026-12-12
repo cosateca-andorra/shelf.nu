@@ -12,16 +12,15 @@
  * @see {@link file://./../../../modules/asset-import/types.ts} Payload types
  */
 import { useEffect, useRef, useState } from "react";
+import type { TFunction } from "i18next";
+import { useTranslation } from "react-i18next";
 import { useFetcher, useRevalidator } from "react-router";
 import useApiQuery from "~/hooks/use-api-query";
 import { useDisabled } from "~/hooks/use-disabled";
 import { useInterval } from "~/hooks/use-interval";
+import { translateMessage } from "~/i18n";
 import { ASSET_IMPORT_POLL_INTERVAL_SECONDS } from "~/modules/asset-import/constants";
-import {
-  formatAssetCount,
-  formatCount,
-  formatRowCount,
-} from "~/modules/asset-import/format";
+import { formatCount } from "~/modules/asset-import/format";
 import type {
   AssetImportStatusPayload,
   ImportWarning,
@@ -125,23 +124,31 @@ export function usePollWhileVisible(refetch: () => void, active: boolean) {
  * never on a row count update, so a screen reader announces transitions
  * without chattering on every poll.
  */
-function announcement(status: AssetImportStatusPayload) {
+function announcement(t: TFunction, status: AssetImportStatusPayload) {
   switch (status.status) {
     case "QUEUED":
-      return "Waiting to start...";
+      return t("assets.importFlow.waiting");
     case "RUNNING":
       switch (status.phase) {
         case "PREPARE":
-          return "Preparing categories, locations and tags";
+          return t("assets.importFlow.preparing");
         case "FINALIZE":
-          return "Finishing up";
+          return t("assets.importFlow.finishing");
         default:
-          return "Importing assets";
+          return t("assets.importFlow.importing");
       }
     case "COMPLETED":
-      return `${formatAssetCount(status.totalRows)} imported`;
+      return t("assets.importFlow.imported", {
+        assets: t("assets.importFlow.asset", {
+          count: status.totalRows,
+          n: formatCount(status.totalRows),
+        }),
+      });
     case "FAILED":
-      return status.errorMessage ?? "The import stopped.";
+      return translateMessage(
+        t,
+        status.errorMessage ?? t("assets.importFlow.stopped")
+      );
     default:
       return "";
   }
@@ -171,6 +178,7 @@ export function ImportProgress({
   initial,
   warnings,
 }: ImportProgressProps) {
+  const { t } = useTranslation();
   const status = useAssetImportStatus(importId, initial);
   const { revalidate } = useRevalidator();
   const resumeFetcher = useFetcher<{ error?: { message?: string } | null }>();
@@ -194,7 +202,7 @@ export function ImportProgress({
 
   return (
     <div className="mx-auto w-full max-w-screen-sm text-left">
-      <h3>{status.fileName ?? "Asset import"}</h3>
+      <h3>{status.fileName ?? t("assets.importFlow.assetImport")}</h3>
 
       {/* One region, always mounted, so its text changes are announced. */}
       <p
@@ -207,12 +215,16 @@ export function ImportProgress({
             : "mt-4"
         }
       >
-        {announcement(status)}
+        {announcement(t, status)}
       </p>
 
       {status.status === "QUEUED" ? (
         <div>
-          <Progress className="mt-2" value={0} aria-label="Import progress" />
+          <Progress
+            className="mt-2"
+            value={0}
+            aria-label={t("assets.importFlow.progressAria")}
+          />
         </div>
       ) : null}
 
@@ -221,14 +233,19 @@ export function ImportProgress({
           <Progress
             className="mt-2"
             value={percent}
-            aria-label="Import progress"
+            aria-label={t("assets.importFlow.progressAria")}
           />
           <p className="mt-2 text-sm text-gray-700">
-            Imported {formatCount(status.processedRows)} of{" "}
-            {formatAssetCount(status.totalRows)}
+            {t("assets.importFlow.importedOf", {
+              processed: formatCount(status.processedRows),
+              total: t("assets.importFlow.asset", {
+                count: status.totalRows,
+                n: formatCount(status.totalRows),
+              }),
+            })}
           </p>
           <p className="mt-2 text-sm text-gray-600">
-            You can leave this page. We will email you when it is done.
+            {t("assets.importFlow.leavePage")}
           </p>
         </div>
       ) : null}
@@ -236,16 +253,21 @@ export function ImportProgress({
       {status.status === "COMPLETED" ? (
         <div>
           <div className="mt-4 flex gap-3">
-            <Button to="/assets">View assets</Button>
+            <Button to="/assets">{t("assets.importFlow.viewAssets")}</Button>
             <Button to="/assets/import" variant="secondary">
-              Import another file
+              {t("assets.importFlow.importAnother")}
             </Button>
           </div>
           {status.warningCount > 0 ? (
             <div className="mt-6">
-              <h4>Warnings</h4>
+              <h4>{t("assets.importFlow.warnings")}</h4>
               <p className="text-sm text-gray-600">
-                {formatRowCount(status.warningCount)} imported with a warning
+                {t("assets.importFlow.importedWarn", {
+                  rows: t("assets.importFlow.row", {
+                    count: status.warningCount,
+                    n: formatCount(status.warningCount),
+                  }),
+                })}
               </p>
               <ImportRowErrorsTable
                 tone="warning"
@@ -260,18 +282,22 @@ export function ImportProgress({
       {status.status === "FAILED" ? (
         <div>
           <p className="mt-1 text-sm text-gray-600">
-            Imported {formatCount(status.processedRows)} of{" "}
-            {formatCount(status.totalRows)} before it stopped.
+            {t("assets.importFlow.importedBefore", {
+              processed: formatCount(status.processedRows),
+              total: formatCount(status.totalRows),
+            })}
           </p>
           {resumeFetcher.data?.error ? (
             <p className="mt-2 text-sm text-red-600">
-              {resumeFetcher.data.error.message}
+              {translateMessage(t, resumeFetcher.data.error.message ?? "")}
             </p>
           ) : null}
           <resumeFetcher.Form method="post" className="mt-4">
             <input type="hidden" name="intent" value="resume" />
             <Button type="submit" disabled={resuming}>
-              {resuming ? "Resuming..." : "Resume import"}
+              {resuming
+                ? t("assets.importFlow.resuming")
+                : t("assets.importFlow.resume")}
             </Button>
           </resumeFetcher.Form>
         </div>

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type {
   LoaderFunctionArgs,
   ActionFunctionArgs,
@@ -21,6 +22,7 @@ import { Button } from "~/components/shared/button";
 import { config } from "~/config/shelf.config";
 import { useSearchParams } from "~/hooks/search-params";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
+import { getT } from "~/i18n.server";
 import { ContinueWithEmailForm } from "~/modules/auth/components/continue-with-email-form";
 import { signUpWithEmailPass } from "~/modules/auth/service.server";
 import { assertSignupEnabled } from "~/modules/auth/signup-gate.server";
@@ -57,8 +59,9 @@ import { validateNonSSOSignup } from "~/utils/sso.server";
 import { passwordSchema } from "~/utils/zod";
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
-  const title = "Create an account";
-  const subHeading = "Start your journey with Shelf";
+  const t = getT(request);
+  const title = t("auth.join.title");
+  const subHeading = t("auth.join.subHeading");
 
   try {
     assertSignupEnabled();
@@ -97,7 +100,7 @@ const JoinFormSchema = z
     email: z
       .string()
       .transform((email) => email.toLowerCase())
-      .refine(validEmail, { message: "Please enter a valid email" }),
+      .refine(validEmail, { message: "validation.email" }),
     password: passwordSchema(),
     confirmPassword: passwordSchema(),
     redirectTo: z.string().optional(),
@@ -106,7 +109,7 @@ const JoinFormSchema = z
     if (password !== confirmPassword) {
       return ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: "Password and confirm password must match",
+        message: "validation.passwordsMatch",
         path: ["confirmPassword"],
       });
     }
@@ -134,7 +137,7 @@ export async function action({ request }: ActionFunctionArgs) {
         if (existingUser) {
           throw new ShelfError({
             cause: null,
-            message: "User with this Email already exits, login instead",
+            message: getT(request)("auth.join.userExists"),
             additionalData: {
               email,
             },
@@ -178,6 +181,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 export default function Join() {
   const { signupIntent } = useLoaderData<typeof loader>();
   const zo = useZorm("NewQuestionWizardScreen", JoinFormSchema);
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const redirectTo = searchParams.get("redirectTo") ?? undefined;
   const navigation = useNavigation();
@@ -190,6 +194,7 @@ export default function Join() {
   const intentNotice = signupIntentNotice({
     intent: signupIntent,
     freeTrialDays: config.freeTrialDays,
+    t,
   });
 
   return (
@@ -208,8 +213,8 @@ export default function Join() {
             <Input
               ref={emailInputRef}
               data-test-id="email"
-              label="Email address"
-              placeholder="zaans@huisje.com"
+              label={t("auth.fields.email")}
+              placeholder={t("shared.examples.email")}
               required
               name={zo.fields.email()}
               type="email"
@@ -221,7 +226,7 @@ export default function Join() {
           </div>
 
           <PasswordInput
-            label="Password"
+            label={t("auth.fields.password")}
             placeholder="**********"
             required
             data-test-id="password"
@@ -235,7 +240,7 @@ export default function Join() {
             }
           />
           <PasswordInput
-            label="Confirm Password"
+            label={t("auth.fields.confirmPassword")}
             placeholder="**********"
             required
             data-test-id="confirmPassword"
@@ -262,7 +267,7 @@ export default function Join() {
             disabled={disabled}
             width="full"
           >
-            Get Started
+            {t("auth.join.submit")}
           </Button>
         </Form>
         <div className="mt-6">
@@ -272,7 +277,7 @@ export default function Join() {
             </div>
             <div className="relative flex justify-center text-sm">
               <span className="bg-white px-2 text-gray-500">
-                {"Or use a One Time Password"}
+                {t("auth.join.orUseOtp")}
               </span>
             </div>
           </div>
@@ -282,7 +287,7 @@ export default function Join() {
         </div>
         <div className="flex items-center justify-center pt-5">
           <div className="text-center text-sm text-gray-500">
-            {"Already have an account? "}
+            {t("auth.join.haveAccount")}{" "}
             <Button
               variant="link"
               to={{
@@ -290,7 +295,7 @@ export default function Join() {
                 search: searchParams.toString(),
               }}
             >
-              Log in
+              {t("auth.join.logIn")}
             </Button>
           </div>
         </div>

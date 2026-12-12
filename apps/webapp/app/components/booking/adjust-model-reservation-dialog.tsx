@@ -28,6 +28,7 @@
 
 import type { ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import Input from "~/components/forms/input";
 import { Button } from "~/components/shared/button";
@@ -98,6 +99,7 @@ export function AdjustModelReservationDialog({
   const fetcher = useFetcher({
     key: `booking-model-request-update-${assetModelId}`,
   });
+  const { t } = useTranslation();
   const disabled = useDisabled(fetcher);
   const isSubmitting = isFormProcessing(fetcher.state);
   // Replaces `autoFocus` (jsx-a11y/no-autofocus) while keeping the intentional
@@ -162,7 +164,7 @@ export function AdjustModelReservationDialog({
 
       if (rejection != null) {
         setSubmitError(
-          rejection.message ?? "Couldn't save the reservation. Try again."
+          rejection.message ?? t("bookings.reservation.saveFailed")
         );
       } else {
         // Revalidation brings the new quantity back to the row underneath.
@@ -172,21 +174,22 @@ export function AdjustModelReservationDialog({
     }
 
     wasBusyRef.current = busy;
-  }, [fetcher.state, fetcher.data, setOpen]);
+  }, [fetcher.state, fetcher.data, setOpen, t]);
 
   function handleSubmit() {
     const parsed = Number(value);
 
     if (!Number.isInteger(parsed) || parsed < 1) {
-      setClientError("Enter a whole number of units, at least 1.");
+      setClientError(t("bookings.reservation.wholeNumber"));
       return;
     }
 
     if (parsed < floor) {
       setClientError(
-        `${fulfilledQuantity} ${
-          fulfilledQuantity === 1 ? "unit is" : "units are"
-        } already assigned to this booking, so ${floor} is the lowest this can go.`
+        t("bookings.reservation.lowest", {
+          count: fulfilledQuantity,
+          floor,
+        })
       );
       return;
     }
@@ -210,10 +213,9 @@ export function AdjustModelReservationDialog({
 
       <AlertDialogContent onEscapeKeyDown={() => setOpen(false)}>
         <AlertDialogHeader>
-          <AlertDialogTitle>Adjust reservation</AlertDialogTitle>
+          <AlertDialogTitle>{t("bookings.reservation.title")}</AlertDialogTitle>
           <AlertDialogDescription>
-            Set how many units of "{modelName}" this booking reserves. Units you
-            release go back to the pool for other bookings in this window.
+            {t("bookings.reservation.text", { model: modelName })}
           </AlertDialogDescription>
         </AlertDialogHeader>
 
@@ -235,7 +237,7 @@ export function AdjustModelReservationDialog({
               ref={quantityInputRef}
               name="quantity"
               type="number"
-              label="Reserved units"
+              label={t("bookings.reservation.reservedUnits")}
               min={floor}
               step={1}
               required
@@ -249,10 +251,14 @@ export function AdjustModelReservationDialog({
 
             <div className="-mt-2 flex flex-col gap-1">
               <p className="text-xs text-gray-500">
-                {fulfilledQuantity} of {quantity}{" "}
-                {quantity === 1 ? "unit" : "units"} assigned so far.
+                {t("bookings.reservation.assignedSoFar", {
+                  assigned: fulfilledQuantity,
+                  count: quantity,
+                })}
                 {fulfilledQuantity > 0
-                  ? ` This reservation can't go below ${fulfilledQuantity}.`
+                  ? ` ${t("bookings.reservation.cannotGoBelow", {
+                      count: fulfilledQuantity,
+                    })}`
                   : null}
               </p>
 
@@ -266,8 +272,7 @@ export function AdjustModelReservationDialog({
                     setClientError(null);
                   }}
                 >
-                  Release the {unassigned} {unassigned === 1 ? "unit" : "units"}{" "}
-                  still unassigned
+                  {t("bookings.reservation.release", { count: unassigned })}
                 </Button>
               ) : null}
             </div>
@@ -277,7 +282,7 @@ export function AdjustModelReservationDialog({
         <AlertDialogFooter className="mt-4 gap-2">
           <AlertDialogCancel asChild>
             <Button type="button" variant="secondary" disabled={isSubmitting}>
-              Cancel
+              {t("bookings.adjust.cancel")}
             </Button>
           </AlertDialogCancel>
 
@@ -287,7 +292,9 @@ export function AdjustModelReservationDialog({
             onClick={handleSubmit}
             disabled={disabled}
           >
-            {isSubmitting ? "Saving..." : "Save"}
+            {isSubmitting
+              ? t("bookings.adjust.saving")
+              : t("bookings.adjust.save")}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

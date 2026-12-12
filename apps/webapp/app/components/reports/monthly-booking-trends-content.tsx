@@ -20,11 +20,16 @@
  */
 
 import type { ColumnDef } from "@tanstack/react-table";
+import { useTranslation } from "react-i18next";
 
 import { BarChart } from "~/components/reports/bar-chart";
 import { ChartCard } from "~/components/reports/chart-card";
 import { ReportEmptyState } from "~/components/reports/report-empty-state";
-import { NumberCell, ReportTable } from "~/components/reports/report-table";
+import {
+  NumberCell,
+  ReportTable,
+  ReportText,
+} from "~/components/reports/report-table";
 import { InfoTooltip } from "~/components/shared/info-tooltip";
 import type {
   ChartSeries,
@@ -110,6 +115,7 @@ export function MonthlyBookingTrendsContent({
   totalRows,
   chartSeries,
 }: Props) {
+  const { t } = useTranslation();
   const columns = MONTHLY_BOOKING_TRENDS_COLUMNS;
 
   // Extract KPI values
@@ -139,7 +145,7 @@ export function MonthlyBookingTrendsContent({
             </div>
             <div className="flex flex-col">
               <span className="text-sm font-medium text-gray-700">
-                Total Bookings
+                {t("pages.reports.totalBookings")}
               </span>
             </div>
           </div>
@@ -147,20 +153,24 @@ export function MonthlyBookingTrendsContent({
           {/* Supporting stats */}
           <div className="flex gap-6 border-t border-gray-100 pt-3 md:border-l md:border-t-0 md:pl-6 md:pt-0">
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500">Average per Month</span>
+              <span className="text-xs text-gray-500">
+                {t("pages.reports.avgPerMonth")}
+              </span>
               <span className="text-lg font-medium text-gray-900">
                 {avgMonthly}
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500">Peak Month</span>
+              <span className="text-xs text-gray-500">
+                {t("pages.reports.peakMonth")}
+              </span>
               <span className="text-lg font-medium text-gray-900">
                 {peakMonth}
               </span>
             </div>
             <div className="flex flex-col">
               <span className="text-xs text-gray-500">
-                Trend (Last 2 Months)
+                {t("pages.reports.trendLast2")}
               </span>
               {/* Use the shared InfoTooltip so the explanation is reachable
                   via keyboard focus (the previous custom hover-only div was
@@ -176,7 +186,7 @@ export function MonthlyBookingTrendsContent({
                       : "text-gray-900"
                   )}
                 >
-                  {trendDirection}
+                  <ReportText text={trendDirection} />
                 </span>
                 {trendDelta !== null && (
                   <span
@@ -193,8 +203,12 @@ export function MonthlyBookingTrendsContent({
                   iconClassName="size-3.5"
                   content={
                     <p>
-                      {trendDescription ||
-                        "Compares the most recent month to the previous month"}
+                      <ReportText
+                        text={
+                          trendDescription ||
+                          "Compares the most recent month to the previous month"
+                        }
+                      />
                     </p>
                   }
                 />
@@ -206,7 +220,7 @@ export function MonthlyBookingTrendsContent({
 
       {/* Bar chart - proper Recharts visualization */}
       {chartSeries && chartSeries[0]?.data.length > 0 && (
-        <ChartCard title="Booking Volume by Month">
+        <ChartCard title={t("pages.reports.volumeByMonth")}>
           <div className="h-64">
             <BarChart
               series={chartSeries}
@@ -221,7 +235,7 @@ export function MonthlyBookingTrendsContent({
       <div className="overflow-hidden rounded border border-gray-200 bg-white">
         <div className="flex items-center gap-2 border-b border-gray-100 px-4 py-3 md:px-6">
           <h3 className="text-sm font-semibold text-gray-900">
-            Monthly Breakdown
+            {t("pages.reports.monthlyBreakdown")}
           </h3>
           <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
             {totalRows}
@@ -233,8 +247,8 @@ export function MonthlyBookingTrendsContent({
           emptyContent={
             <ReportEmptyState
               reason="no_data"
-              title="No trend data"
-              description="No bookings in the selected timeframe."
+              title={t("pages.reports.noTrend")}
+              description={t("pages.reports.noTrendDesc")}
             />
           }
         />

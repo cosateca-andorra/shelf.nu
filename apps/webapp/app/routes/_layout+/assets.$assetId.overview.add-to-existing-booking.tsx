@@ -1,5 +1,6 @@
 import type { Prisma } from "@prisma/client";
 import { CalendarCheck } from "lucide-react";
+import { Trans, useTranslation } from "react-i18next";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import {
   data,
@@ -252,6 +253,7 @@ export function links() {
 }
 
 export default function ExistingBooking() {
+  const { t } = useTranslation();
   const { ids, asset, assetAvailability } = useLoaderData<typeof loader>();
   const actionData = useActionData<typeof action>();
   const transition = useNavigation();
@@ -268,12 +270,8 @@ export default function ExistingBooking() {
           <CalendarCheck />
         </div>
         <div className="mb-5">
-          <h3>Add to Existing Booking</h3>
-          <div>
-            You can add an asset to Draft, Reserved, Ongoing or Overdue
-            bookings. Assets added to an ongoing booking stay available until
-            you check them out.
-          </div>
+          <h3>{t("assets.pages.addTitle")}</h3>
+          <div>{t("assets.pages.addText")}</div>
         </div>
         {ids?.map((item, i) => (
           <input
@@ -298,7 +296,7 @@ export default function ExistingBooking() {
             contentLabel="Existing Bookings"
             initialDataKey="bookings"
             countKey="bookingCount"
-            placeholder="Select a Booking"
+            placeholder={t("assets.pages.selectBooking")}
             allowClear
             closeOnSelect
             required={true}
@@ -320,11 +318,10 @@ export default function ExistingBooking() {
             }
           />
           <div className="mt-2 text-gray-500">
-            <span className="font-medium text-gray-600">Draft</span>,{" "}
-            <span className="font-medium text-gray-600">Reserved</span>,{" "}
-            <span className="font-medium text-gray-600">Ongoing</span> and{" "}
-            <span className="font-medium text-gray-600">Overdue</span> bookings
-            are visible
+            <Trans
+              i18nKey="assets.pages.visible"
+              components={{ b: <span className="font-medium text-gray-600" /> }}
+            />
           </div>
         </div>
 
@@ -342,7 +339,10 @@ export default function ExistingBooking() {
             />
             {maxQuantity != null ? (
               <p className="mt-1 text-xs text-gray-500">
-                Max available: {maxQuantity} {unitLabel}
+                {t("assets.pages.maxAvailable", {
+                  max: maxQuantity,
+                  unit: unitLabel,
+                })}
               </p>
             ) : null}
           </div>
@@ -359,7 +359,7 @@ export default function ExistingBooking() {
         <div className="mb-8"></div>
         <div className="flex gap-3">
           <Button to=".." variant="secondary" width="full" disabled={disabled}>
-            Cancel
+            {t("assets.cancel")}
           </Button>
           <Button
             type="submit"
@@ -367,7 +367,7 @@ export default function ExistingBooking() {
             width="full"
             disabled={disabled}
           >
-            Confirm
+            {t("assets.confirm")}
           </Button>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import type { RenderableTreeNodes } from "@markdoc/markdoc";
 import type { Update, UserUpdateRead } from "@prisma/client";
 import { BellIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { UpdateTimelineItem } from "./update-timeline-item";
 
 type UpdateWithParsedContent = Omit<Update, "content"> & {
@@ -14,6 +15,7 @@ interface UpdateTimelineProps {
 }
 
 export function UpdateTimeline({ updates }: UpdateTimelineProps) {
+  const { t } = useTranslation();
   if (updates.length === 0) {
     return (
       <div className="py-24 text-center">
@@ -21,11 +23,9 @@ export function UpdateTimeline({ updates }: UpdateTimelineProps) {
           <BellIcon className="size-10 text-gray-400" />
         </div>
         <h3 className="mb-2 text-xl font-semibold text-gray-900">
-          No updates yet
+          {t("pages.updates.empty.title")}
         </h3>
-        <p className="text-sm text-gray-600">
-          Check back later for the latest news and updates
-        </p>
+        <p className="text-sm text-gray-600">{t("pages.updates.empty.text")}</p>
       </div>
     );
   }

@@ -15,6 +15,7 @@
  */
 import { lazy } from "react";
 import type { ComponentProps } from "react";
+import { useTranslation } from "react-i18next";
 import type AvailabilityCalendar from "./availability-calendar";
 import { LazyLoadBoundary } from "../shared/lazy-load-boundary";
 import { Spinner } from "../shared/spinner";
@@ -23,19 +24,21 @@ const LazyCalendar = lazy(() => import("./availability-calendar"));
 
 /** Shown while the calendar chunk downloads. */
 function CalendarChunkLoading() {
+  const { t } = useTranslation();
   return (
     <div className="flex flex-col items-center gap-4 py-[300px]">
       <Spinner className="size-8" />
-      <p className="text-sm text-gray-600">Loading calendar...</p>
+      <p className="text-sm text-gray-600">{t("bookings.calendar.loading")}</p>
     </div>
   );
 }
 
 /** Shown if the calendar chunk fails to download. */
 function CalendarChunkFailed() {
+  const { t } = useTranslation();
   return (
     <p className="py-[300px] text-center text-sm text-error-500">
-      The calendar could not be loaded. Reload the page and try again.
+      {t("bookings.calendar.loadFailed")}
     </p>
   );
 }

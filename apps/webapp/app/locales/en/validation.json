@@ -1,0 +1,13 @@
+{
+  "email": "Please enter a valid email",
+  "passwordTooShort": "Password is too short. Minimum 8 characters.",
+  "passwordMin": "Your password is too short. Min 8 characters are required.",
+  "passwordMax": "Password cannot be longer than 72 characters.",
+  "passwordsMatch": "Password and confirm password must match",
+  "otpRequired": "OTP is required.",
+  "codeRequired": "Please enter the code sent to your email",
+  "domain": "Please enter a valid domain name",
+  "usernameMin": "Must be at least 4 characters long",
+  "firstNameRequired": "First name is required",
+  "lastNameRequired": "Last name is required"
+}

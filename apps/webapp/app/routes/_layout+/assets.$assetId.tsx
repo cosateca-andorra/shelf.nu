@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { BarcodeType } from "@prisma/client";
 import { PUT_BACK_IN_SERVICE_RESULT } from "@shelf/labels";
+import { Trans, useTranslation } from "react-i18next";
 import type {
   ActionFunctionArgs,
   LinksFunction,
@@ -30,6 +31,7 @@ import When from "~/components/when/when";
 import { db } from "~/database/db.server";
 import { useRecordNavigation } from "~/hooks/use-list-context";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
+import { getT } from "~/i18n.server";
 import {
   draftBookingsNote,
   reinstateMessage,
@@ -342,6 +344,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
  * @returns A redirect after deletion, or the intent's result or failure with its status
  */
 export async function action({ context, request, params }: ActionFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
   const { assetId: id } = getParams(params, z.object({ assetId: z.string() }), {
@@ -446,8 +449,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         await deleteAsset({ organizationId, id, actorUserId: userId });
 
         sendNotification({
-          title: "Asset deleted",
-          message: "Your asset has been deleted successfully",
+          title: t("assets.detail.deletedTitle"),
+          message: t("assets.detail.deletedMessage"),
           icon: { name: "trash", variant: "error" },
           senderId: authSession.userId,
         });
@@ -547,8 +550,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "QR Relinked",
-          message: "A new qr code has been linked to your asset.",
+          title: t("assets.detail.qrRelinkedTitle"),
+          message: t("assets.detail.qrRelinkedMessage"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -603,8 +606,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Reminder created",
-          message: "A reminder for you asset has been created successfully.",
+          title: t("assets.detail.reminderCreatedTitle"),
+          message: t("assets.detail.reminderCreatedMessage"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -617,7 +620,9 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
           formData,
           z.object({
             barcodeType: z.nativeEnum(BarcodeType),
-            barcodeValue: z.string().min(1, "Barcode value is required"),
+            barcodeValue: z
+              .string()
+              .min(1, "assets.validation.barcodeRequired"),
           })
         );
 
@@ -645,8 +650,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
           });
 
           sendNotification({
-            title: "Barcode added",
-            message: "Barcode has been added to your asset successfully",
+            title: t("assets.detail.barcodeAddedTitle"),
+            message: t("assets.detail.barcodeAddedMessage"),
             icon: { name: "success", variant: "success" },
             senderId: authSession.userId,
           });
@@ -701,6 +706,7 @@ export const links: LinksFunction = () => [
 ];
 
 export default function AssetDetailsPage() {
+  const { t } = useTranslation();
   const { asset } = useLoaderData<typeof loader>();
   /**
    * Where focus goes once a put-back from the Overview tab's out-of-service
@@ -711,7 +717,7 @@ export default function AssetDetailsPage() {
   const roles = useOrganizationRoles();
 
   const items = [
-    { to: "overview", content: "Overview" },
+    { to: "overview", content: t("assets.tabs.overview") },
     // The activity loader requires `note:read` and 403s without it, so a role
     // that can't read notes must not be offered the tab. Mirrors the bookings
     // detail page.
@@ -720,15 +726,15 @@ export default function AssetDetailsPage() {
       entity: PermissionEntity.note,
       action: PermissionAction.read,
     })
-      ? [{ to: "activity", content: "Activity" }]
+      ? [{ to: "activity", content: t("assets.tabs.activity") }]
       : []),
-    { to: "bookings", content: "Bookings" },
+    { to: "bookings", content: t("assets.tabs.bookings") },
     ...(userHasPermission({
       roles,
       entity: PermissionEntity.assetReminders,
       action: PermissionAction.read,
     })
-      ? [{ to: "reminders", content: "Reminders" }]
+      ? [{ to: "reminders", content: t("assets.tabs.reminders") }]
       : []),
   ];
 
@@ -758,7 +764,7 @@ export default function AssetDetailsPage() {
                 mainImageExpiration: asset.mainImageExpiration,
                 assetModel: asset.assetModel ?? null,
               }}
-              alt={`Image of ${asset.title}`}
+              alt={t("assets.imageOf", { title: asset.title })}
               className={tw(
                 "mr-4 size-14 cursor-pointer rounded border object-cover"
               )}
@@ -779,7 +785,10 @@ export default function AssetDetailsPage() {
             {/* When it left service; who did it is on the Activity tab. */}
             {asset.archivedAt ? (
               <span className="text-sm text-gray-600">
-                Archived on <DateS date={asset.archivedAt} />
+                <Trans
+                  i18nKey="assets.detail.archivedOn"
+                  components={{ date: <DateS date={asset.archivedAt} /> }}
+                />
               </span>
             ) : null}
             <OutOfServiceSince asset={asset} />

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
 import { data, redirect, useActionData, useLoaderData } from "react-router";
 import { useZorm } from "react-zorm";
@@ -13,6 +14,8 @@ import Input from "~/components/forms/input";
 import { Button } from "~/components/shared/button";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
 import { useDisabled } from "~/hooks/use-disabled";
+import { translateMessage } from "~/i18n";
+import { getT } from "~/i18n.server";
 
 import { getCategory, updateCategory } from "~/modules/category/service.server";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
@@ -34,8 +37,6 @@ export const UpdateCategoryFormSchema = z.object({
   description: z.string(),
   color: hexColorSchema,
 });
-
-const title = "Edit category";
 
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
   const authSession = context.getSession();
@@ -61,7 +62,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
 
     const colorFromServer = category.color;
 
-    const header = { title };
+    const t = getT(request);
+    const header = { title: t("pages.categories.editTitle") };
 
     return payload({ header, colorFromServer, category });
   } catch (cause) {
@@ -107,9 +109,10 @@ export async function action({ context, request, params }: LoaderFunctionArgs) {
       organizationId,
     });
 
+    const t = getT(request);
     sendNotification({
-      title: "Category Updated",
-      message: "Your category has been updated successfully",
+      title: t("pages.categories.notifications.updatedTitle"),
+      message: t("pages.categories.notifications.updatedMessage"),
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });
@@ -122,6 +125,7 @@ export async function action({ context, request, params }: LoaderFunctionArgs) {
 }
 
 export default function EditCategory() {
+  const { t } = useTranslation();
   const zo = useZorm("NewQuestionWizardScreen", UpdateCategoryFormSchema);
   const disabled = useDisabled();
 
@@ -157,8 +161,8 @@ export default function EditCategory() {
         <div className="gap-3 lg:flex lg:items-end">
           <Input
             ref={nameInputRef}
-            label="Name"
-            placeholder="Category name"
+            label={t("pages.shared.name")}
+            placeholder={t("pages.categories.form.namePlaceholder")}
             className="mb-4 lg:mb-0 lg:max-w-[180px]"
             name={zo.fields.name()}
             onChange={(e) => setPreviewName(e.target.value)}
@@ -172,8 +176,8 @@ export default function EditCategory() {
             defaultValue={category.name}
           />
           <Input
-            label="Description"
-            placeholder="Description (optional)"
+            label={t("pages.shared.description")}
+            placeholder={t("pages.shared.descriptionOptional")}
             name={zo.fields.description()}
             disabled={disabled}
             data-test-id="categoryDescription"
@@ -201,10 +205,10 @@ export default function EditCategory() {
 
         <div className="flex items-center gap-1">
           <Button variant="secondary" to="/categories" size="sm">
-            Cancel
+            {t("pages.shared.cancel")}
           </Button>
           <Button type="submit" size="sm" disabled={disabled}>
-            Update
+            {t("pages.shared.update")}
           </Button>
         </div>
       </div>
@@ -216,7 +220,7 @@ export default function EditCategory() {
       {/* Any other failure (e.g. a duplicate name) has no field to point at */}
       {actionData?.error && !nameError && !colorError ? (
         <div className="mt-3 text-sm text-error-500">
-          {actionData.error.message}
+          {translateMessage(t, actionData.error.message)}
         </div>
       ) : null}
     </Form>

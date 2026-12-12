@@ -3,6 +3,7 @@ import {
   isOutOfService,
   outOfServiceAssetsRefusal,
 } from "@shelf/labels";
+import { Trans, useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { useCanArchiveAssets } from "~/hooks/use-can-archive-assets";
 import { useCanTakeAssetsOutOfService } from "~/hooks/use-can-take-assets-out-of-service";
@@ -18,6 +19,7 @@ import type { BookLink } from "../shared/generic-add-to-bookings-actions-dropdow
 import { GenericBookActionsDropdown } from "../shared/generic-add-to-bookings-actions-dropdown";
 
 export default function BookingActionsDropdown() {
+  const { t } = useTranslation();
   const { asset } = useLoaderData<typeof loader>();
   const organization = useCurrentOrganization();
   const canReinstate = useCanArchiveAssets();
@@ -40,16 +42,18 @@ export default function BookingActionsDropdown() {
       ? {
           reason: (
             <>
-              Cannot book this asset directly because it's part of a kit. Please
-              book the{" "}
-              <Button
-                to={`/kits/${assetKit.id}`}
-                target="_blank"
-                variant="link"
-              >
-                kit
-              </Button>{" "}
-              instead.
+              <Trans
+                i18nKey="assets.booking.partOfKit"
+                components={{
+                  kit: (
+                    <Button
+                      to={`/kits/${assetKit.id}`}
+                      target="_blank"
+                      variant="link"
+                    />
+                  ),
+                }}
+              />
             </>
           ),
         }
@@ -75,7 +79,7 @@ export default function BookingActionsDropdown() {
     : availableToBook
     ? false
     : {
-        reason: "This asset has been marked as unavailable for bookings.",
+        reason: t("assets.booking.unavailable"),
       };
 
   const links = [
@@ -83,14 +87,14 @@ export default function BookingActionsDropdown() {
       indexType: "asset",
       id: asset.id,
       disabled,
-      label: "Create new booking",
+      label: t("assets.booking.createNew"),
       icon: "bookings",
       to: "overview/create-new-booking",
     },
     {
       indexType: "asset",
       id: asset.id,
-      label: "Add to existing booking",
+      label: t("assets.booking.addToExisting"),
       icon: "booking-exist",
       disabled,
       to: `overview/add-to-existing-booking`,
@@ -102,7 +106,7 @@ export default function BookingActionsDropdown() {
       <GenericBookActionsDropdown
         links={links}
         key={"asset"}
-        label={"Book"}
+        label={t("assets.booking.book")}
         disabledTrigger={disabledTrigger}
       />
     </div>

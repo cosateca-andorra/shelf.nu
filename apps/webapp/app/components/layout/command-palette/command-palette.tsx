@@ -1,6 +1,7 @@
 import type { ComponentType, SVGProps } from "react";
 import { useEffect, useMemo, useState } from "react";
 import Fuse from "fuse.js";
+import type { TFunction } from "i18next";
 import {
   CalendarIcon,
   ClipboardCheckIcon,
@@ -15,6 +16,7 @@ import {
   UserIcon,
   UserPlus2Icon,
 } from "lucide-react";
+import { Trans, useTranslation } from "react-i18next";
 import { useNavigate, useRouteLoaderData } from "react-router";
 
 import {
@@ -126,7 +128,9 @@ export type TeamMemberSearchResult = {
 
 type QuickCommand = {
   id: string;
+  /** Translation key of the command's name. */
   label: string;
+  /** Translation key of the command's one-line description. */
   description?: string;
   href: string;
   keywords?: string[];
@@ -155,24 +159,24 @@ type CommandContext = {
 const NAVIGATION_COMMANDS: QuickCommand[] = [
   {
     id: "assets",
-    label: "Assets",
-    description: "Browse and manage all assets",
+    label: "shared.palette.nav.assets.label",
+    description: "shared.palette.nav.assets.description",
     href: "/assets",
     keywords: ["inventory", "items", "equipment"],
     icon: CompassIcon,
   },
   {
     id: "kits",
-    label: "Kits",
-    description: "Browse and manage asset kits",
+    label: "shared.palette.nav.kits.label",
+    description: "shared.palette.nav.kits.description",
     href: "/kits",
     keywords: ["packages", "bundles", "collections"],
     icon: PackageIcon,
   },
   {
     id: "bookings",
-    label: "Bookings",
-    description: "View upcoming and past bookings",
+    label: "shared.palette.nav.bookings.label",
+    description: "shared.palette.nav.bookings.description",
     href: "/bookings",
     keywords: ["reservations", "schedule", "calendar"],
     icon: CalendarIcon,
@@ -181,8 +185,8 @@ const NAVIGATION_COMMANDS: QuickCommand[] = [
   },
   {
     id: "audits",
-    label: "Audits",
-    description: "View and manage inventory audits",
+    label: "shared.palette.nav.audits.label",
+    description: "shared.palette.nav.audits.description",
     href: "/audits",
     keywords: ["audits", "audit", "inventory", "check", "verify"],
     icon: ClipboardCheckIcon,
@@ -190,8 +194,8 @@ const NAVIGATION_COMMANDS: QuickCommand[] = [
   },
   {
     id: "team",
-    label: "Team",
-    description: "Manage team members and roles",
+    label: "shared.palette.nav.team.label",
+    description: "shared.palette.nav.team.description",
     href: "/settings/team/users",
     keywords: ["users", "members", "people"],
     icon: UserPlus2Icon,
@@ -200,8 +204,8 @@ const NAVIGATION_COMMANDS: QuickCommand[] = [
   },
   {
     id: "settings",
-    label: "Settings",
-    description: "Adjust organization preferences",
+    label: "shared.palette.nav.settings.label",
+    description: "shared.palette.nav.settings.description",
     href: "/settings",
     keywords: ["preferences", "configuration"],
     icon: SettingsIcon,
@@ -209,8 +213,8 @@ const NAVIGATION_COMMANDS: QuickCommand[] = [
   },
   {
     id: "home",
-    label: "Home",
-    description: "See analytics and key metrics",
+    label: "shared.palette.nav.home.label",
+    description: "shared.palette.nav.home.description",
     href: "/home",
     keywords: ["overview", "analytics", "dashboard"],
     icon: HomeIcon,
@@ -221,8 +225,8 @@ const NAVIGATION_COMMANDS: QuickCommand[] = [
 const ACTION_COMMANDS: QuickAction[] = [
   {
     id: "create-asset",
-    label: "Create asset",
-    description: "Add a new asset to your inventory",
+    label: "shared.palette.action.createAsset.label",
+    description: "shared.palette.action.createAsset.description",
     href: "/assets/new",
     keywords: ["new", "asset", "inventory"],
     icon: FilePlus2Icon,
@@ -230,8 +234,8 @@ const ACTION_COMMANDS: QuickAction[] = [
   },
   {
     id: "create-kit",
-    label: "Create kit",
-    description: "Bundle assets into a new kit",
+    label: "shared.palette.action.createKit.label",
+    description: "shared.palette.action.createKit.description",
     href: "/kits/new",
     keywords: ["new", "kit", "inventory", "collection"],
     icon: PackageIcon,
@@ -239,8 +243,8 @@ const ACTION_COMMANDS: QuickAction[] = [
   },
   {
     id: "create-booking",
-    label: "Create booking",
-    description: "Reserve assets for a new booking",
+    label: "shared.palette.action.createBooking.label",
+    description: "shared.palette.action.createBooking.description",
     href: "/bookings/new",
     keywords: ["book", "reservation", "calendar"],
     icon: CalendarIcon,
@@ -248,8 +252,8 @@ const ACTION_COMMANDS: QuickAction[] = [
   },
   {
     id: "invite-user",
-    label: "Invite user",
-    description: "Send an invite to a teammate",
+    label: "shared.palette.action.inviteUser.label",
+    description: "shared.palette.action.inviteUser.description",
     href: "/settings/team/invites",
     keywords: ["team", "user", "invite"],
     icon: UserPlus2Icon,
@@ -257,6 +261,18 @@ const ACTION_COMMANDS: QuickAction[] = [
       canInviteUsers && !isPersonalWorkspace,
   },
 ];
+
+/**
+ * Resolves a quick command's label and description keys into the current
+ * language, so search and rendering both see the words the user reads.
+ */
+function translateCommand<T extends QuickCommand>(t: TFunction, command: T): T {
+  return {
+    ...command,
+    label: t(command.label),
+    description: command.description ? t(command.description) : undefined,
+  };
+}
 
 function getShortcutLabel() {
   if (typeof navigator === "undefined") {
@@ -500,6 +516,7 @@ export function getTeamMemberHref(member: TeamMemberSearchResult) {
 
 // react-doctor:no-giant-component — deferred for follow-up refactor
 export function CommandPalette() {
+  const { t } = useTranslation();
   const { open, setOpen } = useCommandPalette();
   const navigate = useNavigate();
   const { formatDate } = useDateFormatter();
@@ -595,8 +612,8 @@ export function CommandPalette() {
     () =>
       NAVIGATION_COMMANDS.filter((nav) =>
         nav.isVisible ? nav.isVisible(commandContext) : true
-      ),
-    [commandContext]
+      ).map((nav) => translateCommand(t, nav)),
+    [commandContext, t]
   );
 
   const navigationResults = useMemo(() => {
@@ -617,8 +634,8 @@ export function CommandPalette() {
     () =>
       ACTION_COMMANDS.filter((action) =>
         action.isVisible ? action.isVisible(commandContext) : true
-      ),
-    [commandContext]
+      ).map((action) => translateCommand(t, action)),
+    [commandContext, t]
   );
 
   const actionResults = useMemo(() => {
@@ -699,26 +716,26 @@ export function CommandPalette() {
         ref={inputRef}
         value={query}
         onValueChange={setQuery}
-        placeholder="Search assets, audits, kits, bookings, locations, team members..."
+        placeholder={t("shared.palette.placeholder")}
         className="my-4 rounded border-gray-100"
       />
       <CommandList className="divide-y divide-gray-100">
         <CommandEmpty>
           {isSearching ? (
             <span className="flex items-center gap-2 text-gray-500">
-              <Spinner className="size-4" /> Searching...
+              <Spinner className="size-4" /> {t("shared.palette.searching")}
             </span>
           ) : errorMessage ? (
             <span className="text-error-600">
-              {errorMessage || "Something went wrong"}
+              {errorMessage || t("shared.palette.error")}
             </span>
           ) : (
-            "No results found"
+            t("shared.palette.noResults")
           )}
         </CommandEmpty>
 
         {assetMatches.length > 0 ? (
-          <CommandGroup heading="Assets">
+          <CommandGroup heading={t("shared.palette.groups.assets")}>
             {assetMatches.map((asset) => (
               <CommandItem
                 key={asset.id}
@@ -748,7 +765,7 @@ export function CommandPalette() {
         ) : null}
 
         {auditResults.length > 0 ? (
-          <CommandGroup heading="Audits">
+          <CommandGroup heading={t("shared.palette.groups.audits")}>
             {auditResults.map((audit) => (
               <CommandItem
                 key={audit.id}
@@ -773,7 +790,7 @@ export function CommandPalette() {
         ) : null}
 
         {kitResults.length > 0 ? (
-          <CommandGroup heading="Kits">
+          <CommandGroup heading={t("shared.palette.groups.kits")}>
             {kitResults.map((kit) => (
               <CommandItem
                 key={kit.id}
@@ -787,7 +804,8 @@ export function CommandPalette() {
                     {kit.name}
                   </span>
                   <span className="truncate text-xs text-gray-500">
-                    {kit.status} • {kit.assetCount} assets
+                    {kit.status} •{" "}
+                    {t("shared.palette.assetCount", { count: kit.assetCount })}
                     {kit.description ? ` • ${kit.description}` : ""}
                   </span>
                 </div>
@@ -797,7 +815,7 @@ export function CommandPalette() {
         ) : null}
 
         {bookingResults.length > 0 ? (
-          <CommandGroup heading="Bookings">
+          <CommandGroup heading={t("shared.palette.groups.bookings")}>
             {bookingResults.map((booking) => (
               <CommandItem
                 key={booking.id}
@@ -826,7 +844,7 @@ export function CommandPalette() {
         ) : null}
 
         {locationResults.length > 0 ? (
-          <CommandGroup heading="Locations">
+          <CommandGroup heading={t("shared.palette.groups.locations")}>
             {locationResults.map((location) => (
               <CommandItem
                 key={location.id}
@@ -840,7 +858,9 @@ export function CommandPalette() {
                     {location.name}
                   </span>
                   <span className="truncate text-xs text-gray-500">
-                    {location.assetCount} assets
+                    {t("shared.palette.assetCount", {
+                      count: location.assetCount,
+                    })}
                     {location.address ? ` • ${location.address}` : ""}
                     {location.description ? ` • ${location.description}` : ""}
                   </span>
@@ -851,7 +871,7 @@ export function CommandPalette() {
         ) : null}
 
         {teamMemberResults.length > 0 ? (
-          <CommandGroup heading="Team Members">
+          <CommandGroup heading={t("shared.palette.groups.team")}>
             {teamMemberResults.map((member) => (
               <CommandItem
                 key={member.id}
@@ -887,7 +907,7 @@ export function CommandPalette() {
         ) : null}
 
         {navigationResults.length > 0 ? (
-          <CommandGroup heading="Navigation">
+          <CommandGroup heading={t("shared.palette.groups.navigation")}>
             {navigationResults.map((command) => (
               <CommandItem
                 key={command.id}
@@ -918,7 +938,7 @@ export function CommandPalette() {
         ) : null}
 
         {actionResults.length > 0 ? (
-          <CommandGroup heading="Quick actions">
+          <CommandGroup heading={t("shared.palette.groups.actions")}>
             {actionResults.map((command) => (
               <CommandItem
                 key={command.id}
@@ -953,16 +973,18 @@ export function CommandPalette() {
         <div className="flex items-center gap-2">
           <SearchIcon className="size-4" />
           {isPersonalOrg(layoutData?.currentOrganization)
-            ? "Search across all assets, audits, kits, and locations"
-            : "Search across all assets, audits, kits, bookings, locations, and team members"}
+            ? t("shared.palette.footerPersonal")
+            : t("shared.palette.footerTeam")}
         </div>
         <CommandShortcut className={tw("bg-white")}>
           {shortcutLabel}
         </CommandShortcut>
       </div>
       <div className="border-t border-gray-100 px-4 pb-4 pt-2 text-[11px] text-gray-400">
-        <span className="font-medium text-gray-500">Keyboard tips:</span> ↑↓ to
-        navigate • ↵ to select • esc to close
+        <Trans
+          i18nKey="shared.palette.tips"
+          components={{ b: <span className="font-medium text-gray-500" /> }}
+        />
       </div>
     </CommandDialog>
   );

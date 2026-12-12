@@ -192,7 +192,7 @@ describe("resolveReminderPayloadDates end-date round-trip", () => {
     expect(thrown).not.toBeNull();
     expect(thrown?.status).toBe(400);
     expect(thrown?.additionalData.validationErrors.alertDateTime.message).toBe(
-      "Please select a date in the future"
+      "pages.reminders.validation.futureDate"
     );
   });
 
@@ -212,7 +212,7 @@ describe("resolveReminderPayloadDates end-date round-trip", () => {
     }
     expect(thrown?.status).toBe(400);
     expect(thrown?.additionalData.validationErrors.endsAt.message).toBe(
-      "End date must be on or after the reminder date"
+      "pages.reminders.validation.endsBeforeAlert"
     );
   });
 

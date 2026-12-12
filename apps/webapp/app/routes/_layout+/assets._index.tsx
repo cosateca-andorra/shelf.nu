@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type {
   ActionFunctionArgs,
   LinksFunction,
@@ -21,6 +22,7 @@ import { useSearchParams } from "~/hooks/search-params";
 import { useAssetIndexViewState } from "~/hooks/use-asset-index-view-state";
 import { useCanViewArchivedAssets } from "~/hooks/use-can-view-archived-assets";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
+import { getT } from "~/i18n.server";
 import {
   advancedModeLoader,
   simpleModeLoader,
@@ -70,6 +72,7 @@ export const links: LinksFunction = () => [
 ];
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
   try {
@@ -104,8 +107,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
         .catch((cause) => {
           throw new ShelfError({
             cause,
-            message:
-              "We can't find your user data. Please try again or contact support.",
+            message: t("assets.index.userNotFound"),
             additionalData: { userId },
             label: "Assets",
           });
@@ -129,9 +131,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       });
       throw new ShelfError({
         cause: null,
-        title: "Not allowed",
-        message:
-          "You don't have permission to access the advanced mode. We will automatically switch you back to 'simple' mode. Please reload the page.",
+        title: t("assets.index.notAllowedTitle"),
+        message: t("assets.index.advancedNotAllowed"),
         label: "Assets",
         status: 403,
         shouldBeCaptured: false,
@@ -170,6 +171,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
 }
 
 export async function action({ context, request }: ActionFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -249,8 +251,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Assets deleted",
-          message: "Your assets has been deleted successfully",
+          title: t("assets.bulk.deletedTitle"),
+          message: t("assets.bulk.deletedMessage"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -367,8 +369,10 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 
 /** The asset index's empty-state content for the current view. */
 function useAssetsEmptyState(canImportAssets: boolean) {
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   return assetsEmptyStateContent({
+    t,
     archivedView: searchParams.get("archived"),
     canImportAssets,
   });

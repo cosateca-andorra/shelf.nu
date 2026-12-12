@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { selectedBulkItemsAtom } from "~/atoms/list";
 import { useSearchParams } from "~/hooks/search-params";
 import { ALL_SELECTED_KEY, isSelectingAllItems } from "~/utils/list";
@@ -12,6 +13,7 @@ import { Spinner } from "../shared/spinner";
  * every booking the current list holds at its current filters.
  */
 export function ExportBookingsButton() {
+  const { t } = useTranslation();
   const selectedBookings = useAtomValue(selectedBulkItemsAtom);
   const disabled = selectedBookings.length === 0;
   const [isDownloading, setIsDownloading] = useState(false);
@@ -19,9 +21,13 @@ export function ExportBookingsButton() {
   const list = useBookingsList();
 
   const allSelected = isSelectingAllItems(selectedBookings);
-  const title = `Export selection ${
-    disabled ? "" : allSelected ? "(All)" : `(${selectedBookings.length})`
-  }`;
+  const title = t("bookings.list.exportSelection", {
+    suffix: disabled
+      ? ""
+      : allSelected
+      ? t("bookings.list.exportAll")
+      : `(${selectedBookings.length})`,
+  });
 
   /** Get the bookingsIds from the atom and add them to bookingsIds search param */
   const bookingsIds = selectedBookings.map((booking) => booking.id);
@@ -77,7 +83,7 @@ export function ExportBookingsButton() {
       title={title}
       disabled={
         disabled
-          ? { reason: "You must select at least 1 booking to export" }
+          ? { reason: t("bookings.list.exportMustSelect") }
           : isDownloading
       }
     >

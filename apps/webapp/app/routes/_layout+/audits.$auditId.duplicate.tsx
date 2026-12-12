@@ -17,6 +17,7 @@ import { data, redirect } from "react-router";
 import { z } from "zod";
 import { DuplicateAuditDialog } from "~/components/audit/duplicate-audit-dialog";
 import { db } from "~/database/db.server";
+import { getT } from "~/i18n.server";
 import { sendAuditAssignedEmails } from "~/modules/audit/assignment-emails.server";
 import {
   DUPLICATE_AUDIT_ALLOWED_STATUSES,
@@ -149,6 +150,7 @@ export async function loader({ request, context, params }: LoaderFunctionArgs) {
  * @returns Redirect to the new audit on success, or an error payload.
  */
 export async function action({ request, context, params }: ActionFunctionArgs) {
+  const t = getT(request);
   const { userId } = context.getSession();
   const { auditId } = getParams(params, paramsSchema);
 
@@ -179,7 +181,7 @@ export async function action({ request, context, params }: ActionFunctionArgs) {
       title: "Audit duplicated",
       senderId: userId,
       icon: { name: "success", variant: "success" },
-      message: `Audit "${newSession.name}" has been created.`,
+      message: t("audits.route.duplicatedMessage", { name: newSession.name }),
     });
 
     return redirect(`/audits/${newSession.id}/overview`);

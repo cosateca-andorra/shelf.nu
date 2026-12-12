@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "~/components/shared/button";
 import { Spinner } from "~/components/shared/spinner";
 
@@ -14,10 +15,11 @@ function DevicesPermissionContent({
   error: Error | null;
   onRequestPermissions: () => void | Promise<void>;
 }) {
+  const { t } = useTranslation();
   if (!error) {
     return (
       <>
-        <Spinner /> Waiting for permission to access camera/s.
+        <Spinner /> {t("scanner.camera.waiting")}
       </>
     );
   }
@@ -25,10 +27,7 @@ function DevicesPermissionContent({
   if (error.name === "NotAllowedError") {
     return (
       <>
-        <p>
-          Permissions have been denied. You need to allow shelf to use your
-          device's camera to scan QR codes.
-        </p>
+        <p>{t("scanner.camera.denied")}</p>
         <Button
           type="button"
           variant="secondary"
@@ -38,19 +37,14 @@ function DevicesPermissionContent({
           className="mt-4"
         >
           {/* NOTE: this doesnt work in chrome or firefox on the web, only on mobile. Only tested on iPhone */}
-          Request permissions again
+          {t("scanner.camera.requestAgain")}
         </Button>
       </>
     );
   }
 
   if (error.name === "NotFoundError") {
-    return (
-      <p>
-        No media devices found. Please ensure you have a camera connected to
-        your device.
-      </p>
-    );
+    return <p>{t("scanner.camera.notFound")}</p>;
   }
 
   return <>{error.message}</>;

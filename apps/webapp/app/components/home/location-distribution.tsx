@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import type { loader } from "~/routes/_layout+/home";
 import { ClickableTr } from "../dashboard/clickable-tr";
@@ -12,6 +13,7 @@ type LocationItem = ReturnType<
 
 export default function LocationDistribution() {
   const { locationDistribution } = useLoaderData<typeof loader>();
+  const { t } = useTranslation();
 
   const maxCount =
     locationDistribution.length > 0
@@ -22,7 +24,7 @@ export default function LocationDistribution() {
     <div className="flex h-full flex-col rounded border border-gray-200 bg-white">
       <div className="flex items-center justify-between border-b px-4 py-3 md:px-6">
         <span className="text-[14px] font-semibold text-gray-900">
-          Top locations
+          {t("pages.home.locations.title")}
         </span>
         <div className="flex items-center gap-2">
           <Button
@@ -30,7 +32,7 @@ export default function LocationDistribution() {
             variant="block-link-gray"
             className="!mt-0 text-xs"
           >
-            View all
+            {t("pages.home.viewAll")}
           </Button>
         </div>
       </div>
@@ -49,8 +51,9 @@ export default function LocationDistribution() {
                         {loc.locationName}
                       </span>
                       <span className="text-xs text-gray-500">
-                        {loc.assetCount} asset
-                        {loc.assetCount !== 1 ? "s" : ""}
+                        {t("pages.home.assetCount", {
+                          count: loc.assetCount,
+                        })}
                       </span>
                     </div>
                     <div className="h-1.5 w-full rounded-full bg-gray-100">
@@ -72,10 +75,10 @@ export default function LocationDistribution() {
       ) : (
         <div className="flex flex-1 items-center justify-center p-4">
           <DashboardEmptyState
-            text="No locations assigned"
-            subText="Assign locations to assets to see distribution here."
+            text={t("pages.home.locations.emptyTitle")}
+            subText={t("pages.home.locations.emptyText")}
             ctaTo="/locations"
-            ctaText="Manage locations"
+            ctaText={t("pages.home.locations.emptyCta")}
           />
         </div>
       )}

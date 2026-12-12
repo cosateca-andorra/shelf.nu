@@ -2,6 +2,7 @@ import {
   kitsWithOutOfServiceAssetsRefusal,
   kitWithoutActiveAssetsReason,
 } from "@shelf/labels";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import type { BookLink } from "~/components/shared/generic-add-to-bookings-actions-dropdown";
 import { GenericBookActionsDropdown } from "~/components/shared/generic-add-to-bookings-actions-dropdown";
@@ -12,6 +13,7 @@ import type { loader } from "~/routes/_layout+/kits.$kitId";
 import { isPersonalOrg } from "~/utils/organization";
 
 export default function BookingActionsDropdown() {
+  const { t } = useTranslation();
   const { kit, archivedMemberCount } = useLoaderData<typeof loader>();
   const organization = useCurrentOrganization();
   const canPutBack = useCanTakeAssetsOutOfService();
@@ -56,8 +58,7 @@ export default function BookingActionsDropdown() {
         }
       : someAssetIsNotAvailable
       ? {
-          reason:
-            "Some assets in this kit have been marked as unavailable for bookings.",
+          reason: t("kits.booking.someUnavailable"),
         }
       : false;
 
@@ -66,14 +67,14 @@ export default function BookingActionsDropdown() {
       indexType: "kit",
       id: kit.id,
       disabled,
-      label: "Create new booking",
+      label: t("kits.booking.createNew"),
       icon: "bookings",
       to: "assets/create-new-booking",
     },
     {
       indexType: "kit",
       id: kit.id,
-      label: "Add to existing booking",
+      label: t("kits.booking.addToExisting"),
       icon: "booking-exist",
       disabled,
       to: `/kits/${kit.id}/assets/add-to-existing-booking`,
@@ -85,7 +86,7 @@ export default function BookingActionsDropdown() {
       <GenericBookActionsDropdown
         links={links}
         key={"kit"}
-        label={"Book"}
+        label={t("kits.booking.book")}
         disabledTrigger={disabledTrigger}
       />
     </div>

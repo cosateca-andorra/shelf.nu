@@ -1,0 +1,799 @@
+{
+  "home": {
+    "viewAll": "View all",
+    "goToAssets": "Go to assets",
+    "createAsset": "Create an asset",
+    "noAssetsYet": "No assets yet",
+    "assetCount_one": "{{count}} asset",
+    "assetCount_other": "{{count}} assets",
+    "due": "Due <date/>",
+    "activeBookings": {
+      "title": "Active bookings",
+      "teaserHeadline": "See who has what, live",
+      "teaserDescription": "Track every checked-out asset in real time and know exactly when it's coming back.",
+      "emptyTitle": "No active bookings",
+      "emptyText": "Checked-out bookings will appear here."
+    },
+    "overdueBookings": {
+      "title": "Overdue bookings",
+      "teaserHeadline": "Never lose track of returns",
+      "teaserDescription": "Get instant visibility into overdue checkouts and keep your team accountable.",
+      "emptyTitle": "No overdue bookings",
+      "emptyText": "All bookings are on track."
+    },
+    "upcomingBookings": {
+      "title": "Upcoming bookings",
+      "teaserHeadline": "Schedule & track checkouts",
+      "teaserDescription": "Reserve assets ahead of time and never double-book equipment again.",
+      "emptyTitle": "No planned bookings",
+      "emptyText": "Bookings with Reserved status will appear here.",
+      "emptyCta": "Create a booking"
+    },
+    "upcomingReminders": {
+      "title": "Upcoming reminders",
+      "recurring": "Recurring reminder",
+      "emptyTitle": "No upcoming reminders",
+      "emptyText": "Asset reminders you set will appear here."
+    },
+    "locations": {
+      "title": "Top locations",
+      "emptyTitle": "No locations assigned",
+      "emptyText": "Assign locations to assets to see distribution here.",
+      "emptyCta": "Manage locations"
+    },
+    "growth": {
+      "title": "Asset growth",
+      "period": "12 months",
+      "emptyText": "Create assets to see your growth trend here."
+    },
+    "kpi": {
+      "totalAssets": "Total assets",
+      "teamMembers": "Team members"
+    },
+    "teaser": {
+      "createTeamWorkspace": "Create a Team workspace"
+    },
+    "status": {
+      "title": "Assets by status",
+      "viewAssets": "View {{status}} assets",
+      "emptyText": "Add assets to see their status distribution here."
+    },
+    "custodians": {
+      "title": "Top custodians",
+      "teaserHeadline": "Track who has what",
+      "teaserDescription": "Add non-registered members to assign asset custody, or create a Team workspace to invite users with full access.",
+      "teaserCta": "Add a member",
+      "teaserSecondary": "Or create a Team workspace →",
+      "emptyTitle": "No assets in custody",
+      "emptyText": "Assign custody of assets to team members to track who has what.",
+      "profileAlt": "{{name}}'s profile",
+      "assetCount_one": "{{count}} Asset",
+      "assetCount_other": "{{count}} Assets"
+    },
+    "inventory": {
+      "title": "Inventory value",
+      "valueKnown": "Value Known",
+      "knownOfTotal": "{{known}}/{{total}} assets",
+      "emptyTitle": "No asset values yet",
+      "emptyText": "Add valuations to your assets to see your total inventory value here."
+    },
+    "newest": {
+      "title": "Newest assets",
+      "emptyText": "Create your first asset to start building your inventory.",
+      "imageAlt": "Image of {{title}}"
+    },
+    "checklist": {
+      "welcome": "Welcome",
+      "subheading": "Complete all tasks to unlock your dashboard.",
+      "learnMore": "Learn more",
+      "skip": "Skip tour, continue to dashboard",
+      "organized": {
+        "title": "Stay organized",
+        "text": "Organizing your assets improves overview and unlocks the power of our filters and search bar."
+      },
+      "asset": {
+        "title": "Create your first asset",
+        "text": "Each asset gets it’s own encrypted QR tag.",
+        "cta": "New asset"
+      },
+      "import": {
+        "title": "Import your assets",
+        "text": "Upload the spreadsheet you use today. Shelf matches its columns for you to review.",
+        "cta": "Import a spreadsheet"
+      },
+      "category": {
+        "title": "Create a custom category",
+        "text": "View, edit or delete our default categories and build your own.",
+        "cta": "New category"
+      },
+      "tag": {
+        "title": "Create a tag",
+        "text": "Tags are small pieces of information that can be added to assets.",
+        "cta": "New tag"
+      },
+      "team": {
+        "title": "Team, custody and bookings",
+        "text": "Assign custody to your team members. Consider upgrading to Team to invite other users to your workspace."
+      },
+      "member": {
+        "title": "Add a team member",
+        "text": "Track who has custody over an asset by adding your team members to shelf.",
+        "cta": "New team member"
+      },
+      "custody": {
+        "title": "Assign custody over an asset",
+        "text": "View, edit or delete our default categories and build your own."
+      },
+      "customize": {
+        "title": "Customize your experience",
+        "text": "Optimize your workflow and use Shelf in way that works for you and your organizations."
+      },
+      "field": {
+        "title": "Create a custom field",
+        "text": "Improve your asset database with custom field types.",
+        "cta": "New custom field"
+      }
+    }
+  },
+  "shared": {
+    "actions": "Actions",
+    "description": "Description",
+    "name": "Name",
+    "descriptionOptional": "Description (optional)",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "deleting": "Deleting...",
+    "create": "Create",
+    "creating": "Creating...",
+    "update": "Update",
+    "close": "Close"
+  },
+  "tags": {
+    "newAria": "new tag",
+    "newButton": "New tag",
+    "newTitle": "New Tag",
+    "editTitle": "Edit Tag",
+    "empty": {
+      "title": "No tags yet",
+      "text": "Tags let you label assets with flexible keywords. Create tags to add custom metadata to your inventory.",
+      "cta": "Create your first tag"
+    },
+    "useForLabel": "Use for",
+    "item": {
+      "title": "Tag: {{name}}",
+      "viewAssets": "View the assets tagged {{name}}",
+      "viewBookings": "View the bookings tagged {{name}}"
+    },
+    "useFor": {
+      "ALL": "All",
+      "ASSET": "Asset",
+      "BOOKING": "Booking"
+    },
+    "filter": {
+      "aria": "Filter by usage",
+      "placeholder": "Filter by status"
+    },
+    "quick": {
+      "edit": "Edit tag",
+      "delete": "Delete tag"
+    },
+    "searching": "Searching...",
+    "searchFailed": "Could not search tags",
+    "form": {
+      "namePlaceholder": "Tag name",
+      "useForPlaceholder": "Select use for",
+      "useForTooltip": "When no specific entry is selected, this tag will be available for all entries."
+    },
+    "bulkDelete": {
+      "title_one": "Delete {{count}} tag",
+      "title_other": "Delete {{count}} tags",
+      "description_one": "This permanently deletes {{count}} tag and removes them from every asset and booking that has them. The assets and bookings are kept. This cannot be undone.",
+      "description_other": "This permanently deletes {{count}} tags and removes them from every asset and booking that has them. The assets and bookings are kept. This cannot be undone."
+    },
+    "delete": {
+      "title": "Delete {{name}}",
+      "usedBy": "This tag is on {{usage}}. It is removed from them; they are kept. This cannot be undone.",
+      "unused": "This permanently deletes the tag. This cannot be undone.",
+      "usageAssets_one": "{{count}} asset",
+      "usageAssets_other": "{{count}} assets",
+      "usageBookings_one": "{{count}} booking",
+      "usageBookings_other": "{{count}} bookings",
+      "usageJoin": "{{first}} and {{last}}"
+    },
+    "notifications": {
+      "deletedTitle": "Tag deleted",
+      "deletedMessage": "Your tag has been deleted successfully",
+      "createdTitle": "Tag created",
+      "createdMessage": "Your tag has been created successfully",
+      "updatedTitle": "Tag Updated",
+      "updatedMessage": "Your tag has been updated successfully"
+    }
+  },
+  "categories": {
+    "newAria": "new category",
+    "newButton": "New category",
+    "newTitle": "New category",
+    "editTitle": "Edit category",
+    "empty": {
+      "title": "No categories yet",
+      "text": "Categories help you organize assets by type. Create categories to group and filter your inventory.",
+      "cta": "Create your first category"
+    },
+    "noCategories": "You don't seem to have any categories yet.",
+    "search": "Search categories",
+    "item": {
+      "title": "Category: {{name}}",
+      "viewAssets_one": "View {{count}} asset in {{name}}",
+      "viewAssets_other": "View {{count}} assets in {{name}}"
+    },
+    "quick": {
+      "edit": "Edit category",
+      "delete": "Delete category"
+    },
+    "form": {
+      "namePlaceholder": "Category name"
+    },
+    "bulkDelete": {
+      "title_one": "Delete {{count}} category",
+      "title_other": "Delete {{count}} categories",
+      "description_one": "This permanently deletes {{count}} category. Assets and kits in them are left without a category, and a custom field limited to these categories only will show on every asset. This cannot be undone.",
+      "description_other": "This permanently deletes {{count}} categories. Assets and kits in them are left without a category, and a custom field limited to these categories only will show on every asset. This cannot be undone."
+    },
+    "delete": {
+      "title": "Delete {{name}}",
+      "usedBy": "This category is used by {{usage}}. They are kept, without this category.{{note}} This cannot be undone.",
+      "customFieldNote": "A custom field limited to only this category will then show on every asset.",
+      "unused": "This permanently deletes the category. This cannot be undone.",
+      "usageAssets_one": "{{count}} asset",
+      "usageAssets_other": "{{count}} assets",
+      "usageKits_one": "{{count}} kit",
+      "usageKits_other": "{{count}} kits",
+      "usageCustomFields_one": "{{count}} custom field",
+      "usageCustomFields_other": "{{count}} custom fields",
+      "usageAssetModels_one": "{{count}} asset model",
+      "usageAssetModels_other": "{{count}} asset models",
+      "usageJoin": "{{list}} and {{last}}"
+    },
+    "notifications": {
+      "deletedTitle": "Category deleted",
+      "deletedMessage": "Your category has been deleted successfully",
+      "createdTitle": "Category created",
+      "createdMessage": "Your category has been created successfully",
+      "updatedTitle": "Category Updated",
+      "updatedMessage": "Your category has been updated successfully"
+    }
+  },
+  "reminders": {
+    "createHint": "To create a new reminder, navigate to the asset of your choice and use <b>{{action}}</b>",
+    "createHintAction": "Actions > Set Reminder",
+    "search": {
+      "label": "Search reminders",
+      "tooltip": "Search reminders by reminder name, message, asset name or team member name. Separate your keywords by a comma(,) to search with OR condition. For example: searching 'Laptop, maintenance' will find reminders matching any of these terms."
+    },
+    "empty": {
+      "forAsset": "No reminders for this asset",
+      "none": "No reminders created yet.",
+      "prompt": "What are you waiting for? Create your first <reminder>reminder</reminder> now!"
+    },
+    "sort": {
+      "name": "Name",
+      "alertDateTime": "Alert Time",
+      "createdAt": "Date Created",
+      "updatedAt": "Date Updated"
+    },
+    "columns": {
+      "message": "Message",
+      "asset": "Asset",
+      "alertDate": "Alert Date",
+      "status": "Status",
+      "users": "Users"
+    },
+    "status": {
+      "pending": "Pending",
+      "sending": "Sending",
+      "sent": "Reminder sent",
+      "paused": "Paused",
+      "notSent": "Not sent"
+    },
+    "actions": {
+      "edit": "Edit",
+      "editAria": "Edit Reminder"
+    },
+    "delete": {
+      "title": "Delete {{name}}",
+      "description": "Are you sure you want to delete this reminder? This action cannot be undone."
+    },
+    "teamMembers": {
+      "removed": "This team member has been removed from the workspace. As a fallback the reminder email will be sent to the workspace Owner. You can always edit the reminder to assign it to a different user.",
+      "find": "Find team members"
+    },
+    "validation": {
+      "nameRequired": "Please enter name.",
+      "messageRequired": "Please enter message.",
+      "futureDate": "Please select a date in the future",
+      "teamMemberRequired": "Please select at least one team member",
+      "endsBeforeAlert": "End date must be on or after the reminder date"
+    },
+    "notifications": {
+      "updatedTitle": "Reminder updated",
+      "updatedMessage": "Your asset reminder has been updated successfully",
+      "deletedTitle": "Reminder deleted",
+      "deletedMessage": "Your asset reminder has been deleted successfully"
+    },
+    "dialog": {
+      "title": "Set Reminder",
+      "subtitle": "Notify you and / or others via email about this asset.",
+      "namePlaceholder": "Enter name of reminder",
+      "message": "Message",
+      "messagePlaceholder": "Enter description...",
+      "messageHint": "This will show in the reminder mail that gets sent to selected team member(s). Curious about the reminder mail? <sample>See a sample</sample>.",
+      "date": "Reminder Date",
+      "dateHint": "We will send the reminder at this date/time.",
+      "selectTeamMembers": "Select team member(s)",
+      "confirm": "Confirm"
+    },
+    "repeat": {
+      "label": "Repeat",
+      "never": "Never",
+      "hint": "Automatically send this reminder again on a schedule.",
+      "premium": "Recurring reminders are a premium feature. <upgrade>Upgrade your plan</upgrade> to send reminders on a schedule.",
+      "endsFixed": "{{error}} (this reminder's end date is fixed on your current plan)",
+      "endsOn": "Ends on (optional)",
+      "endsHint": "Leave empty to repeat until the reminder is deleted.",
+      "presets": {
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "biweekly": "Every 2 weeks",
+        "monthly": "Monthly",
+        "quarterly": "Every 3 months",
+        "semiannually": "Every 6 months",
+        "yearly": "Yearly"
+      },
+      "custom": {
+        "DAY_one": "Every day",
+        "DAY_other": "Every {{count}} days",
+        "WEEK_one": "Every week",
+        "WEEK_other": "Every {{count}} weeks",
+        "MONTH_one": "Every month",
+        "MONTH_other": "Every {{count}} months",
+        "YEAR_one": "Every year",
+        "YEAR_other": "Every {{count}} years"
+      },
+      "descriptions": {
+        "never": "Send this reminder once",
+        "daily": "Every day at the reminder's time",
+        "weekly": "Every week on the same weekday",
+        "biweekly": "Every other week on the same weekday",
+        "monthly": "Every month on the same day (the 29th to 31st can move earlier)",
+        "quarterly": "Every 3 months on the same day (the 29th to 31st can move earlier)",
+        "semiannually": "Every 6 months on the same day (the 29th to 31st can move earlier)",
+        "yearly": "Every year on the same date (Feb 29 moves to Feb 28)"
+      }
+    }
+  },
+  "issues": {
+    "subheading": "Issues members reported on assets with <b>{{action}}</b>. Mark an issue resolved once it is dealt with.",
+    "subheadingAction": "Actions > Report an issue",
+    "search": {
+      "label": "Search issues",
+      "tooltip": "Search by the issue text or the asset name. Separate your keywords by a comma(,) to search with OR condition, up to 5 keywords. Put a keyword in double quotes, like \"Lens\", to find only an exact match."
+    },
+    "validation": {
+      "missing": "The issue is missing."
+    },
+    "status": {
+      "markedResolved": "Issue marked resolved.",
+      "alreadyResolved": "This issue was already resolved.",
+      "reopened": "Issue reopened.",
+      "alreadyOpen": "This issue was already open.",
+      "updateFailed": "The issue could not be updated. Try again.",
+      "reopen": "Reopen",
+      "markResolved": "Mark resolved",
+      "buttonAria": "{{action}}: issue on {{asset}}"
+    },
+    "filter": {
+      "aria": "Filter by status",
+      "open": "Open",
+      "resolved": "Resolved",
+      "all": "All issues"
+    },
+    "formerMember": "Former member",
+    "empty": {
+      "open": {
+        "title": "No open issues",
+        "text": "When a member uses Report an issue on an asset, the issue shows up here until someone marks it resolved."
+      },
+      "resolved": {
+        "title": "No resolved issues",
+        "text": "Issues you mark resolved are kept here."
+      },
+      "all": {
+        "title": "No issues yet",
+        "text": "Members report an issue from an asset's Actions menu. Their issues are listed here."
+      }
+    },
+    "columns": {
+      "issue": "Issue",
+      "asset": "Asset",
+      "reportedBy": "Reported by",
+      "reported": "Reported",
+      "status": "Status",
+      "action": "Action"
+    },
+    "openHint": "Opens the full issue on {{asset}}",
+    "dialog": {
+      "title": "Issue",
+      "reportedOn": "Reported on <strong>{{asset}}</strong>",
+      "details": "Issue details",
+      "resolvedBy": "by {{name}}, ",
+      "whatIsWrong": "What is wrong"
+    }
+  },
+  "updates": {
+    "title": "Latest Updates",
+    "new": "New",
+    "learnMore": "Learn more",
+    "learnMoreAbout": "Learn more about {{title}}",
+    "empty": {
+      "title": "No updates yet",
+      "text": "Check back later for the latest news and updates"
+    }
+  },
+  "reports": {
+    "totalActivities": "Total Activities",
+    "assignments": "Assignments",
+    "checkInOuts": "Check-ins/outs",
+    "mostActiveAsset": "Most Active Asset",
+    "activityTypes": "Activity types:",
+    "legend": {
+      "created": "Asset created",
+      "updated": "Updated / Moved",
+      "custody": "Custody changed",
+      "checkedOut": "Checked out",
+      "checkedIn": "Checked in",
+      "archived": "Archived / Reinstated",
+      "outOfService": "Out of service",
+      "backInService": "Back in service"
+    },
+    "recentActivity": "Recent Activity",
+    "noActivity": "No activity",
+    "noActivityDesc": "No asset activity recorded in this timeframe.",
+    "totalAssets": "Total Assets",
+    "acrossCatLoc": "Across {{categories}} categories, {{locations}} locations",
+    "totalValue": "Total Value",
+    "byCategory": "By Category",
+    "noCategories": "No categories defined",
+    "byLocation": "By Location",
+    "noLocations": "No locations defined",
+    "byStatus": "By Status",
+    "noStatus": "No status data",
+    "byAssetModel": "By Asset Model",
+    "noAssetModels": "No asset models defined",
+    "notInUse": "Not in use",
+    "assigned": "Assigned",
+    "assets": "Assets",
+    "noAssets": "No assets",
+    "inventoryEmpty": "Your inventory is empty.",
+    "averageUsage": "average usage",
+    "totalBookingDays": "Total Booking Days",
+    "howCalculated": "How it's calculated:",
+    "utilizationHelp": "For individual assets, usage rate = days booked ÷ days in the period × 100. For quantity-tracked pools, Days Booked counts booked time in the period, rounded up to whole days, while usage rate weights booked unit-days against historical pool capacity so the rate tops out at 100%.",
+    "assetUsageRates": "Asset Usage Rates",
+    "noUsage": "No usage data",
+    "noUsageDesc": "No booking activity to calculate usage rates.",
+    "dueSoon": "Due Soon",
+    "endingNext3": "Bookings ending in the next 3 days",
+    "allClear": "All clear!",
+    "noRisk": "No bookings at risk of becoming overdue",
+    "endingToday": "Ending Today",
+    "endingTomorrow": "Ending Tomorrow",
+    "ending23": "Ending in 2-3 Days",
+    "noCustodian": "No custodian",
+    "assetCount_one": "{{count}} asset",
+    "assetCount_other": "{{count}} assets",
+    "due": "Due",
+    "viewAll_one": "View all {{count}} bookings →",
+    "viewAll_other": "View all {{count}} bookings →",
+    "cancelled": "Cancelled",
+    "notScanned": "Not scanned",
+    "completionRate": "Completion Rate",
+    "auditsCompleted_one": "{{completed}} of {{count}} audit completed",
+    "auditsCompleted_other": "{{completed}} of {{count}} audits completed",
+    "overdue": "Overdue",
+    "assetsMissing": "Assets Missing",
+    "auditSessions": "Audit Sessions",
+    "noAudits": "No audits found",
+    "noAuditsDesc": "No audit sessions were created in the selected timeframe.",
+    "lateBy": "{{value}} late",
+    "earlyBy": "{{value}} early",
+    "bookingDetails": "Booking Details",
+    "noBookings": "No bookings found",
+    "noBookingsDesc": "No bookings match the current filters.",
+    "noCompleted": "No completed bookings yet",
+    "returnBreakdown": "Return Breakdown",
+    "onTimeLower": "on-time",
+    "lateLower": "late",
+    "totalCompletions_one": "{{count}} total completions",
+    "totalCompletions_other": "{{count}} total completions",
+    "onTimeRate": "On-Time Return Rate",
+    "vs": "vs {{label}}",
+    "sameAs": "Same as {{label}}",
+    "noCompletedPeriod": "No completed bookings in period",
+    "returnedLate": "{{late}} of {{total}} bookings returned late",
+    "onTime": "On-time",
+    "late": "Late",
+    "total": "Total",
+    "complianceHelp": "{{onTime}} on-time ÷ {{total}} total = {{rate}}% (rounded to nearest whole number). Bookings with a due date in this period are counted: completed and archived bookings are \"on-time\" if returned within 15 minutes of the scheduled end; overdue bookings always count as late.",
+    "noCompletedThis": "No completed bookings in this period.",
+    "notEnoughPeriods": "Not enough periods with data to show trend.",
+    "complianceTrend": "Compliance Trend",
+    "noCompletions": "No completions",
+    "completions_one": "{{count}} completions",
+    "completions_other": "{{count}} completions",
+    "improving": "Improving",
+    "declining": "Declining",
+    "stable": "Stable",
+    "days_one": "{{count}} days",
+    "days_other": "{{count}} days",
+    "dayWord_one": "days",
+    "dayWord_other": "days",
+    "currentlyAssigned": "Assets Currently Assigned",
+    "acrossMembers_one": "Across {{count}} team member",
+    "acrossMembers_other": "Across {{count}} team members",
+    "avgTenure": "Avg. Tenure",
+    "currentAssignments": "Current Assignments",
+    "noAssigned": "No assets assigned",
+    "noAssignedDesc": "No assets are currently assigned to team members.",
+    "totalLower": "total",
+    "showLess": "Show less",
+    "more": "+{{count}} more",
+    "clearAllFilters": "Clear all filters",
+    "ignoredFilters_one": "1 filter in this link no longer exists and was left out.",
+    "ignoredFilters_other": "{{count}} filters in this link no longer exist and were left out.",
+    "customField": "Custom field",
+    "backToFields": "Back to fields",
+    "noFields": "No fields found",
+    "loadingValues": "Loading values...",
+    "valuesFailed": "Could not load the values for this field.",
+    "noValues": "No values found",
+    "exactValue": "Showing the most common values. Type an exact value:",
+    "status": "Status",
+    "filterByStatus": "Filter by status",
+    "unusedAssets": "Unused Assets",
+    "ofInventory": "{{percent}}% of inventory",
+    "noIdle": "No idle assets",
+    "noIdleDesc": "All your assets have been used within the selected threshold{{timeframe}}.",
+    "unusedFor": "Unused for:",
+    "totalBookings": "Total Bookings",
+    "avgPerMonth": "Average per Month",
+    "peakMonth": "Peak Month",
+    "trendLast2": "Trend (Last 2 Months)",
+    "volumeByMonth": "Booking Volume by Month",
+    "monthlyBreakdown": "Monthly Breakdown",
+    "noTrend": "No trend data",
+    "noTrendDesc": "No bookings in the selected timeframe.",
+    "assetsOutstanding_one": "Asset Outstanding",
+    "assetsOutstanding_other": "Assets Outstanding",
+    "acrossOverdue_one": "across {{count}} overdue booking",
+    "acrossOverdue_other": "across {{count}} overdue bookings",
+    "allOnTime": "All assets returned on time",
+    "longestOverdue": "Longest Overdue",
+    "overdueBookings": "Overdue Bookings",
+    "noWaiting": "No items waiting",
+    "allReturned": "All items have been returned on schedule.",
+    "clearFilters": "Clear filters",
+    "noResultsPage": "No results on this page",
+    "pastEnd": "This page is past the end of the {{count}} matching results.",
+    "goToPage1": "Go to page 1",
+    "notImplemented": "Report not implemented",
+    "notSupported": "This report type is not yet supported.",
+    "filterBy": "Filter by",
+    "category": "Category",
+    "filterByCategory": "Filter by category",
+    "searchCategories": "Search categories",
+    "location": "Location",
+    "filterByLocation": "Filter by location",
+    "searchLocations": "Search locations",
+    "custodian": "Custodian",
+    "filterByCustodian": "Filter by custodian",
+    "searchMembers": "Search team members",
+    "assetModel": "Asset model",
+    "filterByAssetModel": "Filter by asset model",
+    "searchAssetModels": "Search asset models",
+    "updating": "Updating...",
+    "prevPage": "Go to previous page",
+    "nextPage": "Go to next page",
+    "pageOf": "Page <b>{{page}}</b> of <b>{{total}}</b>",
+    "title": "Reports",
+    "loading": "Loading...",
+    "computedIn": "Computed in {{ms}}ms",
+    "previousPage": "Previous page",
+    "nextPageShort": "Next page",
+    "customRange": "Custom range",
+    "dayCount_one": "{{count}} day",
+    "dayCount_other": "{{count}} days",
+    "subHeading": "Track and analyze your asset management operations",
+    "comingSoon": "Coming soon",
+    "avgDuration": "Avg Duration",
+    "avgDurationHelpAsset": "<b>Average booking duration</b> — How long this asset is typically kept per booking. Calculated as total days booked ÷ number of bookings.",
+    "avgDurationHelpKit": "<b>Average booking duration</b> — How long this kit is typically kept per booking. Calculated as total days booked ÷ number of bookings.",
+    "viewBookingsAsset": "View all bookings for this asset",
+    "viewBookingsKit": "View all bookings for this kit",
+    "assetsBooked_one": "{{count}} assets booked",
+    "assetsBooked_other": "{{count}} assets booked",
+    "kitsBooked_one": "{{count}} kits booked",
+    "kitsBooked_other": "{{count}} kits booked",
+    "avgPerAsset": "Avg per Asset",
+    "avgPerKit": "Avg per Kit",
+    "mostBooked": "Most Booked",
+    "imageOf": "Image of {{name}}",
+    "topBooking_one": "{{count}} booking · #1 most booked",
+    "topBooking_other": "{{count}} bookings · #1 most booked",
+    "understanding": "Understanding this report:",
+    "assetsReportHelp": "Shows which assets are booked most frequently during <b>{{period}}</b>. <i>Total Days</i> = cumulative booking days. <i>Avg Duration</i> = typical booking length per checkout. Use longer timeframes (30+ days) for meaningful duration trends.",
+    "kitsReportHelp": "Shows which kits are booked most frequently during <b>{{period}}</b>. A kit counts once per booking it appears in (kits are booked as a whole unit). <i>Total Days</i> = cumulative booking days. <i>Avg Duration</i> = typical booking length per checkout. Category and location reflect each kit's current settings. Counts confirmed bookings in the period (reserved through completed, plus archived) and excludes drafts and cancellations, so this can differ from a kit's all-time bookings list.",
+    "topAssets": "Top Assets",
+    "topKits": "Top Kits",
+    "noBookingData": "No booking data",
+    "noAssetsBooked": "No assets have been booked within the selected timeframe.",
+    "noKitsBooked": "No kits have been booked within the selected timeframe.",
+    "unlockIntro": "See how your equipment is used, booked and held, across bookings, assets and custody.",
+    "upgrade": "Upgrade",
+    "askOwner": "Ask the workspace owner to upgrade.",
+    "stayAvailable": "Your asset list, filters and counts stay available on every plan.",
+    "exportComplete": "Export complete",
+    "downloaded": "Downloaded {{fileName}}",
+    "exportFailed": "Export failed",
+    "exportFailedMsg": "Unable to download the report. Please try again.",
+    "noData": "No data available",
+    "teamPerformance": "Team Performance",
+    "belowThreshold": "{{count}} below threshold",
+    "complianceHealthy": "Compliance is healthy",
+    "noAttention": "No team members need attention.",
+    "lateOf": "{{late}} late of {{total}}",
+    "pdf": {
+      "exportPdf": "Export PDF",
+      "noDataToExport": "No data to export",
+      "generatePdf": "Generate PDF report",
+      "exportReport": "Export Report",
+      "exportCompliance": "Export Compliance Report",
+      "previewDownload": "Preview and download as PDF",
+      "downloadPdf": "Download PDF",
+      "generatingPreview": "Generating preview...",
+      "close": "Close",
+      "generatedBy": "Generated by Shelf · {{organization}} · {{date}}",
+      "organization": "Organization",
+      "generated": "Generated {{date}}",
+      "summary": "Summary",
+      "complianceRate": "Compliance Rate",
+      "currentlyOverdue": "Currently Overdue",
+      "vsPeriod": "{{delta}}% vs {{period}}",
+      "teamMemberPerformance": "Team Member Performance",
+      "name": "Name",
+      "rate": "Rate",
+      "showingOf": "(showing {{shown}} of {{total}})",
+      "truncated": "This PDF includes the first {{count}} bookings. For complete data, use the CSV export option which has no row limit.",
+      "booking": "Booking",
+      "start": "Start",
+      "end": "End",
+      "returnStatus": "Return Status",
+      "inventorySnapshot": "Current inventory snapshot",
+      "available": "Available",
+      "inCustody": "In Custody",
+      "checkedOut": "Checked Out",
+      "assetDetails": "Asset Details",
+      "asset": "Asset",
+      "assignedTo": "Assigned To",
+      "value": "Value",
+      "custodySubtitle": "Assets currently in custody",
+      "assetsInCustody": "Assets in Custody",
+      "teamMembers": "Team Members",
+      "custodyDetails": "Custody Details",
+      "assignedDate": "Assigned Date",
+      "daysHeld": "Days Held"
+    }
+  },
+  "welcome": {
+    "personal": "Personal",
+    "personalDescription": "For one person. You won't be able to invite teammates or use bookings. Includes 3 custom fields and branded QR labels.",
+    "free": "Free",
+    "personalHelper": "Personal workspaces are free and ready to use immediately.",
+    "startUsing": "Start using Shelf",
+    "team": "Team",
+    "teamDescription": "Invite teammates, assign custody, and manage bookings together. Includes a {{days}}-day free trial. No credit card required.",
+    "dayTrial": "{{days}}-day trial",
+    "recommended": "Recommended",
+    "nextSelect": "Next: Select a plan",
+    "audit": "Audit",
+    "barcode": "Barcode",
+    "startWithTrial": "Start with {{addons}} trial",
+    "getStarted": "How would you like to get started with Shelf?",
+    "choiceHelp": "Your choice determines which features we prepare for you. You can upgrade to Team later from your workspace settings.",
+    "alreadyUses": "If your organization already uses Shelf, you don't need to create a new workspace — look for your email invite or sign in instead.",
+    "selectPlan": "Select a plan",
+    "teamIntent": "You told us your team has {{size}}. Personal workspaces are for one person and can't invite anyone.",
+    "switchTeam": "Switch to Team",
+    "chooseAddons": "Choose optional add-ons",
+    "sevenDay": "7-day trial",
+    "monthly": "Monthly",
+    "perMonth": "/mo",
+    "billedMonthly": "Billed monthly",
+    "perWorkspace": "per workspace",
+    "save": "Save {{percent}}%",
+    "yearly": "Yearly",
+    "billedAnnually": "Billed annually",
+    "continuePersonal": "Continue with a free Personal workspace instead",
+    "startTrial": "Start {{days}}-day free trial",
+    "startTrialInstead": "Start {{days}}-day free trial instead",
+    "subscribeTeam": "Subscribe to Team",
+    "subscribeInstead": "Subscribe now instead"
+  },
+  "onboarding": {
+    "hearAbout": "How did you hear about us?",
+    "hearPlaceholder": "Twitter, Reddit, ChatGPT, Google, etc...",
+    "role": "What's your role?",
+    "roleSpecify": "Specify your role",
+    "roleTell": "Tell us about your role",
+    "peopleCount": "How many people will use this?",
+    "teamSizeSpecify": "Specify team size",
+    "teamSizeEnter": "Enter your team size",
+    "company": "Company/Organization",
+    "customize": "Help us customize Shelf",
+    "optional": "(optional)",
+    "primaryTrack": "What will you primarily track?",
+    "trackTell": "Tell us what you'll track",
+    "useCase": "Describe your use case",
+    "currentTrack": "How do you currently track assets?",
+    "solutionShare": "Share your current solution",
+    "solutionToday": "Let us know what you use today",
+    "timeline": "When do you need this working?",
+    "timelineSpecify": "Specify your timeline",
+    "timelineTell": "Tell us about your timeline"
+  },
+  "selectPlan": {
+    "billedAnnually": "Billed annually per workspace",
+    "billedMonthly": "Billed monthly per workspace",
+    "annual": "Annual",
+    "monthly": "Monthly",
+    "yr": "yr",
+    "mo": "mo",
+    "barcodes": "Barcodes",
+    "trialWithAddons": "You won't be charged during the trial. After {{days}} days, continue on Team + {{addons}} or change plans.",
+    "trialText": "You won't be charged during the trial. After {{days}} days, continue on Team or change plans.",
+    "subscribeText": "Subscribe to start right away, or try Team free for {{days}} days first.",
+    "title": "Select your payment plan",
+    "billingInterval": "Billing interval",
+    "chooseInterval": "Choose billing interval",
+    "save54": "Save 54%",
+    "addons": "Optional add-ons",
+    "addonsHelp": "Advanced capabilities for migrations & IT environments.",
+    "enterprise": "Enterprise integrations",
+    "sso": "SSO Integration (Team only)",
+    "paidAddon": "Paid add-on",
+    "ssoHelp": "Single sign-on for your organization; centralized identity & access.",
+    "ssoAvail": "Available for Team workspaces. Pricing provided during evaluation.",
+    "costSummary": "Cost summary",
+    "yearly": "yearly",
+    "teamPeriod": "Team ({{period}})",
+    "audits": "Audits ({{period}})",
+    "barcodesPeriod": "Barcodes ({{period}})",
+    "total": "Total",
+    "effective": "/mo effective rate",
+    "back": "Back",
+    "monthlyLower": "monthly"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "We couldn't find the page you were looking for."
+  },
+  "camera": {
+    "waiting": "Waiting for permission to access camera/s.",
+    "denied": "Permissions have been denied. You need to allow shelf to use your device's camera to scan QR codes.",
+    "requestAgain": "Request permissions again",
+    "notFound": "No media devices found. Please ensure you have a camera connected to your device."
+  },
+  "layout": {
+    "activating": "Activating workspace...",
+    "scanQr": "Scan QR Code"
+  }
+}

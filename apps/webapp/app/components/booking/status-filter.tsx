@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useNavigation } from "react-router";
 import { useSearchParams } from "~/hooks/search-params";
 import { isFormProcessing } from "~/utils/form";
@@ -45,6 +46,7 @@ export function StatusFilter(props: StatusFilterProps) {
     defaultValue,
     onValueChange,
   } = props;
+  const { t } = useTranslation();
   const navigation = useNavigation();
   const disabled = isFormProcessing(navigation.state);
   const [searchParams, setSearchParams] = useSearchParams();
@@ -83,10 +85,10 @@ export function StatusFilter(props: StatusFilterProps) {
         disabled={disabled}
       >
         <SelectTrigger
-          aria-label="Filter by status"
+          aria-label={t("bookings.filters.status")}
           className="mt-2 px-3.5 py-2 text-left text-base text-gray-500 md:mt-0 md:max-w-fit"
         >
-          <SelectValue placeholder="Filter by status" />
+          <SelectValue placeholder={t("bookings.filters.status")} />
         </SelectTrigger>
         <SelectContent
           position="popper"
@@ -106,7 +108,9 @@ export function StatusFilter(props: StatusFilterProps) {
                   </span>
                 ) : (
                   <span className="mr-4 block text-[14px] lowercase text-gray-700 first-letter:uppercase">
-                    {value.split("_").join(" ")}
+                    {t(`bookings.status.${value}`, {
+                      defaultValue: value.split("_").join(" "),
+                    })}
                   </span>
                 )}
               </SelectItem>

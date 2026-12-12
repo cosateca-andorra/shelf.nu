@@ -17,6 +17,8 @@
 
 import { KitStatus } from "@prisma/client";
 import { ASSET_CHIP_LABELS, KIT_STATUS_LABELS } from "@shelf/labels";
+import type { TFunction } from "i18next";
+import { useTranslation } from "react-i18next";
 import type { KitOutOfServiceMember } from "~/modules/kit/out-of-service-members";
 import { BADGE_COLORS, type BadgeColorScheme } from "~/utils/badge-colors";
 import type { ExtendedKitStatus } from "~/utils/booking-assets";
@@ -82,10 +84,12 @@ export const kitStatusColorMap = (
  *
  * @param members - The out-of-service members, at least one
  */
-function namedMembers(members: KitOutOfServiceMember[]): string {
+function namedMembers(members: KitOutOfServiceMember[], t: TFunction): string {
   const titles = members.slice(0, NAMED_MEMBERS).map((member) => member.title);
   const more = members.length - titles.length;
-  return more > 0 ? `${titles.join(", ")} and ${more} more` : titles.join(", ");
+  return more > 0
+    ? t("kits.status.namedMore", { names: titles.join(", "), count: more })
+    : titles.join(", ");
 }
 
 /**
@@ -119,6 +123,7 @@ export function KitStatusBadge({
     );
     members = [];
   }
+  const { t } = useTranslation();
   const colors = kitStatusColorMap(status);
 
   return (
@@ -146,12 +151,16 @@ export function KitStatusBadge({
               </span>
             </TooltipTrigger>
             <TooltipContent side="bottom" className="max-w-72">
-              <p>Out of service: {namedMembers(members)}</p>
+              <p>
+                {t("kits.status.outOfService", {
+                  names: namedMembers(members, t),
+                })}
+              </p>
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>
       ) : !availableToBook ? (
-        <UnavailableBadge title="This kit is not available for Bookings because some of its assets are marked as unavailable" />
+        <UnavailableBadge title={t("kits.status.notBookable")} />
       ) : null}
     </div>
   );

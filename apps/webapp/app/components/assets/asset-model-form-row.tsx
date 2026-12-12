@@ -22,6 +22,7 @@
  *
  * @see {@link file://./form.tsx} consumer
  */
+import { useTranslation } from "react-i18next";
 import { useInlineCreatePermissions } from "~/hooks/use-inline-create-permissions";
 import type { FormAssetModel } from "./picked-asset-model";
 import { formModelFromPickerItem } from "./picked-asset-model";
@@ -58,17 +59,17 @@ export function AssetModelFormRow({
   onChange,
   error,
 }: AssetModelFormRowProps) {
+  const { t } = useTranslation();
   /** "Create" shortcuts show only to members who may create asset models. */
   const canCreateAssetModel = useInlineCreatePermissions().assetModel;
 
   return (
     <FormRow
-      rowLabel="Asset Model"
+      rowLabel={t("assets.forms.assetModel")}
       required={required}
       subHeading={
         <p>
-          Assign a model to group similar assets together. When an asset joins a
-          model, the model's defaults fill its empty fields.{" "}
+          {t("assets.forms.assetModelText")}{" "}
           {canCreateAssetModel ? (
             <Button
               to="/settings/asset-models/new"
@@ -76,7 +77,7 @@ export function AssetModelFormRow({
               className="text-gray-600 underline"
               target="_blank"
             >
-              Create asset models
+              {t("assets.forms.createModels")}
             </Button>
           ) : null}
         </p>
@@ -92,9 +93,9 @@ export function AssetModelFormRow({
           // model found by search pre-fills like one from the loader's page.
           model={{ name: "assetModel", queryKey: "name", withDefaults: "true" }}
           triggerWrapperClassName="flex flex-col !gap-0 justify-start items-start [&_.inner-label]:w-full [&_.inner-label]:text-left "
-          placeholder="Select asset model"
-          contentLabel="Asset Models"
-          label="Asset Model"
+          placeholder={t("assets.forms.selectModel")}
+          contentLabel={t("assets.forms.modelsLabel")}
+          label={t("assets.forms.assetModel")}
           hideLabel
           initialDataKey="assetModels"
           countKey="totalAssetModels"
@@ -106,9 +107,9 @@ export function AssetModelFormRow({
           }
           extraContent={({ onItemCreated, closePopover }) => (
             <InlineEntityCreationDialog
-              title="Create new asset model"
+              title={t("assets.forms.createModel")}
               type="assetModel"
-              buttonLabel="Create new asset model"
+              buttonLabel={t("assets.forms.createModel")}
               onCreated={(created) => {
                 if (created?.type !== "assetModel") return;
                 const model = created.entity;

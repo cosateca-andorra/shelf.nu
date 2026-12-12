@@ -18,6 +18,7 @@ import {
   buildContentDisposition,
 } from "./http.server";
 import { Logger } from "./logger";
+import { REQUIRED_MESSAGE } from "./zod-config";
 import { assertIsDataWithResponseInit } from "../../test/helpers/assertions";
 
 // @vitest-environment node
@@ -355,13 +356,13 @@ describe(getParams.name, () => {
             data: {},
             validationErrors: {
               id: {
-                message: "Required",
+                message: REQUIRED_MESSAGE,
               },
             },
           },
           label: "Request validation",
           // Uses the first validation error message for better UX
-          message: "Required",
+          message: REQUIRED_MESSAGE,
           title: "Validation error",
           traceId: expect.any(String),
         },
@@ -386,7 +387,7 @@ describe(getParams.name, () => {
             userId: "user-id",
             validationErrors: {
               name: {
-                message: "Required",
+                message: REQUIRED_MESSAGE,
               },
             },
           },
@@ -437,12 +438,12 @@ describe(parseData.name, () => {
       const error = e as ShelfError;
       expect(error.status).toEqual(400);
       // Uses the first validation error message for better UX
-      expect(error.message).toEqual("Required");
+      expect(error.message).toEqual(REQUIRED_MESSAGE);
       expect(error.additionalData).toEqual({
         data: {},
         validationErrors: {
           id: {
-            message: "Required",
+            message: REQUIRED_MESSAGE,
           },
         },
       });
@@ -471,7 +472,7 @@ describe(parseData.name, () => {
         data: {},
         validationErrors: {
           id: {
-            message: "Required",
+            message: REQUIRED_MESSAGE,
           },
         },
       });

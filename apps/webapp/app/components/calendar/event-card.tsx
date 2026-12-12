@@ -1,6 +1,7 @@
 import type { EventContentArg } from "@fullcalendar/core";
 import { ExternalLinkIcon } from "@radix-ui/react-icons";
 import { ArrowRightIcon, Boxes, CheckIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import { type CalendarExtendedProps } from "~/routes/_layout+/calendar";
 import { bookingStatusColorMap } from "~/utils/bookings";
@@ -19,6 +20,51 @@ import When from "../when/when";
 
 type EventCardProps = EventContentArg;
 
+/**
+ * The kit glyph beside a calendar event's title, with the reservation count
+ * when the booking holds the asset more than once. It is a component (not
+ * inline in `renderEventCard`) so it can read the current language.
+ *
+ * Multi-slice reads as a reservation count; the hover tooltip carries the
+ * full standalone/kit breakdown. The singular is guarded so a lone
+ * reservation never reads "1 times".
+ *
+ * @param props.sliceCount - How many reservations this booking holds
+ */
+function KitGlyph({ sliceCount }: { sliceCount: number }) {
+  const { t } = useTranslation();
+  const glyphLabel =
+    sliceCount > 1
+      ? t("bookings.calendar.reservedTimes", { count: sliceCount })
+      : t("bookings.calendar.viaKit");
+  return (
+    <span
+      className="inline-flex items-center gap-0.5"
+      title={glyphLabel}
+      role="img"
+      aria-label={glyphLabel}
+    >
+      <Boxes className="size-3" aria-hidden="true" />
+      {sliceCount > 1 ? (
+        <span className="text-xs font-medium tabular-nums" aria-hidden="true">
+          {sliceCount}
+        </span>
+      ) : null}
+    </span>
+  );
+}
+
+/** Bar prefix of a returned booking: when it came back, in the user's language. */
+function ReturnedPrefix({ returnedAt }: { returnedAt: Date | string }) {
+  const { t } = useTranslation();
+  return (
+    <span data-testid="event-card-returned-prefix">
+      {t("bookings.calendar.returned")}{" "}
+      <DateS date={returnedAt} options={{ timeStyle: "short" }} />
+    </span>
+  );
+}
+
 export default function renderEventCard({ event }: EventCardProps) {
   const viewType = event._context.calendarApi.view.type;
   const booking = event.extendedProps as CalendarExtendedProps;
@@ -29,13 +75,6 @@ export default function renderEventCard({ event }: EventCardProps) {
   const sliceCount = booking.sliceCount ?? slices.length;
   const hasKitSlice = slices.some((s) => s.assetKitId !== null);
   const showKitGlyph = hasKitSlice || sliceCount > 1;
-  // End-user copy (avoid internal "slice"/pivot jargon). Multi-slice reads as a
-  // reservation count; the hover tooltip carries the full standalone/kit
-  // breakdown. Singular guarded so a lone reservation never reads "1 times".
-  const glyphLabel =
-    sliceCount > 1
-      ? `Reserved ${sliceCount} times on this booking`
-      : "Booked via a kit";
 
   // Ref callback to set up scroll tracking
   const triggerRefCallback = (element: HTMLDivElement | null) => {
@@ -215,35 +254,12 @@ export default function renderEventCard({ event }: EventCardProps) {
             {/* The bar must read without hovering: a returned asset shows
                 when it came back instead of when the booking started. */}
             {booking.returnedAt ? (
-              <span data-testid="event-card-returned-prefix">
-                Returned{" "}
-                <DateS
-                  date={booking.returnedAt}
-                  options={{ timeStyle: "short" }}
-                />
-              </span>
+              <ReturnedPrefix returnedAt={booking.returnedAt} />
             ) : (
               <DateS date={booking.start} options={{ timeStyle: "short" }} />
             )}{" "}
             | {event.title}
-            {showKitGlyph ? (
-              <span
-                className="inline-flex items-center gap-0.5"
-                title={glyphLabel}
-                role="img"
-                aria-label={glyphLabel}
-              >
-                <Boxes className="size-3" aria-hidden="true" />
-                {sliceCount > 1 ? (
-                  <span
-                    className="text-xs font-medium tabular-nums"
-                    aria-hidden="true"
-                  >
-                    {sliceCount}
-                  </span>
-                ) : null}
-              </span>
-            ) : null}
+            {showKitGlyph ? <KitGlyph sliceCount={sliceCount} /> : null}
             <ExternalLinkIcon
               className={tw("external-link-icon mt-px", "hidden")}
             />
@@ -267,6 +283,7 @@ export function EventCardContent({
 }: {
   booking: CalendarExtendedProps;
 }) {
+  const { t } = useTranslation();
   const slices = booking.slices ?? [];
   const showBreakdown =
     slices.length >= 2 || slices.some((s) => s.assetKitId !== null);
@@ -316,14 +333,16 @@ export function EventCardContent({
           data-testid="event-card-returned"
         >
           <CheckIcon className="size-3" aria-hidden="true" />
-          <span>Returned</span>
+          <span>{t("bookings.calendar.returned")}</span>
           <DateS date={booking.returnedAt} includeTime />
         </div>
       ) : null}
 
       <div className="flex items-center gap-5">
         <div>
-          <p className="mb-1 text-sm font-normal">Custodian:</p>
+          <p className="mb-1 text-sm font-normal">
+            {t("bookings.calendar.custodian")}
+          </p>
           <div className="mb-3 flex items-center gap-2">
             <TeamMemberBadge
               teamMember={booking.custodian}
@@ -333,7 +352,9 @@ export function EventCardContent({
           </div>
         </div>
         <div>
-          <p className="mb-1 text-sm font-normal">Created by:</p>
+          <p className="mb-1 text-sm font-normal">
+            {t("bookings.calendar.createdBy")}
+          </p>
           <div className="mb-3 flex items-center gap-2">
             <TeamMemberBadge teamMember={booking.creator} linkTo="none" />
           </div>
@@ -341,7 +362,9 @@ export function EventCardContent({
       </div>
       {booking.tags && booking.tags.length ? (
         <>
-          <p className="mb-1 text-sm font-normal">Tags:</p>
+          <p className="mb-1 text-sm font-normal">
+            {t("bookings.calendar.tagsLabel")}
+          </p>
           <div className="mb-3 flex flex-wrap items-center gap-2">
             {booking.tags.map((tag) => (
               <GrayBadge key={tag.id}>{tag.name}</GrayBadge>
@@ -352,7 +375,9 @@ export function EventCardContent({
 
       {showBreakdown ? (
         <>
-          <p className="mb-1 text-sm font-normal">Reserved on this booking:</p>
+          <p className="mb-1 text-sm font-normal">
+            {t("bookings.calendar.reservedOnBooking")}
+          </p>
           <ul className="mb-3 flex flex-col gap-1">
             {orderedSlices.map((slice, index) => (
               <li
@@ -361,20 +386,22 @@ export function EventCardContent({
               >
                 <span>
                   {slice.assetKitId === null
-                    ? "Standalone"
+                    ? t("bookings.calendar.standalone")
                     : slice.kitName
-                    ? `via "${slice.kitName}"`
-                    : "via a kit"}
+                    ? t("bookings.calendar.viaKitNamed", { kit: slice.kitName })
+                    : t("bookings.calendar.viaAKit")}
                 </span>
                 {showQuantities ? (
-                  <span className="tabular-nums">Qty {slice.quantity}</span>
+                  <span className="tabular-nums">
+                    {t("bookings.calendar.qty", { quantity: slice.quantity })}
+                  </span>
                 ) : null}
               </li>
             ))}
           </ul>
           {showQuantities ? (
             <p className="mb-3 text-sm font-medium text-gray-700">
-              Total reserved {bookedTotal} unit{bookedTotal === 1 ? "" : "s"}
+              {t("bookings.calendar.totalReserved", { count: bookedTotal })}
             </p>
           ) : null}
         </>

@@ -1,4 +1,5 @@
 import type { WorkingHoursOverride } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import { BOOKING_SETTINGS_ANCHORS } from "~/utils/settings-card-anchors";
 import { tw } from "~/utils/tw";
 import { NewOverrideDialog } from "./override-dialog";
@@ -10,13 +11,14 @@ export function Overrides({
 }: {
   overrides: WorkingHoursOverride[];
 }) {
+  const { t } = useTranslation();
   return (
     <Card id={BOOKING_SETTINGS_ANCHORS.dateOverrides} className={tw("my-0")}>
       <div className="flex w-full items-start justify-between border-b pb-4">
         <div className="">
-          <CardTitle>Date overrides</CardTitle>
+          <CardTitle>{t("bookings.hours.overridesTitle")}</CardTitle>
           <p className="text-sm text-gray-600">
-            Add dates when working hours change from your daily hours.
+            {t("bookings.hours.overridesText")}
           </p>
         </div>
         <NewOverrideDialog />
@@ -26,10 +28,8 @@ export function Overrides({
       <div className="">
         {overrides.length === 0 ? (
           <div className="py-8 text-center text-gray-500">
-            <p>No date overrides configured.</p>
-            <p className="text-sm">
-              Click "Add override" to create your first one.
-            </p>
+            <p>{t("bookings.hours.noOverrides")}</p>
+            <p className="text-sm">{t("bookings.hours.noOverridesHint")}</p>
           </div>
         ) : (
           overrides.map((override) => (

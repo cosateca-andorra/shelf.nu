@@ -21,6 +21,7 @@
  */
 
 import { useCallback } from "react";
+import { useTranslation } from "react-i18next";
 
 import DynamicDropdown from "~/components/dynamic-dropdown/dynamic-dropdown";
 import { ChevronRight } from "~/components/icons/library";
@@ -102,6 +103,7 @@ export function ReportFilterBar({
   ignoredFilterCount,
   filterOptions,
 }: Props) {
+  const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const handleIdleThresholdChange = useCallback(
@@ -160,15 +162,19 @@ export function ReportFilterBar({
 
       {renderedConfigs.length > 0 ? (
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-medium text-gray-500">Filter by</span>
+          <span className="text-xs font-medium text-gray-500">
+            {t("pages.reports.filterBy")}
+          </span>
           {declared.has("category") ? (
             <div className="flex-none">
               <DynamicDropdown
-                trigger={<DropdownTriggerLabel label="Category" />}
+                trigger={
+                  <DropdownTriggerLabel label={t("pages.reports.category")} />
+                }
                 triggerWrapperClassName={TRIGGER_CLASSES}
                 model={{ name: "category", queryKey: "name" }}
-                label="Filter by category"
-                placeholder="Search categories"
+                label={t("pages.reports.filterByCategory")}
+                placeholder={t("pages.reports.searchCategories")}
                 initialDataKey="categories"
                 countKey="totalCategories"
                 selectionMode={multiFor(filterConfigs, "category")}
@@ -178,11 +184,13 @@ export function ReportFilterBar({
           {declared.has("location") ? (
             <div className="flex-none">
               <DynamicDropdown
-                trigger={<DropdownTriggerLabel label="Location" />}
+                trigger={
+                  <DropdownTriggerLabel label={t("pages.reports.location")} />
+                }
                 triggerWrapperClassName={TRIGGER_CLASSES}
                 model={{ name: "location", queryKey: "name" }}
-                label="Filter by location"
-                placeholder="Search locations"
+                label={t("pages.reports.filterByLocation")}
+                placeholder={t("pages.reports.searchLocations")}
                 initialDataKey="locations"
                 countKey="totalLocations"
                 selectionMode={multiFor(filterConfigs, "location")}
@@ -196,7 +204,9 @@ export function ReportFilterBar({
           {declared.has("team_member") ? (
             <div className="flex-none">
               <DynamicDropdown
-                trigger={<DropdownTriggerLabel label="Custodian" />}
+                trigger={
+                  <DropdownTriggerLabel label={t("pages.reports.custodian")} />
+                }
                 triggerWrapperClassName={TRIGGER_CLASSES}
                 model={{
                   name: "teamMember",
@@ -206,8 +216,8 @@ export function ReportFilterBar({
                   custodyPurpose: "custody-filter",
                 }}
                 renderItem={(item) => resolveTeamMemberName(item, true)}
-                label="Filter by custodian"
-                placeholder="Search team members"
+                label={t("pages.reports.filterByCustodian")}
+                placeholder={t("pages.reports.searchMembers")}
                 initialDataKey="teamMembers"
                 countKey="totalTeamMembers"
                 selectionMode={multiFor(filterConfigs, "team_member")}
@@ -223,11 +233,13 @@ export function ReportFilterBar({
           {declared.has("asset_model") ? (
             <div className="flex-none">
               <DynamicDropdown
-                trigger={<DropdownTriggerLabel label="Asset model" />}
+                trigger={
+                  <DropdownTriggerLabel label={t("pages.reports.assetModel")} />
+                }
                 triggerWrapperClassName={TRIGGER_CLASSES}
                 model={{ name: "assetModel", queryKey: "name" }}
-                label="Filter by asset model"
-                placeholder="Search asset models"
+                label={t("pages.reports.filterByAssetModel")}
+                placeholder={t("pages.reports.searchAssetModels")}
                 initialDataKey="assetModels"
                 countKey="totalAssetModels"
                 selectionMode={multiFor(filterConfigs, "asset_model")}
@@ -278,10 +290,11 @@ function DropdownTriggerLabel({ label }: { label: string }) {
 
 /** Spinner + label shown next to the active control while navigating. */
 function FilterLoadingIndicator() {
+  const { t } = useTranslation();
   return (
     <div className="flex items-center gap-2 text-xs text-gray-500">
       <Spinner className="size-3" />
-      <span>Updating...</span>
+      <span>{t("pages.reports.updating")}</span>
     </div>
   );
 }

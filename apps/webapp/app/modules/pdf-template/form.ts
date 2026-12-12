@@ -11,6 +11,7 @@
  * @see {@link file://../../routes/_layout+/settings.general.tsx}
  */
 import { z } from "zod";
+import { withParams } from "~/i18n";
 import {
   TEMPLATE_GROUP_BY,
   TEMPLATE_SORT_BY,
@@ -33,7 +34,9 @@ export const templateNameSchema = z
   .min(1, "Name is required")
   .max(
     MAX_TEMPLATE_NAME_LENGTH,
-    `Name can be at most ${MAX_TEMPLATE_NAME_LENGTH} characters`
+    withParams("bookings.pdfTemplates.errors.nameTooLong", {
+      n: MAX_TEMPLATE_NAME_LENGTH,
+    })
   );
 
 /** The Add template form: just a name; the new template starts as a Checklist. */
@@ -58,12 +61,12 @@ export const PdfTemplateFormSchema = z.object({
       ...new Set((ids ?? []).filter((id) => id && id !== EMPTY_SLOT)),
     ])
     .pipe(
-      z
-        .array(z.string())
-        .max(
-          MAX_TEMPLATE_CUSTOM_FIELDS,
-          `A template prints at most ${MAX_TEMPLATE_CUSTOM_FIELDS} custom fields`
-        )
+      z.array(z.string()).max(
+        MAX_TEMPLATE_CUSTOM_FIELDS,
+        withParams("bookings.pdfTemplates.errors.tooManyFields", {
+          n: MAX_TEMPLATE_CUSTOM_FIELDS,
+        })
+      )
     ),
   assetDescription: onOff,
   groupBy: z.enum(TEMPLATE_GROUP_BY),

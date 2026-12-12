@@ -23,8 +23,10 @@ import {
   OUT_OF_SERVICE_REASON_MIN_LENGTH,
 } from "@shelf/labels";
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useZorm } from "react-zorm";
 import { bulkDialogAtom } from "~/atoms/bulk-update-dialog";
+import { translateMessage } from "~/i18n";
 import {
   PUT_BACK_IN_SERVICE_INTENT,
   TAKE_OUT_OF_SERVICE_INTENT,
@@ -77,6 +79,7 @@ function BulkOutOfServiceDialogContent({
 }: {
   type: BulkOutOfServiceDialogType;
 }) {
+  const { t } = useTranslation();
   const zo = useZorm("BulkOutOfService", TakeOutOfServiceSchema);
   const isTakeOut = type === "take-out-of-service";
 
@@ -86,15 +89,16 @@ function BulkOutOfServiceDialogContent({
       ref={isTakeOut ? zo.ref : undefined}
       type={type}
       className="lg:w-[480px]"
-      title={
+      title={translateMessage(
+        t,
         isTakeOut
           ? OUT_OF_SERVICE_ACTION_LABELS.TAKE_OUT
           : OUT_OF_SERVICE_ACTION_LABELS.PUT_BACK
-      }
+      )}
       description={
         isTakeOut
-          ? "Take the selected assets out of service with one reason and expected-back date. Nothing new can start on them until they are put back. Quantity-tracked, archived and already out-of-service assets are skipped."
-          : "Put the selected assets back in service. Their reasons and expected-back dates are cleared. Assets that are archived or not out of service are skipped."
+          ? t("assets.bulkDialogs.oos.takeDescription")
+          : t("assets.bulkDialogs.oos.putBackDescription")
       }
       actionUrl="/api/assets/bulk-out-of-service"
       arrayFieldId="assetIds"
@@ -108,13 +112,18 @@ function BulkOutOfServiceDialogContent({
         const serverErrors = fetcherErrorAdditionalData?.validationErrors as
           | ValidationErrors
           | undefined;
-        const reasonError =
-          zo.errors.reason()?.message || serverErrors?.reason?.message;
-        const untilError =
-          zo.errors.until()?.message || serverErrors?.until?.message;
-        // A refusal that is not about one field (no permission, nothing
-        // selected) shows on its own line.
-        const refusal = fetcherError && !serverErrors ? fetcherError : null;
+        const reasonError = translateMessage(
+          t,
+          zo.errors.reason()?.message || serverErrors?.reason?.message || ""
+        );
+        const untilError = translateMessage(
+          t,
+          zo.errors.until()?.message || serverErrors?.until?.message || ""
+        );
+        const refusal =
+          fetcherError && !serverErrors
+            ? translateMessage(t, fetcherError)
+            : null;
 
         return (
           <div className="modal-content-wrapper flex flex-col gap-4">
@@ -134,8 +143,8 @@ function BulkOutOfServiceDialogContent({
                   <Input
                     name={zo.fields.reason()}
                     inputType="textarea"
-                    label="Reason"
-                    placeholder="For example: sent for the yearly calibration."
+                    label={t("assets.bulkDialogs.oos.reason")}
+                    placeholder={t("assets.bulkDialogs.oos.reasonPlaceholder")}
                     rows={3}
                     required
                     characterLimit={OUT_OF_SERVICE_REASON_MAX_LENGTH}
@@ -149,9 +158,10 @@ function BulkOutOfServiceDialogContent({
                     }
                   />
                   <p id={REASON_HINT_ID} className="text-sm text-gray-500">
-                    Between {OUT_OF_SERVICE_REASON_MIN_LENGTH} and{" "}
-                    {OUT_OF_SERVICE_REASON_MAX_LENGTH} characters, the same for
-                    every asset.
+                    {t("assets.bulkDialogs.oos.reasonHint", {
+                      min: OUT_OF_SERVICE_REASON_MIN_LENGTH,
+                      max: OUT_OF_SERVICE_REASON_MAX_LENGTH,
+                    })}
                   </p>
                   {reasonError ? (
                     <p id={REASON_ERROR_ID} className="text-sm text-error-500">
@@ -163,7 +173,7 @@ function BulkOutOfServiceDialogContent({
                 <DateTimePicker
                   mode="date"
                   name={zo.fields.until()}
-                  label="Expected back (optional)"
+                  label={t("assets.bulkDialogs.oos.expectedBack")}
                   clearable
                   disabled={disabled}
                   error={untilError}
@@ -185,7 +195,7 @@ function BulkOutOfServiceDialogContent({
                 disabled={disabled}
                 onClick={handleCloseDialog}
               >
-                Cancel
+                {t("assets.cancel")}
               </Button>
               <Button
                 type="submit"
@@ -193,9 +203,12 @@ function BulkOutOfServiceDialogContent({
                 width="full"
                 disabled={disabled}
               >
-                {isTakeOut
-                  ? OUT_OF_SERVICE_ACTION_LABELS.TAKE_OUT
-                  : OUT_OF_SERVICE_ACTION_LABELS.PUT_BACK}
+                {translateMessage(
+                  t,
+                  isTakeOut
+                    ? OUT_OF_SERVICE_ACTION_LABELS.TAKE_OUT
+                    : OUT_OF_SERVICE_ACTION_LABELS.PUT_BACK
+                )}
               </Button>
             </div>
           </div>

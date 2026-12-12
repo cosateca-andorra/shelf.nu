@@ -1,11 +1,18 @@
-import type { LoaderFunctionArgs, MetaFunction } from "react-router";
+import { Trans } from "react-i18next";
+import type {
+  LoaderFunctionArgs,
+  MetaFunction,
+  ShouldRevalidateFunction,
+} from "react-router";
 import { data, Link, Outlet, useLoaderData, useMatches } from "react-router";
 import { ErrorContent } from "~/components/errors";
 import Header from "~/components/layout/header";
 import HorizontalTabs from "~/components/layout/horizontal-tabs";
 import { SectionLinksProvider } from "~/components/shared/card";
+import { isLanguageChange } from "~/components/shared/language-switcher";
 import When from "~/components/when/when";
 import { useSectionHashSync } from "~/hooks/use-section-hash-sync";
+import { getT } from "~/i18n.server";
 import type { RouteHandleWithName } from "~/modules/types";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
 import { makeShelfError, ShelfError } from "~/utils/error";
@@ -18,7 +25,11 @@ import {
 import { requireAnyPermission } from "~/utils/roles.server";
 
 export const handle = {
-  breadcrumb: () => <Link to="/settings">Settings</Link>,
+  breadcrumb: () => (
+    <Link to="/settings">
+      <Trans i18nKey="settings.layout.title" />
+    </Link>
+  ),
 };
 
 /**
@@ -31,6 +42,7 @@ export const handle = {
  * @see {@link file://../../utils/permissions/settings-tabs.ts}
  */
 export async function loader({ context, request }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -45,15 +57,19 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     const tabs = visibleSettingsTabs({
       roles,
       isPersonalOrg: _isPersonalOrg,
-    }).map(({ to, content }) => ({ to, content }));
+    }).map(({ to, content }) => ({
+      to,
+      // English tab names doubles as its translation key.
+      content: t(`settings.tabs.${content}`, { defaultValue: content }),
+    }));
 
     if (tabs.length === 0) {
       // A permission that opens a tab only in team workspaces (Bookings,
       // Emails) admits no one to a personal workspace's settings.
       throw new ShelfError({
         cause: null,
-        title: "Unauthorized",
-        message: "You have no permission to perform this action",
+        title: t("settings.layout.unauthorizedTitle"),
+        message: t("settings.layout.noPermission"),
         additionalData: { userId },
         status: 403,
         label: "Permission",
@@ -63,8 +79,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
 
     return payload({
       header: {
-        title: "Settings",
-        subHeading: "Manage your preferences here.",
+        title: t("settings.layout.title"),
+        subHeading: t("settings.layout.subheading"),
       },
       _isPersonalOrg,
       tabs,
@@ -79,7 +95,12 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
   { title: data ? appendToMetaTitle(data.header.title) : "" },
 ];
 
-export const shouldRevalidate = () => false;
+/**
+ * The loader builds no data that changes on navigation, so it reruns only on
+ * a language change, which retranslates the strings it builds.
+ */
+export const shouldRevalidate: ShouldRevalidateFunction = ({ formData }) =>
+  isLanguageChange(formData);
 
 export default function SettingsPage() {
   const { tabs } = useLoaderData<typeof loader>();

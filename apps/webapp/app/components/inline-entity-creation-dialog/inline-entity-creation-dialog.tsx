@@ -1,5 +1,6 @@
 import { lazy, useState } from "react";
 import type { AssetModel, Category, Location } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import { useInlineCreatePermissions } from "~/hooks/use-inline-create-permissions";
 import { Dialog, DialogPortal } from "../layout/dialog";
 import { Button } from "../shared/button";
@@ -74,6 +75,7 @@ export default function InlineEntityCreationDialog({
   type,
   onCreated,
 }: InlineEntityCreationDialogProps) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const canCreate = useInlineCreatePermissions()[type];
 
@@ -128,7 +130,7 @@ export default function InlineEntityCreationDialog({
               }
               failed={
                 <p className="py-10 text-center text-sm text-error-500">
-                  The form could not be loaded. Reload the page and try again.
+                  {t("shared.inlineCreate.loadFailed")}
                 </p>
               }
             >

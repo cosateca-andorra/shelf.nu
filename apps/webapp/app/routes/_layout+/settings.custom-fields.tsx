@@ -1,8 +1,10 @@
 import { deleteConfirmationMatches } from "@shelf/labels";
+import { Trans } from "react-i18next";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { data, Link, Outlet } from "react-router";
 import { z } from "zod";
 import { ErrorContent } from "~/components/errors";
+import { getT } from "~/i18n.server";
 import {
   softDeleteCustomField,
   getCustomField,
@@ -42,6 +44,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
 }
 
 export async function action({ context, request }: ActionFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -59,7 +62,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
         id: z.string(),
         confirmation: z
           .string()
-          .min(1, "Confirmation is required")
+          .min(1, t("settings.customFields.confirmRequired"))
           .transform((value) => value.trim()),
       }),
       { additionalData: { userId } }
@@ -71,8 +74,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
     if (!deleteConfirmationMatches(confirmation, customField.name)) {
       throw new ShelfError({
         cause: null,
-        message:
-          "Confirmation text does not match the custom field name (case-insensitive).",
+        message: t("settings.customFields.confirmMismatch"),
         additionalData: {
           userId,
           customFieldId: id,
@@ -88,8 +90,10 @@ export async function action({ context, request }: ActionFunctionArgs) {
     await softDeleteCustomField({ id, organizationId });
 
     sendNotification({
-      title: "Custom field deleted",
-      message: `The custom field "${customField.name}" has been deleted. You can now create a new field with the same name if needed.`,
+      title: t("settings.customFields.deletedTitle"),
+      message: t("settings.customFields.deletedMessage", {
+        name: customField.name,
+      }),
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });
@@ -102,7 +106,11 @@ export async function action({ context, request }: ActionFunctionArgs) {
 }
 
 export const handle = {
-  breadcrumb: () => <Link to="/settings/custom-fields">Custom Fields</Link>,
+  breadcrumb: () => (
+    <Link to="/settings/custom-fields">
+      <Trans i18nKey="settings.customFields.header" />
+    </Link>
+  ),
 };
 
 // export const shouldRevalidate = () => false;

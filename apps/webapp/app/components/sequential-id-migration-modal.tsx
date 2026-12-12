@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { Button } from "~/components/shared/button";
 import {
@@ -11,6 +12,7 @@ import {
   AlertDialogTitle,
 } from "~/components/shared/modal";
 import { Spinner } from "~/components/shared/spinner";
+import { translateMessage } from "~/i18n";
 import type { action } from "~/routes/api+/generate-sequential-ids";
 
 interface SequentialIdMigrationModalProps {
@@ -39,6 +41,7 @@ export function SequentialIdMigrationModal(
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   _: SequentialIdMigrationModalProps
 ) {
+  const { t } = useTranslation();
   const fetcher = useFetcher<typeof action>();
   // Status is stored as a single object so each transition is one setState.
   const [status, setStatus] = useState<MigrationStatus>(INITIAL_STATUS);
@@ -84,13 +87,13 @@ export function SequentialIdMigrationModal(
               <span className="text-green-600">✅</span>
             )}
             {state === "error" && <span className="text-red-600">❌</span>}
-            Sequential Asset IDs
+            {t("settings.userAdmin.sequentialTitle")}
           </AlertDialogTitle>
           <AlertDialogDescription className="text-left">
-            {message}
+            {translateMessage(t, message)}
             {state === "running" && (
               <div className="mt-3 text-sm text-gray-500">
-                This may take a moment depending on the number of assets...
+                {t("settings.userAdmin.sequentialWait")}
               </div>
             )}
             {state === "error" && (
@@ -101,7 +104,7 @@ export function SequentialIdMigrationModal(
                   size="sm"
                   variant="secondary"
                 >
-                  Try Again
+                  {t("settings.userAdmin.tryAgain")}
                 </Button>
               </div>
             )}
@@ -114,7 +117,7 @@ export function SequentialIdMigrationModal(
               variant="secondary"
               disabled={state !== "completed"}
             >
-              Close
+              {t("shared.sheet.close")}
             </Button>
           </AlertDialogCancel>
         </AlertDialogFooter>

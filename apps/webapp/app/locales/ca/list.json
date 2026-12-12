@@ -1,0 +1,62 @@
+{
+  "empty": {
+    "noneFound": "No s'han trobat {{plural}}",
+    "searchNoMatch": "La cerca «{{search}}» no ha trobat {{plural}} a la base de dades.",
+    "searchArchivedOnly": "Cap actiu arxivat coincideix amb «{{search}}». Els actius en servei no es mostren en aquesta vista. Tria En servei o Tots al menú del títol de la llista.",
+    "searchActiveOnly": "Cap actiu en servei coincideix amb «{{search}}». Els actius arxivats no es mostren en aquesta vista. Tria Arxivats al menú del títol de la llista.",
+    "searchActiveOnlyAskAdmin": "Cap actiu en servei coincideix amb «{{search}}». Els actius arxivats no es mostren a la teva vista. Demana a un administrador que ho comprovi.",
+    "filtersNoMatch": "No s'han trobat {{plural}} amb els filtres aplicats. Prova d'ajustar-los o d'esborrar-los.",
+    "noneInDatabase": "No hi ha {{plural}} a la base de dades",
+    "createFirst": "Què esperes? Comença a crear-ne ara mateix!",
+    "newItem": "Crea: {{singular}}",
+    "clearAll": "Esborra-ho tot",
+    "clearSearch": "Esborra la cerca",
+    "clearFilters": "Esborra els filtres"
+  },
+  "pagination": {
+    "first": "Vés a la pàgina 1",
+    "previous": "Vés a la pàgina anterior",
+    "next": "Vés a la pàgina següent",
+    "last": "Vés a l'última pàgina",
+    "page": "Pàgina",
+    "of": "de",
+    "perPage": "{{plural}} per pàgina",
+    "selectPerPage": "Tria quants per pàgina"
+  },
+  "title": {
+    "clearSelected": "Esborra la selecció",
+    "selected": "Selecció: {{count}}",
+    "selectAll": "Selecciona els {{total}} elements",
+    "outOf": "de {{total}}"
+  },
+  "bulk": {
+    "selectAllOff": "S'ha desactivat Selecciona-ho tot",
+    "nothingSelected": "Ara no hi ha res seleccionat.",
+    "onlyTicked_one": "Ara només hi ha seleccionada la fila marcada d'aquesta pàgina.",
+    "onlyTicked_other": "Ara només hi ha seleccionades les {{count}} files marcades d'aquesta pàgina."
+  },
+  "columns": {
+    "options": "Opcions de la columna de nom",
+    "freeze": "Fixa la columna",
+    "unfreeze": "Deixa de fixar la columna",
+    "showImage": "Mostra la imatge de l'actiu",
+    "hideImage": "Amaga la imatge de l'actiu"
+  },
+  "sort": {
+    "by": "Ordena per:",
+    "ascending": "Ascendent",
+    "descending": "Descendent"
+  },
+  "search": {
+    "by": "Cerca per {{singular}}",
+    "clear": "Esborra la cerca"
+  },
+  "noItems": "Cap element",
+  "notFound": "No s'ha trobat",
+  "recordNav": {
+    "previous": "Anterior de la llista",
+    "next": "Següent de la llista",
+    "noContextTitle": "No s'ha obert des d'una llista",
+    "noContextReason": "Obre-ho des d'una llista per recórrer-la"
+  }
+}

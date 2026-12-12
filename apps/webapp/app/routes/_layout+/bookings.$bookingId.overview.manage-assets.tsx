@@ -21,6 +21,7 @@ import type {
 } from "@prisma/client";
 import { AssetType, BookingStatus } from "@prisma/client";
 import { useAtomValue, useSetAtom } from "jotai";
+import { useTranslation } from "react-i18next";
 import type {
   ActionFunctionArgs,
   LinksFunction,
@@ -86,6 +87,7 @@ import UnsavedChangesAlert from "~/components/unsaved-changes-alert";
 import { db } from "~/database/db.server";
 import { useSearchParams } from "~/hooks/search-params";
 import { useCurrentOrganization } from "~/hooks/use-current-organization";
+import { getT } from "~/i18n.server";
 import { getAssetAvailabilityBatch } from "~/modules/asset/availability.server";
 import type { LOCATION_WITH_HIERARCHY } from "~/modules/asset/fields";
 import { getAssetListWhereForSelectAll } from "~/modules/asset/list-where.server";
@@ -310,6 +312,7 @@ export const links: LinksFunction = () => [{ rel: "stylesheet", href: styles }];
  *   the booking is not in this workspace
  */
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
   const { bookingId: id } = getParams(
@@ -630,13 +633,13 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
 
     return payload({
       header: {
-        title: `Add assets for '${booking?.name}'`,
-        subHeading: "Fill up the booking with the assets of your choice",
+        title: t("bookings.manage.assetsTitle", { name: booking?.name }),
+        subHeading: t("bookings.manage.assetsSub"),
       },
-      searchFieldLabel: "Search assets",
+      searchFieldLabel: t("bookings.manage.searchAssets"),
       searchFieldTooltip: {
-        title: "Search your asset database",
-        text: "Search assets based on asset name or description, category, tag, location, custodian name. Simply separate your keywords by a space: 'Laptop lenovo 2020'.",
+        title: t("bookings.manage.searchAssetsTitle"),
+        text: t("bookings.manage.searchAssetsText"),
       },
       showSidebar: true,
       noScroll: true,
@@ -779,7 +782,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
             status: 400,
             label: "Booking",
             message:
-              "Invalid quantities payload — each quantity must be a positive integer.",
+              "Invalid quantities payload: each quantity must be a positive integer.",
             additionalData: { issues: result.error.issues },
             shouldBeCaptured: false,
           });
@@ -791,7 +794,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
           cause,
           status: 400,
           label: "Booking",
-          message: "Invalid quantities JSON — could not parse.",
+          message: "Invalid quantities JSON: could not parse.",
           shouldBeCaptured: false,
         });
       }
@@ -1372,6 +1375,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
  * specifying how many units to reserve for QUANTITY_TRACKED assets.
  */
 export default function AddAssetsToNewBooking() {
+  const { t } = useTranslation();
   const {
     booking,
     bookingKitIds,
@@ -1644,15 +1648,17 @@ export default function AddAssetsToNewBooking() {
           <TabsTrigger
             className="flex-1 gap-x-2"
             value="assets"
-            aria-label={`Assets tab${
+            aria-label={
               selectedBulkItemsCount > 0
-                ? ` (${
-                    hasSelectedAllItems ? totalItems : selectedBulkItemsCount
-                  } selected)`
-                : ""
-            }`}
+                ? t("bookings.manage.tabAssetsAriaSel", {
+                    count: hasSelectedAllItems
+                      ? totalItems
+                      : selectedBulkItemsCount,
+                  })
+                : t("bookings.manage.tabAssetsAria")
+            }
           >
-            Assets{" "}
+            {t("bookings.manage.tabAssets")}{" "}
             {selectedBulkItemsCount > 0 ? (
               <GrayBadge className="size-[20px] border border-primary-200 bg-primary-50 text-[10px] leading-[10px] text-primary-700">
                 {hasSelectedAllItems ? totalItems : selectedBulkItemsCount}
@@ -1662,13 +1668,15 @@ export default function AddAssetsToNewBooking() {
           <TabsTrigger
             className="flex-1 gap-x-2"
             value="kits"
-            aria-label={`Kits tab${
+            aria-label={
               bookingKitIds.length > 0
-                ? ` (${bookingKitIds.length} selected)`
-                : ""
-            }`}
+                ? t("bookings.manage.tabKitsAriaSel", {
+                    count: bookingKitIds.length,
+                  })
+                : t("bookings.manage.tabKitsAria")
+            }
           >
-            Kits
+            {t("bookings.manage.tabKits")}
             {bookingKitIds.length > 0 ? (
               <GrayBadge className="size-[20px] border border-primary-200 bg-primary-50 text-[10px] leading-[10px] text-primary-700">
                 {bookingKitIds.length}
@@ -1679,13 +1687,15 @@ export default function AddAssetsToNewBooking() {
             <TabsTrigger
               className="flex-1 gap-x-2"
               value="models"
-              aria-label={`Models tab${
+              aria-label={
                 totalModelRequestUnits > 0
-                  ? ` (${totalModelRequestUnits} reserved)`
-                  : ""
-              }`}
+                  ? t("bookings.manage.tabModelsAriaRes", {
+                      count: totalModelRequestUnits,
+                    })
+                  : t("bookings.manage.tabModelsAria")
+              }
             >
-              Models
+              {t("bookings.manage.tabModels")}
               {totalModelRequestUnits > 0 ? (
                 <GrayBadge className="size-[20px] border border-primary-200 bg-primary-50 text-[10px] leading-[10px] text-primary-700">
                   {totalModelRequestUnits}
@@ -1725,36 +1735,37 @@ export default function AddAssetsToNewBooking() {
             <DynamicDropdown
               trigger={
                 <div className="flex h-6 cursor-pointer items-center gap-2">
-                  Categories{" "}
+                  {t("bookings.manage.categories")}{" "}
                   <ChevronRight className="hidden rotate-90 md:inline" />
                 </div>
               }
               model={{ name: "category", queryKey: "name" }}
-              label="Filter by category"
-              placeholder="Search categories"
+              label={t("bookings.manage.filterCategory")}
+              placeholder={t("bookings.manage.searchCategories")}
               initialDataKey="categories"
               countKey="totalCategories"
             />
             <DynamicDropdown
               trigger={
                 <div className="flex h-6 cursor-pointer items-center gap-2">
-                  Tags <ChevronRight className="hidden rotate-90 md:inline" />
+                  {t("bookings.manage.tags")}{" "}
+                  <ChevronRight className="hidden rotate-90 md:inline" />
                 </div>
               }
               model={{ name: "tag", queryKey: "name" }}
-              label="Filter by tag"
+              label={t("bookings.manage.filterTag")}
               initialDataKey="tags"
               countKey="totalTags"
             />
             <DynamicDropdown
               trigger={
                 <div className="flex h-6 cursor-pointer items-center gap-2">
-                  Locations{" "}
+                  {t("bookings.manage.locations")}{" "}
                   <ChevronRight className="hidden rotate-90 md:inline" />
                 </div>
               }
               model={{ name: "location", queryKey: "name" }}
-              label="Filter by location"
+              label={t("bookings.manage.filterLocation")}
               initialDataKey="locations"
               countKey="totalLocations"
               renderItem={({ metadata }) => (
@@ -1810,10 +1821,10 @@ export default function AddAssetsToNewBooking() {
           }}
           emptyStateClassName="py-10"
           customEmptyStateContent={{
-            title: "You haven't added any assets yet.",
-            text: "What are you waiting for? Create your first asset now!",
+            title: t("bookings.manage.noAssetsTitle"),
+            text: t("bookings.manage.noAssetsText"),
             newButtonRoute: "/assets/new",
-            newButtonContent: "New asset",
+            newButtonContent: t("bookings.manage.newAsset"),
           }}
           extraItemComponentProps={{
             quantities,
@@ -1823,9 +1834,9 @@ export default function AddAssetsToNewBooking() {
           disableSelectAllItems
           headerChildren={
             <>
-              <Th>Category</Th>
-              <Th>Tags</Th>
-              <Th>Location</Th>
+              <Th>{t("bookings.manage.colCategory")}</Th>
+              <Th>{t("bookings.manage.colTags")}</Th>
+              <Th>{t("bookings.manage.colLocation")}</Th>
             </>
           }
         />
@@ -1870,8 +1881,11 @@ export default function AddAssetsToNewBooking() {
         {activeTab === "assets" ? (
           <div className="min-w-0 pr-3">
             <p>
-              {hasSelectedAllItems ? totalItems : selectedBulkItemsCount} assets
-              selected
+              {t("bookings.manage.assetsSelected", {
+                count: hasSelectedAllItems
+                  ? totalItems
+                  : selectedBulkItemsCount,
+              })}
             </p>
             {/* `role="alert"` is what makes a submit-time rejection audible —
                 the message appears after the user has already pressed Confirm,
@@ -1886,7 +1900,7 @@ export default function AddAssetsToNewBooking() {
 
         <div className="flex gap-3">
           <Button variant="secondary" to={".."}>
-            Close
+            {t("bookings.manage.close")}
           </Button>
           <Form method="post" ref={formRef}>
             {/* We create inputs for both the removed and selected assets, so we can compare and easily add/remove */}
@@ -1924,7 +1938,7 @@ export default function AddAssetsToNewBooking() {
                 value="addAssets"
                 disabled={isSearching}
               >
-                Confirm
+                {t("bookings.manage.confirm")}
               </Button>
             ) : null}
           </Form>
@@ -1941,8 +1955,7 @@ export default function AddAssetsToNewBooking() {
           void submit(formRef.current);
         }}
       >
-        You have added some assets to the booking but haven't saved it yet. Do
-        you want to confirm adding those assets?
+        {t("bookings.manage.unsavedAssets")}
       </UnsavedChangesAlert>
     </Tabs>
   );
@@ -1965,6 +1978,7 @@ const RowComponent = ({
     onQuantityChange?: (assetId: string, quantity: number) => void;
   };
 }) => {
+  const { t } = useTranslation();
   const selectedBulkItems = useAtomValue(selectedBulkItemsAtom);
   const currentOrganization = useCurrentOrganization();
   const checked = selectedBulkItems.some((asset) => asset.id === item.id);
@@ -2024,8 +2038,9 @@ const RowComponent = ({
                       textColor={BADGE_COLORS.blue.text}
                       withDot={false}
                     >
-                      Qty tracked · {item.availableQuantity ?? item.quantity}{" "}
-                      available
+                      {t("bookings.manage.qtyTracked", {
+                        count: item.availableQuantity ?? item.quantity,
+                      })}
                     </Badge>
                     <ConsumptionTypeBadge
                       consumptionType={item.consumptionType ?? null}
@@ -2079,7 +2094,7 @@ const RowComponent = ({
                 htmlFor={`qty-${item.id}`}
                 className="text-xs text-gray-500"
               >
-                Qty:
+                {t("bookings.manage.qty")}
               </label>
               <input
                 id={`qty-${item.id}`}

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useFetcher, useActionData } from "react-router";
 import { useZorm } from "react-zorm";
 import z from "zod";
@@ -31,9 +32,9 @@ export const AutoArchiveExpiredToggleSchema = z.object({
 export const AutoArchiveDaysSchema = z.object({
   autoArchiveDays: z.coerce
     .number()
-    .int("Must be a whole number")
-    .min(1, "Must be at least 1 day")
-    .max(365, "Cannot exceed 365 days"),
+    .int("bookings.settings.autoArchive.wholeNumber")
+    .min(1, "bookings.settings.autoArchive.min")
+    .max(365, "bookings.settings.autoArchive.max"),
 });
 
 export function AutoArchiveSettings({
@@ -47,6 +48,7 @@ export function AutoArchiveSettings({
   defaultAutoArchiveExpiredReservations: boolean;
   defaultAutoArchiveDays: number;
 }) {
+  const { t } = useTranslation();
   const fetcher = useFetcher();
   const toggleDisabled = useDisabled(fetcher);
   const expiredFetcher = useFetcher();
@@ -96,12 +98,9 @@ export function AutoArchiveSettings({
           }}
         >
           <FormRow
-            rowLabel="Auto-archive completed bookings"
+            rowLabel={t("bookings.settings.autoArchive.completedLabel")}
             subHeading={
-              <div>
-                Automatically move completed bookings to Archived after they've
-                been completed for the specified number of days.
-              </div>
+              <div>{t("bookings.settings.autoArchive.completedHelp")}</div>
             }
             className="border-b-0 pb-[10px] pt-0"
           >
@@ -110,8 +109,8 @@ export function AutoArchiveSettings({
                 name={toggleZo.fields.autoArchiveBookings()}
                 disabled={toggleDisabled}
                 defaultChecked={defaultAutoArchiveBookings}
-                aria-label="Auto-archive completed bookings"
-                title="Auto-archive completed bookings"
+                aria-label={t("bookings.settings.autoArchive.completedLabel")}
+                title={t("bookings.settings.autoArchive.completedLabel")}
               />
             </div>
           </FormRow>
@@ -134,13 +133,9 @@ export function AutoArchiveSettings({
           }}
         >
           <FormRow
-            rowLabel="Auto-archive reserved bookings after their end date"
+            rowLabel={t("bookings.settings.autoArchive.reservedLabel")}
             subHeading={
-              <div>
-                Automatically move reserved bookings to Archived once their end
-                date has passed without ever being checked out — for teams that
-                use bookings as a reservation calendar.
-              </div>
+              <div>{t("bookings.settings.autoArchive.reservedHelp")}</div>
             }
             className="border-b-0 pb-[10px] pt-0"
           >
@@ -149,8 +144,8 @@ export function AutoArchiveSettings({
                 name={expiredToggleZo.fields.autoArchiveExpiredReservations()}
                 disabled={expiredToggleDisabled}
                 defaultChecked={defaultAutoArchiveExpiredReservations}
-                aria-label="Auto-archive reserved bookings after their end date"
-                title="Auto-archive reserved bookings after their end date"
+                aria-label={t("bookings.settings.autoArchive.reservedLabel")}
+                title={t("bookings.settings.autoArchive.reservedLabel")}
               />
             </div>
           </FormRow>
@@ -165,26 +160,22 @@ export function AutoArchiveSettings({
         {(isEnabled || isExpiredEnabled) && (
           <Form ref={daysZo.ref} method="post">
             <FormRow
-              rowLabel="Days before auto-archiving"
+              rowLabel={t("bookings.settings.autoArchive.daysLabel")}
               subHeading={
-                <div>
-                  Number of days to wait after a booking is completed (or its
-                  reservation's end date has passed) before automatically
-                  archiving it.
-                </div>
+                <div>{t("bookings.settings.autoArchive.daysHelp")}</div>
               }
               className="border-b-0 pb-[10px]"
               required
             >
               <Input
-                label="Days before auto-archiving"
+                label={t("bookings.settings.autoArchive.daysLabel")}
                 hideLabel
                 type="number"
                 name={daysZo.fields.autoArchiveDays()}
                 disabled={daysDisabled}
                 defaultValue={defaultAutoArchiveDays}
                 required
-                title="Days before auto-archiving"
+                title={t("bookings.settings.autoArchive.daysLabel")}
                 min={1}
                 max={365}
                 step={1}
@@ -203,7 +194,11 @@ export function AutoArchiveSettings({
                 value="updateAutoArchiveDays"
                 name="intent"
               >
-                {daysDisabled ? <Spinner /> : "Save settings"}
+                {daysDisabled ? (
+                  <Spinner />
+                ) : (
+                  t("bookings.settings.saveSettings")
+                )}
               </Button>
             </div>
           </Form>

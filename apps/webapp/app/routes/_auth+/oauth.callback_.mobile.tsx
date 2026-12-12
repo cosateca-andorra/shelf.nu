@@ -26,13 +26,20 @@
 
 import { useEffect, useRef } from "react";
 
-import type { ActionFunctionArgs, MetaFunction } from "react-router";
+import { useTranslation } from "react-i18next";
+import type {
+  ActionFunctionArgs,
+  LoaderFunctionArgs,
+  MetaFunction,
+} from "react-router";
 import { data, useFetcher } from "react-router";
 import { z } from "zod";
 import { Button } from "~/components/shared/button";
 import { Spinner } from "~/components/shared/spinner";
 import { config } from "~/config/shelf.config";
 import { useSearchParams } from "~/hooks/search-params";
+import { translateMessage } from "~/i18n";
+import { getT } from "~/i18n.server";
 import { SsoAccountLinkedNotice } from "~/modules/auth/components/sso-account-linked-notice";
 import {
   createMobileAuthCode,
@@ -91,9 +98,8 @@ export async function action({ request }: ActionFunctionArgs) {
     if (disableSSO) {
       throw new ShelfError({
         cause: null,
-        title: "SSO is disabled",
-        message:
-          "For more information, please contact your workspace administrator.",
+        title: getT(request)("auth.sso.disabledTitle"),
+        message: getT(request)("auth.sso.disabled"),
         label: "User onboarding",
         status: 403,
         shouldBeCaptured: false,
@@ -224,9 +230,10 @@ export async function action({ request }: ActionFunctionArgs) {
   }
 }
 
-export function loader() {
-  const title = "Signing you in";
-  const subHeading = "Please wait while we connect your account";
+export function loader({ request }: LoaderFunctionArgs) {
+  const t = getT(request);
+  const title = t("auth.callback.mobileTitle");
+  const subHeading = t("auth.callback.subHeading");
 
   return data(payload({ title, subHeading }));
 }
@@ -239,6 +246,7 @@ export default function MobileLoginCallback() {
   const fetcher = useFetcher<typeof action>();
   const { data: result, submit } = fetcher;
   const [searchParams] = useSearchParams();
+  const { t } = useTranslation();
   const code = searchParams.get("code");
   /** Supabase reports a failed sign-in on the callback URL itself. */
   const providerError = readProviderError(searchParams);
@@ -264,11 +272,15 @@ export default function MobileLoginCallback() {
     result && "ssoAccountLinked" in result && result.ssoAccountLinked
       ? result.message
       : null;
+  const serverError =
+    result && "error" in result ? result.error?.message : undefined;
+  // Only the server's own message may be a translation key. `providerError`
+  // comes from the URL, which anyone can craft, so it is shown as written.
   const errorMessage =
-    (result && "error" in result ? result.error?.message : undefined) ??
+    (serverError ? translateMessage(t, serverError) : undefined) ??
     providerError ??
     // Without a code this page was not reached from a sign-in the app started.
-    (code ? undefined : "Please start the sign-in from the Shelf app.");
+    (code ? undefined : t("auth.callback.startFromApp"));
 
   return (
     <div className="flex justify-center text-center">
@@ -278,7 +290,7 @@ export default function MobileLoginCallback() {
         <div>
           <div className="text-sm text-error-500">{errorMessage}</div>
           <Button to="/" className="mt-4">
-            Back to login
+            {t("auth.forgot.backToLogin")}
           </Button>
         </div>
       ) : (

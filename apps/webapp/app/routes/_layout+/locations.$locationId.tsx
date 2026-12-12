@@ -1,3 +1,4 @@
+import { Trans, useTranslation } from "react-i18next";
 import {
   data,
   redirect,
@@ -28,6 +29,7 @@ import TextualDivider from "~/components/shared/textual-divider";
 import { db } from "~/database/db.server";
 import { useRecordNavigation } from "~/hooks/use-list-context";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
+import { getT } from "~/i18n.server";
 import {
   assertLocationDeleteConfirmed,
   deleteLocation,
@@ -163,8 +165,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     await deleteLocation({ id, organizationId });
 
     sendNotification({
-      title: "Location deleted",
-      message: "Your location has been deleted successfully",
+      title: getT(request)("locations.detail.deletedTitle"),
+      message: getT(request)("locations.detail.deletedMessage"),
       icon: { name: "trash", variant: "error" },
       senderId: authSession.userId,
     });
@@ -182,6 +184,7 @@ type LocationBreadcrumb = {
 };
 
 export default function LocationPage() {
+  const { t } = useTranslation();
   const {
     location,
     mapData,
@@ -202,10 +205,12 @@ export default function LocationPage() {
   });
 
   const items = [
-    { to: "overview", content: "Overview" },
-    { to: "assets", content: "Assets" },
-    { to: "kits", content: "Kits" },
-    ...(canReadActivity ? [{ to: "activity", content: "Activity" }] : []),
+    { to: "overview", content: t("locations.detail.tabs.overview") },
+    { to: "assets", content: t("locations.detail.tabs.assets") },
+    { to: "kits", content: t("locations.detail.tabs.kits") },
+    ...(canReadActivity
+      ? [{ to: "activity", content: t("locations.detail.tabs.activity") }]
+      : []),
   ];
 
   /**
@@ -263,7 +268,7 @@ export default function LocationPage() {
           {childLocations?.length ? (
             <Card>
               <div className="text-sm font-semibold text-gray-900">
-                Child locations
+                {t("locations.detail.childLocations")}
               </div>
               <div className="mt-3 text-sm text-gray-700">
                 <LocationTree nodes={childLocations} />
@@ -277,10 +282,15 @@ export default function LocationPage() {
             </Card>
           ) : null}
 
-          <TextualDivider text="Details" className="my-8 lg:hidden" />
+          <TextualDivider
+            text={t("locations.detail.details")}
+            className="my-8 lg:hidden"
+          />
 
           <div className="flex items-start justify-between gap-10 rounded border border-gray-200 bg-white px-4 py-5">
-            <span className=" text-xs font-medium text-gray-600">Address</span>
+            <span className=" text-xs font-medium text-gray-600">
+              {t("locations.detail.address")}
+            </span>
             <span className="font-medium">{location.address ?? "-"}</span>
           </div>
 
@@ -295,19 +305,25 @@ export default function LocationPage() {
                     target="_blank"
                     rel="nofollow noopener noreferrer"
                   >
-                    See in Google Maps
+                    {t("locations.detail.seeInMaps")}
                   </Button>
                 </p>
                 <p className="mt-2 text-xs">
-                  Geocoding by{" "}
-                  <a
-                    href="https://nominatim.openstreetmap.org/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary-600 underline"
-                  >
-                    OpenStreetMap Nominatim
-                  </a>
+                  <Trans
+                    i18nKey="locations.detail.geocodingBy"
+                    components={{
+                      a: (
+                        <a
+                          href="https://nominatim.openstreetmap.org/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-primary-600 underline"
+                        >
+                          OpenStreetMap Nominatim
+                        </a>
+                      ),
+                    }}
+                  />
                 </p>
               </div>
             </div>
@@ -316,8 +332,8 @@ export default function LocationPage() {
               <MapPlaceholder
                 description={
                   location.address
-                    ? "We couldn't geolocate your address. Please try formatting it differently."
-                    : "Add an address to see it on the map."
+                    ? t("locations.detail.notGeolocated")
+                    : t("locations.detail.addAddress")
                 }
               />
             </div>

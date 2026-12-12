@@ -1,4 +1,5 @@
 import type { Prisma } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
@@ -33,6 +34,7 @@ import {
 } from "~/emails/change-user-email-address";
 
 import { sendEmail } from "~/emails/mail.server";
+import { getT } from "~/i18n.server";
 import { getSupabaseAdmin } from "~/integrations/supabase/client";
 import { refreshAccessToken } from "~/modules/auth/service.server";
 import { assertEmailChangeAllowed } from "~/modules/auth/sso-enforcement.server";
@@ -123,6 +125,7 @@ function getActionSchema(intent: z.infer<typeof IntentSchema>["intent"]) {
 export type UserPageActionData = typeof action;
 
 export async function action({ context, request }: ActionFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId, email } = authSession;
 
@@ -183,8 +186,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         await updateUser(updateUserPayload);
 
         sendNotification({
-          title: "User updated",
-          message: "Your settings have been updated successfully",
+          title: t("settings.account.userUpdated"),
+          message: t("settings.account.settingsUpdated"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -206,7 +209,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
         if (!currentUser.sso) {
           throw new ShelfError({
             cause: null,
-            message: "Display name can only be set by SSO users.",
+            message: t("settings.account.displayNameSsoOnly"),
             label: "User",
           });
         }
@@ -221,8 +224,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Display name updated",
-          message: "Your display name has been updated successfully",
+          title: t("settings.account.displayNameUpdated"),
+          message: t("settings.account.displayNameUpdatedMsg"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -242,9 +245,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Preferences updated",
-          message:
-            "Your language & region settings have been updated successfully",
+          title: t("settings.account.prefsUpdated"),
+          message: t("settings.account.prefsUpdatedMsg"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -272,8 +274,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         await updateUserContact(updateUserContactPayload);
 
         sendNotification({
-          title: "Contact details updated",
-          message: "Your contact information has been updated successfully",
+          title: t("settings.account.contactUpdated"),
+          message: t("settings.account.contactUpdatedMsg"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -318,9 +320,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Account deletion request",
-          message:
-            "Your request has been sent to the admin and will be processed within 24 hours. You will receive an email confirmation.",
+          title: t("settings.account.deletionTitle"),
+          message: t("settings.account.deletionMsg"),
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -369,9 +370,9 @@ export async function action({ context, request }: ActionFunctionArgs) {
           const emailExists = generateError.code === "email_exists";
           throw new ShelfError({
             cause: generateError,
-            ...(emailExists && { title: "Email is already taken." }),
+            ...(emailExists && { title: t("settings.account.emailTaken") }),
             message: emailExists
-              ? "Please choose a different email address which is not already in use."
+              ? t("settings.account.emailTakenMsg")
               : "Failed to initiate email change",
             additionalData: { userId, newEmail },
             label: "Auth",
@@ -394,8 +395,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Email update initiated",
-          message: "Please check your email for a confirmation code",
+          title: t("settings.account.emailInitiated"),
+          message: t("settings.account.emailInitiatedMsg"),
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -455,8 +456,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         );
 
         sendNotification({
-          title: "Email updated",
-          message: "Your email has been successfully updated",
+          title: t("settings.account.emailUpdated"),
+          message: t("settings.account.emailUpdatedMsg"),
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -479,6 +480,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
 }
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
   try {
@@ -489,7 +491,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       action: PermissionAction.read,
     });
 
-    const title = "Account Details";
+    const title = t("settings.account.title");
     const user = await getUserWithContact(userId);
 
     return payload({ title, user });
@@ -508,6 +510,7 @@ export const handle = {
 };
 
 export default function UserPage() {
+  const { t } = useTranslation();
   const { user } = useLoaderData<typeof loader>();
 
   return (
@@ -520,24 +523,25 @@ export default function UserPage() {
         <>
           <Card className="my-0">
             <div className="mb-6">
-              <h3 className="text-text-lg font-semibold">Password</h3>
+              <h3 className="text-text-lg font-semibold">
+                {t("settings.account.password")}
+              </h3>
               <p className="text-sm text-gray-600">
-                Update your password here.
+                {t("settings.account.passwordHelp")}
               </p>
             </div>
             <div>
-              <p>Need to reset your password?</p>
-              <p>
-                Click below to start the reset process. You'll be logged out and
-                redirected to our password reset page.
-              </p>
+              <p>{t("settings.account.needReset")}</p>
+              <p>{t("settings.account.resetHelp")}</p>
             </div>
             <PasswordResetForm />
           </Card>
           <Card className="my-0">
-            <h3 className="text-text-lg font-semibold">Delete account</h3>
+            <h3 className="text-text-lg font-semibold">
+              {t("settings.account.deleteAccount")}
+            </h3>
             <p className="text-sm text-gray-600">
-              Send a request to delete your account.
+              {t("settings.account.deleteHelp")}
             </p>
             <RequestDeleteUser />
           </Card>

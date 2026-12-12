@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import type { Prisma } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
 import { data, useLoaderData } from "react-router";
 import ImageWithPreview from "~/components/image-with-preview/image-with-preview";
@@ -22,6 +23,7 @@ import {
   useListContextLinkState,
 } from "~/hooks/use-list-context";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
+import { getT } from "~/i18n.server";
 import { LIST_DETAIL_PATH } from "~/modules/list-navigation/list-context";
 import type { LOCATION_LIST_INCLUDE } from "~/modules/location/service.server";
 import { getLocations } from "~/modules/location/service.server";
@@ -45,6 +47,7 @@ import { requirePermission } from "~/utils/roles.server";
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
   const authSession = context.getSession();
+  const t = getT(request);
   const { userId } = authSession;
 
   try {
@@ -72,7 +75,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     const totalPages = Math.ceil(totalLocations / perPage);
 
     const header: HeaderData = {
-      title: "Locations",
+      title: t("locations.list.title"),
     };
     const modelName = {
       singular: "location",
@@ -106,6 +109,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export default function LocationsIndexPage() {
+  const { t } = useTranslation();
   const roles = useOrganizationRoles();
   const showRowActions = useShowLocationRowActions();
   const { perPage } = useLoaderData<typeof loader>();
@@ -140,10 +144,10 @@ export default function LocationsIndexPage() {
           <Button
             to="new"
             role="link"
-            aria-label={`new location`}
+            aria-label={t("locations.list.newLocationAria")}
             data-test-id="createNewLocation"
           >
-            New location
+            {t("locations.list.newLocation")}
           </Button>
         ) : null}
       </Header>
@@ -164,26 +168,30 @@ export default function LocationsIndexPage() {
           customEmptyStateContent={
             canCreateLocation
               ? {
-                  title: "No locations yet",
-                  text: "Locations help you track where your assets are. Create locations to organize assets by room, building, or site.",
+                  title: t("locations.list.empty.title"),
+                  text: t("locations.list.empty.textCanCreate"),
                   newButtonRoute: "/locations/new",
-                  newButtonContent: "Create your first location",
+                  newButtonContent: t("locations.list.empty.create"),
                 }
               : {
-                  title: "No locations yet",
-                  text: "Locations help you track where your assets are. Locations added to this workspace will appear here.",
+                  title: t("locations.list.empty.title"),
+                  text: t("locations.list.empty.textReadOnly"),
                 }
           }
           ItemComponent={ListItemContent}
           extraItemComponentProps={listItemProps}
           headerChildren={
             <>
-              <Th>Description</Th>
-              <Th>Parent location</Th>
-              <Th className="whitespace-nowrap">Child locations</Th>
-              <Th>Assets</Th>
-              <Th>Kits</Th>
-              {showRowActions ? <Th>Actions</Th> : null}
+              <Th>{t("locations.list.columns.description")}</Th>
+              <Th>{t("locations.list.columns.parent")}</Th>
+              <Th className="whitespace-nowrap">
+                {t("locations.list.columns.children")}
+              </Th>
+              <Th>{t("locations.list.columns.assets")}</Th>
+              <Th>{t("locations.list.columns.kits")}</Th>
+              {showRowActions ? (
+                <Th>{t("locations.list.columns.actions")}</Th>
+              ) : null}
             </>
           }
         />
@@ -202,86 +210,91 @@ const ListItemContent = ({
    * match the header. `linkState` lets the location page step through this list.
    */
   extraProps: { showRowActions: boolean; linkState: ListContextLinkState };
-}) => (
-  <>
-    <Td className="w-full p-0 md:p-0">
-      <div className="flex justify-between gap-3 p-4 md:justify-normal md:px-6">
-        <div className="flex items-center gap-3">
-          <div className="flex size-12 items-center justify-center">
-            <ImageWithPreview
-              thumbnailUrl={item.thumbnailUrl}
-              alt={`${item.name} main image`}
-              className="size-full"
-            />
-          </div>
-          <div className="flex flex-row items-center gap-2 md:flex-col md:items-start md:gap-0">
-            <Button
-              to={LIST_DETAIL_PATH.location(item.id)}
-              state={extraProps.linkState}
-              variant="link"
-              className="text-left font-medium text-gray-900 hover:text-gray-700"
-            >
-              {item.name}
-            </Button>
-            <div className="hidden text-gray-600 md:block">{item.address}</div>
+}) => {
+  const { t } = useTranslation();
+  return (
+    <>
+      <Td className="w-full p-0 md:p-0">
+        <div className="flex justify-between gap-3 p-4 md:justify-normal md:px-6">
+          <div className="flex items-center gap-3">
+            <div className="flex size-12 items-center justify-center">
+              <ImageWithPreview
+                thumbnailUrl={item.thumbnailUrl}
+                alt={t("locations.list.mainImage", { name: item.name })}
+                className="size-full"
+              />
+            </div>
+            <div className="flex flex-row items-center gap-2 md:flex-col md:items-start md:gap-0">
+              <Button
+                to={LIST_DETAIL_PATH.location(item.id)}
+                state={extraProps.linkState}
+                variant="link"
+                className="text-left font-medium text-gray-900 hover:text-gray-700"
+              >
+                {item.name}
+              </Button>
+              <div className="hidden text-gray-600 md:block">
+                {item.address}
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </Td>
-    {item.description ? (
-      <LocationDescriptionColumn value={item.description} />
-    ) : (
-      <Td>-</Td>
-    )}
-    <Td>
-      {item.parent ? (
-        <LocationBadge
-          location={{
-            id: item.parent.id,
-            name: item.parent.name,
-            parentId: item.parent.parentId ?? undefined,
-            childCount: item.parent._count?.children ?? 0,
-          }}
-          className="m-0"
-        />
+      </Td>
+      {item.description ? (
+        <LocationDescriptionColumn value={item.description} />
       ) : (
-        "-"
+        <Td>-</Td>
       )}
-    </Td>
-    <Td>
-      <CountLink
-        count={item._count.children}
-        to={`/locations/${item.id}`}
-        label={`Open ${item.name} and its child locations`}
-      />
-    </Td>
-    <Td>
-      <CountLink
-        count={item._count.assetLocations}
-        to={`/locations/${item.id}/assets`}
-        label={`View the assets in ${item.name}`}
-      />
-    </Td>
-    <Td>
-      <CountLink
-        count={item._count.kits}
-        to={`/locations/${item.id}/kits`}
-        label={`View the kits in ${item.name}`}
-      />
-    </Td>
-    {extraProps.showRowActions ? (
       <Td>
-        <LocationQuickActions
-          location={{
-            id: item.id,
-            name: item.name,
-            childCount: item._count.children,
-          }}
+        {item.parent ? (
+          <LocationBadge
+            location={{
+              id: item.parent.id,
+              name: item.parent.name,
+              parentId: item.parent.parentId ?? undefined,
+              childCount: item.parent._count?.children ?? 0,
+            }}
+            className="m-0"
+          />
+        ) : (
+          "-"
+        )}
+      </Td>
+      <Td>
+        <CountLink
+          count={item._count.children}
+          to={`/locations/${item.id}`}
+          label={t("locations.list.openChildren", { name: item.name })}
         />
       </Td>
-    ) : null}
-  </>
-);
+      <Td>
+        <CountLink
+          count={item._count.assetLocations}
+          to={`/locations/${item.id}/assets`}
+          label={t("locations.list.viewAssets", { name: item.name })}
+        />
+      </Td>
+      <Td>
+        <CountLink
+          count={item._count.kits}
+          to={`/locations/${item.id}/kits`}
+          label={t("locations.list.viewKits", { name: item.name })}
+        />
+      </Td>
+      {extraProps.showRowActions ? (
+        <Td>
+          <LocationQuickActions
+            location={{
+              id: item.id,
+              name: item.name,
+              childCount: item._count.children,
+            }}
+          />
+        </Td>
+      ) : null}
+    </>
+  );
+};
 
 /**
  * Whether the member gets any per-row location action. Every button in

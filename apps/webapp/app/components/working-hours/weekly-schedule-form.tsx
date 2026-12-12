@@ -1,12 +1,10 @@
 import type { FormEvent } from "react";
 import { useState } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { useDateFormatter } from "~/hooks/use-date-formatter";
 import { useDisabled } from "~/hooks/use-disabled";
-import {
-  DAY_NAMES,
-  WEEK_DISPLAY_ORDER,
-} from "~/modules/working-hours/constants";
+import { WEEK_DISPLAY_ORDER } from "~/modules/working-hours/constants";
 import type { WeeklyScheduleJson } from "~/modules/working-hours/types";
 import { BOOKING_SETTINGS_ANCHORS } from "~/utils/settings-card-anchors";
 import { Switch } from "../forms/switch";
@@ -33,6 +31,7 @@ type WeeklyScheduleState = {
 export const WeeklyScheduleForm = ({
   weeklySchedule,
 }: WeeklyScheduleFormProps) => {
+  const { t } = useTranslation();
   const fetcher = useFetcher({ key: "weeklySchedule" });
   const disabled = useDisabled(fetcher);
   const { prefs } = useDateFormatter();
@@ -113,12 +112,12 @@ export const WeeklyScheduleForm = ({
 
         // Validate open time
         if (!dayState.openTime) {
-          errors[`${dayNumber}`] = "Open time is required";
+          errors[`${dayNumber}`] = t("bookings.hours.openRequired");
         }
 
         // Validate close time
         if (!dayState.closeTime) {
-          errors[`${dayNumber}`] = "Close time is required";
+          errors[`${dayNumber}`] = t("bookings.hours.closeRequired");
         }
 
         // Validate time logic
@@ -134,7 +133,7 @@ export const WeeklyScheduleForm = ({
           const closeTotalMinutes = closeHours * 60 + closeMinutes;
 
           if (openTotalMinutes >= closeTotalMinutes) {
-            errors[`${dayNumber}`] = "Close time must be after open time";
+            errors[`${dayNumber}`] = t("bookings.hours.closeAfterOpen");
           }
         }
       }
@@ -142,7 +141,7 @@ export const WeeklyScheduleForm = ({
 
     // Check if at least one day is open
     if (!hasOpenDay) {
-      errors.general = "At least one day must be marked as open";
+      errors.general = t("bookings.hours.oneDayOpen");
     }
 
     setValidationErrors(errors);
@@ -167,12 +166,12 @@ export const WeeklyScheduleForm = ({
       >
         <input type="hidden" name="intent" value="updateSchedule" />
         <div className="mb-4 border-b pb-4">
-          <CardTitle>Weekly Schedule</CardTitle>
+          <CardTitle>{t("bookings.hours.weeklyTitle")}</CardTitle>
           <p className="text-sm text-gray-600">
-            Set your working hours for each day of the week. These are the{" "}
-            <strong>local hours of your physical location</strong> — they are
-            not converted to anyone&apos;s timezone, so 9:00 means 9:00 on site
-            for everyone.
+            <Trans
+              i18nKey="bookings.hours.weeklyHelp"
+              components={{ b: <strong /> }}
+            />
           </p>
 
           {validationErrors.general && (
@@ -187,7 +186,7 @@ export const WeeklyScheduleForm = ({
             const dayNumber = dayOfWeek.toString();
             const dayState =
               scheduleState[dayNumber as keyof WeeklyScheduleState];
-            const dayName = DAY_NAMES[dayOfWeek];
+            const dayName = t(`bookings.days.${dayOfWeek}`);
 
             return (
               <div key={dayName} className="flex items-center gap-4">
@@ -220,8 +219,10 @@ export const WeeklyScheduleForm = ({
                             handleTimeChange(dayNumber, "openTime", time)
                           }
                           disabled={disabled}
-                          placeholder="Select opening time"
-                          aria-label={`${dayName} opening time`}
+                          placeholder={t("bookings.hours.selectOpening")}
+                          aria-label={t("bookings.hours.dayOpening", {
+                            day: dayName,
+                          })}
                           required={dayState.isOpen}
                           timeFormat={prefs.timeFormat}
                         />
@@ -233,8 +234,10 @@ export const WeeklyScheduleForm = ({
                             handleTimeChange(dayNumber, "closeTime", time)
                           }
                           disabled={disabled}
-                          placeholder="Select closing time"
-                          aria-label={`${dayName} closing time`}
+                          placeholder={t("bookings.hours.selectClosing")}
+                          aria-label={t("bookings.hours.dayClosing", {
+                            day: dayName,
+                          })}
                           required={dayState.isOpen}
                           timeFormat={prefs.timeFormat}
                         />
@@ -275,7 +278,7 @@ export const WeeklyScheduleForm = ({
 
         <div className="mt-6 text-right">
           <Button type="submit" disabled={disabled}>
-            {disabled ? <Spinner /> : "Save Schedule"}
+            {disabled ? <Spinner /> : t("bookings.hours.saveSchedule")}
           </Button>
         </div>
       </fetcher.Form>

@@ -10,6 +10,7 @@
  */
 import { useEffect, useState } from "react";
 import { XCircleIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { useZorm } from "react-zorm";
 import { Button } from "~/components/shared/button";
@@ -31,6 +32,7 @@ import { tw } from "~/utils/tw";
 import { BookingActionTrigger } from "./booking-action-trigger";
 import type { BookingActionTriggerVariant } from "./booking-action-trigger";
 import { CancelBookingSchema } from "./forms/forms-schema";
+import { translateBookingValidation } from "./forms/validation-messages";
 import { AlertIcon } from "../icons/library";
 
 /** Props for {@link CancelBookingDialog}. */
@@ -51,6 +53,7 @@ export function CancelBookingDialog({
   booking,
   trigger = "menu-item",
 }: CancelBookingDialogProps) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const fetcher = useFetcher<DataOrErrorResponse>({
     key: `cancel-booking-${booking.id}`,
@@ -75,7 +78,7 @@ export function CancelBookingDialog({
       <AlertDialogTrigger asChild>
         <BookingActionTrigger
           variant={trigger}
-          label="Cancel"
+          label={t("bookings.menu.cancel")}
           icon={<XCircleIcon className="size-4" />}
         />
       </AlertDialogTrigger>
@@ -87,10 +90,11 @@ export function CancelBookingDialog({
               <AlertIcon />
             </span>
           </div>
-          <AlertDialogTitle>Cancel {booking.name}</AlertDialogTitle>
+          <AlertDialogTitle>
+            {t("bookings.cancel.title", { name: booking.name })}
+          </AlertDialogTitle>
           <AlertDialogDescription>
-            Are you sure you want to cancel this booking? This action cannot be
-            undone.
+            {t("bookings.cancel.text")}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <fetcher.Form
@@ -104,8 +108,10 @@ export function CancelBookingDialog({
               htmlFor="cancellationReason"
               className="mb-1 block text-left text-[14px] font-medium text-gray-700"
             >
-              Cancellation reason{" "}
-              <span className="font-normal text-gray-500">(optional)</span>
+              {t("bookings.cancel.reason")}{" "}
+              <span className="font-normal text-gray-500">
+                {t("bookings.cancel.optional")}
+              </span>
             </label>
             <textarea
               id="cancellationReason"
@@ -113,15 +119,19 @@ export function CancelBookingDialog({
               rows={3}
               maxLength={500}
               className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder:text-gray-500 focus:border-primary-500 focus:ring-primary-500"
-              placeholder="Let the custodian know why this booking was cancelled..."
+              placeholder={t("bookings.cancel.reasonPlaceholder")}
               disabled={disabled}
               aria-describedby="cancellationReason-description"
             />
             {(validationErrors?.cancellationReason?.message ||
               zo.errors.cancellationReason()?.message) && (
               <p className="text-sm text-error-500">
-                {validationErrors?.cancellationReason?.message ||
-                  zo.errors.cancellationReason()?.message}
+                {translateBookingValidation(
+                  t,
+                  validationErrors?.cancellationReason?.message ||
+                    zo.errors.cancellationReason()?.message ||
+                    ""
+                )}
               </p>
             )}
             {/* A refusal that is not a field error, e.g. a status or permission refusal. */}
@@ -135,15 +145,14 @@ export function CancelBookingDialog({
               id="cancellationReason-description"
               className="-mt-1 text-text-sm text-gray-500"
             >
-              If the custodian has an associated user account with an email
-              address, they will be notified of the cancellation reason.
+              {t("bookings.cancel.notifyHint")}
             </p>
           </div>
           <AlertDialogFooter>
             <div className="flex justify-center gap-2">
               <AlertDialogCancel asChild>
                 <Button type="button" variant="secondary" disabled={disabled}>
-                  Go back
+                  {t("bookings.cancel.goBack")}
                 </Button>
               </AlertDialogCancel>
               <Button
@@ -153,7 +162,7 @@ export function CancelBookingDialog({
                 )}
                 disabled={disabled}
               >
-                Cancel booking
+                {t("bookings.cancel.confirm")}
               </Button>
             </div>
           </AlertDialogFooter>

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
 import { data } from "react-router";
 import { z } from "zod";
@@ -6,6 +7,7 @@ import type { HeaderData } from "~/components/layout/header/types";
 import { LocationNotes } from "~/components/location/notes";
 import TextualDivider from "~/components/shared/textual-divider";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
+import { getT } from "~/i18n.server";
 import { getLinkTitles } from "~/modules/link-preview/service.server";
 import { getLocation } from "~/modules/location/service.server";
 import { getLocationNotes } from "~/modules/location-note/service.server";
@@ -23,6 +25,7 @@ const paramsSchema = z.object({ locationId: z.string() });
 
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
   const authSession = context.getSession();
+  const t = getT(request);
   const { userId } = authSession;
   const { locationId } = getParams(params, paramsSchema, {
     additionalData: { userId },
@@ -61,7 +64,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     });
 
     const header: HeaderData = {
-      title: `${location.name}'s activity`,
+      title: t("locations.activity.title", { name: location.name }),
     };
 
     return payload({
@@ -85,6 +88,7 @@ export const handle = {
 };
 
 export default function LocationActivity() {
+  const { t } = useTranslation();
   const roles = useOrganizationRoles();
   const canReadNotes = userHasPermission({
     roles,
@@ -106,7 +110,10 @@ export default function LocationActivity() {
     <div className="w-full">
       {canReadNotes ? (
         <>
-          <TextualDivider text="Notes" className="mb-8 lg:hidden" />
+          <TextualDivider
+            text={t("locations.activity.notes")}
+            className="mb-8 lg:hidden"
+          />
           <LocationNotes
             canCreate={canCreateNotes}
             canDelete={canDeleteNotes}
@@ -118,8 +125,8 @@ export default function LocationActivity() {
             <div className="mb-4 inline-flex size-8 items-center justify-center rounded-full bg-primary-100 p-2 text-primary-600">
               <NoPermissionsIcon />
             </div>
-            <h5>Insufficient permissions</h5>
-            <p>You are not allowed to view location notes</p>
+            <h5>{t("locations.activity.noPermissionTitle")}</h5>
+            <p>{t("locations.activity.noPermission")}</p>
           </div>
         </div>
       )}

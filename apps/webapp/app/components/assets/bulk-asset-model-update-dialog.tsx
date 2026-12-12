@@ -22,10 +22,12 @@
  * @see {@link file://./asset-model-form-row.tsx} the single-asset equivalent
  */
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
 import { selectedBulkItemsAtom } from "~/atoms/list";
+import { translateMessage } from "~/i18n";
 import { isQuantityTracked } from "~/modules/asset/utils";
 import type { AssetIndexLoaderData } from "~/routes/_layout+/assets._index";
 import { isSelectingAllItems } from "~/utils/list";
@@ -62,6 +64,7 @@ export const BulkAssetModelUpdateSchema = BulkAssetModelActionSchema.extend({
 });
 
 export default function BulkAssetModelUpdateDialog() {
+  const { t } = useTranslation();
   const { totalItems } = useLoaderData<AssetIndexLoaderData>();
   const zo = useZorm("BulkAssetModelUpdate", BulkAssetModelUpdateSchema);
 
@@ -99,8 +102,8 @@ export default function BulkAssetModelUpdateDialog() {
       ref={zo.ref}
       type="asset-model"
       arrayFieldId="assetIds"
-      title={`Group (${totalSelected}) assets into an asset model`}
-      description="Pick the model these assets belong to. The model's defaults fill their empty fields. Values they already have, and custody, are not changed."
+      title={t("assets.bulkDialogs.model.title", { count: totalSelected })}
+      description={t("assets.bulkDialogs.model.description")}
     >
       {({ disabled, handleCloseDialog, fetcherError }) => (
         <div>
@@ -109,10 +112,11 @@ export default function BulkAssetModelUpdateDialog() {
               <WarningBox>
                 <span>
                   {isSelectingAll
-                    ? "Any quantity-tracked assets in your selection will be skipped."
-                    : `${quantityTrackedCount} quantity-tracked asset(s) in your selection will be skipped.`}{" "}
-                  Asset models can only be linked to individually tracked
-                  assets.
+                    ? t("assets.bulkDialogs.model.skipAll")
+                    : t("assets.bulkDialogs.model.skipCount", {
+                        count: quantityTrackedCount,
+                      })}{" "}
+                  {t("assets.bulkDialogs.model.onlyIndividual")}
                 </span>
               </WarningBox>
             </div>
@@ -127,19 +131,22 @@ export default function BulkAssetModelUpdateDialog() {
                * picker that silently refuses to submit tells a screen-reader
                * user nothing.
                */
-              error={zo.errors.assetModelId()?.message}
+              error={translateMessage(
+                t,
+                zo.errors.assetModelId()?.message ?? ""
+              )}
               model={{ name: "assetModel", queryKey: "name" }}
-              placeholder="Select asset model"
+              placeholder={t("assets.bulkDialogs.model.placeholder")}
               initialDataKey="assetModels"
               countKey="totalAssetModels"
               fieldName="assetModelId"
-              contentLabel="Asset models"
+              contentLabel={t("assets.bulkDialogs.model.contentLabel")}
               closeOnSelect
               extraContent={({ onItemCreated, closePopover }) => (
                 <InlineEntityCreationDialog
                   type="assetModel"
-                  title="Create new asset model"
-                  buttonLabel="Create new asset model"
+                  title={t("assets.bulkDialogs.model.create")}
+                  buttonLabel={t("assets.bulkDialogs.model.create")}
                   onCreated={(created) => {
                     if (created?.type !== "assetModel") return;
                     const assetModel = created.entity;
@@ -157,7 +164,7 @@ export default function BulkAssetModelUpdateDialog() {
                 deliberately not folded into the picker's aria-describedby. */}
             {fetcherError ? (
               <p role="alert" className="text-sm text-error-500">
-                {fetcherError}
+                {translateMessage(t, fetcherError)}
               </p>
             ) : null}
           </div>
@@ -170,7 +177,7 @@ export default function BulkAssetModelUpdateDialog() {
               disabled={disabled}
               onClick={handleCloseDialog}
             >
-              Cancel
+              {t("assets.cancel")}
             </Button>
             <Button
               type="submit"
@@ -178,7 +185,7 @@ export default function BulkAssetModelUpdateDialog() {
               width="full"
               disabled={disabled}
             >
-              Confirm
+              {t("assets.confirm")}
             </Button>
           </div>
         </div>

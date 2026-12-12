@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
 import { data, useLoaderData } from "react-router";
 import { z } from "zod";
@@ -5,6 +6,7 @@ import type { HeaderData } from "~/components/layout/header/types";
 import { Card } from "~/components/shared/card";
 import { DateS } from "~/components/shared/date";
 import { InfoTooltip } from "~/components/shared/info-tooltip";
+import { getT } from "~/i18n.server";
 import {
   getLocation,
   getLocationTotalValuation,
@@ -24,6 +26,7 @@ const paramsSchema = z.object({ locationId: z.string() });
 
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
   const authSession = context.getSession();
+  const t = getT(request);
   const { userId } = authSession;
   const { locationId: id } = getParams(params, paramsSchema, {
     additionalData: { userId },
@@ -51,7 +54,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     });
 
     const header: HeaderData = {
-      title: `${location.name}'s overview`,
+      title: t("locations.overview.title", { name: location.name }),
     };
 
     return payload({
@@ -76,6 +79,7 @@ export const handle = {
 };
 
 export default function LocationOverview() {
+  const { t } = useTranslation();
   const { location, totalValue, locale, currentOrganization } =
     useLoaderData<typeof loader>();
   return (
@@ -83,13 +87,13 @@ export default function LocationOverview() {
       <ul className="item-information">
         <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
           <span className="w-1/4 text-[14px] font-medium text-gray-900">
-            ID
+            {t("locations.overview.id")}
           </span>
           <div className="mt-1 w-3/5 text-gray-600 md:mt-0">{location.id}</div>
         </li>
         <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
           <span className="w-1/4 text-[14px] font-medium text-gray-900">
-            Created
+            {t("locations.overview.created")}
           </span>
           <div className="mt-1 w-3/5 text-gray-600 md:mt-0">
             <DateS date={location.createdAt} includeTime />
@@ -98,7 +102,7 @@ export default function LocationOverview() {
         {location.address && (
           <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
             <span className="w-1/4 text-[14px] font-medium text-gray-900">
-              Address
+              {t("locations.overview.address")}
             </span>
             <div className="mt-1 w-3/5 text-gray-600 md:mt-0">
               {location.address}
@@ -108,7 +112,7 @@ export default function LocationOverview() {
         {location.description && (
           <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
             <span className="w-1/4 text-[14px] font-medium text-gray-900">
-              Description
+              {t("locations.overview.description")}
             </span>
             <div className="mt-1 w-3/5 text-gray-600 md:mt-0">
               {location.description}
@@ -117,16 +121,13 @@ export default function LocationOverview() {
         )}
         <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
           <span className="w-1/4 text-[14px] font-medium text-gray-900">
-            Total value{" "}
+            {t("locations.overview.totalValue")}{" "}
             <InfoTooltip
               iconClassName="size-4"
               content={
                 <>
-                  <h6>Total value</h6>
-                  <p>
-                    A sum of all assets' values stored at this location. If no
-                    assets are present, this will be zero.
-                  </p>
+                  <h6>{t("locations.overview.totalValue")}</h6>
+                  <p>{t("locations.overview.totalValueTooltip")}</p>
                 </>
               }
             />

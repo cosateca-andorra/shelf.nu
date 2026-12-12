@@ -10,6 +10,7 @@
  * @see {@link file://./../../routes/_layout+/tags.new.tsx}
  */
 import { TagUseFor } from "@prisma/client";
+import type { TFunction } from "i18next";
 
 import { formatEnum } from "~/utils/misc";
 
@@ -22,11 +23,12 @@ export type TagUseForOption = {
 /**
  * Every use-for the schema defines, labelled for display.
  *
+ * @param t - Translates the labels; without it they read as formatted enum names
  * @returns The full option list, in schema order
  */
-export function tagUseForOptions(): TagUseForOption[] {
+export function tagUseForOptions(t?: TFunction): TagUseForOption[] {
   return Object.values(TagUseFor).map((value) => ({
-    label: formatEnum(value),
+    label: t ? t(`pages.tags.useFor.${value}`) : formatEnum(value),
     value,
   }));
 }
@@ -40,12 +42,16 @@ export function tagUseForOptions(): TagUseForOption[] {
  * a chip nothing can match.
  *
  * @param useFor - The values stored on the tag
+ * @param t - Translates the labels, as in {@link tagUseForOptions}
+ * @param t - Translates the labels, as in {@link tagUseForOptions}
+ * @param t - Translates the labels, as in {@link tagUseForOptions}
  * @returns The matching options, in the picker's order
  */
 export function selectedTagUseForOptions(
-  useFor: TagUseFor[]
+  useFor: TagUseFor[],
+  t?: TFunction
 ): TagUseForOption[] {
   const stored = new Set<string>(useFor);
 
-  return tagUseForOptions().filter((option) => stored.has(option.value));
+  return tagUseForOptions(t).filter((option) => stored.has(option.value));
 }

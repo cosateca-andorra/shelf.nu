@@ -6,6 +6,7 @@ import {
   type QrIdDisplayPreference,
 } from "@prisma/client";
 import { useAtom, useAtomValue } from "jotai";
+import { Trans, useTranslation } from "react-i18next";
 import { useFetcher, useLoaderData, useLocation } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
@@ -84,7 +85,7 @@ export const EditGeneralWorkspaceSettingsFormSchema = (
     id: z.string(),
     name: personalOrg
       ? z.string().optional()
-      : z.string().min(2, "Name is required"),
+      : z.string().min(2, "settings.validation.nameRequired"),
     logo: z.any().optional(),
     currency: z.custom<Currency>(),
     qrIdDisplayPreference: z.custom<QrIdDisplayPreference>(),
@@ -134,6 +135,7 @@ const WorkspaceGeneralEditForms = ({
   qrIdDisplayPreference,
   className,
 }: Props) => {
+  const { t } = useTranslation();
   const { organization, isPersonalWorkspace, canHideShelfBranding } =
     useLoaderData<typeof loader>();
 
@@ -184,21 +186,21 @@ const WorkspaceGeneralEditForms = ({
         className={tw("my-0", className)}
       >
         <div className="mb-6">
-          <CardTitle>General</CardTitle>
+          <CardTitle>{t("settings.general.title")}</CardTitle>
           <p className="text-sm text-gray-600">
-            Manage general workspace settings.
+            {t("settings.general.subtitle")}
           </p>
         </div>
         <input type="hidden" value={organization.id} name="id" />
 
         <FormRow
-          rowLabel={"Name"}
+          rowLabel={t("settings.common.name")}
           className="border-b-0 pb-[10px] pt-0"
           required={zodFieldIsRequired(schema.shape.name)}
         >
           <Input
             ref={nameInputRef}
-            label="Name"
+            label={t("settings.common.name")}
             hideLabel
             name={zo.fields.name()}
             disabled={isPersonalWorkspace || disabled}
@@ -211,7 +213,10 @@ const WorkspaceGeneralEditForms = ({
           />
         </FormRow>
 
-        <FormRow rowLabel={"Main image"} className="border-b-0">
+        <FormRow
+          rowLabel={t("settings.general.mainImage")}
+          className="border-b-0"
+        >
           <WorkspaceLogoField
             imageId={organization.imageId}
             updatedAt={organization.updatedAt}
@@ -221,11 +226,11 @@ const WorkspaceGeneralEditForms = ({
 
         <div>
           <FormRow
-            rowLabel={"Currency"}
+            rowLabel={t("settings.general.currency")}
             className={"border-b-0"}
-            subHeading="Choose the currency for your workspace. All ISO 4217 currencies are supported."
+            subHeading={t("settings.general.currencyHelp")}
           >
-            <InnerLabel hideLg>Currency</InnerLabel>
+            <InnerLabel hideLg>{t("settings.general.currency")}</InnerLabel>
             <CurrencySelector
               defaultValue={currency || "USD"}
               name={zo.fields.currency()}
@@ -235,35 +240,26 @@ const WorkspaceGeneralEditForms = ({
 
         <div>
           <FormRow
-            rowLabel={"Preferred display code"}
+            rowLabel={t("settings.general.displayCode")}
             className={"border-b-0"}
             subHeading={
               <div className="space-y-2 text-gray-600">
+                <p>{t("settings.general.displayCodeHelp1")}</p>
                 <p>
-                  Pick which code is shown next to every asset and kit on list
-                  views (assets, kits, bookings, audits, locations) — so a Sony
-                  A7-III can be told apart from 19 others at a glance.
-                </p>
-                <p>
-                  Need an exception for one asset?{" "}
-                  <strong>Override it on the asset's edit page</strong> — pick a
-                  specific barcode to display for that one item.
+                  <Trans
+                    i18nKey="settings.general.displayCodeHelp2"
+                    components={{ b: <strong /> }}
+                  />
                 </p>
                 <p className="text-xs text-gray-500">
-                  QR ID and SAM ID are always available.{" "}
                   {organization.barcodesEnabled
-                    ? "Barcode-type options are unlocked because your workspace has the alternative-barcodes add-on."
-                    : "Barcode-type options unlock with the alternative-barcodes add-on."}{" "}
-                  When an asset doesn't have your preferred type, the chip falls
-                  back to its QR code (rendered with an outlined style so the
-                  missing data stays visible). Printed QR labels continue to
-                  show the QR id today regardless of this setting — barcode-type
-                  label printing is on the v1.1 roadmap.
+                    ? t("settings.general.displayCodeHelp3Unlocked")
+                    : t("settings.general.displayCodeHelp3Locked")}
                 </p>
               </div>
             }
           >
-            <InnerLabel hideLg>Preferred display code</InnerLabel>
+            <InnerLabel hideLg>{t("settings.general.displayCode")}</InnerLabel>
             <QrIdDisplayPreferenceSelector
               name={zo.fields.qrIdDisplayPreference()}
               defaultValue={qrIdDisplayPreference || "QR_ID"}
@@ -273,25 +269,25 @@ const WorkspaceGeneralEditForms = ({
         </div>
 
         <FormRow
-          rowLabel={"Label branding"}
+          rowLabel={t("settings.general.labelBranding")}
           className={"border-b-0"}
           subHeading={
             canHideShelfBranding ? (
-              <p>
-                Control whether the "Powered by Shelf.nu" footer appears on QR
-                and barcode labels.
-              </p>
+              <p>{t("settings.general.labelBrandingHelp")}</p>
             ) : (
               <p>
-                This is a premium feature.{" "}
-                <Button
-                  variant="link"
-                  className="inline text-xs"
-                  to="/account-details/subscription"
-                >
-                  Upgrade your plan
-                </Button>{" "}
-                to hide Shelf branding on labels.
+                <Trans
+                  i18nKey="settings.general.labelBrandingPremium"
+                  components={{
+                    upgrade: (
+                      <Button
+                        variant="link"
+                        className="inline text-xs"
+                        to="/account-details/subscription"
+                      />
+                    ),
+                  }}
+                />
               </p>
             )
           }
@@ -319,27 +315,22 @@ const WorkspaceGeneralEditForms = ({
                   canHideShelfBranding ? "text-gray-700" : "text-gray-400"
                 )}
               >
-                Display Shelf branding on labels
+                {t("settings.general.showBranding")}
               </label>
               <p
                 id="showShelfBranding-desc"
                 className="text-[14px] text-gray-600"
               >
-                Toggle Shelf branding on downloadable QR and barcode labels.
+                {t("settings.general.showBrandingHelp")}
               </p>
             </div>
           </div>
         </FormRow>
 
         <FormRow
-          rowLabel={"Code images on PDFs"}
+          rowLabel={t("settings.general.codeImages")}
           className={"border-b-0"}
-          subHeading={
-            <p>
-              Control whether each item's code is printed as a picture on
-              booking documents and the audit receipt.
-            </p>
-          }
+          subHeading={<p>{t("settings.general.codeImagesHelp")}</p>}
         >
           <div className="flex items-center gap-3">
             <input
@@ -360,15 +351,13 @@ const WorkspaceGeneralEditForms = ({
                 htmlFor="showQrCodesOnPdfs"
                 className="cursor-pointer text-[14px] font-medium text-gray-700"
               >
-                Print code images on PDFs
+                {t("settings.general.printCodeImages")}
               </label>
               <p
                 id="showQrCodesOnPdfs-desc"
                 className="text-[14px] text-gray-600"
               >
-                Prints the same code as the text: a QR code, or the barcode your
-                workspace uses. Turn this off when people should scan the label
-                on the item itself. The code still prints as text either way.
+                {t("settings.general.printCodeImagesHelp")}
               </p>
             </div>
           </div>
@@ -381,7 +370,7 @@ const WorkspaceGeneralEditForms = ({
             value="general"
             name="intent"
           >
-            {disabled ? <Spinner /> : "Save"}
+            {disabled ? <Spinner /> : t("settings.common.save")}
           </Button>
         </div>
       </Card>
@@ -414,6 +403,7 @@ const WorkspacePermissionsEditForm = ({
   className,
   showManagersSwitch,
 }: Props) => {
+  const { t } = useTranslation();
   const { organization } = useLoaderData<typeof loader>();
   const fetcher = useFetcher({ key: "permissions" });
   const schema = EditWorkspacePermissionsSettingsFormSchema();
@@ -426,19 +416,16 @@ const WorkspacePermissionsEditForm = ({
       className={tw("my-0 w-full", className)}
     >
       <div className="border-b pb-5">
-        <CardTitle>Permissions</CardTitle>
+        <CardTitle>{t("settings.permissions.title")}</CardTitle>
         <p className="text-sm text-gray-600">
-          {showManagersSwitch ? (
-            <>
-              Adjust specific permissions for <b>Managers</b>,{" "}
-              <b>Self Service</b> and <b>Base</b> users.
-            </>
-          ) : (
-            <>
-              Adjust specific permissions for <b>Self Service</b> and{" "}
-              <b>Base</b> users.
-            </>
-          )}
+          <Trans
+            i18nKey={
+              showManagersSwitch
+                ? "settings.permissions.subtitleManagers"
+                : "settings.permissions.subtitle"
+            }
+            components={{ b: <b /> }}
+          />
         </p>
       </div>
 
@@ -459,19 +446,19 @@ const WorkspacePermissionsEditForm = ({
             showManagersSwitch ? "border-t pt-5" : "mt-5"
           )}
         >
-          Self service users
+          {t("settings.permissions.selfServiceTitle")}
         </h4>
         <p className="text-sm text-gray-600">
-          By default, Self service users book assets and check them out and in
-          for themselves, and see only their own bookings and custody.
+          {t("settings.permissions.selfServiceHelp")}
         </p>
         <FormRow
-          rowLabel={`View custody`}
+          rowLabel={t("settings.permissions.viewCustody")}
           subHeading={
             <div>
-              Allow <b>self service</b> users to <b>see</b> custody of assets
-              and kits which are not assigned to them. By default they can only
-              see custodian for assets that they are the custodian of.
+              <Trans
+                i18nKey="settings.permissions.selfServiceCustody"
+                components={{ b: <b /> }}
+              />
             </div>
           }
           className="border-b-0 pb-[10px]"
@@ -488,18 +475,19 @@ const WorkspacePermissionsEditForm = ({
               htmlFor={`selfServiceCustody`}
               className=" hidden text-gray-500"
             >
-              Allow
+              {t("settings.common.allow")}
             </label>
           </div>
         </FormRow>
 
         <FormRow
-          rowLabel={`View bookings`}
+          rowLabel={t("settings.permissions.viewBookings")}
           subHeading={
             <div>
-              Allow <b>self service</b> users to <b>see</b> bookings which are
-              not assigned to them. By default they can only see bookings that
-              they are the custodian of.
+              <Trans
+                i18nKey="settings.permissions.selfServiceBookings"
+                components={{ b: <b /> }}
+              />
             </div>
           }
           className="border-b-0 pb-[10px]"
@@ -516,23 +504,25 @@ const WorkspacePermissionsEditForm = ({
               htmlFor={`selfServiceBookings`}
               className=" hidden text-gray-500"
             >
-              Allow
+              {t("settings.common.allow")}
             </label>
           </div>
         </FormRow>
 
-        <h4 className="border-t pt-5 text-text-md">Base users</h4>
+        <h4 className="border-t pt-5 text-text-md">
+          {t("settings.permissions.baseTitle")}
+        </h4>
         <p className="text-sm text-gray-600">
-          By default, Base users request assets through bookings that an
-          Administrator or Manager checks out, and see only their own bookings.
+          {t("settings.permissions.baseHelp")}
         </p>
         <FormRow
-          rowLabel={`View custody`}
+          rowLabel={t("settings.permissions.viewCustody")}
           subHeading={
             <div>
-              Allow <b>base</b> users to <b>see</b> custody of assets and kits
-              which are not assigned to them. By default they can only see
-              custodian for assets that they are the custodian of.
+              <Trans
+                i18nKey="settings.permissions.baseCustody"
+                components={{ b: <b /> }}
+              />
             </div>
           }
           className="border-b-0 pb-[10px]"
@@ -549,18 +539,19 @@ const WorkspacePermissionsEditForm = ({
               htmlFor={`baseUserCustody`}
               className=" hidden text-gray-500"
             >
-              Allow
+              {t("settings.common.allow")}
             </label>
           </div>
         </FormRow>
 
         <FormRow
-          rowLabel={`View bookings`}
+          rowLabel={t("settings.permissions.viewBookings")}
           subHeading={
             <div>
-              Allow <b>base</b> users to <b>see</b> bookings which are not
-              assigned to them. By default they can only see bookings that they
-              are the custodian of.
+              <Trans
+                i18nKey="settings.permissions.baseBookings"
+                components={{ b: <b /> }}
+              />
             </div>
           }
           className="border-b-0 pb-[10px]"
@@ -577,7 +568,7 @@ const WorkspacePermissionsEditForm = ({
               htmlFor={`baseUserBookings`}
               className=" hidden text-gray-500"
             >
-              Allow
+              {t("settings.common.allow")}
             </label>
           </div>
         </FormRow>
@@ -589,7 +580,7 @@ const WorkspacePermissionsEditForm = ({
             name="intent"
             value="permissions"
           >
-            {disabled ? <Spinner /> : "Save"}
+            {disabled ? <Spinner /> : t("settings.common.save")}
           </Button>
         </div>
       </fetcher.Form>
@@ -637,14 +628,14 @@ export const EditWorkspaceSSOSettingsFormSchema = (sso: boolean = false) =>
       if (!hasAtLeastOneGroup) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message:
-            "Map at least one group to a role. Only the roles you use need a group.",
+          message: "settings.validation.mapOneGroup",
           path: ["adminGroupId"],
         });
       }
     });
 
 const WorkspaceSSOEditForm = ({ className }: Props) => {
+  const { t } = useTranslation();
   const { organization } = useLoaderData<typeof loader>();
   const { ownsWorkspace: isOwner } = useRoleAccess();
   const fetcher = useFetcher({ key: "sso" });
@@ -665,10 +656,8 @@ const WorkspaceSSOEditForm = ({ className }: Props) => {
     <fetcher.Form ref={zo.ref} method="post" className="flex flex-col gap-2">
       <Card id={GENERAL_SETTINGS_ANCHORS.sso} className={tw("my-0", className)}>
         <div className=" border-b pb-5">
-          <CardTitle as="h2">SSO details</CardTitle>
-          <p>
-            This workspace has SSO enabled so you can see your SSO settings.
-          </p>
+          <CardTitle as="h2">{t("settings.sso.title")}</CardTitle>
+          <p>{t("settings.sso.enabled")}</p>
         </div>
         <input type="hidden" value={organization.id} name="id" />
 
@@ -677,40 +666,24 @@ const WorkspaceSSOEditForm = ({ className }: Props) => {
             Spell out the convention so owners don't paste the wrong value. */}
         <div className="rounded border border-gray-200 bg-gray-50 p-3 text-[14px] text-gray-600">
           <p>
-            Map your identity provider's groups to Shelf roles below. You only
-            need to map the roles you use — <b>at least one</b> mapping is
-            required, the rest can be left blank.
+            <Trans i18nKey="settings.sso.intro" components={{ b: <b /> }} />
           </p>
           <p className="mt-2">
-            Enter the value(s) your identity provider sends in the user's{" "}
-            <b>groups</b> claim. <b>Google Workspace</b> returns group{" "}
-            <b>names</b>. <b>Microsoft Entra</b> returns the group{" "}
-            <b>Object ID</b>. <b>Okta</b> and most other providers return the
-            group <b>name</b> (depending on how your groups attribute statement
-            is configured). <b>Shibboleth</b> releases the value from your{" "}
-            <b>isMemberOf</b>, <b>eduPersonEntitlement</b>, or{" "}
-            <b>eduPersonScopedAffiliation</b> attribute (e.g.{" "}
-            <b>staff@your.edu</b>, a Grouper path, or a group name/DN). Matching
-            is trimmed and case-insensitive, but paste the value(s) exactly as
-            your IdP sends them.
+            <Trans i18nKey="settings.sso.providers" components={{ b: <b /> }} />
           </p>
           <p className="mt-2">
-            Each field accepts <b>one or more group IDs, separated by commas</b>{" "}
-            (e.g. <b>it-admins, shelf-admins</b>) — useful when more than one
-            IdP group should map to the same role.
+            <Trans i18nKey="settings.sso.multiple" components={{ b: <b /> }} />
           </p>
         </div>
 
         <FormRow
-          rowLabel={"SSO Domain"}
+          rowLabel={t("settings.sso.domain")}
           className="border-b-0 pb-[10px]"
-          subHeading={
-            "The domain that this workspace is linked to. If you want it changed, please contact support."
-          }
+          subHeading={t("settings.sso.domainHelp")}
           required
         >
           <Input
-            label="SSO Domain"
+            label={t("settings.sso.domain")}
             hideLabel
             disabled={true}
             className="disabled w-full"
@@ -720,17 +693,19 @@ const WorkspaceSSOEditForm = ({ className }: Props) => {
         </FormRow>
 
         <FormRow
-          rowLabel={`Administrator role group`}
+          rowLabel={t("settings.sso.adminGroup")}
           subHeading={
             <div>
-              The group identifier that should be mapped to the{" "}
-              <b>Administrator</b> role.
+              <Trans
+                i18nKey="settings.sso.adminGroupHelp"
+                components={{ b: <b /> }}
+              />
             </div>
           }
           className="border-b-0 pb-[10px]"
         >
           <Input
-            label={"Administrator role group"}
+            label={t("settings.sso.adminGroup")}
             hideLabel
             className="w-full"
             name={zo.fields.adminGroupId()}
@@ -743,17 +718,19 @@ const WorkspaceSSOEditForm = ({ className }: Props) => {
         </FormRow>
 
         <FormRow
-          rowLabel={`Manager role group`}
+          rowLabel={t("settings.sso.managerGroup")}
           subHeading={
             <div>
-              The group identifier that should be mapped to the <b>Manager</b>{" "}
-              role.
+              <Trans
+                i18nKey="settings.sso.managerGroupHelp"
+                components={{ b: <b /> }}
+              />
             </div>
           }
           className="border-b-0 pb-[10px]"
         >
           <Input
-            label={"Manager role group"}
+            label={t("settings.sso.managerGroup")}
             hideLabel
             className="w-full"
             name={zo.fields.managerGroupId()}
@@ -766,17 +743,19 @@ const WorkspaceSSOEditForm = ({ className }: Props) => {
         </FormRow>
 
         <FormRow
-          rowLabel={`Self service role group`}
+          rowLabel={t("settings.sso.selfServiceGroup")}
           subHeading={
             <div>
-              The group identifier that should be mapped to the{" "}
-              <b>Self service</b> role.
+              <Trans
+                i18nKey="settings.sso.selfServiceGroupHelp"
+                components={{ b: <b /> }}
+              />
             </div>
           }
           className="border-b-0 pb-[10px]"
         >
           <Input
-            label={"Self service role group"}
+            label={t("settings.sso.selfServiceGroup")}
             hideLabel
             name={zo.fields.selfServiceGroupId()}
             error={
@@ -790,17 +769,19 @@ const WorkspaceSSOEditForm = ({ className }: Props) => {
           />
         </FormRow>
         <FormRow
-          rowLabel={`Base user role group`}
+          rowLabel={t("settings.sso.baseGroup")}
           subHeading={
             <div>
-              The group identifier that should be mapped to the <b>Base</b>{" "}
-              role.
+              <Trans
+                i18nKey="settings.sso.baseGroupHelp"
+                components={{ b: <b /> }}
+              />
             </div>
           }
           className="border-b-0 pb-[10px]"
         >
           <Input
-            label={"Base user role group"}
+            label={t("settings.sso.baseGroup")}
             hideLabel
             name={zo.fields.baseUserGroupId()}
             error={
@@ -813,7 +794,7 @@ const WorkspaceSSOEditForm = ({ className }: Props) => {
         </FormRow>
         <div className="text-right">
           <Button type="submit" disabled={disabled} name="intent" value="sso">
-            {disabled ? <Spinner /> : "Save"}
+            {disabled ? <Spinner /> : t("settings.common.save")}
           </Button>
         </div>
       </Card>
@@ -830,6 +811,7 @@ const WorkspaceScimTokensSection = ({
   scimTokens?: ScimTokenItem[];
   className?: string;
 }) => {
+  const { t } = useTranslation();
   const { organization } = useLoaderData<typeof loader>();
   const { ownsWorkspace: isOwner } = useRoleAccess();
   const generateFetcher = useFetcher({ key: "generateScimToken" });
@@ -883,11 +865,8 @@ const WorkspaceScimTokensSection = ({
         className={tw("my-0", className)}
       >
         <div className="border-b pb-5">
-          <CardTitle as="h2">SCIM provisioning</CardTitle>
-          <p className="text-sm text-gray-600">
-            Manage bearer tokens for SCIM user provisioning (e.g. Microsoft
-            Entra ID).
-          </p>
+          <CardTitle as="h2">{t("settings.scim.title")}</CardTitle>
+          <p className="text-sm text-gray-600">{t("settings.scim.subtitle")}</p>
         </div>
 
         {/* Token list */}
@@ -896,10 +875,18 @@ const WorkspaceScimTokensSection = ({
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b text-xs text-gray-500">
-                  <th className="pb-2 font-medium">Label</th>
-                  <th className="pb-2 font-medium">Created</th>
-                  <th className="pb-2 font-medium">Last used</th>
-                  <th className="pb-2 text-right font-medium">Actions</th>
+                  <th className="pb-2 font-medium">
+                    {t("settings.scim.label")}
+                  </th>
+                  <th className="pb-2 font-medium">
+                    {t("settings.scim.created")}
+                  </th>
+                  <th className="pb-2 font-medium">
+                    {t("settings.scim.lastUsed")}
+                  </th>
+                  <th className="pb-2 text-right font-medium">
+                    {t("settings.scim.actions")}
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -913,7 +900,9 @@ const WorkspaceScimTokensSection = ({
                       {token.lastUsedAt ? (
                         <DateS date={token.lastUsedAt} />
                       ) : (
-                        <span className="text-gray-400">Never</span>
+                        <span className="text-gray-400">
+                          {t("settings.scim.never")}
+                        </span>
                       )}
                     </td>
                     <td className="py-3 text-right">
@@ -923,7 +912,7 @@ const WorkspaceScimTokensSection = ({
                         className="text-error-500 hover:text-error-600"
                         onClick={() => setTokenToDelete(token)}
                       >
-                        Delete
+                        {t("settings.common.delete")}
                       </Button>
                     </td>
                   </tr>
@@ -933,7 +922,7 @@ const WorkspaceScimTokensSection = ({
           </div>
         ) : (
           <p className="mt-4 text-sm text-gray-500">
-            No active SCIM tokens. Generate one to enable SCIM provisioning.
+            {t("settings.scim.none")}
           </p>
         )}
 
@@ -941,10 +930,10 @@ const WorkspaceScimTokensSection = ({
         <generateFetcher.Form method="post" className="mt-4 flex gap-2">
           <Input
             ref={labelInputRef}
-            label="Token label"
+            label={t("settings.scim.tokenLabel")}
             hideLabel
             name="label"
-            placeholder="Token label (e.g. Entra ID Production)"
+            placeholder={t("settings.scim.tokenLabelPlaceholder")}
             className="flex-1"
             required
           />
@@ -954,7 +943,7 @@ const WorkspaceScimTokensSection = ({
             value="generateScimToken"
             disabled={generateDisabled}
           >
-            {generateDisabled ? <Spinner /> : "Generate token"}
+            {generateDisabled ? <Spinner /> : t("settings.scim.generate")}
           </Button>
         </generateFetcher.Form>
       </Card>
@@ -968,11 +957,13 @@ const WorkspaceScimTokensSection = ({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete SCIM token</AlertDialogTitle>
+            <AlertDialogTitle>
+              {t("settings.scim.deleteTitle")}
+            </AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to delete the token &ldquo;
-              {tokenToDelete?.label}&rdquo;? Any SCIM integration using this
-              token will stop working immediately.
+              {t("settings.scim.deleteConfirm", {
+                label: tokenToDelete?.label,
+              })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -981,7 +972,7 @@ const WorkspaceScimTokensSection = ({
               variant="secondary"
               onClick={() => setTokenToDelete(null)}
             >
-              Cancel
+              {t("settings.common.cancel")}
             </Button>
             <Button
               type="button"
@@ -997,7 +988,7 @@ const WorkspaceScimTokensSection = ({
                 }
               }}
             >
-              Delete
+              {t("settings.common.delete")}
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -1015,9 +1006,9 @@ const WorkspaceScimTokensSection = ({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>SCIM token generated</AlertDialogTitle>
+            <AlertDialogTitle>{t("settings.scim.generated")}</AlertDialogTitle>
             <AlertDialogDescription>
-              Copy this token now. It will not be shown again.
+              {t("settings.scim.copyNow")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <div className="my-2">
@@ -1027,7 +1018,7 @@ const WorkspaceScimTokensSection = ({
           </div>
           <AlertDialogFooter>
             <Button type="button" variant="secondary" onClick={handleCopy}>
-              {copied ? "Copied!" : "Copy to clipboard"}
+              {copied ? t("settings.scim.copied") : t("settings.scim.copy")}
             </Button>
             <Button
               type="button"
@@ -1036,7 +1027,7 @@ const WorkspaceScimTokensSection = ({
                 setRevealedToken(null);
               }}
             >
-              Done
+              {t("settings.scim.done")}
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

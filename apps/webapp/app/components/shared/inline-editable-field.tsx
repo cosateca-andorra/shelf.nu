@@ -9,6 +9,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import type { FetcherWithComponents } from "react-router";
 import { useFetcher } from "react-router";
 import { useDisabled } from "~/hooks/use-disabled";
@@ -87,6 +88,7 @@ export function InlineEditableField({
   extraHiddenInputs,
   isEmpty,
 }: InlineEditableFieldProps) {
+  const { t } = useTranslation();
   const [isEditing, setIsEditing] = useState(false);
   const fetcher = useFetcher<InlineEditFetcherData>({
     key: `inline-edit-${fieldName}`,
@@ -238,7 +240,9 @@ export function InlineEditableField({
              */}
             <div className="relative z-20 mt-2 flex items-center gap-2 bg-white">
               <Button type="submit" disabled={disabled} variant="primary">
-                {disabled ? "Saving..." : "Save"}
+                {disabled
+                  ? t("shared.inlineEdit.saving")
+                  : t("shared.inlineEdit.save")}
               </Button>
               <Button
                 type="button"
@@ -246,7 +250,7 @@ export function InlineEditableField({
                 onClick={handleCancel}
                 disabled={disabled}
               >
-                Cancel
+                {t("shared.inlineEdit.cancel")}
               </Button>
             </div>
           </fetcher.Form>
@@ -264,8 +268,8 @@ export function InlineEditableField({
             <button
               type="button"
               onClick={handleEnterEdit}
-              aria-label={`Edit ${label}`}
-              title={`Edit ${label}`}
+              aria-label={t("shared.inlineEdit.edit", { label })}
+              title={t("shared.inlineEdit.edit", { label })}
               className="hidden shrink-0 rounded p-1 text-gray-500 transition-opacity hover:bg-gray-100 hover:text-gray-700 md:inline-flex md:opacity-0 md:group-hover/field:opacity-100 md:focus-visible:opacity-100"
             >
               <Icon icon="pen" size="xs" />

@@ -1,6 +1,7 @@
 import type { MetaFunction } from "react-router";
 import { data, type LoaderFunctionArgs } from "react-router";
 import type { HeaderData } from "~/components/layout/header/types";
+import { getT } from "~/i18n.server";
 import { bookingStatusFilterWhereParams } from "~/modules/booking/constants";
 import { decorateBookingsForList } from "~/modules/booking/list-flags.server";
 import {
@@ -27,6 +28,7 @@ import BookingsIndexPage, {
 } from "./bookings._index";
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const userId = authSession.userId;
 
@@ -114,7 +116,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
 
     const totalPages = Math.ceil(bookingCount / perPage);
 
-    const header: HeaderData = { title: "My bookings" };
+    const header: HeaderData = { title: t("settings.me.myBookings") };
 
     const modelName = {
       singular: "booking",
@@ -133,7 +135,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
         modelName,
         ...tagsData,
         searchFieldTooltip: {
-          title: "Search your bookings",
+          title: t("settings.me.searchBookings"),
           text: parseMarkdownToReact(bookingsSearchFieldTooltipText),
         },
       })

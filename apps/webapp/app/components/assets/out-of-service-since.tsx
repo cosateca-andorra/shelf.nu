@@ -13,6 +13,7 @@
  * @see {@link file://../../routes/_layout+/assets.$assetId.tsx}
  * @see {@link file://./out-of-service-card.tsx}
  */
+import { useTranslation } from "react-i18next";
 import { OverdueBadge, useExpectedBack } from "./out-of-service-details";
 import { DateS } from "../shared/date";
 
@@ -32,15 +33,17 @@ type OutOfServiceSinceProps = {
  * @param props - See {@link OutOfServiceSinceProps}
  */
 export function OutOfServiceSince({ asset }: OutOfServiceSinceProps) {
+  const { t } = useTranslation();
   const { until, overdue } = useExpectedBack(asset.outOfServiceUntil);
   if (!asset.outOfServiceAt || asset.archivedAt) return null;
   return (
     <span className="flex flex-wrap items-center gap-2 text-sm text-gray-600">
       <span>
-        Since <DateS date={asset.outOfServiceAt} />
+        {t("assets.cards.since")} <DateS date={asset.outOfServiceAt} />
         {until ? (
           <>
-            , expected back <DateS date={until} />
+            {t("assets.cards.expectedBackDate")}
+            <DateS date={until} />
           </>
         ) : null}
       </span>

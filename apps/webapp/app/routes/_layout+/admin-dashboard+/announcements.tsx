@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { data, Outlet, useFetcher, useLoaderData } from "react-router";
 import { z } from "zod";
@@ -90,18 +91,19 @@ export const action = async ({ context, request }: ActionFunctionArgs) => {
 };
 
 export default function Announcements() {
+  const { t } = useTranslation();
   const { announcements } = useLoaderData<typeof loader>();
   const fetcher = useFetcher();
   return (
     <div>
       <div className="flex justify-between">
-        <h2>Announcements</h2>
+        <h2>{t("adminTools.announcements.title")}</h2>
         <Button variant="primary" to="new">
-          New
+          {t("adminTools.announcements.new")}
         </Button>
       </div>
       <p className="mb-8 text-left">
-        The latest announcement will be visible on the user's dashboard.
+        {t("adminTools.announcements.description")}
       </p>
       <Outlet />
 
@@ -109,11 +111,11 @@ export default function Announcements() {
         <Table>
           <thead>
             <Tr className="text-left">
-              <Th>Name</Th>
-              <Th>Content</Th>
-              <Th>Link</Th>
-              <Th>Link Text</Th>
-              <Th>Published</Th>
+              <Th>{t("adminTools.announcements.name")}</Th>
+              <Th>{t("adminTools.announcements.content")}</Th>
+              <Th>{t("adminTools.announcements.link")}</Th>
+              <Th>{t("adminTools.announcements.linkTextColumn")}</Th>
+              <Th>{t("adminTools.announcements.published")}</Th>
             </Tr>
           </thead>
           <tbody>

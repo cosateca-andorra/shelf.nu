@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import type { Booking } from "@prisma/client";
 import { BookingStatus, KitStatus } from "@prisma/client";
+import { Trans, useTranslation } from "react-i18next";
 import { Link, useLoaderData } from "react-router";
+import { translateMessage } from "~/i18n";
 import { isQuantityTracked } from "~/modules/asset/utils";
 import {
   hasAssetBookingConflicts,
@@ -168,18 +170,20 @@ export function AvailabilityLabel({
         tooltipTitle={"Asset is already part of a booking"}
         tooltipContent={
           conflictingBooking ? (
-            <span>
-              This asset is added to a booking (
-              <Button
-                to={`/bookings/${conflictingBooking.id}`}
-                target="_blank"
-                variant={"inherit"}
-                className={"!underline"}
-              >
-                {conflictingBooking?.name}
-              </Button>
-              ) that is overlapping the selected time period.
-            </span>
+            <Trans
+              i18nKey="bookings.availability.alreadyBookedWith"
+              values={{ name: conflictingBooking?.name }}
+              components={{
+                anchor: (
+                  <Button
+                    to={`/bookings/${conflictingBooking.id}`}
+                    target="_blank"
+                    variant={"inherit"}
+                    className={"!underline"}
+                  />
+                ),
+              }}
+            />
           ) : (
             "This asset is added to a booking that is overlapping the selected time period."
           )
@@ -226,17 +230,18 @@ export function AvailabilityLabel({
         tooltipTitle={"Asset is currently checked out"}
         tooltipContent={
           conflictingBooking ? (
-            <span>
-              This asset is currently checked out as part of another booking (
-              <Link
-                to={`${SERVER_URL}/bookings/
-                ${conflictingBooking.id}`}
-                target="_blank"
-              >
-                {conflictingBooking?.name}
-              </Link>
-              ) and should be available for your selected date range period
-            </span>
+            <Trans
+              i18nKey="bookings.availability.checkedOutWith"
+              values={{ name: conflictingBooking?.name }}
+              components={{
+                anchor: (
+                  <Link
+                    to={`${SERVER_URL}/bookings/${conflictingBooking.id}`}
+                    target="_blank"
+                  />
+                ),
+              }}
+            />
           ) : (
             "This asset is currently checked out as part of another booking and should be available for your selected date range period"
           )
@@ -306,6 +311,7 @@ export function AvailabilityBadge({
    */
   variant?: AvailabilityBadgeVariant;
 }) {
+  const { t } = useTranslation();
   // Variant → palette classes. Kept inline (rather than via `BADGE_COLORS`
   // style props) so it composes with the rest of the shell's Tailwind
   // utilities and so existing call sites that pass a custom `className`
@@ -331,16 +337,18 @@ export function AvailabilityBadge({
               className
             )}
           >
-            {badgeText}
+            {translateMessage(t, badgeText)}
           </span>
         </TooltipTrigger>
         <TooltipContent side="bottom" align="end">
           <div className="max-w-[260px] text-left sm:max-w-[320px]">
             <h6 className="mb-1 text-xs font-semibold text-gray-700">
-              {tooltipTitle}
+              {translateMessage(t, tooltipTitle)}
             </h6>
             <div className="whitespace-normal text-xs font-medium text-gray-500">
-              {tooltipContent}
+              {typeof tooltipContent === "string"
+                ? translateMessage(t, tooltipContent)
+                : tooltipContent}
             </div>
           </div>
         </TooltipContent>
@@ -374,12 +382,16 @@ export function InsufficientStockBadge({
   bookedQuantity: number;
   availableUnits: number;
 }) {
+  const { t } = useTranslation();
   return (
     <AvailabilityBadge
       variant="error"
       badgeText="Insufficient stock"
       tooltipTitle="Not enough units available"
-      tooltipContent={`This booking reserves ${bookedQuantity} units, but only ${availableUnits} are available across the workspace (after subtracting custody, other reservations, and active checkouts). Reduce the booked quantity or free up units before checking out.`}
+      tooltipContent={t("bookings.availability.insufficientText", {
+        booked: bookedQuantity,
+        available: availableUnits,
+      })}
     />
   );
 }
@@ -416,12 +428,16 @@ export function PendingReturnBadge({
   bookedQuantity: number;
   physicalUnitsNow: number;
 }) {
+  const { t } = useTranslation();
   return (
     <AvailabilityBadge
       variant="warning"
       badgeText="Checked out elsewhere"
       tooltipTitle="Some units are checked out right now"
-      tooltipContent={`This booking reserves ${bookedQuantity} units, but only ${physicalUnitsNow} are physically on the shelf right now — the rest are checked out on other bookings. They're expected back before this booking starts, so no action is needed yet.`}
+      tooltipContent={t("bookings.availability.pendingText", {
+        booked: bookedQuantity,
+        physical: physicalUnitsNow,
+      })}
     />
   );
 }
@@ -535,6 +551,7 @@ export function getKitAvailabilityStatus(
 }
 
 export function KitAvailabilityLabel({ kit }: { kit: KitForBooking }) {
+  const { t } = useTranslation();
   const { booking } = useLoaderData<{ booking: Booking }>();
 
   const {
@@ -572,13 +589,16 @@ export function KitAvailabilityLabel({ kit }: { kit: KitForBooking }) {
         variant="error"
         badgeText="Contains out-of-service assets"
         tooltipTitle="Kit holds an out-of-service asset"
-        tooltipContent={`${outOfServiceMembers
-          .map((member) => `"${member.title}"`)
-          .join(", ")} ${
-          outOfServiceMembers.length === 1 ? "is" : "are"
-        } out of service. The kit can't be added to a booking, reserved or checked out until ${
-          outOfServiceMembers.length === 1 ? "it is" : "they are"
-        } put back in service or removed from the kit.`}
+        tooltipContent={t(
+          outOfServiceMembers.length === 1
+            ? "bookings.availability.kitOosOne"
+            : "bookings.availability.kitOosMany",
+          {
+            names: outOfServiceMembers
+              .map((member) => `"${member.title}"`)
+              .join(", "),
+          }
+        )}
       />
     );
   }

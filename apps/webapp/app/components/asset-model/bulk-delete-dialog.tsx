@@ -3,6 +3,7 @@
  * Renders the confirmation dialog content used by the bulk actions dropdown.
  */
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
@@ -23,6 +24,7 @@ export const BulkDeleteAssetModelSchema = z.object({
 });
 
 export default function AssetModelBulkDeleteDialog() {
+  const { t } = useTranslation();
   const { totalItems } = useLoaderData<typeof loader>();
 
   const zo = useZorm("BulkDeleteAssetModels", BulkDeleteAssetModelSchema);
@@ -34,15 +36,10 @@ export default function AssetModelBulkDeleteDialog() {
     : selectedAssetModels.length;
 
   /** The dialog's words for `count` items, re-read after a refused count. */
-  const describe = (count: number) => {
-    const noun = count === 1 ? "asset model" : "asset models";
-    return {
-      title: `Delete ${count} ${noun}`,
-      description: `This permanently deletes ${count} ${noun}. Their assets are kept but lose the model, and every booking reservation made by ${
-        count === 1 ? "this model" : "these models"
-      } is removed. This cannot be undone.`,
-    };
-  };
+  const describe = (count: number) => ({
+    title: t("assets.amodel.bulkTitle", { count }),
+    description: t("assets.amodel.bulkText", { count }),
+  });
 
   return (
     <BulkUpdateDialogContent

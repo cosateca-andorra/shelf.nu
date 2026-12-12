@@ -9,6 +9,7 @@
 import { forwardRef } from "react";
 import type { KeyboardEvent } from "react";
 import type { DragControls } from "framer-motion";
+import { useTranslation } from "react-i18next";
 import { HandleIcon } from "~/components/icons/library";
 import { tw } from "~/utils/tw";
 
@@ -40,23 +41,26 @@ export const ReorderHandle = forwardRef<
     /** Id of the element holding the keyboard instructions. */
     describedById: string;
   }
->(({ dragControls, label, onKeyDown, describedById }, ref) => (
-  <button
-    ref={ref}
-    type="button"
-    onPointerDown={(event) => dragControls.start(event)}
-    onKeyDown={onKeyDown}
-    className="flex cursor-grab touch-none items-center p-1 text-gray-500 hover:text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary active:cursor-grabbing"
-    aria-label={`Reorder ${label}`}
-    aria-describedby={describedById}
-    aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
-    title="Drag to reorder or use Alt+Arrow keys"
-  >
-    <span className="block h-3 w-2">
-      <HandleIcon />
-    </span>
-  </button>
-));
+>(({ dragControls, label, onKeyDown, describedById }, ref) => {
+  const { t } = useTranslation();
+  return (
+    <button
+      ref={ref}
+      type="button"
+      onPointerDown={(event) => dragControls.start(event)}
+      onKeyDown={onKeyDown}
+      className="flex cursor-grab touch-none items-center p-1 text-gray-500 hover:text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary active:cursor-grabbing"
+      aria-label={t("shared.reorder.ariaLabel", { label })}
+      aria-describedby={describedById}
+      aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
+      title={t("shared.reorder.title")}
+    >
+      <span className="block h-3 w-2">
+        <HandleIcon />
+      </span>
+    </button>
+  );
+});
 ReorderHandle.displayName = "ReorderHandle";
 
 /**
@@ -64,9 +68,10 @@ ReorderHandle.displayName = "ReorderHandle";
  * all times so sighted keyboard users can find it before they reach a handle.
  */
 export function ReorderHint({ className }: { className?: string }) {
+  const { t } = useTranslation();
   return (
     <div className={tw("text-xs text-gray-400", className)}>
-      Drag or Alt + ↑ / ↓ to reorder
+      {t("shared.reorder.hint")}
     </div>
   );
 }

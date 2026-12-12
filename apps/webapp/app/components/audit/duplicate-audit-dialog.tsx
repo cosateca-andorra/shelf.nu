@@ -8,6 +8,7 @@
  *
  * @see {@link file://./../../routes/_layout+/audits.$auditId.duplicate.tsx}
  */
+import { Trans, useTranslation } from "react-i18next";
 import { Form, useActionData, useLoaderData } from "react-router";
 import { useDisabled } from "~/hooks/use-disabled";
 import type { loader } from "~/routes/_layout+/audits.$auditId.duplicate";
@@ -18,6 +19,7 @@ import { Button } from "../shared/button";
  * warnings. Used as the default export of the duplicate route.
  */
 export function DuplicateAuditDialog() {
+  const { t } = useTranslation();
   const { audit, originalAssetCount, availableAssetCount, droppedAssetCount } =
     useLoaderData<typeof loader>();
   const actionData = useActionData<{ error?: { message: string } }>();
@@ -28,20 +30,23 @@ export function DuplicateAuditDialog() {
   return (
     <div className="mt-4">
       <h3 className="mb-2 text-lg font-semibold">
-        Duplicate Audit: {audit.name}
+        {t("audits.duplicate.title", { name: audit.name })}
       </h3>
 
       <div className="mb-4 text-sm text-gray-500">
         <p className="mb-2">
-          You&apos;re about to duplicate the audit{" "}
-          <strong className="text-gray-900">{audit.name}</strong>.
+          <Trans
+            i18nKey="audits.duplicate.about"
+            values={{ name: audit.name }}
+            components={{ b: <strong className="text-gray-900" /> }}
+          />
         </p>
         <p>
-          A new audit named{" "}
-          <strong className="text-gray-900">{audit.name} (Copy)</strong> will be
-          created with the same description, assets and assignees who are still
-          in this workspace. Notes, scans, images, and the due date will not be
-          copied.
+          <Trans
+            i18nKey="audits.duplicate.willCreate"
+            values={{ name: audit.name }}
+            components={{ b: <strong className="text-gray-900" /> }}
+          />
         </p>
       </div>
 
@@ -49,8 +54,10 @@ export function DuplicateAuditDialog() {
       {droppedAssetCount > 0 && !allAssetsGone && (
         <div className="mb-4 rounded-md border border-yellow-300 bg-yellow-50 p-4">
           <p className="text-sm text-yellow-800">
-            {droppedAssetCount} of {originalAssetCount} assets from the original
-            audit no longer exist and will not be included.
+            {t("audits.duplicate.dropped", {
+              dropped: droppedAssetCount,
+              total: originalAssetCount,
+            })}
           </p>
         </div>
       )}
@@ -59,8 +66,7 @@ export function DuplicateAuditDialog() {
       {allAssetsGone && (
         <div className="mb-4 rounded-md border border-red-300 bg-red-50 p-4">
           <p className="text-sm text-red-700">
-            None of the original assets exist anymore. Cannot duplicate this
-            audit.
+            {t("audits.duplicate.allGone")}
           </p>
         </div>
       )}
@@ -81,7 +87,7 @@ export function DuplicateAuditDialog() {
           disabled={disabled}
           to=".."
         >
-          Cancel
+          {t("audits.common.cancel")}
         </Button>
 
         <Form method="POST" className="flex-1">
@@ -90,7 +96,9 @@ export function DuplicateAuditDialog() {
             className="w-full"
             disabled={disabled || allAssetsGone}
           >
-            {disabled ? "Duplicating..." : "Confirm"}
+            {disabled
+              ? t("audits.duplicate.duplicating")
+              : t("audits.duplicate.confirm")}
           </Button>
         </Form>
       </div>

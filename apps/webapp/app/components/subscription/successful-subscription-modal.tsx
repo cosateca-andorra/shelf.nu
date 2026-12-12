@@ -1,5 +1,6 @@
 import { BellIcon } from "@radix-ui/react-icons";
 import { AnimatePresence } from "framer-motion";
+import { Trans, useTranslation } from "react-i18next";
 import { useBlocker } from "react-router";
 import { useSearchParams } from "~/hooks/search-params";
 
@@ -15,6 +16,7 @@ import {
 import { WarningBox } from "../shared/warning-box";
 
 export default function SuccessfulSubscriptionModal() {
+  const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const success = searchParams.get("success") || false;
   const isTeam = searchParams.get("team") === "true";
@@ -45,21 +47,24 @@ export default function SuccessfulSubscriptionModal() {
                 </video>
                 <div className="mb-8 text-center">
                   <h4 className="mb-1 text-[18px] font-semibold">
-                    You are all set!
+                    {t("settings.subscription.allSet")}
                   </h4>
                   <p className="text-gray-600">
-                    {isTeam ? "Team" : "Plus"} features unlocked.{" "}
+                    {isTeam
+                      ? t("settings.subscription.teamUnlocked")
+                      : t("settings.subscription.plusUnlocked")}{" "}
                     {isTeam && !hasExistingWorkspace
-                      ? "Now, it is time to create your team workspace and start adding assets."
-                      : "Now, it is time to start adding assets. Make sure you are in the right workspace."}
+                      ? t("settings.subscription.nextCreateTeam")
+                      : t("settings.subscription.nextAddAssets")}
                   </p>
                 </div>
                 {isTeam && !hasExistingWorkspace ? (
                   <>
                     <div className="my-4 text-gray-700">
-                      <strong>IMPORTANT</strong>: To use the Team features you
-                      need to use your Team workspace. Make sure to create it
-                      before you continue.
+                      <Trans
+                        i18nKey="settings.subscription.important"
+                        components={{ b: <strong /> }}
+                      />
                     </div>
                     <Button
                       type="button"
@@ -73,12 +78,12 @@ export default function SuccessfulSubscriptionModal() {
                       }}
                       variant="primary"
                     >
-                      Create Team workspace
+                      {t("settings.subscription.createTeam")}
                     </Button>
                   </>
                 ) : (
                   <Button width="full" to="/assets" variant="primary">
-                    Get started
+                    {t("settings.subscription.getStarted")}
                   </Button>
                 )}
               </div>
@@ -92,6 +97,7 @@ export default function SuccessfulSubscriptionModal() {
 }
 
 function AreYouSureModal({ shouldBlock }: { shouldBlock: boolean }) {
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const isTrial = searchParams.get("trial") === "true";
 
@@ -109,22 +115,26 @@ function AreYouSureModal({ shouldBlock }: { shouldBlock: boolean }) {
               <BellIcon />
             </span>
           </div>
-          <AlertDialogTitle>Leaving page</AlertDialogTitle>
+          <AlertDialogTitle>
+            {t("settings.subscription.leaving")}
+          </AlertDialogTitle>
           <AlertDialogDescription>
-            You just got your{" "}
-            <span className="font-semibold">
-              Team subscription{isTrial ? " trial" : ""}
-            </span>
-            . <br />
-            Do you want to create your Team workspace to get full advantage of
-            Shelf?
+            <Trans
+              i18nKey={
+                isTrial
+                  ? "settings.subscription.gotTrial"
+                  : "settings.subscription.gotSub"
+              }
+              components={{ b: <span className="font-semibold" />, br: <br /> }}
+            />
           </AlertDialogDescription>
           <WarningBox className="my-4 ">
             <>
               {" "}
-              <strong>IMPORTANT</strong>: To use the Team features you need to
-              use your Team workspace. Make sure to create it before you
-              continue.
+              <Trans
+                i18nKey="settings.subscription.important"
+                components={{ b: <strong /> }}
+              />
             </>
           </WarningBox>
         </AlertDialogHeader>
@@ -136,7 +146,7 @@ function AreYouSureModal({ shouldBlock }: { shouldBlock: boolean }) {
               width="full"
               onClick={() => blocker.reset()}
             >
-              Yes, I want to create a Team workspace
+              {t("settings.subscription.yesCreate")}
             </Button>
 
             <Button
@@ -144,7 +154,7 @@ function AreYouSureModal({ shouldBlock }: { shouldBlock: boolean }) {
               className="border-error-600 bg-error-600 hover:border-error-800 hover:bg-error-800"
               onClick={() => blocker.proceed()}
             >
-              No, I will create it later
+              {t("settings.subscription.noLater")}
             </Button>
           </div>
         </AlertDialogFooter>

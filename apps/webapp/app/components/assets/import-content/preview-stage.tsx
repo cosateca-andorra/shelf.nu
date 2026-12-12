@@ -18,12 +18,14 @@
  * @see {@link file://./../../../routes/api+/asset-imports.$importId.preview-rows.ts} Next-page endpoint
  */
 import { useMemo, useReducer, useState } from "react";
+import { useTranslation } from "react-i18next";
 import useApiQuery from "~/hooks/use-api-query";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
 import { useDisabled } from "~/hooks/use-disabled";
 import { useFetcherOutcomeSinceOpen } from "~/hooks/use-fetcher-error-since-open";
 import type useFetcherWithReset from "~/hooks/use-fetcher-with-reset";
-import { formatAssetCount } from "~/modules/asset-import/format";
+import { translateMessage } from "~/i18n";
+import { formatCount } from "~/modules/asset-import/format";
 import type {
   ContentImportPreview,
   ContentImportPreviewRowsPage,
@@ -130,6 +132,10 @@ export function PreviewStage({
   onReset,
   confirmFetcher,
 }: PreviewStageProps) {
+  const { t } = useTranslation();
+  /** "1 asset" / "2 assets" with the count grouped for the reader. */
+  const formatAssetCount = (count: number) =>
+    t("assets.importFlow.asset", { count, n: formatCount(count) });
   const isConfirming = useDisabled(confirmFetcher);
   const { counts, newEntities, totalRows, valueWarnings, totalValueWarnings } =
     preview;
@@ -184,52 +190,75 @@ export function PreviewStage({
       dispatchMoreRows({
         type: "failed",
         importId,
-        message: "Something went wrong. Please try again.",
+        message: t("assets.importFlow.wrong"),
       }),
   });
 
   return (
     <div className="mt-4 w-full">
       <h4 ref={headingRef} tabIndex={-1} className="mb-2">
-        {preview.fileName ? `Preview of ${preview.fileName}` : "Import preview"}
+        {preview.fileName
+          ? t("assets.importFlow.previewOf", { name: preview.fileName })
+          : t("assets.importFlow.previewTitle")}
       </h4>
       <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
-        <SummaryPill count={totalRows} label="assets" color="blue" />
+        <SummaryPill
+          count={totalRows}
+          label={t("assets.importFlow.assets")}
+          color="blue"
+        />
         <SummaryPill
           count={counts.withImage}
-          label="with images"
+          label={t("assets.importFlow.withImages")}
           color="gray"
         />
         <SummaryPill
           count={counts.withCustodian}
-          label="with custodian"
+          label={t("assets.importFlow.withCustodian")}
           color="gray"
         />
-        <SummaryPill count={counts.inKit} label="in kits" color="gray" />
+        <SummaryPill
+          count={counts.inKit}
+          label={t("assets.importFlow.inKits")}
+          color="gray"
+        />
       </div>
 
       <NewEntitiesNotice
         entities={[
-          { label: "New categories", names: newEntities.categories },
-          { label: "New locations", names: newEntities.locations },
-          { label: "New tags", names: newEntities.tags },
-          { label: "New kits", names: newEntities.kits },
-          { label: "New custodians", names: newEntities.custodians },
-          { label: "New custom fields", names: newEntities.customFields },
-          { label: "New asset models", names: newEntities.assetModels },
+          {
+            label: t("assets.bulkUpdate.newCategories"),
+            names: newEntities.categories,
+          },
+          {
+            label: t("assets.bulkUpdate.newLocations"),
+            names: newEntities.locations,
+          },
+          { label: t("assets.bulkUpdate.newTags"), names: newEntities.tags },
+          { label: t("assets.importFlow.newKits"), names: newEntities.kits },
+          {
+            label: t("assets.importFlow.newCustodians"),
+            names: newEntities.custodians,
+          },
+          {
+            label: t("assets.importFlow.newCustomFields"),
+            names: newEntities.customFields,
+          },
+          {
+            label: t("assets.importFlow.newAssetModels"),
+            names: newEntities.assetModels,
+          },
         ]}
       />
 
       {totalValueWarnings > 0 ? (
         <div className="mb-4 rounded-md border border-amber-200 bg-amber-50 p-4">
           <p className="mb-2 font-medium text-amber-800">
-            <AlertIcon className="inline-block size-4" /> {totalValueWarnings}{" "}
-            barcode {totalValueWarnings === 1 ? "value" : "values"} may not
-            match {totalValueWarnings === 1 ? "its label" : "their labels"}
+            <AlertIcon className="inline-block size-4" />{" "}
+            {t("assets.importFlow.barcodeWarn", { count: totalValueWarnings })}
           </p>
           <p className="text-sm text-amber-700">
-            Scanning matches the exact text a QR code encodes. You can import
-            anyway, or fix the file and upload it again.
+            {t("assets.importFlow.barcodeWarnText")}
           </p>
           <ImportRowErrorsTable
             rowErrors={valueWarnings}
@@ -247,34 +276,49 @@ export function PreviewStage({
           dispatchMoreRows({ type: "request", importId, offset: rows.length })
         }
         isLoadingMore={requestedOffset !== null}
-        caption={`${formatAssetCount(totalRows)} will be created`}
+        caption={t("assets.importFlow.willBeCreated", {
+          assets: formatAssetCount(totalRows),
+        })}
         legend={[
           ...(hasNewCells
             ? [
                 {
                   tone: "new" as const,
-                  label: "New: will be created on import",
+                  label: t("assets.importFlow.legendNew"),
                 },
               ]
             : []),
           ...(totalValueWarnings > 0
-            ? [{ tone: "warning" as const, label: "Check this value" }]
+            ? [
+                {
+                  tone: "warning" as const,
+                  label: t("assets.importFlow.legendCheck"),
+                },
+              ]
             : []),
         ]}
-        ariaLabel="Import preview"
+        ariaLabel={t("assets.importFlow.previewTitle")}
       />
       {moreRows.error ? (
         <p role="alert" className="-mt-2 mb-4 text-sm text-error-600">
-          Could not load more rows: {moreRows.error}
+          {t("assets.importFlow.moreFailed", {
+            message: translateMessage(t, moreRows.error),
+          })}
         </p>
       ) : null}
 
       <div className="my-4 flex flex-wrap items-center gap-3">
         <ConfirmImportDialog
-          triggerLabel={`Import ${formatAssetCount(totalRows)}`}
-          title="Confirm asset import"
-          description="The import runs in the background. You can leave this page; we will email you when it finishes."
-          confirmLabel={isConfirming ? "Starting..." : "Import"}
+          triggerLabel={t("assets.importFlow.importN", {
+            assets: formatAssetCount(totalRows),
+          })}
+          title={t("assets.importFlow.confirmTitle")}
+          description={t("assets.importFlow.confirmText")}
+          confirmLabel={
+            isConfirming
+              ? t("assets.importFlow.starting")
+              : t("assets.importFlow.import")
+          }
           isSubmitting={isConfirming}
           errorDetails={
             confirmError ? <ImportErrorDetails error={confirmError} /> : null
@@ -290,7 +334,7 @@ export function PreviewStage({
           }}
         />
         <Button type="button" variant="secondary" onClick={onReset}>
-          Choose a different file
+          {t("assets.importFlow.chooseOther")}
         </Button>
       </div>
     </div>

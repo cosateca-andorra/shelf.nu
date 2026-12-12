@@ -13,6 +13,7 @@ import {
 } from "@radix-ui/react-popover";
 import { Reorder, useDragControls } from "framer-motion";
 import { Search } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { FakeCheckbox } from "~/components/forms/fake-checkbox";
 import { Switch } from "~/components/forms/switch";
@@ -30,10 +31,7 @@ import { useFormatPrefs } from "~/hooks/use-format-prefs";
 import { useKeyboardReorder } from "~/hooks/use-keyboard-reorder";
 import { filterQueryableColumns } from "~/modules/asset/last-audit-date-access";
 import { splitSortParam } from "~/modules/asset/sort-param";
-import {
-  parseColumnName,
-  type Column,
-} from "~/modules/asset-index-settings/helpers";
+import { type Column } from "~/modules/asset-index-settings/helpers";
 import {
   findModelViewInapplicableParams,
   stripModelViewInapplicableParams,
@@ -58,6 +56,7 @@ import { ValueField } from "./advanced-filters/value-field";
 import { useFilterFormValidation } from "./advanced-filters/value.client.validator";
 import { isLowStockFilterOn, toggleLowStockParam } from "./low-stock-param";
 import { SaveFilterButton } from "./saved-filter-presets";
+import { useColumnLabel } from "./use-column-label";
 import When from "../../when/when";
 
 export interface Sort {
@@ -108,6 +107,7 @@ const getTriggerClasses = (
 
 // react-doctor:no-giant-component — deferred for follow-up refactor
 function AdvancedFilter() {
+  const { t } = useTranslation();
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
   const { settings, customFields, lastAuditDateAccess } =
     useLoaderData<AssetIndexLoaderData>();
@@ -313,8 +313,10 @@ function AdvancedFilter() {
           >
             {/* Count = server-active column filters + the low-stock quick filter */}
             {activeFilterCount > 0
-              ? `Filtered by ${activeFilterCount}`
-              : "Filter"}
+              ? t("assets.advancedFilter.filteredBy", {
+                  count: activeFilterCount,
+                })
+              : t("assets.advancedFilter.filter")}
           </Button>
         </PopoverTrigger>
         <PopoverPortal>
@@ -327,8 +329,8 @@ function AdvancedFilter() {
             <div className="border-b p-4 pb-5">
               {filters.length === 0 && !lowStockActive ? (
                 <div>
-                  <h5>No filters applied to this view</h5>
-                  <p>Add a column below to filter the view</p>
+                  <h5>{t("assets.advancedFilter.noneTitle")}</h5>
+                  <p>{t("assets.advancedFilter.noneHint")}</p>
                 </div>
               ) : (
                 <div className="flex flex-col gap-2">
@@ -419,7 +421,11 @@ function AdvancedFilter() {
                                 }}
                                 disabled={
                                   filter.isNew
-                                    ? { reason: "Please select a column" }
+                                    ? {
+                                        reason: t(
+                                          "assets.advancedFilter.selectColumn"
+                                        ),
+                                      }
                                     : false
                                 }
                               />
@@ -494,9 +500,9 @@ function AdvancedFilter() {
                     returning different counts, is the kind of thing that makes
                     people stop trusting both. This one owns the broader
                     reorder question and says so. */}
-                Needs reordering
+                {t("assets.advancedFilter.needsReordering")}
                 <span className="text-gray-500">
-                  : at or below the min quantity you set
+                  {t("assets.advancedFilter.needsReorderingHint")}
                 </span>
               </button>
             </When>
@@ -511,8 +517,7 @@ function AdvancedFilter() {
                   disabled={
                     disabled || availableColumns.length === 0
                       ? {
-                          reason:
-                            "You are not able to add more filters because all columns are already used. If you want to filter by more columns, please enable them on your column settings.",
+                          reason: t("assets.advancedFilter.allColumnsUsed"),
                         }
                       : false
                   }
@@ -521,7 +526,9 @@ function AdvancedFilter() {
                   <div className="mr-1 inline-block size-[14px] align-middle">
                     <PlusIcon />
                   </div>
-                  <span className="inline-block align-middle">Add filter</span>
+                  <span className="inline-block align-middle">
+                    {t("assets.advancedFilter.add")}
+                  </span>
                 </Button>
                 <Button
                   variant="block-link-gray"
@@ -529,7 +536,7 @@ function AdvancedFilter() {
                   className="ml-1"
                   to="mailto:nikolay@shelf.nu?subject=Advanced filtering suggestions"
                 >
-                  Need more filtering options?
+                  {t("assets.advancedFilter.needMore")}
                 </Button>
               </div>
               <div className="ml-8 flex items-center justify-between gap-2">
@@ -541,7 +548,7 @@ function AdvancedFilter() {
                     className="mt-0 whitespace-nowrap text-[14px]"
                     onClick={clearAllFilters}
                   >
-                    Clear all
+                    {t("assets.advancedFilter.clearAll")}
                   </Button>
                 )}
 
@@ -555,7 +562,7 @@ function AdvancedFilter() {
                   disabled={!validation.canApplyFilters || disabled}
                   onClick={applyFilters}
                 >
-                  Apply filters
+                  {t("assets.advancedFilter.apply")}
                 </Button>
               </div>
             </div>
@@ -572,6 +579,8 @@ function AdvancedFilter() {
  * `sortBy=name:direction[:cfType]` params on Apply.
  */
 export function AdvancedSorting() {
+  const { t } = useTranslation();
+  const columnLabel = useColumnLabel();
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
   const [sorts, setSorts] = useState<Sort[]>([]);
   const [searchParams, setSearchParams] = useSearchParams();
@@ -584,7 +593,7 @@ export function AdvancedSorting() {
   const { handleKeyDown, announcement, itemRefs } = useKeyboardReorder({
     items: sorts,
     onReorder: setSorts,
-    getItemName: (s) => parseColumnName(s.name),
+    getItemName: (s) => columnLabel(s.name),
   });
   const instructionsId = useId();
 
@@ -702,8 +711,8 @@ export function AdvancedSorting() {
         >
           {/* We use the initial sorts, as we only count the ones returned from the server as those are already active filters */}
           {initialSorts.length > 0
-            ? `Sorted by ${initialSorts.length}`
-            : "Sort"}
+            ? t("assets.advancedSort.sortedBy", { count: initialSorts.length })
+            : t("assets.advancedSort.sort")}
         </Button>
       </PopoverTrigger>
       <PopoverPortal>
@@ -724,14 +733,13 @@ export function AdvancedSorting() {
             </div>
             {sorts.length === 0 ? (
               <div>
-                <h5>No sorting applied to this view</h5>
-                <p>Add a column below to sort by</p>
+                <h5>{t("assets.advancedSort.noneTitle")}</h5>
+                <p>{t("assets.advancedSort.noneHint")}</p>
               </div>
             ) : (
               <div>
                 <div className="sr-only" id={instructionsId}>
-                  Press Alt plus Arrow Up or Arrow Down on a drag handle to move
-                  the sort rule.
+                  {t("assets.advancedSort.instructions")}
                 </div>
                 <Reorder.Group values={sorts} onReorder={setSorts}>
                   {sorts.map((s, index) => (
@@ -767,7 +775,7 @@ export function AdvancedSorting() {
                   className="mt-0 text-[14px]"
                   onClick={clearAllSorts}
                 >
-                  Clear all
+                  {t("assets.advancedFilter.clearAll")}
                 </Button>
               )}
 
@@ -779,7 +787,7 @@ export function AdvancedSorting() {
                 disabled={!haveSortsChanged || disabled}
                 onClick={applySorting}
               >
-                Apply sorting
+                {t("assets.advancedSort.apply")}
               </Button>
             </div>
           </div>
@@ -812,8 +820,10 @@ function SortRuleItem({
   /** Removes the rule from the list. */
   onRemove: () => void;
 }) {
+  const { t } = useTranslation();
+  const columnLabel = useColumnLabel();
   const dragControls = useDragControls();
-  const name = parseColumnName(sort.name);
+  const name = columnLabel(sort.name);
 
   return (
     <Reorder.Item
@@ -836,7 +846,9 @@ function SortRuleItem({
           />
           <div className="mt-[-2px]">
             <span className="text-gray-500 ">
-              {index === 0 ? "sort" : "then"} by
+              {index === 0
+                ? t("assets.advancedSort.sortBy")
+                : t("assets.advancedSort.thenBy")}
             </span>{" "}
             {name}
           </div>
@@ -847,7 +859,7 @@ function SortRuleItem({
               htmlFor={`sort-${sort.name}`}
               className="text-[12px] text-gray-500"
             >
-              ascending:{" "}
+              {t("assets.advancedSort.ascending")}{" "}
             </label>
             <Switch
               id={`sort-${sort.name}`}
@@ -876,6 +888,8 @@ function PickAColumnToSortBy({
   sorts: Sort[];
   setSorts: Dispatch<SetStateAction<Sort[]>>;
 }) {
+  const { t } = useTranslation();
+  const columnLabel = useColumnLabel();
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
@@ -923,11 +937,9 @@ function PickAColumnToSortBy({
     if (!searchQuery) return baseOptions;
 
     return baseOptions.filter((option) =>
-      parseColumnName(option.name)
-        .toLowerCase()
-        .includes(searchQuery.toLowerCase())
+      columnLabel(option.name).toLowerCase().includes(searchQuery.toLowerCase())
     );
-  }, [baseOptions, searchQuery]);
+  }, [baseOptions, searchQuery, columnLabel]);
 
   const handleSearch = (event: ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(event.target.value);
@@ -985,13 +997,12 @@ function PickAColumnToSortBy({
           disabled={
             availableColumns.length === 0
               ? {
-                  reason:
-                    "You are not able to add more sorts because all columns are already used. If you want to sort by more columns, please enable them on your column settings.",
+                  reason: t("assets.advancedSort.allColumnsUsed"),
                 }
               : false
           }
         >
-          <span>Pick a column to sort by</span>{" "}
+          <span>{t("assets.advancedSort.pick")}</span>{" "}
           <ChevronRight className="ml-2 inline-block rotate-90" />
         </Button>
       </PopoverTrigger>
@@ -1006,7 +1017,7 @@ function PickAColumnToSortBy({
             <Search className="ml-4 size-4 text-gray-500" />
             <input
               ref={searchInputRef}
-              placeholder="Search column..."
+              placeholder={t("assets.advancedFilter.searchColumn")}
               className="border-0 px-4 py-2 pl-2 text-[14px] focus:border-0 focus:ring-0"
               value={searchQuery}
               onChange={handleSearch}
@@ -1035,12 +1046,12 @@ function PickAColumnToSortBy({
                 onClick={() => addSort(option)}
                 onKeyDown={handleActivationKeyPress(() => addSort(option))}
               >
-                {parseColumnName(option.name)}
+                {columnLabel(option.name)}
               </div>
             ))}
             {filteredOptions.length === 0 && (
               <div className="px-4 py-2 text-[14px] text-gray-500">
-                No columns found
+                {t("assets.advancedFilter.noColumns")}
               </div>
             )}
           </div>

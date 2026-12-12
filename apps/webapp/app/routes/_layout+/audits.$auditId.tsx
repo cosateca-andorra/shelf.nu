@@ -1,5 +1,6 @@
 import { AuditStatus } from "@prisma/client";
 import { DateTime } from "luxon";
+import { useTranslation } from "react-i18next";
 import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
@@ -23,6 +24,7 @@ import HorizontalTabs from "~/components/layout/horizontal-tabs";
 import { Button } from "~/components/shared/button";
 import { db } from "~/database/db.server";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
+import { getT } from "~/i18n.server";
 import { resolveAssigneeUserIds } from "~/modules/audit/assignee-form";
 import { sendAuditAssignedEmails } from "~/modules/audit/assignment-emails.server";
 import { completeAuditWithImages } from "~/modules/audit/complete-audit-with-images.server";
@@ -59,6 +61,7 @@ export const links: LinksFunction = () => [
 
 export async function action({ context, request, params }: ActionFunctionArgs) {
   const { userId } = context.getSession();
+  const t = getT(request);
   const { auditId } = getParams(params, z.object({ auditId: z.string() }), {
     additionalData: { userId },
   });
@@ -91,8 +94,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
       if (!access.policy.audits.manageOthers) {
         throw new ShelfError({
           cause: null,
-          title: "Not allowed",
-          message: "You are not allowed to edit this audit.",
+          title: t("audits.detail.notAllowedTitle"),
+          message: t("audits.detail.notAllowedEdit"),
           additionalData: { userId, auditId },
           label: "Audit",
           status: 403,
@@ -251,6 +254,7 @@ export const handle = {
 
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
   const { userId } = context.getSession();
+  const t = getT(request);
   const { auditId } = getParams(params, z.object({ auditId: z.string() }), {
     additionalData: { userId },
   });
@@ -290,15 +294,17 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       if (!isAssignee) {
         throw new ShelfError({
           cause: null,
-          title: "Access denied",
-          message: "You are not assigned to this audit.",
+          title: t("audits.detail.accessDeniedTitle"),
+          message: t("audits.detail.notAssigned"),
           additionalData: { auditId, userId },
           status: 403,
           label,
         });
       }
     }
-    const header = { title: `${session.name} · Overview` };
+    const header = {
+      title: t("audits.overview.headerTitle", { name: session.name }),
+    };
 
     // Read together: the scan count (dynamic button text), the units line of
     // the header's Complete Audit dialog (the overview reads it from here
@@ -346,6 +352,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
 }
 
 export default function AuditDetailsPage() {
+  const { t } = useTranslation();
   const {
     session,
     canSeeAllAudits,
@@ -374,13 +381,13 @@ export default function AuditDetailsPage() {
   // The activity loader requires `auditNote:read` and 403s without it, so the
   // tab follows the same gate rather than routing the user into an error.
   const items = [
-    { to: "overview", content: "Overview" },
+    { to: "overview", content: t("audits.detail.tabOverview") },
     ...(userHasPermission({
       roles,
       entity: PermissionEntity.auditNote,
       action: PermissionAction.read,
     })
-      ? [{ to: "activity", content: "Activity" }]
+      ? [{ to: "activity", content: t("audits.detail.tabActivity") }]
       : []),
   ];
 
@@ -425,7 +432,9 @@ export default function AuditDetailsPage() {
                 variant={"secondary"}
                 type={"button"}
               >
-                {hasScans ? "Continue scanning" : "Start scanning"}
+                {hasScans
+                  ? t("audits.detail.continueScanning")
+                  : t("audits.detail.startScanning")}
               </Button>
             )}
 

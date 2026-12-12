@@ -1,6 +1,8 @@
 import { useRef, useState, type MouseEvent, type ReactNode } from "react";
 import type { Booking, BookingStatus } from "@prisma/client";
+import type { TFunction } from "i18next";
 import { DateTime } from "luxon";
+import { Trans, useTranslation } from "react-i18next";
 import { useDateFormatter } from "~/hooks/use-date-formatter";
 import { useDisabled } from "~/hooks/use-disabled";
 import type { CheckoutSourceQuestion } from "~/modules/booking/checkout-source-location";
@@ -213,21 +215,23 @@ const NO_SOURCE_QUESTIONS: CheckoutSourceQuestion[] = [];
  * @returns One short line
  */
 function checkoutDialogTitle({
+  t,
   hasUnassigned,
   isEarlyCheckout,
   isExpiredCheckout,
   asksSource,
 }: {
+  t: TFunction;
   hasUnassigned: boolean;
   isEarlyCheckout: boolean;
   isExpiredCheckout: boolean;
   asksSource: boolean;
 }): string {
-  if (hasUnassigned) return "Some reserved units aren't assigned";
-  if (isEarlyCheckout) return "Early Check-Out Warning";
-  if (isExpiredCheckout) return "Reservation dates have passed";
-  if (asksSource) return "Where do the units come from?";
-  return "Check out booking";
+  if (hasUnassigned) return t("bookings.checkout.titleUnassigned");
+  if (isEarlyCheckout) return t("bookings.checkout.titleEarly");
+  if (isExpiredCheckout) return t("bookings.checkout.titleExpired");
+  if (asksSource) return t("bookings.checkout.titleSource");
+  return t("bookings.checkout.title");
 }
 
 /**
@@ -238,20 +242,29 @@ function checkoutDialogTitle({
  * @param intent - The form `intent` the confirm button submits
  * @returns The sentence before and after the booking name
  */
-function plainCheckoutSentence(intent: string): {
+function plainCheckoutSentence(
+  t: TFunction,
+  intent: string
+): {
   lead: string;
   tail: string;
 } {
   if (intent === "checkOut") {
     return {
-      lead: "This checks out every asset of",
-      tail: " and starts the booking.",
+      lead: t("bookings.checkout.plainAll"),
+      tail: t("bookings.checkout.plainAllTail"),
     };
   }
   if (intent === "checkOutRemaining") {
-    return { lead: "This checks out the remaining assets of", tail: "." };
+    return {
+      lead: t("bookings.checkout.plainRemaining"),
+      tail: t("bookings.checkout.tail"),
+    };
   }
-  return { lead: "This checks out the selected assets of", tail: "." };
+  return {
+    lead: t("bookings.checkout.plainSelected"),
+    tail: t("bookings.checkout.tail"),
+  };
 }
 
 export default function CheckoutDialog({
@@ -261,7 +274,7 @@ export default function CheckoutDialog({
   formId,
   triggerClassName,
   intent = "checkOut",
-  label = "Check Out",
+  label: labelProp,
   variant = "default",
   icon,
   suppressEarlyCheckoutPrompt = false,
@@ -269,13 +282,20 @@ export default function CheckoutDialog({
   unassignedUnits = NO_UNASSIGNED_UNITS,
   sourceQuestions = NO_SOURCE_QUESTIONS,
   allowNewEndDate = false,
-  expiredRescheduleHint = "Or use Check out on the booking page to give the whole booking a new end date.",
+  expiredRescheduleHint: rescheduleHintProp,
   confirm = true,
   open: controlledOpen,
   onOpenChange: onControlledOpenChange,
   returnFocusTo,
   notice,
 }: CheckoutDialogProps) {
+  const { t } = useTranslation();
+  const label = labelProp ?? t("bookings.checkout.label");
+  // The exported revert hint is the English text; show it translated.
+  const expiredRescheduleHint =
+    rescheduleHintProp === REVERT_TO_DRAFT_RESCHEDULE_HINT
+      ? t("bookings.checkout.revertHint")
+      : rescheduleHintProp ?? t("bookings.checkout.rescheduleHint");
   const isNavigating = useDisabled();
   const { prefs } = useDateFormatter();
   const isDisabled = disabled || isNavigating;
@@ -327,7 +347,7 @@ export default function CheckoutDialog({
   /** No early, expired, unassigned or source reason applies: only the plain confirmation. */
   const isPlainCheckout =
     !isEarlyCheckout && !isExpiredCheckout && !unassignedSummary && !asksSource;
-  const plainSentence = plainCheckoutSentence(intent);
+  const plainSentence = plainCheckoutSentence(t, intent);
   /**
    * The dialog is controlled so a submit closes it: a refused check-out then
    * shows its error on the page instead of behind the still-open dialog.
@@ -386,7 +406,7 @@ export default function CheckoutDialog({
     if (!newEndDateRef.current?.value.trim()) {
       // Stops the submit; the dialog stays open on the field to fix.
       event.preventDefault();
-      setNewEndDateError("Pick a new end date");
+      setNewEndDateError(t("bookings.checkout.pickNewEndDate"));
       newEndDateRef.current?.focus();
       return;
     }
@@ -438,6 +458,7 @@ export default function CheckoutDialog({
         <AlertDialogHeader>
           <AlertDialogTitle>
             {checkoutDialogTitle({
+              t,
               hasUnassigned: Boolean(unassignedSummary),
               isEarlyCheckout,
               isExpiredCheckout,
@@ -461,41 +482,49 @@ export default function CheckoutDialog({
                     {unassignedSummary}
                   </span>{" "}
                   {unassignedUnitCount === 1
-                    ? "is not assigned yet. It stays on the booking so you can scan it later or release it."
-                    : "are not assigned yet. They stay on the booking so you can scan them later or release them."}
+                    ? t("bookings.checkout.unassignedOne")
+                    : t("bookings.checkout.unassignedMany")}
                 </p>
               ) : null}
               {isEarlyCheckout ? (
                 <p>
-                  You are checking out the booking more than 15 minutes before
-                  the start date. If you proceed, the start date will be
-                  adjusted to now:{" "}
-                  <span className="font-bold text-gray-700">
-                    <DateS date={new Date()} includeTime />
-                  </span>
-                  . Do you want to adjust the start date or keep the original
-                  date?
+                  <Trans
+                    i18nKey="bookings.checkout.earlyText"
+                    components={{
+                      now: (
+                        <span className="font-bold text-gray-700">
+                          <DateS date={new Date()} includeTime />
+                        </span>
+                      ),
+                    }}
+                  />
                 </p>
               ) : null}
               {asksSource ? (
                 <p>
                   {sourceQuestions.length === 1
-                    ? "This item is kept at more than one location."
-                    : "These items are kept at more than one location."}{" "}
-                  Pick where the units leave from. Units used up on this booking
-                  come off that location at check-in.
+                    ? t("bookings.checkout.sourceOne")
+                    : t("bookings.checkout.sourceMany")}{" "}
+                  {t("bookings.checkout.sourceHint")}
                 </p>
               ) : null}
               {isExpiredCheckout ? (
                 <p>
-                  This booking's reserved period ended on{" "}
-                  <span className="font-bold text-gray-700">
-                    <DateS date={booking.to!} includeTime />
-                  </span>
-                  .{" "}
+                  <Trans
+                    i18nKey="bookings.checkout.expiredText"
+                    components={{
+                      date: (
+                        <span className="font-bold text-gray-700">
+                          <DateS date={booking.to!} includeTime />
+                        </span>
+                      ),
+                    }}
+                  />{" "}
                   {allowNewEndDate
-                    ? "Check it out with a new end date, starting now, or check it out as overdue."
-                    : `Check these items out as overdue. ${expiredRescheduleHint}`}
+                    ? t("bookings.checkout.expiredWithNew")
+                    : t("bookings.checkout.expiredOverdue", {
+                        hint: expiredRescheduleHint,
+                      })}
                 </p>
               ) : null}
             </div>
@@ -508,7 +537,7 @@ export default function CheckoutDialog({
               htmlFor={`${EXPIRED_CHECKOUT_NEW_TO_FIELD}-${booking.id}`}
               className="text-sm font-medium text-gray-700"
             >
-              New end date
+              {t("bookings.checkout.newEndDate")}
             </label>
             {/* Proposed: now plus the planned length, in the user's timezone.
                 Posted with the form; the server reads it only for "with a new
@@ -567,7 +596,7 @@ export default function CheckoutDialog({
         <AlertDialogFooter>
           <AlertDialogCancel asChild>
             <Button type="button" disabled={isDisabled} variant="secondary">
-              Cancel
+              {t("bookings.checkout.cancel")}
             </Button>
           </AlertDialogCancel>
 
@@ -584,7 +613,7 @@ export default function CheckoutDialog({
                 form={formId}
                 onClick={closeOnSubmit}
               >
-                Check out as overdue
+                {t("bookings.checkout.asOverdue")}
               </Button>
 
               {allowNewEndDate ? (
@@ -597,7 +626,7 @@ export default function CheckoutDialog({
                   form={formId}
                   onClick={submitWithNewEndDate}
                 >
-                  Check out with new end date
+                  {t("bookings.checkout.withNewEnd")}
                 </Button>
               ) : null}
             </>
@@ -614,7 +643,7 @@ export default function CheckoutDialog({
                 form={formId}
                 onClick={closeOnSubmit}
               >
-                Don't Adjust Date
+                {t("bookings.checkout.dontAdjust")}
               </Button>
 
               <Button
@@ -626,7 +655,7 @@ export default function CheckoutDialog({
                 form={formId}
                 onClick={closeOnSubmit}
               >
-                Adjust Date
+                {t("bookings.checkout.adjust")}
               </Button>
             </>
           ) : (
@@ -639,7 +668,9 @@ export default function CheckoutDialog({
               form={formId}
               onClick={closeOnSubmit}
             >
-              {unassignedSummary ? "Check out anyway" : "Check out"}
+              {unassignedSummary
+                ? t("bookings.checkout.anyway")
+                : t("bookings.checkout.confirm")}
             </Button>
           )}
         </AlertDialogFooter>

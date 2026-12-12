@@ -14,6 +14,7 @@ import {
   CONSUMPTION_TYPE_LABELS,
 } from "@shelf/labels";
 import { useAtom, useAtomValue } from "jotai";
+import { Trans, useTranslation } from "react-i18next";
 import {
   useActionData,
   useLoaderData,
@@ -108,7 +109,7 @@ export const NewAssetFormSchema = z.object({
   // (the bulk action ignores `title` and uses `nameTemplate` instead).
   title: z
     .string()
-    .min(2, "Name is required")
+    .min(2, "assets.validation.nameRequired")
     .transform((val) => val.trim()), // We trim to avoid white spaces at start and end
 
   description: assetDescriptionSchema.transform((val) => val.trim()),
@@ -169,9 +170,9 @@ export const NewAssetFormSchema = z.object({
     .transform((val) => (val === "" || val === undefined ? undefined : +val))
     .pipe(
       z
-        .number(invalidTypeError("Quantity must be a number"))
-        .int("Quantity must be a whole number")
-        .positive("Quantity is required and must be at least 1")
+        .number(invalidTypeError("assets.validation.quantityNumber"))
+        .int("assets.validation.quantityInt")
+        .positive("assets.validation.quantityPositive")
         .optional()
     ),
   // Zero is a real threshold, not a missing one: it means "alert when nothing is
@@ -184,23 +185,20 @@ export const NewAssetFormSchema = z.object({
     fieldName: "Min quantity",
   }).pipe(
     z
-      .number(invalidTypeError("Min quantity must be a number"))
-      .int("Min quantity must be a whole number")
-      .nonnegative("Min quantity cannot be negative")
+      .number(invalidTypeError("assets.validation.minQuantityNumber"))
+      .int("assets.validation.minQuantityInt")
+      .nonnegative("assets.validation.minQuantityNegative")
       .nullable()
   ),
   consumptionType: z
     .nativeEnum(ConsumptionType, {
-      error: "Please select a consumption type",
+      error: "assets.validation.consumptionRequired",
     })
     .optional(),
   unitOfMeasure: z
     .string()
     .optional()
-    .refine(
-      (v) => !v || !/{%|%}/.test(v),
-      "Unit of measure may not contain Markdoc syntax (`{%` / `%}`)"
-    ),
+    .refine((v) => !v || !/{%|%}/.test(v), "assets.validation.unitMarkdoc"),
 });
 
 /**
@@ -234,17 +232,17 @@ export function isBulkCreate(value: FormDataEntryValue | null): boolean {
  * server-side validation messages line up.
  */
 export const NewAssetBulkFormSchema = NewAssetFormSchema.extend({
-  assetModelId: z.string().min(1, "Please select an asset model"),
+  assetModelId: z.string().min(1, "assets.validation.modelRequired"),
   nameTemplate: z
     .string()
-    .min(1, "Name template is required")
+    .min(1, "assets.validation.templateRequired")
     .transform((val) => val.trim()),
   count: requiredNumberFromString({ fieldName: "Count" }).pipe(
     z
-      .number(invalidTypeError("Count must be a number"))
-      .int("Count must be a whole number")
-      .min(2, "Count must be at least 2")
-      .max(100, "Count must be at most 100")
+      .number(invalidTypeError("assets.validation.countNumber"))
+      .int("assets.validation.countInt")
+      .min(2, "assets.validation.countMin")
+      .max(100, "assets.validation.countMax")
   ),
 });
 
@@ -427,6 +425,7 @@ const AssetFormInner = ({
     [bulkMode, customFields, storedValues]
   );
 
+  const { t } = useTranslation();
   const zo = useZorm("NewAssetFormScreen", FormSchema);
   /** "Create new" shortcuts show only to members who may create that entity. */
   const canCreateInline = useInlineCreatePermissions();
@@ -496,8 +495,8 @@ const AssetFormInner = ({
   /** Sub-heading for the tracking-method row; repeated under the cards on
    * narrow viewports because FormRow hides its label column there. */
   const trackingMethodHint = isEditMode
-    ? "Tracking method cannot be changed after creation."
-    : "Choose how this asset is tracked. This cannot be changed later.";
+    ? t("assets.form.trackingLocked")
+    : t("assets.form.trackingChoose");
 
   /** Track the selected asset type for conditional field rendering. */
   const [selectedAssetType, setSelectedAssetType] = useState<AssetType>(
@@ -851,7 +850,9 @@ const AssetFormInner = ({
           if (isQtyTracked) {
             const formData = new FormData(e.currentTarget);
             if (!formData.get("consumptionType")) {
-              setConsumptionTypeError("Please select a consumption type");
+              setConsumptionTypeError(
+                t("assets.validation.consumptionRequired")
+              );
               e.preventDefault();
               e.stopPropagation();
             } else {
@@ -894,12 +895,14 @@ const AssetFormInner = ({
         <div className="flex items-start justify-between border-b pb-5">
           <div className=" ">
             <h2 className="mb-1 text-[18px] font-semibold">
-              {bulkMode ? "Bulk create from model" : "Basic fields"}
+              {bulkMode
+                ? t("assets.form.bulkHeading")
+                : t("assets.form.basicFields")}
             </h2>
             <p>
               {bulkMode
-                ? "Create multiple assets from a model in one go. Common fields below apply to every asset created."
-                : "Basic information about your asset."}
+                ? t("assets.form.bulkIntro")
+                : t("assets.form.basicIntro")}
             </p>
           </div>
           <div className="hidden flex-1 justify-end gap-2 md:flex">
@@ -913,13 +916,13 @@ const AssetFormInner = ({
 
         <When truthy={!bulkMode}>
           <FormRow
-            rowLabel={"Name"}
+            rowLabel={t("assets.form.name")}
             className="border-b-0 pb-[10px]"
             required={true}
           >
             <Input
               ref={titleInputRef}
-              label="Name"
+              label={t("assets.form.name")}
               hideLabel
               name="title"
               disabled={disabled}
@@ -942,15 +945,18 @@ const AssetFormInner = ({
 
         <When truthy={bulkMode}>
           <FormRow
-            rowLabel="Batch"
+            rowLabel={t("assets.form.batch")}
             className="border-b-0 pb-[10px]"
             subHeading={
               <p>
-                Each asset will be named using the template below. Use{" "}
-                <code className="rounded bg-gray-100 px-1 py-0.5 text-xs">
-                  {"{i}"}
-                </code>{" "}
-                to substitute the asset number; otherwise it&apos;s appended.
+                <Trans
+                  i18nKey="assets.form.batchHelp"
+                  components={{
+                    code: (
+                      <code className="rounded bg-gray-100 px-1 py-0.5 text-xs" />
+                    ),
+                  }}
+                />
               </p>
             }
             required={true}
@@ -959,12 +965,12 @@ const AssetFormInner = ({
               <div className="flex flex-col gap-3 md:flex-row md:items-end">
                 <div className="flex-1">
                   <Input
-                    label="Name template"
+                    label={t("assets.form.nameTemplate")}
                     name="nameTemplate"
                     disabled={disabled}
                     value={bulkNameTemplate}
                     onChange={(e) => setBulkNameTemplate(e.target.value)}
-                    placeholder="Dell Latitude {i}"
+                    placeholder={t("assets.form.nameTemplatePlaceholder")}
                     error={
                       validationErrors?.nameTemplate?.message ||
                       zo.errors.nameTemplate()?.message ||
@@ -979,7 +985,7 @@ const AssetFormInner = ({
                 <div className="w-full md:w-32">
                   <Input
                     type="number"
-                    label="Count"
+                    label={t("assets.form.count")}
                     name="count"
                     disabled={disabled}
                     value={bulkCount}
@@ -1006,7 +1012,7 @@ const AssetFormInner = ({
                 <div className="w-full md:w-32">
                   <Input
                     type="number"
-                    label="Start at"
+                    label={t("assets.form.startAt")}
                     name="startNumber"
                     disabled={disabled}
                     value={bulkStartNumber}
@@ -1029,7 +1035,7 @@ const AssetFormInner = ({
 
         <When truthy={!bulkMode}>
           <FormRow
-            rowLabel={"Tracking method"}
+            rowLabel={t("assets.columnLabels.type")}
             className="border-b-0 pb-[10px]"
             subHeading={
               <p>
@@ -1066,7 +1072,7 @@ const AssetFormInner = ({
             <FormRow
               rowLabel={ASSET_QUANTITY_FIGURE_LABELS.TOTAL}
               className="border-b-0 pb-[10px]"
-              subHeading="Total number of items in this pool."
+              subHeading={t("assets.form.totalHelp")}
               required={true}
             >
               <Input
@@ -1088,29 +1094,29 @@ const AssetFormInner = ({
             </FormRow>
 
             <FormRow
-              rowLabel="Unit of measure"
+              rowLabel={t("assets.columnLabels.unitOfMeasure")}
               className="border-b-0 pb-[10px]"
-              subHeading="Label for the unit (e.g. pcs, boxes, liters)."
+              subHeading={t("assets.form.unitHelp")}
             >
               <Input
-                label="Unit of measure"
+                label={t("assets.columnLabels.unitOfMeasure")}
                 hideLabel
                 name="unitOfMeasure"
                 disabled={disabled}
                 className="w-full"
-                placeholder="e.g., pcs, boxes, liters"
+                placeholder={t("assets.form.unitPlaceholder")}
                 defaultValue={unitOfMeasure ?? ""}
               />
             </FormRow>
 
             <FormRow
-              rowLabel="Min quantity"
+              rowLabel={t("assets.columnLabels.minQuantity")}
               className="border-b-0 pb-[10px]"
-              subHeading="Low-stock alert threshold. You will be notified when available quantity falls to or below this number."
+              subHeading={t("assets.form.minHelp")}
             >
               <Input
                 type="number"
-                label="Min quantity"
+                label={t("assets.columnLabels.minQuantity")}
                 hideLabel
                 name="minQuantity"
                 disabled={disabled}
@@ -1126,7 +1132,7 @@ const AssetFormInner = ({
             </FormRow>
 
             <FormRow
-              rowLabel="Consumption type"
+              rowLabel={t("assets.form.consumptionType")}
               className="border-b-0 pb-[10px]"
               subHeading={
                 'Choose "Used up (one-way)" for items that are consumed and not returned, or "Returnable (two-way)" for items that are checked out and returned.'
@@ -1149,30 +1155,27 @@ const AssetFormInner = ({
             from the same sequence. Hide entirely under bulkMode. */}
         <When truthy={!bulkMode}>
           <FormRow
-            rowLabel={"Asset ID"}
+            rowLabel={t("assets.overview.assetId")}
             className="border-b-0 pb-[10px]"
             subHeading={
-              id
-                ? "This is the unique identifier for this asset"
-                : "This sequential ID will be assigned when the asset is created"
+              id ? t("assets.form.idHelp") : t("assets.form.idHelpNew")
             }
           >
             <div className="flex items-center gap-2">
               <div className="shrink-0">
                 <Input
-                  label="Prefix"
+                  label={t("assets.form.prefix")}
                   hideLabel
                   name="sequentialIdPrefix"
                   disabled={true}
                   value="SAM"
                   className="w-20 text-center"
-                  placeholder="SAM"
                 />
               </div>
               <span className="font-medium text-gray-400">-</span>
               <div className="grow">
                 <Input
-                  label="Number"
+                  label={t("assets.form.number")}
                   hideLabel
                   name="sequentialIdNumber"
                   disabled={true}
@@ -1188,10 +1191,10 @@ const AssetFormInner = ({
           </FormRow>
         </When>
 
-        <FormRow rowLabel={"Main image"} className="pt-[10px]">
+        <FormRow rowLabel={t("assets.form.mainImage")} className="pt-[10px]">
           <ImageFileField
             name="mainImage"
-            label="Main image"
+            label={t("assets.form.mainImage")}
             /*
               One picture for both tiers of the cascade. `clearMainImage` makes
               the row behave as though the asset's own image were already gone,
@@ -1213,7 +1216,7 @@ const AssetFormInner = ({
                       : null,
                     assetModel: inheritableAssetModelImage,
                   }}
-                  alt={`${title} main image`}
+                  alt={t("assets.form.mainImageOf", { title })}
                 />
               ) : inheritableAssetModelImage ? (
                 <AssetImage
@@ -1225,20 +1228,17 @@ const AssetFormInner = ({
                     mainImageExpiration: null,
                     assetModel: inheritableAssetModelImage,
                   }}
-                  alt={`Image from asset model ${
-                    selectedAssetModel?.name ?? "selected model"
-                  }`}
+                  alt={t("assets.form.imageFromModel", {
+                    name:
+                      selectedAssetModel?.name ??
+                      t("assets.form.selectedModel"),
+                  })}
                 />
               ) : null
             }
-            previewAlt="Asset main image"
+            previewAlt={t("assets.form.mainImagePreview")}
             validateFileAtom={assetImageValidateFileAtom}
-            hint={
-              <>
-                Accepts PNG, JPG, JPEG, or WebP (max.8 MB). Resized to 1200px
-                wide on upload.
-              </>
-            }
+            hint={<>{t("assets.form.imageHint")}</>}
             onFileChange={(file) => setHasPickedImage(Boolean(file))}
             aboveInput={
               <>
@@ -1249,8 +1249,7 @@ const AssetFormInner = ({
                   }
                 >
                   <p className="mb-1 text-sm text-gray-600">
-                    The picked image becomes this asset's own image when you
-                    save.
+                    {t("assets.form.pickedBecomesOwn")}
                   </p>
                 </When>
                 <When
@@ -1261,23 +1260,31 @@ const AssetFormInner = ({
                   <p className="mb-1 text-sm text-gray-600">
                     {showOwnImagePreview ? (
                       <>
-                        This asset uses its own image.{" "}
+                        {t("assets.form.usesOwnImage")}{" "}
                         <Button
                           type="button"
                           variant="link"
                           className="!p-0 text-sm"
                           onClick={() => setClearMainImage(true)}
                         >
-                          Use the model's image instead
+                          {t("assets.form.useModelImage")}
                         </Button>
                       </>
                     ) : (
                       <>
-                        Using the image from{" "}
-                        <span className="font-medium text-gray-700">
-                          {selectedAssetModel?.name ?? "the selected model"}
-                        </span>
-                        . Upload one below to override it for this asset.
+                        <Trans
+                          i18nKey="assets.form.usingModelImage"
+                          values={{
+                            name:
+                              selectedAssetModel?.name ??
+                              t("assets.form.theSelectedModel"),
+                          }}
+                          components={{
+                            name: (
+                              <span className="font-medium text-gray-700" />
+                            ),
+                          }}
+                        />
                         <When truthy={clearMainImage}>
                           {" "}
                           <Button
@@ -1286,7 +1293,7 @@ const AssetFormInner = ({
                             className="!p-0 text-sm"
                             onClick={() => setClearMainImage(false)}
                           >
-                            Undo
+                            {t("assets.form.undo")}
                           </Button>
                         </When>
                       </>
@@ -1316,7 +1323,9 @@ const AssetFormInner = ({
                       className="!p-0 text-sm"
                       onClick={() => setClearMainImage(!clearMainImage)}
                     >
-                      {clearMainImage ? "Undo remove image" : "Remove image"}
+                      {clearMainImage
+                        ? t("assets.form.undoRemoveImage")
+                        : t("assets.form.removeImage")}
                     </Button>
                   </p>
                 </When>
@@ -1329,12 +1338,12 @@ const AssetFormInner = ({
 
         <div>
           <FormRow
-            rowLabel={"Description"}
+            rowLabel={t("assets.overview.description")}
             subHeading={
               <p>
-                This is the initial object description. It will be shown on the
-                asset’s overview page. You can always change it. Maximum{" "}
-                {ASSET_DESCRIPTION_MAX_LENGTH_LABEL} characters.
+                {t("assets.form.descriptionHelp", {
+                  max: ASSET_DESCRIPTION_MAX_LENGTH_LABEL,
+                })}
               </p>
             }
             className="border-b-0"
@@ -1342,7 +1351,7 @@ const AssetFormInner = ({
             <Input
               inputType="textarea"
               characterLimit={ASSET_DESCRIPTION_MAX_LENGTH}
-              label={"Description"}
+              label={t("assets.overview.description")}
               name={zo.fields.description()}
               defaultValue={description || ""}
               error={
@@ -1350,7 +1359,7 @@ const AssetFormInner = ({
                 zo.errors.description()?.message
               }
               hideLabel
-              placeholder="Add a description for your asset."
+              placeholder={t("assets.form.descriptionPlaceholder")}
               disabled={disabled}
               data-test-id="assetDescription"
               className="w-full"
@@ -1366,11 +1375,10 @@ const AssetFormInner = ({
         <When truthy={!bulkMode}>{assetModelFormRow}</When>
 
         <FormRow
-          rowLabel="Category"
+          rowLabel={t("assets.overview.category")}
           subHeading={
             <p>
-              Make it unique. Each asset can have 1 category. It will show on
-              your index.{" "}
+              {t("assets.form.categoryHelp")}{" "}
               {canCreateInline.category ? (
                 <Button
                   to="/categories/new"
@@ -1378,7 +1386,7 @@ const AssetFormInner = ({
                   className="text-gray-600 underline"
                   target="_blank"
                 >
-                  Create categories
+                  {t("assets.form.createCategories")}
                 </Button>
               ) : null}
             </p>
@@ -1394,8 +1402,8 @@ const AssetFormInner = ({
             }
             model={{ name: "category", queryKey: "name" }}
             triggerWrapperClassName="flex flex-col !gap-0 justify-start items-start [&_.inner-label]:w-full [&_.inner-label]:text-left "
-            contentLabel="Categories"
-            label="Category"
+            contentLabel={t("assets.filters.categories")}
+            label={t("assets.overview.category")}
             hideLabel
             initialDataKey="categories"
             countKey="totalCategories"
@@ -1404,9 +1412,9 @@ const AssetFormInner = ({
             allowClear={true}
             extraContent={({ onItemCreated, closePopover }) => (
               <InlineEntityCreationDialog
-                title="Create new category"
+                title={t("assets.bulk.createCategory")}
                 type="category"
-                buttonLabel="Create new category"
+                buttonLabel={t("assets.bulk.createCategory")}
                 onCreated={(created) => {
                   if (created?.type !== "category") return;
                   const category = created.entity;
@@ -1424,10 +1432,10 @@ const AssetFormInner = ({
         </FormRow>
 
         <FormRow
-          rowLabel="Tags"
+          rowLabel={t("assets.overview.tags")}
           subHeading={
             <p>
-              Tags can help you organise your database. They can be combined.{" "}
+              {t("assets.form.tagsHelp")}{" "}
               {canCreateInline.tag ? (
                 <Button
                   to="/tags/new"
@@ -1435,7 +1443,7 @@ const AssetFormInner = ({
                   target="_blank"
                   variant="link-gray"
                 >
-                  Create tags
+                  {t("assets.form.createTags")}
                 </Button>
               ) : null}
             </p>
@@ -1451,11 +1459,10 @@ const AssetFormInner = ({
         </FormRow>
 
         <FormRow
-          rowLabel="Location"
+          rowLabel={t("assets.overview.location")}
           subHeading={
             <p>
-              A location is a place where an item is supposed to be located.
-              This is different than the last scanned location{" "}
+              {t("assets.form.locationHelp")}{" "}
               {canCreateInline.location ? (
                 <Button
                   to="/locations/new"
@@ -1463,7 +1470,7 @@ const AssetFormInner = ({
                   target="_blank"
                   variant="link-gray"
                 >
-                  Create locations
+                  {t("assets.form.createLocations")}
                 </Button>
               ) : null}
             </p>
@@ -1481,18 +1488,16 @@ const AssetFormInner = ({
               triggerClassName="disabled w-full cursor-not-allowed"
               reason={
                 isKitAsset ? (
-                  <>
-                    This asset's location is managed by its parent kit{" "}
-                    <strong>"{kitMembership?.name}"</strong>. Update the kit's
-                    location instead.
-                  </>
+                  <Trans
+                    i18nKey="assets.actionsMenu.locationManagedByKit"
+                    values={{ name: kitMembership?.name }}
+                    components={{ b: <strong /> }}
+                  />
                 ) : (
-                  <>
-                    This asset is placed at multiple locations, so its location
-                    cannot be changed here. Use the{" "}
-                    <strong>Manage placements</strong> dialog on the asset page
-                    to move units between locations.
-                  </>
+                  <Trans
+                    i18nKey="assets.form.multiPlaced"
+                    components={{ b: <strong /> }}
+                  />
                 )
               }
             >
@@ -1504,8 +1509,8 @@ const AssetFormInner = ({
                 triggerWrapperClassName="flex flex-col !gap-0 justify-start items-start [&_.inner-label]:w-full [&_.inner-label]:text-left "
                 defaultValue={locationId || undefined}
                 model={{ name: "location", queryKey: "name" }}
-                contentLabel="Locations"
-                label="Location"
+                contentLabel={t("assets.filters.locations")}
+                label={t("assets.overview.location")}
                 hideLabel
                 initialDataKey="locations"
                 countKey="totalLocations"
@@ -1521,8 +1526,8 @@ const AssetFormInner = ({
               triggerWrapperClassName="flex flex-col !gap-0 justify-start items-start [&_.inner-label]:w-full [&_.inner-label]:text-left "
               defaultValue={locationId || undefined}
               model={{ name: "location", queryKey: "name" }}
-              contentLabel="Locations"
-              label="Location"
+              contentLabel={t("assets.filters.locations")}
+              label={t("assets.overview.location")}
               hideLabel
               initialDataKey="locations"
               countKey="totalLocations"
@@ -1531,8 +1536,8 @@ const AssetFormInner = ({
               extraContent={({ onItemCreated, closePopover }) => (
                 <InlineEntityCreationDialog
                   type="location"
-                  title="Create new location"
-                  buttonLabel="Create new location"
+                  title={t("assets.form.createLocation")}
+                  buttonLabel={t("assets.form.createLocation")}
                   onCreated={(created) => {
                     if (created?.type !== "location") return;
                     const location = created.entity;
@@ -1562,13 +1567,8 @@ const AssetFormInner = ({
         </FormRow>
 
         <FormRow
-          rowLabel={"Value"}
-          subHeading={
-            <p>
-              Specify the value of assets to get an idea of the total value of
-              your inventory.
-            </p>
-          }
+          rowLabel={t("assets.overview.value")}
+          subHeading={<p>{t("assets.form.valueHelp")}</p>}
           className="border-b-0 py-[10px]"
         >
           <div className="relative w-full">
@@ -1576,7 +1576,7 @@ const AssetFormInner = ({
               // Remounts when a picked model changes the pre-filled value.
               key={prefillVersion(modelPrefill, VALUATION_PREFILL_KEY)}
               type="number"
-              label="Value"
+              label={t("assets.overview.value")}
               inputClassName="pl-[70px] valuation-input"
               hideLabel
               name="valuation"
@@ -1605,9 +1605,9 @@ const AssetFormInner = ({
           {canUseBarcodes ? (
             <>
               <FormRow
-                rowLabel={"Barcodes"}
+                rowLabel={t("assets.form.barcodes")}
                 className="border-b-0"
-                subHeading="Add additional barcodes to this asset (Code 128, Code 39, or Data Matrix). Note: Each asset automatically gets a default Shelf QR code for tracking."
+                subHeading={t("assets.form.barcodesHelp")}
               >
                 <BarcodesInput
                   ref={barcodesInputRef}
@@ -1635,7 +1635,10 @@ const AssetFormInner = ({
               />
             </>
           ) : (
-            <FormRow rowLabel={"Barcodes"} className="border-b-0">
+            <FormRow
+              rowLabel={t("assets.form.barcodes")}
+              className="border-b-0"
+            >
               <UnlockBarcodesBanner />
             </FormRow>
           )}
@@ -1676,42 +1679,48 @@ const Actions = ({
    * sense — one submit already creates many assets, and the success
    * modal offers the natural follow-up CTAs — so the caller hides it. */
   showAddAnother?: boolean;
-}) => (
-  <>
-    {/* Save button is first in DOM order so Enter key triggers it by default */}
-    <Button type="submit" disabled={disabled} className="order-last">
-      Save
-    </Button>
-
-    <ButtonGroup>
-      <Button to={cancelTo} variant="secondary" disabled={disabled}>
-        Cancel
+}) => {
+  const { t } = useTranslation();
+  return (
+    <>
+      {/* Save button is first in DOM order so Enter key triggers it by default */}
+      <Button type="submit" disabled={disabled} className="order-last">
+        {t("assets.form.save")}
       </Button>
-      {showAddAnother ? <AddAnother disabled={disabled} /> : null}
-    </ButtonGroup>
-  </>
-);
 
-const AddAnother = ({ disabled }: { disabled: boolean }) => (
-  <TooltipProvider delayDuration={100}>
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <Button
-          type="submit"
-          variant="secondary"
-          disabled={disabled}
-          name="addAnother"
-          value="true"
-        >
-          Add another
+      <ButtonGroup>
+        <Button to={cancelTo} variant="secondary" disabled={disabled}>
+          {t("assets.cancel")}
         </Button>
-      </TooltipTrigger>
-      <TooltipContent side="bottom">
-        <p className="text-sm">Save the asset and add a new one</p>
-      </TooltipContent>
-    </Tooltip>
-  </TooltipProvider>
-);
+        {showAddAnother ? <AddAnother disabled={disabled} /> : null}
+      </ButtonGroup>
+    </>
+  );
+};
+
+const AddAnother = ({ disabled }: { disabled: boolean }) => {
+  const { t } = useTranslation();
+  return (
+    <TooltipProvider delayDuration={100}>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            type="submit"
+            variant="secondary"
+            disabled={disabled}
+            name="addAnother"
+            value="true"
+          >
+            {t("assets.form.addAnother")}
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent side="bottom">
+          <p className="text-sm">{t("assets.form.addAnotherHint")}</p>
+        </TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
+  );
+};
 
 /**
  * Live-preview block rendered inside the bulk-create row.
@@ -1721,6 +1730,7 @@ const AddAnother = ({ disabled }: { disabled: boolean }) => (
  * more" tail for larger batches. Empty array → nothing rendered.
  */
 function BulkCreatePreview({ titles }: { titles: string[] }) {
+  const { t } = useTranslation();
   if (titles.length === 0) return null;
   const PREVIEW_LIMIT = 5;
   const head = titles.slice(0, PREVIEW_LIMIT);
@@ -1734,10 +1744,15 @@ function BulkCreatePreview({ titles }: { titles: string[] }) {
       className="rounded border border-gray-200 bg-gray-50 px-3 py-2 text-xs text-gray-700"
       data-test-id="bulkCreatePreview"
     >
-      <span className="font-medium text-gray-900">Preview:</span>{" "}
+      <span className="font-medium text-gray-900">
+        {t("assets.form.preview")}
+      </span>{" "}
       <span className="font-mono">{head.join(", ")}</span>
       {remaining > 0 ? (
-        <span className="text-gray-500"> …and {remaining} more</span>
+        <span className="text-gray-500">
+          {" "}
+          {t("assets.form.andMore", { count: remaining })}
+        </span>
       ) : null}
     </div>
   );
@@ -1756,6 +1771,7 @@ const TRACKING_METHOD_KB_URL =
  * method is locked by then and the question is what to do about it.
  */
 function TrackingMethodGuideLink({ isEditMode }: { isEditMode: boolean }) {
+  const { t } = useTranslation();
   return (
     <Button
       to={
@@ -1767,7 +1783,7 @@ function TrackingMethodGuideLink({ isEditMode }: { isEditMode: boolean }) {
       className="text-gray-600 underline"
       target="_blank"
     >
-      {isEditMode ? "Picked the wrong one?" : "Which should I pick?"}
+      {isEditMode ? t("assets.form.pickedWrong") : t("assets.form.whichPick")}
     </Button>
   );
 }
@@ -1782,14 +1798,12 @@ const TRACKING_OPTIONS = [
   {
     value: AssetType.INDIVIDUAL,
     title: ASSET_TYPE_LABELS.INDIVIDUAL,
-    description:
-      "Each item gets its own QR code, custody record, and booking entry. Best for unique or high-value items.",
+    descriptionKey: "assets.form.individualDescription",
   },
   {
     value: AssetType.QUANTITY_TRACKED,
     title: ASSET_TYPE_LABELS.QUANTITY_TRACKED,
-    description:
-      "A single record represents a pool of identical items. Custody and bookings are managed by numeric quantity.",
+    descriptionKey: "assets.form.quantityDescription",
   },
 ] as const;
 
@@ -1809,6 +1823,7 @@ function TrackingMethodCards({
   disabled: boolean;
   isEditMode: boolean;
 }) {
+  const { t } = useTranslation();
   const cards = (
     <div className="flex flex-col gap-2">
       {TRACKING_OPTIONS.map((option) => {
@@ -1843,7 +1858,7 @@ function TrackingMethodCards({
                 {option.title}
               </span>
               <span className="text-[13px] text-gray-600">
-                {option.description}
+                {t(option.descriptionKey)}
               </span>
             </div>
           </button>
@@ -1861,9 +1876,7 @@ function TrackingMethodCards({
             <div>{cards}</div>
           </TooltipTrigger>
           <TooltipContent side="bottom">
-            <p className="text-sm">
-              Tracking method cannot be changed after creation.
-            </p>
+            <p className="text-sm">{t("assets.form.trackingLocked")}</p>
           </TooltipContent>
         </Tooltip>
       </TooltipProvider>
@@ -1915,6 +1928,7 @@ function ConsumptionTypeSelect({
   /** Called when a value is selected — used to clear external error state. */
   onSelect?: () => void;
 }) {
+  const { t } = useTranslation();
   const [selected, setSelected] = useState<ConsumptionType | undefined>(
     initialValue
   );
@@ -1922,7 +1936,7 @@ function ConsumptionTypeSelect({
 
   const selectedLabel =
     CONSUMPTION_OPTIONS.find((o) => o.value === selected)?.label ??
-    "Select consumption type";
+    t("assets.form.selectConsumption");
 
   return (
     <div className="w-full">

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useSetAtom, useAtomValue, useStore } from "jotai";
+import { useTranslation } from "react-i18next";
 import type {
   LoaderFunctionArgs,
   ActionFunctionArgs,
@@ -276,6 +277,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
 export const ErrorBoundary = () => <ErrorContent />;
 
 export default function AuditSessionRoute() {
+  const { t } = useTranslation();
   const { session, expectedAssets, existingScans } =
     useLoaderData<typeof loader>();
   const scanPersistFetcher = useFetcher({ key: "audit-scan-persist" });
@@ -367,11 +369,11 @@ export default function AuditSessionRoute() {
       // changed back, so say why.
       if (refused) {
         showNotification({
-          title: "Count not saved",
+          title: t("audits.route.countNotSaved"),
           message:
             foundQuantity === null
-              ? "This scan is no longer in the audit."
-              : `The audit kept ${foundQuantity}.`,
+              ? t("audits.route.scanGone")
+              : t("audits.route.keptQty", { count: foundQuantity }),
           icon: { name: "x", variant: "error" },
           senderId: null,
         });
@@ -395,7 +397,7 @@ export default function AuditSessionRoute() {
         )
       );
       showNotification({
-        title: "Count not saved",
+        title: t("audits.route.countNotSaved"),
         message,
         icon: { name: "x", variant: "error" },
         senderId: null,
@@ -516,10 +518,14 @@ export default function AuditSessionRoute() {
       ? (session.scopeMeta as Record<string, unknown>)
       : null;
 
-  const contextLabel =
-    typeof scopeMeta?.contextType === "string"
-      ? (scopeMeta.contextType as string)
-      : "Selection";
+  const contextLabel = t(
+    `audits.contextTypes.${
+      typeof scopeMeta?.contextType === "string"
+        ? scopeMeta.contextType
+        : "selection"
+    }`,
+    { defaultValue: t("audits.contextTypes.selection") }
+  );
 
   const contextName =
     typeof scopeMeta?.contextName === "string"
@@ -582,8 +588,10 @@ export default function AuditSessionRoute() {
     }
 
     showNotification({
-      title: "Already scanned",
-      message: `Asset "${duplicate.assetTitle}" has already been scanned`,
+      title: t("audits.scan.alreadyScanned"),
+      message: t("audits.scan.alreadyScannedText", {
+        title: duplicate.assetTitle,
+      }),
       icon: { name: "scan", variant: "gray" },
       senderId: null,
     });
@@ -632,7 +640,7 @@ export default function AuditSessionRoute() {
       >
         <CodeScanner
           onCodeDetectionSuccess={handleCodeDetectionSuccess}
-          backButtonText="Audit"
+          backButtonText={t("audits.scan.back")}
           allowNonShelfCodes
           paused={!auditSession}
           setPaused={() => {}}

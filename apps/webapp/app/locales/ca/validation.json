@@ -1,0 +1,13 @@
+{
+  "email": "Introdueix una adreça electrònica vàlida",
+  "passwordTooShort": "La contrasenya és massa curta. Ha de tenir com a mínim 8 caràcters.",
+  "passwordMin": "La contrasenya és massa curta. Ha de tenir com a mínim 8 caràcters.",
+  "passwordMax": "La contrasenya no pot tenir més de 72 caràcters.",
+  "passwordsMatch": "Les contrasenyes no coincideixen",
+  "otpRequired": "Cal el codi.",
+  "codeRequired": "Introdueix el codi que t'hem enviat per correu electrònic",
+  "domain": "Introdueix un nom de domini vàlid",
+  "usernameMin": "Ha de tenir com a mínim 4 caràcters",
+  "firstNameRequired": "Cal el nom",
+  "lastNameRequired": "Cal el cognom"
+}

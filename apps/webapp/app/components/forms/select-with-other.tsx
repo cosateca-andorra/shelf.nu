@@ -8,6 +8,7 @@ import {
   PopoverTrigger,
 } from "@radix-ui/react-popover";
 import { CheckIcon, ChevronDownIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useHydrated } from "remix-utils/use-hydrated";
 
 import Input from "~/components/forms/input";
@@ -101,7 +102,7 @@ function UnhydratedSelectWithOther({
   options,
   error,
   defaultValue,
-  placeholder = "Select an option",
+  placeholder: placeholderProp,
   required,
   children,
   className,
@@ -109,6 +110,8 @@ function UnhydratedSelectWithOther({
 }: SelectWithOtherProps & {
   selectRef?: RefObject<HTMLSelectElement | null>;
 }) {
+  const { t } = useTranslation();
+  const placeholder = placeholderProp ?? t("shared.forms.selectOption");
   const { selection, customValue } = resolveSelectState(
     options,
     defaultValue ?? undefined
@@ -212,7 +215,7 @@ function EnhancedSelectWithOther({
   options,
   error,
   defaultValue,
-  placeholder = "Select an option",
+  placeholder: placeholderProp,
   required,
   children,
   otherInputLabel,
@@ -220,6 +223,8 @@ function EnhancedSelectWithOther({
   onValueChange,
   className,
 }: SelectWithOtherProps) {
+  const { t } = useTranslation();
+  const placeholder = placeholderProp ?? t("shared.forms.selectOption");
   const triggerRef = useRef<HTMLButtonElement>(null);
   const inputId = `${name}-other`;
 
@@ -378,7 +383,7 @@ function EnhancedSelectWithOther({
                 handleSelect(OTHER_OPTION_VALUE)
               )}
             >
-              <span className="font-medium">Other</span>
+              <span className="font-medium">{t("shared.forms.other")}</span>
               <When truthy={selection === OTHER_OPTION_VALUE}>
                 <CheckIcon className="size-4 text-primary" />
               </When>

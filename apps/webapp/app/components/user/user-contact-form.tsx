@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useActionData } from "react-router";
 import { useZorm } from "react-zorm";
 import z from "zod";
@@ -25,13 +26,14 @@ export function UserContactDetailsForm({
 }: {
   user: ReturnType<typeof getUserWithContact>;
 }) {
+  const { t } = useTranslation();
   const zo = useZorm("UserContactDetailsForm", UserContactDetailsFormSchema);
   const actionData = useActionData<UserPageActionData>();
   const disabled = useDisabled();
   const isDisabled =
     disabled ||
     (user.sso && {
-      reason: "You cannot edit your details when using SSO.",
+      reason: t("settings.details.ssoLocked"),
     });
   const validationErrors = getValidationErrors<
     typeof UserContactDetailsFormSchema
@@ -40,23 +42,21 @@ export function UserContactDetailsForm({
   return (
     <Card className="my-0">
       <div className="mb-6">
-        <h3 className="text-text-lg font-semibold">Contact Information</h3>
-        <p className="text-sm text-gray-600">
-          Update your contact details and address information here. This
-          information will be visible to other users within your workspace and
-          may be used for communication purposes.
-        </p>
+        <h3 className="text-text-lg font-semibold">
+          {t("settings.contact.title")}
+        </h3>
+        <p className="text-sm text-gray-600">{t("settings.contact.help")}</p>
       </div>
       <Form method="post" ref={zo.ref} className="" replace>
         <FormRow
-          rowLabel="Phone number"
+          rowLabel={t("settings.contact.phoneNumber")}
           className="border-t"
           required={zodFieldIsRequired(
             UserContactDetailsFormSchema.shape.phone
           )}
         >
           <Input
-            label="Phone"
+            label={t("settings.contact.phone")}
             type="tel"
             autoComplete="tel"
             hideLabel
@@ -74,13 +74,13 @@ export function UserContactDetailsForm({
         </FormRow>
 
         <FormRow
-          rowLabel="Street address"
+          rowLabel={t("settings.contact.streetAddress")}
           required={zodFieldIsRequired(
             UserContactDetailsFormSchema.shape.street
           )}
         >
           <Input
-            label="Street"
+            label={t("settings.contact.street")}
             type="text"
             autoComplete="street-address"
             name={zo.fields.street()}
@@ -89,7 +89,7 @@ export function UserContactDetailsForm({
               validationErrors?.street?.message || zo.errors.street()?.message
             }
             hideLabel
-            placeholder="123 Main Street"
+            placeholder={t("shared.examples.street")}
             required={zodFieldIsRequired(
               UserContactDetailsFormSchema.shape.street
             )}
@@ -98,18 +98,18 @@ export function UserContactDetailsForm({
         </FormRow>
 
         <FormRow
-          rowLabel="City"
+          rowLabel={t("settings.contact.city")}
           required={zodFieldIsRequired(UserContactDetailsFormSchema.shape.city)}
         >
           <Input
-            label="City"
+            label={t("settings.contact.city")}
             type="text"
             hideLabel
             autoComplete="city"
             name={zo.fields.city()}
             defaultValue={user?.contact?.city || undefined}
             error={validationErrors?.city?.message || zo.errors.city()?.message}
-            placeholder="San Francisco"
+            placeholder={t("shared.examples.city")}
             required={zodFieldIsRequired(
               UserContactDetailsFormSchema.shape.city
             )}
@@ -118,14 +118,14 @@ export function UserContactDetailsForm({
         </FormRow>
 
         <FormRow
-          rowLabel="State/Province and Postal Code"
+          rowLabel={t("settings.contact.stateZip")}
           required={zodFieldIsRequired(
             UserContactDetailsFormSchema.shape.stateProvince
           )}
         >
           <div className="flex gap-6">
             <Input
-              label="State/Province"
+              label={t("settings.contact.state")}
               hideLabel
               autoComplete="state"
               type="text"
@@ -135,14 +135,14 @@ export function UserContactDetailsForm({
                 validationErrors?.stateProvince?.message ||
                 zo.errors.stateProvince()?.message
               }
-              placeholder="California"
+              placeholder={t("shared.examples.state")}
               required={zodFieldIsRequired(
                 UserContactDetailsFormSchema.shape.stateProvince
               )}
               disabled={isDisabled}
             />
             <Input
-              label="ZIP/Postal Code"
+              label={t("settings.contact.zip")}
               type="text"
               hideLabel
               autoComplete="postal-code"
@@ -162,14 +162,14 @@ export function UserContactDetailsForm({
         </FormRow>
 
         <FormRow
-          rowLabel="Country/Region"
+          rowLabel={t("settings.contact.country")}
           className="border-b-0 pb-0"
           required={zodFieldIsRequired(
             UserContactDetailsFormSchema.shape.countryRegion
           )}
         >
           <Input
-            label="Country/Region"
+            label={t("settings.contact.country")}
             type="text"
             hideLabel
             autoComplete="country"
@@ -179,7 +179,7 @@ export function UserContactDetailsForm({
               validationErrors?.countryRegion?.message ||
               zo.errors.countryRegion()?.message
             }
-            placeholder="United States"
+            placeholder={t("shared.examples.country")}
             required={zodFieldIsRequired(
               UserContactDetailsFormSchema.shape.countryRegion
             )}
@@ -195,7 +195,7 @@ export function UserContactDetailsForm({
             name="intent"
             value="updateUserContact"
           >
-            Save
+            {t("settings.common.save")}
           </Button>
         </div>
       </Form>

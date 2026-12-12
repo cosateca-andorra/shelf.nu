@@ -28,6 +28,7 @@ import {
   TimeFormatPreference as TimeFormatPreferenceEnum,
   WeekStartPreference as WeekStartPreferenceEnum,
 } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import { useActionData } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
@@ -37,6 +38,7 @@ import { Button } from "~/components/shared/button";
 import { Card } from "~/components/shared/card";
 import { useDisabled } from "~/hooks/use-disabled";
 import { useFormatPrefs } from "~/hooks/use-format-prefs";
+import { translateMessage } from "~/i18n";
 import type { getUserWithContact } from "~/modules/user/service.server";
 import type { UserPageActionData } from "~/routes/_layout+/account-details.general";
 import { formatDate, isValidTimeZone } from "~/utils/date-format";
@@ -57,8 +59,8 @@ export const FormatPrefsFormSchema = z.object({
   weekStart: z.nativeEnum(WeekStartPreferenceEnum),
   timeZone: z
     .string()
-    .min(1, "Time zone is required")
-    .refine(isValidTimeZone, "Invalid time zone"),
+    .min(1, "settings.langRegion.timeZoneRequired")
+    .refine(isValidTimeZone, "settings.langRegion.timeZoneInvalid"),
 });
 
 /** Maps the WeekStartPreference enum to react-day-picker's weekStartsOn. */
@@ -108,6 +110,7 @@ function FormatPrefField({
   error?: string;
   children: ReactNode;
 }) {
+  const { t } = useTranslation();
   return (
     <>
       <label className="block w-full">
@@ -118,7 +121,7 @@ function FormatPrefField({
       </label>
       {error ? (
         <p role="alert" className="mt-1 w-full text-sm text-error-500">
-          {error}
+          {translateMessage(t, error)}
         </p>
       ) : null}
     </>
@@ -138,6 +141,7 @@ export function LanguageRegionForm({
 }: {
   user: Awaited<ReturnType<typeof getUserWithContact>>;
 }) {
+  const { t } = useTranslation();
   const zo = useZorm("LanguageRegionForm", FormatPrefsFormSchema);
   const data = useActionData<UserPageActionData>();
   const disabled = useDisabled();
@@ -177,19 +181,19 @@ export function LanguageRegionForm({
   return (
     <Card className="my-0">
       <div className="mb-6">
-        <h3 className="text-text-lg font-semibold">Language &amp; region</h3>
-        <p className="text-sm text-gray-600">
-          Choose how dates, times, and calendars appear for your account.
-        </p>
+        <h3 className="text-text-lg font-semibold">
+          {t("settings.langRegion.title")}
+        </h3>
+        <p className="text-sm text-gray-600">{t("settings.langRegion.help")}</p>
       </div>
       <Form method="post" ref={zo.ref} replace>
         <FormRow
-          rowLabel="Date format"
+          rowLabel={t("settings.langRegion.dateFormat")}
           className="border-b-0 border-t"
           required={false}
         >
           <FormatPrefField
-            label="Date format"
+            label={t("settings.langRegion.dateFormat")}
             error={validationErrors?.dateFormat?.message}
           >
             <DateFormatSelect
@@ -200,9 +204,12 @@ export function LanguageRegionForm({
           </FormatPrefField>
         </FormRow>
 
-        <FormRow rowLabel="Time format" required={false}>
+        <FormRow
+          rowLabel={t("settings.langRegion.timeFormat")}
+          required={false}
+        >
           <FormatPrefField
-            label="Time format"
+            label={t("settings.langRegion.timeFormat")}
             error={validationErrors?.timeFormat?.message}
           >
             <TimeFormatSelect
@@ -213,9 +220,9 @@ export function LanguageRegionForm({
           </FormatPrefField>
         </FormRow>
 
-        <FormRow rowLabel="Week starts on" required={false}>
+        <FormRow rowLabel={t("settings.langRegion.weekStart")} required={false}>
           <FormatPrefField
-            label="Week starts on"
+            label={t("settings.langRegion.weekStart")}
             error={validationErrors?.weekStart?.message}
           >
             <WeekStartSelect
@@ -226,9 +233,9 @@ export function LanguageRegionForm({
           </FormatPrefField>
         </FormRow>
 
-        <FormRow rowLabel="Time zone" required={false}>
+        <FormRow rowLabel={t("settings.langRegion.timeZone")} required={false}>
           <FormatPrefField
-            label="Time zone"
+            label={t("settings.langRegion.timeZone")}
             error={
               validationErrors?.timeZone?.message ||
               zo.errors.timeZone()?.message
@@ -246,7 +253,7 @@ export function LanguageRegionForm({
           className="mt-2 flex items-center gap-2 text-xs text-gray-500"
           aria-live="polite"
         >
-          <span>Dates will look like:</span>
+          <span>{t("settings.langRegion.preview")}</span>
           <span className="font-medium text-gray-700">{preview}</span>
         </div>
 
@@ -258,7 +265,9 @@ export function LanguageRegionForm({
             name="intent"
             value="updateFormatPrefs"
           >
-            {disabled ? "Saving..." : "Save"}
+            {disabled
+              ? t("settings.langRegion.saving")
+              : t("settings.common.save")}
           </Button>
         </div>
       </Form>

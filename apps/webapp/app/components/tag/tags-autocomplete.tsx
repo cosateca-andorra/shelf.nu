@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { Tag } from "react-tag-autocomplete";
 import MultiSelect from "../multi-select/multi-select";
 
@@ -26,20 +27,23 @@ export const TagsAutocomplete = ({
   onInputChange?: (value: string) => void;
   /** Text shown when no suggestion matches, e.g. while a search runs. */
   noOptionsText?: string;
-}) => (
-  <MultiSelect
-    className="w-full"
-    label="Tags"
-    items={suggestions}
-    defaultSelected={existingTags}
-    labelKey="label"
-    valueKey="value"
-    name="tags"
-    disabled={disabled}
-    hideLabel={hideLabel}
-    error={error}
-    required={required}
-    onInputChange={onInputChange}
-    noOptionsText={noOptionsText}
-  />
-);
+}) => {
+  const { t } = useTranslation();
+  return (
+    <MultiSelect
+      className="w-full"
+      label={t("nav.tags")}
+      items={suggestions}
+      defaultSelected={existingTags}
+      labelKey="label"
+      valueKey="value"
+      name="tags"
+      disabled={disabled}
+      hideLabel={hideLabel}
+      error={error}
+      required={required}
+      onInputChange={onInputChange}
+      noOptionsText={noOptionsText}
+    />
+  );
+};

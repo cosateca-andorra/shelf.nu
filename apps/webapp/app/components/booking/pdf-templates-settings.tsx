@@ -17,9 +17,12 @@
  */
 import { useEffect, useState } from "react";
 import type { CustomFieldType } from "@prisma/client";
+import type { TFunction } from "i18next";
+import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { useDisabled } from "~/hooks/use-disabled";
 import { useFetcherOutcomeSinceOpen } from "~/hooks/use-fetcher-error-since-open";
+import { translateMessage } from "~/i18n";
 import type { BookingTemplateConfig } from "~/modules/pdf-template/config";
 import {
   MAX_TEMPLATE_CUSTOM_FIELDS,
@@ -83,18 +86,16 @@ export function PdfTemplatesSettings({
   templates: TemplateItem[];
   customFields: TemplateCustomField[];
 }) {
+  const { t } = useTranslation();
   const [editingId, setEditingId] = useState<string | null>(null);
   const editing = templates.find((item) => item.id === editingId) ?? null;
 
   return (
     <Card id={BOOKING_SETTINGS_ANCHORS.pdfTemplates} className="my-0 w-full">
       <div className="mb-4 border-b pb-4">
-        <CardTitle>PDF templates</CardTitle>
+        <CardTitle>{t("bookings.pdfTemplates.title")}</CardTitle>
         <p className="text-sm text-gray-600">
-          What prints when someone generates a PDF for a booking. Each template
-          is a saved layout with its own columns, rows and header lines, picked
-          by name when the PDF is generated. Code pictures follow the "Print
-          code images on PDFs" switch in Settings, General on every template.
+          {t("bookings.pdfTemplates.intro")}
         </p>
       </div>
 
@@ -137,11 +138,12 @@ function TemplateRow({
   const fetcher = useFetcher<DataOrErrorResponse>({
     key: `pdf-template-${template.id}`,
   });
+  const { t } = useTranslation();
   const disabled = useDisabled(fetcher);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const error =
     fetcher.state === "idle" && fetcher.data?.error
-      ? fetcher.data.error.message
+      ? translateMessage(t, fetcher.data.error.message)
       : null;
 
   const submit = (intent: string) =>
@@ -152,7 +154,9 @@ function TemplateRow({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span className="font-medium text-gray-900">{template.name}</span>
-          {template.isDefault ? <GrayBadge>Default template</GrayBadge> : null}
+          {template.isDefault ? (
+            <GrayBadge>{t("bookings.pdfTemplates.defaultTemplate")}</GrayBadge>
+          ) : null}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Button
@@ -162,7 +166,7 @@ function TemplateRow({
             onClick={onEdit}
             disabled={disabled}
           >
-            Edit
+            {t("bookings.pdfTemplates.edit")}
           </Button>
           <Button
             type="button"
@@ -171,7 +175,7 @@ function TemplateRow({
             onClick={() => submit("duplicate-template")}
             disabled={disabled}
           >
-            Duplicate
+            {t("bookings.pdfTemplates.duplicate")}
           </Button>
           {!template.isDefault ? (
             <Button
@@ -181,7 +185,7 @@ function TemplateRow({
               onClick={() => submit("default-template")}
               disabled={disabled}
             >
-              Make default
+              {t("bookings.pdfTemplates.makeDefault")}
             </Button>
           ) : null}
           <Button
@@ -192,11 +196,11 @@ function TemplateRow({
             disabled={
               disabled ||
               (!canDelete && {
-                reason: "A workspace always keeps at least one template.",
+                reason: t("bookings.pdfTemplates.keepOne"),
               })
             }
           >
-            Delete
+            {t("bookings.pdfTemplates.delete")}
           </Button>
         </div>
       </div>
@@ -209,12 +213,13 @@ function TemplateRow({
       <AlertDialog open={confirmDelete} onOpenChange={setConfirmDelete}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete "{template.name}"</AlertDialogTitle>
+            <AlertDialogTitle>
+              {t("bookings.pdfTemplates.deleteTitle", { name: template.name })}
+            </AlertDialogTitle>
             <AlertDialogDescription>
-              Nobody can print this template any more.
               {template.isDefault
-                ? " The oldest remaining template becomes the default."
-                : ""}
+                ? t("bookings.pdfTemplates.deleteTextDefault")
+                : t("bookings.pdfTemplates.deleteText")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -223,7 +228,7 @@ function TemplateRow({
               variant="secondary"
               onClick={() => setConfirmDelete(false)}
             >
-              Cancel
+              {t("bookings.pdfTemplates.cancel")}
             </Button>
             <Button
               type="button"
@@ -234,7 +239,7 @@ function TemplateRow({
                 setConfirmDelete(false);
               }}
             >
-              Delete
+              {t("bookings.pdfTemplates.delete")}
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -252,6 +257,7 @@ function AddTemplateForm({
   const fetcher = useFetcher<DataOrErrorResponse & { templateId?: string }>({
     key: "pdf-template-add",
   });
+  const { t } = useTranslation();
   const disabled = useDisabled(fetcher);
   const [name, setName] = useState("");
   const validationErrors = getValidationErrors<typeof AddTemplateFormSchema>(
@@ -284,9 +290,9 @@ function AddTemplateForm({
       <input type="hidden" name="intent" value="add-template" />
       <Input
         name="name"
-        label="New template name"
+        label={t("bookings.pdfTemplates.newName")}
         hideLabel
-        placeholder="New template name, for example Client quote"
+        placeholder={t("bookings.pdfTemplates.newNamePlaceholder")}
         value={name}
         onChange={(event) => setName(event.target.value)}
         maxLength={MAX_TEMPLATE_NAME_LENGTH}
@@ -297,10 +303,11 @@ function AddTemplateForm({
         type="submit"
         variant="secondary"
         disabled={
-          disabled || (!name.trim() && { reason: "Name the template." })
+          disabled ||
+          (!name.trim() && { reason: t("bookings.pdfTemplates.nameRequired") })
         }
       >
-        {disabled ? <Spinner /> : "Add template"}
+        {disabled ? <Spinner /> : t("bookings.pdfTemplates.add")}
       </Button>
     </fetcher.Form>
   );
@@ -354,19 +361,23 @@ function TemplateSwitch({
  *
  * @param customFields - Every custom field of the workspace
  * @param value - The field id currently in the slot, or {@link EMPTY_SLOT}
+ * @param t - The translation function for the reader's language
  * @returns The options to hand to the slot's select
  */
 export function customFieldSlotOptions(
   customFields: TemplateCustomField[],
-  value: string
+  value: string,
+  t: TFunction
 ): SearchableSelectOption[] {
   /** Type name, plus where the field prints when it is not a column. */
-  const hintFor = (field: TemplateCustomField) =>
-    `${FIELD_TYPE_NAME[field.type]}${
-      printsAsColumn(field.type) ? "" : ", prints under the asset"
-    }`;
+  const hintFor = (field: TemplateCustomField) => {
+    const type = translateMessage(t, FIELD_TYPE_NAME[field.type]);
+    return printsAsColumn(field.type)
+      ? type
+      : t("bookings.pdfTemplates.fieldPrintsUnder", { type });
+  };
   const options: SearchableSelectOption[] = [
-    { value: EMPTY_SLOT, label: "None" },
+    { value: EMPTY_SLOT, label: t("bookings.pdfTemplates.noneSlot") },
     ...customFields
       .filter((field) => field.active)
       .map((field) => ({
@@ -380,7 +391,7 @@ export function customFieldSlotOptions(
     options.push({
       value: saved.id,
       label: saved.name,
-      hint: `${hintFor(saved)}, inactive`,
+      hint: t("bookings.pdfTemplates.fieldInactive", { hint: hintFor(saved) }),
       hiddenFromList: true,
     });
   }
@@ -400,6 +411,7 @@ function EditTemplateDialog({
   const fetcher = useFetcher<DataOrErrorResponse>({
     key: `pdf-template-save-${template.id}`,
   });
+  const { t } = useTranslation();
   const disabled = useDisabled(fetcher);
   const outcome = useFetcherOutcomeSinceOpen(fetcher, true);
   // Field messages belong to this opening's submit only, like `outcome`.
@@ -416,7 +428,7 @@ function EditTemplateDialog({
 
   /** Options of one slot: "None" and the active fields, plus the slot's saved field if inactive. */
   const optionsForSlot = (value: string) =>
-    customFieldSlotOptions(customFields, value);
+    customFieldSlotOptions(customFields, value, t);
   const slots = Array.from(
     { length: MAX_TEMPLATE_CUSTOM_FIELDS },
     (_, i) => config.customFieldIds[i] ?? EMPTY_SLOT
@@ -430,9 +442,9 @@ function EditTemplateDialog({
         className="w-full md:w-[640px]"
         title={
           <div>
-            <h3>Edit template</h3>
+            <h3>{t("bookings.pdfTemplates.editTitle")}</h3>
             <p className="text-sm font-normal text-gray-600">
-              Changes apply to every booking printed with this template.
+              {t("bookings.pdfTemplates.editText")}
             </p>
           </div>
         }
@@ -443,26 +455,30 @@ function EditTemplateDialog({
 
           <Input
             name="name"
-            label="Name"
+            label={t("bookings.pdfTemplates.name")}
             defaultValue={template.name}
             maxLength={MAX_TEMPLATE_NAME_LENGTH}
             required
-            error={validationErrors?.name?.message}
+            error={
+              validationErrors?.name?.message
+                ? translateMessage(t, validationErrors.name.message)
+                : undefined
+            }
           />
 
           <fieldset>
             <legend className="text-sm font-semibold text-gray-900">
-              Columns
+              {t("bookings.pdfTemplates.columns")}
             </legend>
             <p className="text-[13px] text-gray-600">
-              #, Name and Code always print, in a fixed order.
+              {t("bookings.pdfTemplates.columnsText")}
             </p>
             {TEMPLATE_OPTIONAL_COLUMNS.map((column) => (
               <TemplateSwitch
                 key={column.key}
                 id={`${idPrefix}-column-${column.key}`}
                 name={`columns.${column.key}`}
-                label={column.label}
+                label={t(`bookings.pdf.columns.${column.key}`)}
                 defaultChecked={config.columns[column.key]}
               />
             ))}
@@ -470,101 +486,111 @@ function EditTemplateDialog({
 
           <fieldset className="flex flex-col gap-2">
             <legend className="text-sm font-semibold text-gray-900">
-              Custom fields
+              {t("bookings.pdfTemplates.customFields")}
             </legend>
             <p className="text-[13px] text-gray-600">
-              Up to {MAX_TEMPLATE_CUSTOM_FIELDS}. Each prints as a column before
-              Code. A multi-line text prints under the asset instead, while the
-              description row is on.
+              {t("bookings.pdfTemplates.customFieldsText", {
+                max: MAX_TEMPLATE_CUSTOM_FIELDS,
+              })}
             </p>
             {customFields.length === 0 ? (
               <p className="text-[13px] text-gray-500">
-                This workspace has no custom fields a template can print.
+                {t("bookings.pdfTemplates.noCustomFields")}
               </p>
             ) : (
               slots.map((value, i) => (
                 <SearchableSelect
                   key={i}
                   name={`customFieldIds[${i}]`}
-                  label={`Custom field ${i + 1}`}
+                  label={t("bookings.pdfTemplates.customFieldN", { n: i + 1 })}
                   defaultValue={value}
                   options={optionsForSlot(value)}
-                  searchPlaceholder="Search custom fields"
-                  emptyMessage="No custom fields match"
+                  searchPlaceholder={t(
+                    "bookings.pdfTemplates.searchCustomFields"
+                  )}
+                  emptyMessage={t("bookings.pdfTemplates.noCustomFieldsMatch")}
                 />
               ))
             )}
             {validationErrors?.customFieldIds?.message ? (
               <p className="text-sm text-error-500" role="alert">
-                {validationErrors.customFieldIds.message}
+                {translateMessage(t, validationErrors.customFieldIds.message)}
               </p>
             ) : null}
           </fieldset>
 
           <fieldset className="flex flex-col gap-2">
             <legend className="text-sm font-semibold text-gray-900">
-              Rows
+              {t("bookings.pdfTemplates.rows")}
             </legend>
             <TemplateSwitch
               id={`${idPrefix}-asset-description`}
               name="assetDescription"
-              label="Asset description under each asset"
+              label={t("bookings.pdfTemplates.assetDescription")}
               defaultChecked={config.assetDescription}
             />
             <SearchableSelect
               name="groupBy"
-              label="Group by"
+              label={t("bookings.pdfTemplates.groupBy")}
               defaultValue={config.groupBy}
-              options={TEMPLATE_GROUP_BY_OPTIONS}
+              options={TEMPLATE_GROUP_BY_OPTIONS.map((option) => ({
+                value: option.value,
+                label: t(
+                  `bookings.pdfTemplates.groupByOptions.${option.value}`
+                ),
+              }))}
               searchable={false}
             />
             <SearchableSelect
               name="sortBy"
-              label="Sort by"
+              label={t("bookings.pdfTemplates.sortBy")}
               defaultValue={config.sortBy}
-              options={TEMPLATE_SORT_BY_OPTIONS}
+              options={TEMPLATE_SORT_BY_OPTIONS.map((option) => ({
+                value: option.value,
+                label: t(`bookings.pdfTemplates.sortByOptions.${option.value}`),
+              }))}
               searchable={false}
             />
           </fieldset>
 
           <fieldset>
             <legend className="text-sm font-semibold text-gray-900">
-              Header and footer
+              {t("bookings.pdfTemplates.headerFooter")}
             </legend>
             <TemplateSwitch
               id={`${idPrefix}-booking-description`}
               name="bookingDescription"
-              label="Booking description"
+              label={t("bookings.pdfTemplates.bookingDescription")}
               defaultChecked={config.bookingDescription}
             />
             <TemplateSwitch
               id={`${idPrefix}-total-value`}
               name="totalValue"
-              label="Total assets value"
-              description="The value of everything on the PDF."
+              label={t("bookings.pdfTemplates.totalValue")}
+              description={t("bookings.pdfTemplates.totalValueText")}
               defaultChecked={config.totalValue}
             />
             <TemplateSwitch
               id={`${idPrefix}-signature-lines`}
               name="signatureLines"
-              label="Signature lines"
-              description="Lines for the custodian and the person handing out, each with a date."
+              label={t("bookings.pdfTemplates.signatureLines")}
+              description={t("bookings.pdfTemplates.signatureLinesText")}
               defaultChecked={config.signatureLines}
             />
           </fieldset>
 
           {outcome.status === "rejected" && outcome.message ? (
             <p className="text-sm text-error-500" role="alert">
-              {outcome.message}
+              {translateMessage(t, outcome.message)}
             </p>
           ) : null}
 
           <div className="flex justify-end gap-3">
             <Button type="button" variant="secondary" onClick={onClose}>
-              Cancel
+              {t("bookings.pdfTemplates.cancel")}
             </Button>
             <Button type="submit" disabled={disabled}>
-              {disabled ? <Spinner /> : "Save template"}
+              {disabled ? <Spinner /> : t("bookings.pdfTemplates.save")}
             </Button>
           </div>
         </fetcher.Form>

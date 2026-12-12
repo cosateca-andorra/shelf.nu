@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { MetaFunction, LoaderFunctionArgs } from "react-router";
 import {
   data,
@@ -14,6 +15,7 @@ import { Button } from "~/components/shared/button";
 
 import { db } from "~/database/db.server";
 import { useSearchParams } from "~/hooks/search-params";
+import { getT } from "~/i18n.server";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
 import { makeShelfError, ShelfError } from "~/utils/error";
 import { payload, error, getParams } from "~/utils/http.server";
@@ -26,6 +28,7 @@ import { requirePermission } from "~/utils/roles.server";
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
   const authSession = context.getSession();
   const { userId } = authSession;
+  const t = getT(request);
   const { qrId } = getParams(params, z.object({ qrId: z.string() }));
   try {
     const { organizationId, organizations, currentOrganization } =
@@ -53,8 +56,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
 
     if (qr?.organizationId && qr.organizationId !== organizationId) {
       throw new ShelfError({
-        message: "This QR code doesn't belong to your current organization.",
-        title: "Not allowed",
+        message: t("scanner.qr.link.notYours"),
+        title: t("scanner.qr.link.notAllowed"),
         label: "QR",
         status: 403,
         cause: null,
@@ -63,7 +66,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
 
     return payload({
       header: {
-        title: "Link QR with asset",
+        title: t("scanner.qr.link.title"),
       },
       qrId,
       organizations,
@@ -80,6 +83,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export default function QrLink() {
+  const { t } = useTranslation();
   const { qrId } = useLoaderData<typeof loader>();
   const [searchParams] = useSearchParams();
   const comesFromClaim = searchParams.get("ref") === "claim";
@@ -98,12 +102,12 @@ export default function QrLink() {
             </div>
             <div className="mb-8">
               <h1 className="mb-2 text-[24px] font-semibold">
-                Unlinked QR Code
+                {t("scanner.qr.link.heading")}
               </h1>
               <p className="text-gray-600">
                 {comesFromClaim
-                  ? "Thanks for claiming the code. Now its time to link it to a kit or asset."
-                  : "This code is part of your Shelf environment but is not linked with an asset. Would you like to link it?"}
+                  ? t("scanner.qr.link.fromClaim")
+                  : t("scanner.qr.link.unlinked")}
               </p>
             </div>
             <div className="flex flex-col justify-center gap-2">
@@ -112,14 +116,14 @@ export default function QrLink() {
                 className=" max-w-full"
                 to={`/assets/new?qrId=${qrId}`}
               >
-                Create a new Asset and link
+                {t("scanner.qr.link.newAsset")}
               </Button>
               <Button
                 variant="primary"
                 className=" max-w-full"
                 to={`/kits/new?qrId=${qrId}`}
               >
-                Create a new Kit and link
+                {t("scanner.qr.link.newKit")}
               </Button>
 
               <Button
@@ -127,11 +131,11 @@ export default function QrLink() {
                 className=" max-w-full"
                 to={`/qr/${qrId}/link/asset`}
               >
-                Link to existing asset/kit
+                {t("scanner.qr.link.existing")}
               </Button>
 
               <Button variant="secondary" className="max-w-full" to={"/"}>
-                Cancel
+                {t("scanner.qr.link.cancel")}
               </Button>
             </div>
           </div>
@@ -142,11 +146,11 @@ export default function QrLink() {
             items={[
               {
                 to: "asset",
-                content: "Assets",
+                content: t("scanner.qr.link.tabAssets"),
               },
               {
                 to: "kit",
-                content: "Kits",
+                content: t("scanner.qr.link.tabKits"),
               },
             ]}
             className="mb-0 justify-center pl-0 [&>a]:w-full"

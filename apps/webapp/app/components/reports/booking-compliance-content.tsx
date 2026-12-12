@@ -14,6 +14,7 @@
  */
 
 import type { ColumnDef } from "@tanstack/react-table";
+import { useTranslation } from "react-i18next";
 
 import { useSearchParams } from "~/hooks/search-params";
 import type { BookingComplianceSortColumn } from "~/modules/reports/helpers.server";
@@ -69,9 +70,10 @@ const BOOKING_COMPLIANCE_COLUMNS: ColumnDef<BookingComplianceRow>[] = [
       if (isOnTime) {
         return <StatusCell status="On time" variant="success" />;
       }
-      const lateness = formatLateness(latenessMs);
       return (
-        <span className="text-sm font-medium text-orange-600">{lateness}</span>
+        <span className="text-sm font-medium text-orange-600">
+          <Lateness ms={latenessMs} />
+        </span>
       );
     },
   },
@@ -117,6 +119,7 @@ export function BookingComplianceContent({
   timeframeLabel,
   onRowClick,
 }: Props) {
+  const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
 
   // Map column accessorKey to server sort column
@@ -175,7 +178,7 @@ export function BookingComplianceContent({
       <div className="overflow-hidden rounded border border-gray-200 bg-white">
         <div className="flex items-center gap-2 border-b border-gray-100 px-4 py-3 md:px-6">
           <h3 className="text-sm font-semibold text-gray-900">
-            Booking Details
+            {t("pages.reports.bookingDetails")}
           </h3>
           <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
             {totalBookings}
@@ -193,8 +196,8 @@ export function BookingComplianceContent({
           emptyContent={
             <ReportEmptyState
               reason="no_data"
-              title="No bookings found"
-              description="No bookings match the current filters."
+              title={t("pages.reports.noBookings")}
+              description={t("pages.reports.noBookingsDesc")}
             />
           }
         />
@@ -249,8 +252,9 @@ function getStatusVariant(
  *
  * @returns A string like `"2d 3h late"`, `"45m early"`, or `"—"` when null.
  */
-function formatLateness(ms: number | null): string {
-  if (ms === null) return "—";
+function Lateness({ ms }: { ms: number | null }) {
+  const { t } = useTranslation();
+  if (ms === null) return <>—</>;
 
   const absMs = Math.abs(ms);
   const minutes = Math.floor(absMs / (1000 * 60));
@@ -269,5 +273,11 @@ function formatLateness(ms: number | null): string {
     value = `${minutes}m`;
   }
 
-  return ms > 0 ? `${value} late` : `${value} early`;
+  return (
+    <>
+      {ms > 0
+        ? t("pages.reports.lateBy", { value })
+        : t("pages.reports.earlyBy", { value })}
+    </>
+  );
 }

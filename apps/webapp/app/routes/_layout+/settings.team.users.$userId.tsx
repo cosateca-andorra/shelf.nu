@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
@@ -16,6 +17,7 @@ import { UserSubheading } from "~/components/user/user-subheading";
 import When from "~/components/when/when";
 import { TeamUsersActionsDropdown } from "~/components/workspace/users-actions-dropdown";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
+import { roleLabel } from "~/modules/user/role-labels";
 import { getUserProfileForOrg } from "~/modules/user/service.server";
 import { resolveUserAction } from "~/modules/user/utils.server";
 import { getUserContactForDisplay } from "~/modules/user-contact/service.server";
@@ -117,6 +119,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export default function UserPage() {
+  const { t } = useTranslation();
   const { user, organizationId } = useLoaderData<typeof loader>();
   const roles = useOrganizationRoles();
 
@@ -137,9 +140,11 @@ export default function UserPage() {
   });
 
   const TABS: Item[] = [
-    { to: "assets", content: "Assets" },
-    { to: "bookings", content: "Bookings" },
-    ...(canReadUserNotes ? [{ to: "notes", content: "Notes" }] : []),
+    { to: "assets", content: t("settings.member.assets") },
+    { to: "bookings", content: t("settings.member.bookings") },
+    ...(canReadUserNotes
+      ? [{ to: "notes", content: t("settings.member.notes") }]
+      : []),
   ];
   /**
    * We find the user's role in the current organization
@@ -166,13 +171,13 @@ export default function UserPage() {
                   ? user.profilePicture
                   : "/static/images/asset-placeholder.jpg"
               }
-              alt="team-member"
+              alt={t("settings.member.teamMemberAlt")}
               className="mr-4 size-14 rounded"
             />
           ),
           "append-to-title": (
             <Badge color={"#808080"} withDot={false}>
-              {userOrgRole}
+              {roleLabel(t, userOrgRoleEnum)}
             </Badge>
           ),
         }}
@@ -195,7 +200,7 @@ export default function UserPage() {
                 width="full"
                 disabled={disabled}
               >
-                Actions
+                {t("settings.member.actions")}
               </Button>
             )}
             role={userOrgRole}

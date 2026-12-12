@@ -1,9 +1,6 @@
-import {
-  AUDIT_ASSET_STATUS_LABELS,
-  AUDIT_UNASSIGNED_LABELS,
-  auditAssetStatusLabel,
-  isAuditCompleted,
-} from "@shelf/labels";
+import { auditAssetStatusLabel, isAuditCompleted } from "@shelf/labels";
+import type { TFunction } from "i18next";
+import { useTranslation } from "react-i18next";
 import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
@@ -20,6 +17,10 @@ import { z } from "zod";
 import { AuditAssetListItem } from "~/components/audit/audit-asset-list-item";
 import { AuditFindings } from "~/components/audit/audit-findings";
 import { findingsListKey } from "~/components/audit/audit-findings-helpers";
+import {
+  auditAssetStatusText,
+  auditFilterContent,
+} from "~/components/audit/audit-labels";
 import { AuditStatusBadgeWithOverdue } from "~/components/audit/audit-status-badge-with-overdue";
 import { AuditStatusFilter } from "~/components/audit/audit-status-filter";
 import BulkActionsDropdown from "~/components/audit/bulk-actions-dropdown";
@@ -35,7 +36,7 @@ import { Th } from "~/components/table";
 import { db } from "~/database/db.server";
 import { useSearchParams } from "~/hooks/search-params";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
-import { getAuditFilterMetadata } from "~/modules/audit/audit-filter-utils";
+import { getT } from "~/i18n.server";
 import type { AuditFilterType } from "~/modules/audit/audit-filter-utils";
 import { completeAuditWithImages } from "~/modules/audit/complete-audit-with-images.server";
 import {
@@ -75,12 +76,15 @@ const label = "Audit";
  * an expected asset is only "missing" once the audit is closed. Keys stay the
  * enum names so existing filtered links keep working.
  */
-function buildAuditStatusItems(auditIsCompleted: boolean) {
+function buildAuditStatusItems(t: TFunction, auditIsCompleted: boolean) {
   return {
-    EXPECTED: "Expected",
-    FOUND: AUDIT_ASSET_STATUS_LABELS.FOUND,
-    MISSING: auditAssetStatusLabel("PENDING", auditIsCompleted),
-    UNEXPECTED: AUDIT_ASSET_STATUS_LABELS.UNEXPECTED,
+    EXPECTED: t("audits.overview.expected"),
+    FOUND: t("audits.assetStatus.FOUND"),
+    MISSING: auditAssetStatusText(
+      t,
+      auditAssetStatusLabel("PENDING", auditIsCompleted)
+    ),
+    UNEXPECTED: t("audits.assetStatus.UNEXPECTED"),
   };
 }
 
@@ -94,6 +98,7 @@ export const handle = {
 
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
   const { userId } = context.getSession();
+  const t = getT(request);
   const { auditId } = getParams(params, z.object({ auditId: z.string() }), {
     additionalData: { userId },
   });
@@ -140,7 +145,9 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       getAuditWideFindings({ auditSessionId: auditId, organizationId }),
     ]);
 
-    const header = { title: `${session.name} · Overview` };
+    const header = {
+      title: t("audits.overview.headerTitle", { name: session.name }),
+    };
 
     // Only the creator or a caller who manages others' audits can remove
     // assets, and only from PENDING audits
@@ -312,6 +319,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
 
 // react-doctor:no-giant-component — deferred for follow-up refactor
 export default function AuditOverview() {
+  const { t } = useTranslation();
   const {
     session,
     totalItems,
@@ -355,10 +363,7 @@ export default function AuditOverview() {
   const unscannedLabel = auditAssetStatusLabel("PENDING", auditIsCompleted);
   const unexpectedCount = session.unexpectedAssetCount || 0;
 
-  const filterMetadata = getAuditFilterMetadata(
-    currentFilter,
-    auditIsCompleted
-  );
+  const filterMetadata = auditFilterContent(t, currentFilter, auditIsCompleted);
 
   return (
     <div className="mt-8 flex flex-col gap-6">
@@ -373,32 +378,34 @@ export default function AuditOverview() {
         <div className="flex min-w-0 flex-col gap-6">
           <div>
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-lg font-semibold">Statistics</h2>
+              <h2 className="text-lg font-semibold">
+                {t("audits.overview.statistics")}
+              </h2>
               {currentFilter && currentFilter !== "ALL" && (
                 <ClearFilterButton />
               )}
             </div>
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
               <StatCard
-                label="Expected"
+                label={t("audits.overview.expected")}
                 value={expectedCount}
                 filterType="EXPECTED"
                 isActive={currentFilter === "EXPECTED"}
               />
               <StatCard
-                label={AUDIT_ASSET_STATUS_LABELS.FOUND}
+                label={t("audits.assetStatus.FOUND")}
                 value={foundCount}
                 filterType="FOUND"
                 isActive={currentFilter === "FOUND"}
               />
               <StatCard
-                label={unscannedLabel}
+                label={auditAssetStatusText(t, unscannedLabel)}
                 value={missingCount}
                 filterType="MISSING"
                 isActive={currentFilter === "MISSING"}
               />
               <StatCard
-                label={AUDIT_ASSET_STATUS_LABELS.UNEXPECTED}
+                label={t("audits.assetStatus.UNEXPECTED")}
                 value={unexpectedCount}
                 filterType="UNEXPECTED"
                 isActive={currentFilter === "UNEXPECTED"}
@@ -412,12 +419,14 @@ export default function AuditOverview() {
           </div>
 
           <div>
-            <h2 className="mb-4 text-lg font-semibold">Audit Information</h2>
+            <h2 className="mb-4 text-lg font-semibold">
+              {t("audits.overview.info")}
+            </h2>
             <Card className="my-0 px-[-4] py-[-5] md:border">
               <ul className="item-information">
                 <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                   <span className="w-2/5 text-[14px] font-medium text-gray-900">
-                    Status
+                    {t("audits.overview.status")}
                   </span>
                   <div className="mt-1 w-3/5 text-[14px] text-gray-600 md:mt-0">
                     <AuditStatusBadgeWithOverdue
@@ -428,7 +437,7 @@ export default function AuditOverview() {
                 </li>
                 <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                   <span className="w-2/5 text-[14px] font-medium text-gray-900">
-                    Created
+                    {t("audits.overview.created")}
                   </span>
                   <div className="mt-1 w-3/5 text-[14px] text-gray-600 md:mt-0">
                     <DateS date={session.createdAt} includeTime />
@@ -437,7 +446,7 @@ export default function AuditOverview() {
                 {session.dueDate && (
                   <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                     <span className="w-2/5 text-[14px] font-medium text-gray-900">
-                      Due date
+                      {t("audits.overview.dueDate")}
                     </span>
                     <div className="mt-1 w-3/5 text-[14px] text-gray-600 md:mt-0">
                       <DateS date={session.dueDate} includeTime />
@@ -447,7 +456,7 @@ export default function AuditOverview() {
                 {session.startedAt && (
                   <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                     <span className="w-2/5 text-[14px] font-medium text-gray-900">
-                      Started
+                      {t("audits.overview.started")}
                     </span>
                     <div className="mt-1 w-3/5 text-[14px] text-gray-600 md:mt-0">
                       <DateS date={session.startedAt} includeTime />
@@ -457,7 +466,7 @@ export default function AuditOverview() {
                 {session.completedAt && (
                   <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                     <span className="w-2/5 text-[14px] font-medium text-gray-900">
-                      Completed
+                      {t("audits.overview.completed")}
                     </span>
                     <div className="mt-1 w-3/5 text-[14px] text-gray-600 md:mt-0">
                       <DateS date={session.completedAt} includeTime />
@@ -466,14 +475,14 @@ export default function AuditOverview() {
                 )}
                 <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                   <span className="w-2/5 text-[14px] font-medium text-gray-900">
-                    Created by
+                    {t("audits.overview.createdBy")}
                   </span>
                   <div className="mt-1 w-3/5 text-[14px] text-gray-600 md:mt-0">
                     <UserBadge
                       name={
                         resolveUserDisplayName(session.createdBy) ||
                         session.createdBy?.email ||
-                        "Unknown"
+                        t("audits.overview.unknown")
                       }
                       img={
                         session.createdBy?.profilePicture ||
@@ -484,7 +493,7 @@ export default function AuditOverview() {
                 </li>
                 <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                   <span className="w-2/5 text-[14px] font-medium text-gray-900">
-                    Assigned to
+                    {t("audits.overview.assignedTo")}
                   </span>
                   <div className="mt-1 w-3/5 text-[14px] text-gray-600 md:mt-0">
                     <div className="flex flex-col gap-2">
@@ -495,7 +504,7 @@ export default function AuditOverview() {
                             name={
                               resolveUserDisplayName(assignment.user) ||
                               assignment.user?.email ||
-                              "Unknown"
+                              t("audits.overview.unknown")
                             }
                             img={
                               assignment.user?.profilePicture ||
@@ -505,12 +514,12 @@ export default function AuditOverview() {
                         ))
                       ) : (
                         <span className="flex items-center gap-1">
-                          Not assigned
+                          {t("audits.overview.notAssigned")}
                           <InfoTooltip
                             iconClassName="size-4"
                             content={
                               <p className="text-sm text-gray-600">
-                                {AUDIT_UNASSIGNED_LABELS.DETAIL}
+                                {t("audits.unassignedDetail")}
                               </p>
                             }
                           />
@@ -545,7 +554,7 @@ export default function AuditOverview() {
           slots={{
             "left-of-search": (
               <AuditStatusFilter
-                statusOptions={buildAuditStatusItems(auditIsCompleted)}
+                statusOptions={buildAuditStatusItems(t, auditIsCompleted)}
               />
             ),
           }}
@@ -560,12 +569,14 @@ export default function AuditOverview() {
           headerChildren={
             <>
               {showAuditStatusColumn && (
-                <Th className="whitespace-nowrap">Audit Status</Th>
+                <Th className="whitespace-nowrap">
+                  {t("audits.overview.auditStatus")}
+                </Th>
               )}
-              <Th>Location</Th>
+              <Th>{t("audits.overview.location")}</Th>
               <CustodianHeader />
-              <Th>Category</Th>
-              <Th>Tags</Th>
+              <Th>{t("audits.overview.category")}</Th>
+              <Th>{t("audits.overview.tags")}</Th>
               {canRemoveAssets && <Th className="w-[60px]" />}
             </>
           }
@@ -582,6 +593,7 @@ export default function AuditOverview() {
 // `AssetListItem` body that lived here is removed in favour of the
 // extracted component so the route has one source of truth.
 function ClearFilterButton() {
+  const { t } = useTranslation();
   const [, setSearchParams] = useSearchParams();
 
   const handleClick = () => {
@@ -598,12 +610,13 @@ function ClearFilterButton() {
       className="text-sm "
       onClick={handleClick}
     >
-      View all
+      {t("audits.overview.viewAll")}
     </Button>
   );
 }
 
 function CustodianHeader() {
+  const { t } = useTranslation();
   const roles = useOrganizationRoles();
   const canReadCustody = userHasPermission({
     roles,
@@ -616,10 +629,10 @@ function CustodianHeader() {
   return (
     <Th>
       <div className="flex items-center gap-1">
-        Custodian
+        {t("audits.overview.custodian")}
         <InfoTooltip
           iconClassName="size-4"
-          content="The team member currently in custody of this asset."
+          content={t("audits.overview.custodianTip")}
         />
       </div>
     </Th>

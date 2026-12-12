@@ -14,6 +14,7 @@
 
 import { useCallback, useState } from "react";
 import { useSetAtom } from "jotai";
+import { useTranslation } from "react-i18next";
 
 import { showNotificationAtom } from "~/atoms/notifications";
 import { useSearchParams } from "~/hooks/search-params";
@@ -28,6 +29,7 @@ import { useSearchParams } from "~/hooks/search-params";
  *                          filename only).
  */
 export function useCsvExport(reportId: string, timeframePreset: string) {
+  const { t } = useTranslation();
   const [isExporting, setIsExporting] = useState(false);
   const showNotification = useSetAtom(showNotificationAtom);
   const [searchParams] = useSearchParams();
@@ -66,22 +68,22 @@ export function useCsvExport(reportId: string, timeframePreset: string) {
 
       // Show success notification
       showNotification({
-        title: "Export complete",
-        message: `Downloaded ${fileName}`,
+        title: t("pages.reports.exportComplete"),
+        message: t("pages.reports.downloaded", { fileName }),
         icon: { name: "success", variant: "success" },
         senderId: null,
       });
     } catch (_error) {
       showNotification({
-        title: "Export failed",
-        message: "Unable to download the report. Please try again.",
+        title: t("pages.reports.exportFailed"),
+        message: t("pages.reports.exportFailedMsg"),
         icon: { name: "trash", variant: "error" },
         senderId: null,
       });
     } finally {
       setIsExporting(false);
     }
-  }, [reportId, timeframePreset, searchParams, showNotification]);
+  }, [reportId, timeframePreset, searchParams, showNotification, t]);
 
   return { isExporting, handleExport };
 }

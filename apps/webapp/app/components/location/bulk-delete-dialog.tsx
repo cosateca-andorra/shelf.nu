@@ -1,4 +1,5 @@
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
@@ -19,6 +20,7 @@ export const BulkDeleteLocationSchema = z.object({
 });
 
 export default function BulkDeleteDialog() {
+  const { t } = useTranslation();
   const { totalItems } = useLoaderData<typeof loader>();
 
   const zo = useZorm("BulkDeleteLocations", BulkDeleteLocationSchema);
@@ -30,13 +32,10 @@ export default function BulkDeleteDialog() {
     : selectedLocations.length;
 
   /** The dialog's words for `count` items, re-read after a refused count. */
-  const describe = (count: number) => {
-    const noun = count === 1 ? "location" : "locations";
-    return {
-      title: `Delete ${count} ${noun}`,
-      description: `This permanently deletes ${count} ${noun} with their notes and images. Assets and kits stored there are left without a location, and child locations move to the top level. This cannot be undone.`,
-    };
-  };
+  const describe = (count: number) => ({
+    title: t("locations.dialog.deleteTitle", { count }),
+    description: t("locations.dialog.deleteDescription", { count }),
+  });
 
   return (
     <BulkUpdateDialogContent

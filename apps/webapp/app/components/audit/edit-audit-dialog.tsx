@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from "react";
 import type { AuditStatus } from "@prisma/client";
 import { AlertTriangleIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Form } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
@@ -59,6 +60,7 @@ export function EditAuditDialog({
   onClose,
   actionData,
 }: EditAuditDialogProps) {
+  const { t } = useTranslation();
   const disabled = useDisabled();
   const zo = useZorm("EditAudit", EditAuditSchema);
 
@@ -113,11 +115,8 @@ export function EditAuditDialog({
         onClose={onClose}
         title={
           <div className="-mb-3 w-full pb-6">
-            <h3>Edit audit details</h3>
-            <p className="text-gray-600">
-              Update the name, description, due date, and assignees of this
-              audit.
-            </p>
+            <h3>{t("audits.edit.title")}</h3>
+            <p className="text-gray-600">{t("audits.edit.subtitle")}</p>
           </div>
         }
         headerClassName="border-b"
@@ -131,8 +130,8 @@ export function EditAuditDialog({
             <div className="py-4 pr-6">
               <Input
                 name={nameField}
-                label="Audit name"
-                placeholder="Quarterly warehouse audit"
+                label={t("audits.start.name")}
+                placeholder={t("audits.start.namePlaceholder")}
                 defaultValue={audit.name}
                 error={nameError || serverError}
                 required
@@ -143,8 +142,8 @@ export function EditAuditDialog({
 
               <Input
                 name={descriptionField}
-                label="Description"
-                placeholder="Add context that will help auditors (optional)."
+                label={t("audits.start.description")}
+                placeholder={t("audits.start.descriptionPlaceholder")}
                 inputType="textarea"
                 rows={5}
                 defaultValue={audit.description || ""}
@@ -156,7 +155,7 @@ export function EditAuditDialog({
               <DateTimePicker
                 mode="datetime"
                 name={dueDateField}
-                label="Due date"
+                label={t("audits.start.dueDate")}
                 defaultValue={defaultDueDate}
                 error={dueDateError}
                 disabled={disabled}
@@ -170,11 +169,10 @@ export function EditAuditDialog({
                   <AlertTriangleIcon className="size-5 shrink-0 text-amber-600" />
                   <div>
                     <p className="text-sm font-medium text-amber-900">
-                      Active audit
+                      {t("audits.edit.activeTitle")}
                     </p>
                     <p className="mt-1 text-sm text-amber-700">
-                      This audit is currently active. Removing an assignee takes
-                      away their access to scan it right away.
+                      {t("audits.edit.activeText")}
                     </p>
                   </div>
                 </div>
@@ -185,11 +183,10 @@ export function EditAuditDialog({
             <div className="!border-r">
               <Separator className="md:hidden" />
               <p className="p-3 pb-0 font-medium">
-                Select assignees (optional)
+                {t("audits.edit.selectAssignees")}
               </p>
               <p className="border-b p-3">
-                {AUDIT_ANY_PERFORMER_SENTENCE} Choosing assignees also lets
-                those people perform it, including several at different times.
+                {AUDIT_ANY_PERFORMER_SENTENCE} {t("audits.start.assigneesNote")}
               </p>
               <AuditTeamMemberSelector
                 error={assigneeError}
@@ -206,10 +203,10 @@ export function EditAuditDialog({
               onClick={onClose}
               disabled={disabled}
             >
-              Cancel
+              {t("audits.common.cancel")}
             </Button>
             <Button type="submit" disabled={disabled}>
-              {disabled ? "Saving..." : "Save changes"}
+              {disabled ? t("audits.edit.saving") : t("audits.edit.save")}
             </Button>
           </div>
         </Form>

@@ -33,6 +33,7 @@
  */
 import { useRef, useState } from "react";
 import { ChevronRightIcon, ScanLine, Zap } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useControlledDropdownMenu } from "~/hooks/use-controlled-dropdown-menu";
 import { useDisabled } from "~/hooks/use-disabled";
 import type { CheckoutSourceQuestion } from "~/modules/booking/checkout-source-location";
@@ -137,6 +138,7 @@ export default function CheckoutDropdown({
   const desktopTriggerRef = useRef<HTMLElement>(null);
   const mobileTriggerRef = useRef<HTMLElement>(null);
 
+  const { t } = useTranslation();
   function closeMenu() {
     setOpen(false);
   }
@@ -149,8 +151,8 @@ export default function CheckoutDropdown({
     ? "checkOutRemaining"
     : "checkOut";
   const quickCheckoutLabel = canCheckOutRemaining
-    ? "Check out remaining"
-    : "Check out";
+    ? t("bookings.actions.checkOutRemaining")
+    : t("bookings.checkout.menuLabel");
 
   // The full check-out (RESERVED) must validate the WHOLE booking up front, so
   // it carries the strict precondition reasons (in custody, already booked,
@@ -194,7 +196,7 @@ export default function CheckoutDropdown({
       to={`/bookings/${booking.id}/overview/checkout-assets`}
     >
       <span className="flex items-center gap-2">
-        <ScanLine className="size-4" /> Scan to check out
+        <ScanLine className="size-4" /> {t("bookings.checkout.scan")}
       </span>
     </Button>
   );
@@ -215,7 +217,7 @@ export default function CheckoutDropdown({
         to={`/bookings/${booking.id}/overview/checkout-assets`}
         disabled={disabled}
       >
-        Scan to check out
+        {t("bookings.checkout.scan")}
       </Button>
     );
   }
@@ -232,7 +234,7 @@ export default function CheckoutDropdown({
         to={`/bookings/${booking.id}/overview/checkout-assets`}
         disabled={disabled}
       >
-        Scan to check out
+        {t("bookings.checkout.scan")}
       </Button>
     );
   }
@@ -292,7 +294,8 @@ export default function CheckoutDropdown({
             size="sm"
           >
             <span className="flex items-center gap-2">
-              Check out <ChevronRightIcon className="chev size-4 rotate-90" />
+              {t("bookings.checkout.menuLabel")}{" "}
+              <ChevronRightIcon className="chev size-4 rotate-90" />
             </span>
           </Button>
         </DropdownMenuTrigger>
@@ -308,7 +311,8 @@ export default function CheckoutDropdown({
           size="sm"
         >
           <span className="flex items-center gap-2">
-            Check out <ChevronRightIcon className="chev size-4" />
+            {t("bookings.checkout.menuLabel")}{" "}
+            <ChevronRightIcon className="chev size-4" />
           </span>
         </Button>
 

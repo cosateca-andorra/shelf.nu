@@ -1,5 +1,6 @@
 import { AssetStatus } from "@prisma/client";
 import { BookingStatus } from "@prisma/client";
+import { Trans, useTranslation } from "react-i18next";
 import type {
   MetaFunction,
   ActionFunctionArgs,
@@ -57,6 +58,7 @@ import { useAssetCustodySources } from "~/hooks/use-asset-custody-sources";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
 import { usePosition } from "~/hooks/use-position";
 import { useRoleAccess } from "~/hooks/use-role-access";
+import { getT } from "~/i18n.server";
 import { getAssetAvailability } from "~/modules/asset/availability.server";
 import { getAssetOverviewFields } from "~/modules/asset/fields";
 import { lastAuditDateAccessFor } from "~/modules/asset/last-audit-date-access.server";
@@ -147,6 +149,7 @@ export const AvailabilityForBookingFormSchema = z.object({
 });
 
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -474,7 +477,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     const { categories, totalCategories } = categoriesData;
     const { locations, totalLocations } = locationsData;
     const header: HeaderData = {
-      title: `${asset.title}'s overview`,
+      title: t("assets.overview.title", { title: asset.title }),
     };
 
     /**
@@ -628,6 +631,7 @@ export const handle = {
 };
 
 export async function action({ context, request, params }: ActionFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
   const { assetId: id } = getParams(params, z.object({ assetId: z.string() }), {
@@ -680,8 +684,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
       });
 
       sendNotification({
-        title: "Asset availability status updated successfully",
-        message: "Your asset's availability for booking has been updated",
+        title: t("assets.overview.availabilityUpdatedTitle"),
+        message: t("assets.overview.availabilityUpdatedMessage"),
         icon: { name: "success", variant: "success" },
         senderId: authSession.userId,
       });
@@ -773,7 +777,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
           if (!fieldDef) {
             throw new ShelfError({
               cause: null,
-              message: "Custom field not found",
+              message: t("assets.overview.customFieldNotFound"),
               label: "Assets",
               status: 400,
             });
@@ -791,7 +795,9 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
           if (!builtValue && fieldDef.required) {
             throw new ShelfError({
               cause: null,
-              message: `${fieldDef.name} is required and cannot be empty`,
+              message: t("assets.overview.fieldRequired", {
+                name: fieldDef.name,
+              }),
               label: "Assets",
               shouldBeCaptured: false,
               status: 400,
@@ -817,8 +823,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
       }
 
       sendNotification({
-        title: "Asset updated",
-        message: "Your asset has been updated successfully",
+        title: t("assets.overview.updatedTitle"),
+        message: t("assets.overview.updatedMessage"),
         icon: { name: "success", variant: "success" },
         senderId: authSession.userId,
       });
@@ -962,6 +968,7 @@ async function handleMoveUnitsIntent({
 
 // react-doctor:no-giant-component — deferred for follow-up refactor
 export default function AssetOverview() {
+  const { t } = useTranslation();
   const {
     asset,
     locale,
@@ -1068,7 +1075,7 @@ export default function AssetOverview() {
             <ul className="item-information">
               <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                 <span className="w-1/4 text-[14px] font-medium text-gray-900 md:min-w-min md:pr-4">
-                  ID
+                  {t("assets.columnLabels.id")}
                 </span>
                 <div className="mt-1 w-3/5 text-gray-600 md:mt-0">
                   {asset?.id}
@@ -1077,7 +1084,7 @@ export default function AssetOverview() {
               {asset?.sequentialId ? (
                 <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                   <span className="w-1/4 text-[14px] font-medium text-gray-900 md:min-w-min md:pr-4">
-                    Asset ID
+                    {t("assets.overview.assetId")}
                   </span>
                   <div className="mt-1 w-3/5 text-gray-600 md:mt-0">
                     {asset.sequentialId}
@@ -1087,7 +1094,7 @@ export default function AssetOverview() {
               {asset?.qrCodes?.[0] ? (
                 <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                   <span className="w-1/4 text-[14px] font-medium text-gray-900 md:min-w-min md:pr-4">
-                    Shelf QR ID
+                    {t("assets.overview.qrId")}
                   </span>
                   <div className="mt-1 w-3/5 text-gray-600 md:mt-0">
                     {asset.qrCodes[0].id}
@@ -1096,7 +1103,7 @@ export default function AssetOverview() {
               ) : null}
               <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                 <span className="w-1/4 text-[14px] font-medium text-gray-900 md:min-w-min md:pr-4">
-                  Created
+                  {t("assets.overview.created")}
                 </span>
                 <div className="mt-1 w-3/5 text-gray-600 md:mt-0">
                   <DateS date={asset.createdAt} includeTime />
@@ -1105,7 +1112,7 @@ export default function AssetOverview() {
 
               <InlineEditableField
                 fieldName="category"
-                label="Category"
+                label={t("assets.overview.category")}
                 canEdit={canEditAsset}
                 renderDisplay={() => (
                   <CategoryBadge category={asset.category} linkToAssets />
@@ -1115,8 +1122,8 @@ export default function AssetOverview() {
                     fieldName="fieldValue"
                     defaultValue={asset.category?.id ?? undefined}
                     model={{ name: "category", queryKey: "name" }}
-                    contentLabel="Categories"
-                    placeholder="Select category"
+                    contentLabel={t("assets.filters.categories")}
+                    placeholder={t("assets.overview.selectCategory")}
                     initialDataKey="categories"
                     countKey="totalCategories"
                     closeOnSelect
@@ -1139,7 +1146,7 @@ export default function AssetOverview() {
                  */
                 <li className="group/field w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                   <span className="w-1/4 text-[14px] font-medium text-gray-900 md:min-w-min md:pr-4">
-                    Location
+                    {t("assets.overview.location")}
                   </span>
                   <div className="relative mt-1 flex items-start gap-2 md:mt-0 md:w-3/5">
                     <div className="min-w-0 flex-1">
@@ -1174,7 +1181,7 @@ export default function AssetOverview() {
                                           target="_blank"
                                           className="shrink-0 rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700 no-underline hover:bg-blue-100 hover:text-blue-800"
                                         >
-                                          via kit
+                                          {t("assets.overview.viaKit")}
                                         </Button>
                                       </TooltipTrigger>
                                       <TooltipContent
@@ -1185,17 +1192,16 @@ export default function AssetOverview() {
                                           {viaKit.name}
                                         </p>
                                         <p className="mt-1 text-xs text-gray-500">
-                                          These units are at this location
-                                          because the asset is in this kit.
-                                          Change the kit&apos;s location to move
-                                          them.
+                                          {t("assets.overview.viaKitHint")}
                                         </p>
                                       </TooltipContent>
                                     </Tooltip>
                                   </TooltipProvider>
                                 ) : null}
                                 <span className="shrink-0 text-xs tabular-nums text-gray-500">
-                                  {al.quantity} {asset.unitOfMeasure || "units"}
+                                  {al.quantity}{" "}
+                                  {asset.unitOfMeasure ||
+                                    t("assets.overview.units")}
                                 </span>
                               </li>
                             );
@@ -1203,8 +1209,11 @@ export default function AssetOverview() {
                         </ul>
                       ) : (
                         <span className="text-gray-600">
-                          No locations · {asset.quantity ?? 0}{" "}
-                          {asset.unitOfMeasure || "units"} unplaced
+                          {t("assets.overview.noLocationsUnplaced", {
+                            quantity: asset.quantity ?? 0,
+                            unit:
+                              asset.unitOfMeasure || t("assets.overview.units"),
+                          })}
                         </span>
                       )}
                     </div>
@@ -1216,8 +1225,8 @@ export default function AssetOverview() {
                         // because it's mounted from the parent route.
                         to="manage-placements"
                         variant="link"
-                        aria-label="Manage placements"
-                        title="Manage placements"
+                        aria-label={t("assets.overview.managePlacements")}
+                        title={t("assets.overview.managePlacements")}
                         className="hidden shrink-0 rounded p-1 text-gray-500 transition-opacity hover:bg-gray-100 hover:text-gray-700 md:inline-flex md:opacity-0 md:group-hover/field:opacity-100 md:focus-visible:opacity-100"
                       >
                         <Icon icon="pen" />
@@ -1228,7 +1237,7 @@ export default function AssetOverview() {
               ) : (
                 <InlineEditableField
                   fieldName="location"
-                  label="Location"
+                  label={t("assets.overview.location")}
                   canEdit={canEditAsset}
                   isEmpty={!location}
                   renderDisplay={() =>
@@ -1244,7 +1253,9 @@ export default function AssetOverview() {
                         />
                       </div>
                     ) : (
-                      <span className="text-gray-600">No location</span>
+                      <span className="text-gray-600">
+                        {t("assets.overview.noLocation")}
+                      </span>
                     )
                   }
                   renderEditor={() => (
@@ -1262,7 +1273,7 @@ export default function AssetOverview() {
 
               <InlineEditableField
                 fieldName="description"
-                label="Description"
+                label={t("assets.overview.description")}
                 canEdit={canEditAsset}
                 isEmpty={!asset.description}
                 renderDisplay={() => (
@@ -1273,14 +1284,14 @@ export default function AssetOverview() {
                         titles={linkTitles}
                       />
                     ) : (
-                      "No description"
+                      t("assets.overview.noDescription")
                     )}
                   </div>
                 )}
                 renderEditor={() => (
                   <div>
                     <Input
-                      label="Description"
+                      label={t("assets.overview.description")}
                       hideLabel
                       inputType="textarea"
                       name="fieldValue"
@@ -1297,7 +1308,7 @@ export default function AssetOverview() {
                   DynamicSelect variant for compact inline contexts). */}
               <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                 <span className="w-1/4 text-[14px] font-medium text-gray-900 md:min-w-min md:pr-4">
-                  Tags
+                  {t("assets.overview.tags")}
                 </span>
                 <div className="mt-1 text-gray-600 md:mt-0 md:w-3/5">
                   {asset.tags?.length > 0 ? (
@@ -1306,7 +1317,9 @@ export default function AssetOverview() {
                         <AssetsFilterLink
                           key={tag.id}
                           filter={{ tag: tag.id }}
-                          title={`View assets tagged ${tag.name}`}
+                          title={t("assets.tags.viewTagged", {
+                            name: tag.name,
+                          })}
                         >
                           <Tag
                             className="ml-2"
@@ -1319,14 +1332,16 @@ export default function AssetOverview() {
                       ))}
                     </div>
                   ) : (
-                    <span className="text-gray-600">No tags</span>
+                    <span className="text-gray-600">
+                      {t("assets.overview.noTags")}
+                    </span>
                   )}
                 </div>
               </li>
 
               <InlineEditableField
                 fieldName="valuation"
-                label="Value"
+                label={t("assets.overview.value")}
                 canEdit={canEditAsset}
                 isEmpty={asset.valuation == null}
                 renderDisplay={() => (
@@ -1337,7 +1352,7 @@ export default function AssetOverview() {
                           locale,
                           currency: asset.organization.currency,
                         })
-                      : "No value"}
+                      : t("assets.overview.noValue")}
                   </div>
                 )}
                 renderEditor={() => (
@@ -1358,7 +1373,7 @@ export default function AssetOverview() {
                    * the numeric keypad.
                    */
                   <Input
-                    label="Value"
+                    label={t("assets.overview.value")}
                     hideLabel
                     type="text"
                     inputMode="decimal"
@@ -1383,7 +1398,7 @@ export default function AssetOverview() {
                     return (
                       <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                         <span className="w-1/4 text-[14px] font-medium text-gray-900 md:min-w-min md:pr-4">
-                          Total value
+                          {t("assets.columnLabels.total_value")}
                         </span>
                         <div className="mt-1 text-gray-600 md:mt-0 md:w-3/5">
                           {breakdown.total}
@@ -1402,7 +1417,7 @@ export default function AssetOverview() {
               {asset?.assetModel ? (
                 <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                   <span className="w-1/4 text-[14px] font-medium text-gray-900 md:min-w-min md:pr-4">
-                    Asset Model
+                    {t("assets.overview.assetModel")}
                   </span>
                   <div className="mt-1 text-gray-600 md:mt-0 md:w-3/5">
                     {userHasPermission({
@@ -1428,8 +1443,7 @@ export default function AssetOverview() {
                     */}
                     <When truthy={!asset.mainImage && !!assetModelImage}>
                       <div className="mt-1 text-[12px] text-gray-500">
-                        Image shown for this asset comes from its model. Upload
-                        an image on the asset to override it.
+                        {t("assets.overview.imageFromModel")}
                       </div>
                     </When>
                   </div>
@@ -1449,22 +1463,29 @@ export default function AssetOverview() {
                   return (
                     <li className="w-full max-w-full p-4 last:border-b-0 md:block">
                       <span className="mb-3 flex items-center gap-1 text-[14px] font-medium text-gray-900">
-                        Barcodes ({assetWithBarcodes.barcodes.length})
+                        {t("assets.overview.barcodes", {
+                          count: assetWithBarcodes.barcodes.length,
+                        })}
                         <InfoTooltip
                           iconClassName="size-4"
                           content={
                             <>
-                              <h6>Barcodes support</h6>
+                              <h6>
+                                {t("assets.overview.barcodesSupportTitle")}
+                              </h6>
                               <p>
-                                Want to know more about barcodes? Check out our
-                                knowledge base article on{" "}
-                                <Button
-                                  variant="link"
-                                  target="_blank"
-                                  to="https://www.shelf.nu/knowledge-base/alternative-barcodes"
-                                >
-                                  barcode support
-                                </Button>
+                                <Trans
+                                  i18nKey="assets.overview.barcodesSupportText"
+                                  components={{
+                                    anchor: (
+                                      <Button
+                                        variant="link"
+                                        target="_blank"
+                                        to="https://www.shelf.nu/knowledge-base/alternative-barcodes"
+                                      />
+                                    ),
+                                  }}
+                                />
                               </p>
                             </>
                           }
@@ -1483,7 +1504,7 @@ export default function AssetOverview() {
                 return (
                   <li className="w-full max-w-full p-4 last:border-b-0 md:block">
                     <span className="mb-3 flex items-center gap-1 text-[14px] font-medium text-gray-900">
-                      Barcodes ({barcodeCount})
+                      {t("assets.overview.barcodes", { count: barcodeCount })}
                     </span>
                     <div className="flex flex-wrap gap-3">
                       {Array.from({ length: barcodeCount }).map((_, i) => (
@@ -1493,7 +1514,9 @@ export default function AssetOverview() {
                         >
                           <div className="flex flex-col items-center gap-1 text-gray-400">
                             <Icon icon="lock" />
-                            <span className="text-xs">Hidden</span>
+                            <span className="text-xs">
+                              {t("assets.overview.hidden")}
+                            </span>
                           </div>
                         </div>
                       ))}
@@ -1540,17 +1563,19 @@ export default function AssetOverview() {
                 <div className="flex justify-between gap-3">
                   <div>
                     <p className="text-[14px] font-medium text-gray-700">
-                      Available for bookings
+                      {t("assets.overview.availableForBookings")}
                     </p>
                     <p className="text-[12px] text-gray-600">
                       {/* An archived asset can't be booked whatever this says.
                           The switch shows Off for it, and this line keeps the
                           stored setting, which a reinstate brings back. */}
                       {asset?.archivedAt
-                        ? `Archived assets can't be booked. When reinstated, it will be ${
-                            asset.availableToBook ? "available" : "unavailable"
-                          } for bookings again.`
-                        : "Asset is available for being used in bookings"}
+                        ? t(
+                            asset.availableToBook
+                              ? "assets.overview.archivedWillBeAvailable"
+                              : "assets.overview.archivedWillBeUnavailable"
+                          )
+                        : t("assets.overview.availableHint")}
                     </p>
                   </div>
                   <Switch
@@ -1570,10 +1595,10 @@ export default function AssetOverview() {
                     required
                     title={
                       asset?.archivedAt
-                        ? "This asset is archived. Reinstate it to change availability."
+                        ? t("assets.overview.archivedAvailabilityTitle")
                         : !canUpdateAvailability
-                        ? "You do not have the permissions to change availability"
-                        : "Toggle availability"
+                        ? t("assets.overview.noAvailabilityPermission")
+                        : t("assets.overview.toggleAvailability")
                     }
                   />
                   <input type="hidden" value="toggle" name="intent" />
@@ -1610,7 +1635,7 @@ export default function AssetOverview() {
               }));
             if (memberships.length === 0) return null;
             const isQty = isQuantityTracked(asset);
-            const unit = asset.unitOfMeasure || "units";
+            const unit = asset.unitOfMeasure || t("assets.overview.units");
             return (
               <Card className="my-3 py-3 md:border">
                 <div className="flex items-start gap-3">
@@ -1622,9 +1647,9 @@ export default function AssetOverview() {
 
                   <div className="min-w-0 flex-1">
                     <h3 className="mb-1 text-sm font-semibold">
-                      {memberships.length > 1
-                        ? "Included in kits"
-                        : "Included in kit"}
+                      {t("assets.overview.includedInKit", {
+                        count: memberships.length,
+                      })}
                     </h3>
                     <ul className="space-y-1">
                       {memberships.map((m) => (
@@ -1674,7 +1699,7 @@ export default function AssetOverview() {
                                     variant="link"
                                     className="text-xs font-normal text-gray-500 underline hover:text-gray-700"
                                   >
-                                    Move
+                                    {t("assets.overview.move")}
                                   </Button>
                                 }
                               />
@@ -1733,7 +1758,7 @@ export default function AssetOverview() {
               }));
             if (placements.length === 0) return null;
             const isQty = isQuantityTracked(asset);
-            const unit = asset.unitOfMeasure || "units";
+            const unit = asset.unitOfMeasure || t("assets.overview.units");
             return (
               <Card className="my-3 py-3 md:border">
                 <div className="flex items-start gap-3">
@@ -1746,9 +1771,9 @@ export default function AssetOverview() {
                   <div className="min-w-0 flex-1">
                     <div className="mb-1 flex items-center justify-between gap-2">
                       <h3 className="text-sm font-semibold">
-                        {placements.length > 1
-                          ? "Placed at locations"
-                          : "Placed at location"}
+                        {t("assets.overview.placedAt", {
+                          count: placements.length,
+                        })}
                       </h3>
                       {isQty && canEditAsset ? (
                         <Button
@@ -1756,7 +1781,7 @@ export default function AssetOverview() {
                           variant="link"
                           className="shrink-0 text-xs font-normal text-gray-500 underline hover:text-gray-700"
                         >
-                          Edit placements
+                          {t("assets.overview.editPlacements")}
                         </Button>
                       ) : null}
                     </div>
@@ -1787,7 +1812,7 @@ export default function AssetOverview() {
                                       target="_blank"
                                       className="shrink-0 rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700 no-underline hover:bg-blue-100 hover:text-blue-800"
                                     >
-                                      via kit
+                                      {t("assets.overview.viaKit")}
                                     </Button>
                                   </TooltipTrigger>
                                   <TooltipContent
@@ -1798,9 +1823,7 @@ export default function AssetOverview() {
                                       {p.viaKit.name}
                                     </p>
                                     <p className="mt-1 text-xs text-gray-500">
-                                      These units are at this location because
-                                      the asset is in this kit. Change the
-                                      kit&apos;s location to move them.
+                                      {t("assets.overview.viaKitHint")}
                                     </p>
                                   </TooltipContent>
                                 </Tooltip>
@@ -1853,7 +1876,7 @@ export default function AssetOverview() {
                                     variant="link"
                                     className="text-xs font-normal text-gray-500 underline hover:text-gray-700"
                                   >
-                                    Move
+                                    {t("assets.overview.move")}
                                   </Button>
                                 }
                               />
@@ -1920,9 +1943,10 @@ export default function AssetOverview() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs text-gray-600">
                   <span className="font-semibold text-gray-900">
-                    {unplacedQuantity} {asset.unitOfMeasure || "units"}
+                    {unplacedQuantity}{" "}
+                    {asset.unitOfMeasure || t("assets.overview.units")}
                   </span>{" "}
-                  currently unplaced.
+                  {t("assets.overview.currentlyUnplaced")}
                 </p>
                 <MoveUnitsDialog
                   axis="place-unplaced"
@@ -1938,7 +1962,7 @@ export default function AssetOverview() {
                       variant="secondary"
                       className="py-1 text-xs"
                     >
-                      Place them
+                      {t("assets.overview.placeThem")}
                     </Button>
                   }
                 />
@@ -2013,6 +2037,7 @@ function PlacementCount({
   unit: string;
   inCustody: number;
 }) {
+  const { t } = useTranslation();
   if (inCustody <= 0) {
     return (
       <span className="text-xs tabular-nums text-gray-500">
@@ -2025,7 +2050,9 @@ function PlacementCount({
       <span>
         {quantity} {unit}
       </span>
-      <span className="text-gray-400">{inCustody} in custody</span>
+      <span className="text-gray-400">
+        {t("assets.overview.inCustodyCount", { count: inCustody })}
+      </span>
     </span>
   );
 }

@@ -16,6 +16,7 @@ import { db } from "~/database/db.server";
 import { useFillViewportHeight } from "~/hooks/use-fill-viewport-height";
 import { useScanDraftOnEntry } from "~/hooks/use-scan-draft";
 import { useScannerCameraId } from "~/hooks/use-scanner-camera-id";
+import { getT } from "~/i18n.server";
 import { updateKitAssets } from "~/modules/kit/service.server";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
 
@@ -65,9 +66,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       .catch((cause) => {
         throw new ShelfError({
           cause,
-          title: "Kit not found!",
-          message:
-            "The kit you are trying to access does not exists or you do not have permission to asset it.",
+          title: getT(request)("kits.scan.notFoundTitle"),
+          message: getT(request)("kits.scan.notFound"),
           status: 404,
           label: "Kit",
         });

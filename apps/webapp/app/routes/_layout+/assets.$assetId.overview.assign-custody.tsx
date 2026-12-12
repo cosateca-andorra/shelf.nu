@@ -1,5 +1,6 @@
 import type { Asset, Prisma } from "@prisma/client";
 import { AssetStatus, BookingStatus } from "@prisma/client";
+import { Trans, useTranslation } from "react-i18next";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import {
   data,
@@ -18,6 +19,7 @@ import { Button } from "~/components/shared/button";
 import { WarningBox } from "~/components/shared/warning-box";
 import { db } from "~/database/db.server";
 import { useRoleAccess } from "~/hooks/use-role-access";
+import { translateMessage } from "~/i18n";
 import { recordEvent } from "~/modules/activity-event/service.server";
 import { getAsset } from "~/modules/asset/service.server";
 import { isQuantityTracked } from "~/modules/asset/utils";
@@ -571,6 +573,7 @@ export function links() {
 }
 
 export default function Custody() {
+  const { t } = useTranslation();
   const { asset, teamMembers } = useLoaderData<typeof loader>();
   const firstReservedBookingId = asset?.bookingAssets?.[0]?.booking?.id;
   const actionData = useActionData<typeof action>();
@@ -588,10 +591,15 @@ export default function Custody() {
             <UserIcon />
           </div>
           <div className="mb-5">
-            <h4>{assignsSelfOnly ? "Take" : "Assign"} custody of asset</h4>
+            <h4>
+              {assignsSelfOnly
+                ? t("assets.pages.assignTitleSelf")
+                : t("assets.pages.assignTitle")}
+            </h4>
             <p>
-              This asset is currently available. You’re about to assign custody
-              to {assignsSelfOnly ? "yourself" : "one of your team members"}.
+              {assignsSelfOnly
+                ? t("assets.pages.assignSelf")
+                : t("assets.pages.assignMember")}
             </p>
           </div>
           <div className="relative z-50 mb-8">
@@ -616,10 +624,10 @@ export default function Custody() {
                 custodyPurpose: "custody-assignment",
               }}
               fieldName="custodian"
-              contentLabel="Team members"
+              contentLabel={t("assets.bulkDialogs.custody.contentLabel")}
               initialDataKey="teamMembers"
               countKey="totalTeamMembers"
-              placeholder="Select a team member"
+              placeholder={t("assets.bulkDialogs.custody.placeholder")}
               allowClear
               closeOnSelect
               showSearch={!assignsSelfOnly}
@@ -635,23 +643,25 @@ export default function Custody() {
             />
           </div>
           {error ? (
-            <div className="-mt-8 mb-8 text-sm text-error-500">{error}</div>
+            <div className="-mt-8 mb-8 text-sm text-error-500">
+              {translateMessage(t, error)}
+            </div>
           ) : null}
 
           {firstReservedBookingId ? (
             <WarningBox className="-mt-4 mb-8">
-              <>
-                Asset is part of an{" "}
-                <Link
-                  to={`/bookings/${firstReservedBookingId}`}
-                  className="underline"
-                  target="_blank"
-                >
-                  upcoming booking
-                </Link>
-                . You will not be able to check-out your booking if this asset
-                has custody.
-              </>
+              <Trans
+                i18nKey="assets.pages.partOfBooking"
+                components={{
+                  booking: (
+                    <Link
+                      to={`/bookings/${firstReservedBookingId}`}
+                      className="underline"
+                      target="_blank"
+                    />
+                  ),
+                }}
+              />
             </WarningBox>
           ) : null}
 
@@ -662,7 +672,7 @@ export default function Custody() {
               width="full"
               disabled={disabled}
             >
-              Cancel
+              {t("assets.cancel")}
             </Button>
             <Button
               variant="primary"
@@ -670,7 +680,7 @@ export default function Custody() {
               type="submit"
               disabled={disabled}
             >
-              Confirm
+              {t("assets.confirm")}
             </Button>
           </div>
         </div>

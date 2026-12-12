@@ -26,7 +26,7 @@ import {
   sourceCappedMax,
 } from "~/components/scanner/drawer/custody-scan-quantities";
 import { isQuantityTracked } from "~/modules/asset/utils";
-import type { BlockerConfig } from "../blockers-factory";
+import { blockerText, type BlockerConfig } from "../blockers-factory";
 import {
   archivedAssetIdsOf,
   archivedAssetsBlocker,
@@ -173,12 +173,7 @@ export function buildAssignCustodyBlockers({
       id: "qty-nothing-free",
       condition: qtyAssetsWithNothingFree.length > 0,
       count: qtyAssetsWithNothingFree.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s have" : " has"}`}</strong> no
-          units available.
-        </>
-      ),
+      message: blockerText("scanner.blk.assetNoUnits"),
       description:
         "Every unit is already in custody, allocated to a kit, or out on a booking.",
       onResolve: () => removeAssetsFromList(qtyAssetsWithNothingFree),
@@ -187,12 +182,7 @@ export function buildAssignCustodyBlockers({
       id: "qty-source-empty",
       condition: qtyAssetsWithEmptySource.length > 0,
       count: qtyAssetsWithEmptySource.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s have" : " has"}`}</strong> no
-          units left at the chosen location.
-        </>
-      ),
+      message: blockerText("scanner.blk.assetNoUnitsAtLocation"),
       description: "Pick another location for them, or remove them.",
       onResolve: () => removeAssetsFromList(qtyAssetsWithEmptySource),
     },
@@ -200,24 +190,14 @@ export function buildAssignCustodyBlockers({
       id: "assets-already-in-custody",
       condition: assetsAlreadyInCustody.length > 0,
       count: assetsAlreadyInCustody.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s are" : " is"}`}</strong>{" "}
-          already <strong>in custody</strong>.
-        </>
-      ),
+      message: blockerText("scanner.blk.assetAlreadyInCustody"),
       onResolve: () => removeAssetsFromList(assetsAlreadyInCustody),
     },
     {
       id: "assets-checked-out",
       condition: assetsAreCheckedOut.length > 0,
       count: assetsAreCheckedOut.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s are" : " is"}`}</strong>{" "}
-          checked out.
-        </>
-      ),
+      message: blockerText("scanner.blk.assetCheckedOut"),
       description: "Note: Checked out assets cannot be assigned custody.",
       onResolve: () => removeAssetsFromList(assetsAreCheckedOut),
     },
@@ -225,12 +205,7 @@ export function buildAssignCustodyBlockers({
       id: "assets-part-of-kit",
       condition: assetsArePartOfKit.length > 0,
       count: assetsArePartOfKit.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s" : ""} `}</strong> are part
-          of a kit.
-        </>
-      ),
+      message: blockerText("scanner.blk.assetPartOfKit"),
       description: "Note: Scan Kit QR to add the full kit",
       onResolve: () => removeAssetsFromList(assetsArePartOfKit),
     },
@@ -238,36 +213,21 @@ export function buildAssignCustodyBlockers({
       id: "kits-in-custody",
       condition: qrIdsOfKitsInCustody.length > 0,
       count: qrIdsOfKitsInCustody.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} kit${count > 1 ? "s are" : " is"} `}</strong>{" "}
-          already <strong>in custody</strong>.
-        </>
-      ),
+      message: blockerText("scanner.blk.kitAlreadyInCustody"),
       onResolve: () => removeItemsFromList(qrIdsOfKitsInCustody),
     },
     {
       id: "kits-with-assets-in-custody",
       condition: qrIdsOfKitsWithAssetsInCustody.length > 0,
       count: qrIdsOfKitsWithAssetsInCustody.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} kit${count > 1 ? "s are" : " is"} `}</strong>{" "}
-          already have assets <strong>in custody</strong>.
-        </>
-      ),
+      message: blockerText("scanner.blk.kitHasAssetsInCustody"),
       onResolve: () => removeItemsFromList(qrIdsOfKitsWithAssetsInCustody),
     },
     {
       id: "kits-checked-out",
       condition: qrIdsOfKitsCheckedOut.length > 0,
       count: qrIdsOfKitsCheckedOut.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} kit${count > 1 ? "s are" : " is"} `}</strong>{" "}
-          checked out.
-        </>
-      ),
+      message: blockerText("scanner.blk.kitCheckedOut"),
       description: "Note: Checked out kits cannot be assigned custody.",
       onResolve: () => removeItemsFromList(qrIdsOfKitsCheckedOut),
     },
@@ -381,12 +341,7 @@ export function buildReleaseCustodyBlockers({
       id: "qty-held-via-kit",
       condition: qtyAssetsHeldViaKitOnly.length > 0,
       count: qtyAssetsHeldViaKitOnly.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s are" : " is"}`}</strong> held
-          through a kit.
-        </>
-      ),
+      message: blockerText("scanner.blk.assetHeldViaKit"),
       description: "Scan the kit's QR to release the whole kit from custody.",
       onResolve: () => removeAssetsFromList(qtyAssetsHeldViaKitOnly),
     },
@@ -394,12 +349,7 @@ export function buildReleaseCustodyBlockers({
       id: "qty-nothing-held",
       condition: qtyAssetsWithNothingHeld.length > 0,
       count: qtyAssetsWithNothingHeld.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s have" : " has"}`}</strong> no
-          units in custody.
-        </>
-      ),
+      message: blockerText("scanner.blk.assetNoUnitsInCustody"),
       description: "There is nothing to release for them.",
       onResolve: () => removeAssetsFromList(qtyAssetsWithNothingHeld),
     },
@@ -407,12 +357,7 @@ export function buildReleaseCustodyBlockers({
       id: "qty-several-holders",
       condition: qtyAssetsWithSeveralHolders.length > 0,
       count: qtyAssetsWithSeveralHolders.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s are" : " is"}`}</strong> held
-          by more than one person.
-        </>
-      ),
+      message: blockerText("scanner.blk.assetSeveralHolders"),
       description:
         "Release these from the asset's custody list, where each holder is listed separately.",
       onResolve: () => removeAssetsFromList(qtyAssetsWithSeveralHolders),
@@ -421,12 +366,7 @@ export function buildReleaseCustodyBlockers({
       id: "assets-not-in-custody",
       condition: assetsNotInCustody.length > 0,
       count: assetsNotInCustody.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s are" : " is"}`}</strong> not
-          in custody.
-        </>
-      ),
+      message: blockerText("scanner.blk.assetNotInCustody"),
       description: "Only assets in custody can be released.",
       onResolve: () => removeAssetsFromList(assetsNotInCustody),
     },
@@ -434,12 +374,7 @@ export function buildReleaseCustodyBlockers({
       id: "assets-part-of-kit",
       condition: assetsArePartOfKit.length > 0,
       count: assetsArePartOfKit.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s" : ""} `}</strong> are part
-          of a kit.
-        </>
-      ),
+      message: blockerText("scanner.blk.assetPartOfKit"),
       description: "Note: Scan Kit QR to release the full kit from custody",
       onResolve: () => removeAssetsFromList(assetsArePartOfKit),
     },
@@ -447,12 +382,7 @@ export function buildReleaseCustodyBlockers({
       id: "kits-not-in-custody",
       condition: qrIdsOfKitsNotInCustody.length > 0,
       count: qrIdsOfKitsNotInCustody.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} kit${count > 1 ? "s are" : " is"} `}</strong> not
-          in custody.
-        </>
-      ),
+      message: blockerText("scanner.blk.kitNotInCustody"),
       description: "Only kits in custody can be released.",
       onResolve: () => removeItemsFromList(qrIdsOfKitsNotInCustody),
     },

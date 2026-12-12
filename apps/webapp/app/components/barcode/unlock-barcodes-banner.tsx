@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { Currency } from "@prisma/client";
 import { BarcodeIcon, CheckCircle2Icon, SparklesIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import type { PriceWithProduct } from "~/components/subscription/prices";
 import { BARCODE_ADDON } from "~/config/addon-copy";
@@ -86,13 +87,16 @@ function UnlockBarcodesModalContent({
   actionFetcher: ReturnType<typeof useFetcher>;
   disabled: boolean;
 }) {
+  const { t } = useTranslation();
   return (
     <AlertDialogContent className="max-w-lg">
       <AlertDialogHeader>
         <div className="mb-2 inline-flex size-10 items-center justify-center rounded-full border-[5px] border-solid border-primary-50 bg-primary-100 text-primary">
           <BarcodeIcon className="size-5" />
         </div>
-        <AlertDialogTitle>Unlock {BARCODE_ADDON.label}</AlertDialogTitle>
+        <AlertDialogTitle>
+          {t("audits.unlock.title", { label: BARCODE_ADDON.label })}
+        </AlertDialogTitle>
         <AlertDialogDescription>
           {BARCODE_ADDON.subtitle}
         </AlertDialogDescription>
@@ -120,7 +124,7 @@ function UnlockBarcodesModalContent({
 
       <AlertDialogCancel asChild>
         <Button type="button" variant="secondary" width="full">
-          Close
+          {t("assets.close")}
         </Button>
       </AlertDialogCancel>
     </AlertDialogContent>
@@ -186,6 +190,7 @@ export function UnlockBarcodesBanner() {
 
 /** Owner-only banner that loads prices and shows the unlock modal */
 function OwnerBarcodesBanner() {
+  const { t } = useTranslation();
   const state = useBarcodeAddonState();
 
   return (
@@ -197,7 +202,7 @@ function OwnerBarcodesBanner() {
       <AlertDialog>
         <AlertDialogTrigger asChild>
           <Button type="button" variant="secondary" className="mt-3">
-            Learn more
+            {t("assets.codes.learnMore")}
           </Button>
         </AlertDialogTrigger>
         <UnlockBarcodesModalContent {...state} />
@@ -221,6 +226,7 @@ function BarcodeModalPricing({
   actionFetcher: ReturnType<typeof useFetcher>;
   disabled: boolean;
 }) {
+  const { t } = useTranslation();
   const [selectedInterval, setSelectedInterval] = useState<"month" | "year">(
     "year"
   );
@@ -263,11 +269,13 @@ function BarcodeModalPricing({
                   : "text-gray-500"
               )}
             >
-              Monthly
+              {t("audits.unlock.monthly")}
             </p>
             <p className="text-lg font-semibold">
               {fmtPrice(monthlyPrice.unit_amount || 0, monthlyPrice.currency)}
-              <span className="text-xs font-normal text-gray-500">/mo</span>
+              <span className="text-xs font-normal text-gray-500">
+                {t("audits.unlock.perMonth")}
+              </span>
             </p>
           </button>
         )}
@@ -284,7 +292,7 @@ function BarcodeModalPricing({
           >
             {yearlyDiscount != null && yearlyDiscount > 0 && (
               <span className="absolute -top-2 rounded-full bg-primary-500 px-2 py-0.5 text-[10px] font-semibold text-white">
-                Save {yearlyDiscount}%
+                {t("audits.unlock.save", { percent: yearlyDiscount })}
               </span>
             )}
             <p
@@ -295,14 +303,16 @@ function BarcodeModalPricing({
                   : "text-gray-500"
               )}
             >
-              Yearly
+              {t("audits.unlock.yearly")}
             </p>
             <p className="text-lg font-semibold">
               {fmtPrice(
                 Math.round((yearlyPrice.unit_amount || 0) / 12),
                 yearlyPrice.currency
               )}
-              <span className="text-xs font-normal text-gray-500">/mo</span>
+              <span className="text-xs font-normal text-gray-500">
+                {t("audits.unlock.perMonth")}
+              </span>
             </p>
           </button>
         )}
@@ -318,10 +328,7 @@ function BarcodeModalPricing({
               className="mt-0.5 shrink-0"
             />
             <span className="text-[13px] text-gray-600">
-              I understand that after the 7-day free trial, my payment method on
-              file will be automatically charged at the regular subscription
-              rate. I can cancel anytime before the trial ends to avoid being
-              charged.
+              {t("audits.unlock.consent")}
             </span>
           </label>
         </div>
@@ -343,7 +350,9 @@ function BarcodeModalPricing({
           >
             <span className="flex items-center gap-2">
               <SparklesIcon className="size-4" />
-              {disabled ? "Enabling..." : "Enable for free for 7 days"}
+              {disabled
+                ? t("audits.unlock.enabling")
+                : t("audits.unlock.enableFree")}
             </span>
           </Button>
         </actionFetcher.Form>
@@ -361,16 +370,18 @@ function BarcodeModalPricing({
             disabled={disabled}
           >
             {disabled
-              ? "Redirecting..."
-              : selectedInterval === "year"
-              ? `Subscribe yearly (${fmtPrice(
-                  selectedPrice.unit_amount || 0,
-                  selectedPrice.currency
-                )}/yr)`
-              : `Subscribe monthly (${fmtPrice(
-                  selectedPrice.unit_amount || 0,
-                  selectedPrice.currency
-                )}/mo)`}
+              ? t("audits.unlock.redirecting")
+              : t(
+                  selectedInterval === "year"
+                    ? "audits.unlock.subscribeYearly"
+                    : "audits.unlock.subscribeMonthly",
+                  {
+                    price: fmtPrice(
+                      selectedPrice.unit_amount || 0,
+                      selectedPrice.currency
+                    ),
+                  }
+                )}
           </Button>
         </actionFetcher.Form>
       )}

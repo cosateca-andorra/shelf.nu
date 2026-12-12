@@ -1,7 +1,9 @@
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
 import { selectedBulkItemsAtom } from "~/atoms/list";
+import { translateMessage } from "~/i18n";
 import { isQuantityTracked } from "~/modules/asset/utils";
 import { AssetQuantitiesSchema } from "~/utils/asset-quantities-schema";
 import { MAX_LIST_ITEMS } from "~/utils/zod";
@@ -21,6 +23,7 @@ export const BulkReleaseCustodySchema = z.object({
 });
 
 export default function BulkReleaseCustodyDialog() {
+  const { t } = useTranslation();
   const zo = useZorm("BulkReleaseCustody", BulkReleaseCustodySchema);
 
   const selectedItems = useAtomValue(selectedBulkItemsAtom);
@@ -32,8 +35,8 @@ export default function BulkReleaseCustodyDialog() {
     <BulkUpdateDialogContent
       ref={zo.ref}
       type="release-custody"
-      title="Release custody of assets"
-      description="Are you sure you want to release custody of all selected assets?"
+      title={t("assets.bulk.releaseTitle")}
+      description={t("assets.bulk.releaseDescription")}
       actionUrl="/api/assets/bulk-release-custody"
       arrayFieldId="assetIds"
     >
@@ -43,15 +46,17 @@ export default function BulkReleaseCustodyDialog() {
             <div className="mb-4">
               <WarningBox>
                 <span>
-                  {quantityTrackedCount} quantity-tracked asset(s) in your
-                  selection will be skipped. Quantity-tracked assets must have
-                  custody released individually.
+                  {t("assets.bulkDialogs.release.skip", {
+                    count: quantityTrackedCount,
+                  })}
                 </span>
               </WarningBox>
             </div>
           ) : null}
           {fetcherError ? (
-            <p className="mb-2 text-sm text-error-500">{fetcherError}</p>
+            <p className="mb-2 text-sm text-error-500">
+              {translateMessage(t, fetcherError)}
+            </p>
           ) : null}
 
           <div className="flex gap-3">
@@ -62,7 +67,7 @@ export default function BulkReleaseCustodyDialog() {
               disabled={disabled}
               onClick={handleCloseDialog}
             >
-              Cancel
+              {t("assets.cancel")}
             </Button>
             <Button
               type="submit"
@@ -70,7 +75,7 @@ export default function BulkReleaseCustodyDialog() {
               width="full"
               disabled={disabled}
             >
-              Confirm
+              {t("assets.confirm")}
             </Button>
           </div>
         </div>

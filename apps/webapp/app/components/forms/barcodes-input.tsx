@@ -14,6 +14,7 @@ import {
   PopoverPortal,
   PopoverContent,
 } from "@radix-ui/react-popover";
+import { useTranslation } from "react-i18next";
 import { useActionData } from "react-router";
 import { ChevronRight, HelpIcon } from "~/components/icons/library";
 import { useViewportHeight } from "~/hooks/use-viewport-height";
@@ -121,6 +122,7 @@ const BarcodesInput = forwardRef<BarcodesInputRef, BarcodesInputProps>(
     },
     ref
   ) {
+    const { t } = useTranslation();
     const [barcodes, setBarcodes] = useState<BarcodeInputWithKey[]>(() =>
       incomingBarcodes.map((b) => ({ ...b, clientKey: makeBarcodeKey(b.id) }))
     );
@@ -259,7 +261,9 @@ const BarcodesInput = forwardRef<BarcodesInputRef, BarcodesInputProps>(
     return (
       <div className={tw("w-full", className)} style={style}>
         <div className=" border-t py-5 md:hidden">
-          <h2 className="mb-1 text-[18px] font-semibold">Barcodes</h2>
+          <h2 className="mb-1 text-[18px] font-semibold">
+            {t("shared.forms.barcodes")}
+          </h2>
         </div>
         {barcodes.map((barcode, i) => {
           // Show server errors first (unless cleared), then client-side validation errors
@@ -280,7 +284,7 @@ const BarcodesInput = forwardRef<BarcodesInputRef, BarcodesInputProps>(
                     <PopoverTrigger asChild>
                       <div className="w-full">
                         <p className="inner-label mb-[6px] font-medium text-gray-700 lg:hidden">
-                          Select barcode type
+                          {t("shared.forms.selectBarcodeType")}
                         </p>
                         <Button
                           type="button"
@@ -292,7 +296,7 @@ const BarcodesInput = forwardRef<BarcodesInputRef, BarcodesInputProps>(
                           <span className="ml-2 text-text-md">
                             {BARCODE_TYPE_OPTIONS.find(
                               (opt) => opt.value === barcode.type
-                            )?.label || "Select barcode type"}
+                            )?.label || t("shared.forms.selectBarcodeType")}
                           </span>
                           <BarcodeTypeTooltip type={barcode.type} />
                         </Button>
@@ -354,12 +358,12 @@ const BarcodesInput = forwardRef<BarcodesInputRef, BarcodesInputProps>(
                 {/* Barcode Value Input */}
                 <div className="w-full md:w-auto md:flex-[2]">
                   <Input
-                    label="Barcode Value"
+                    label={t("shared.forms.barcodeValue")}
                     hideLabel
                     disabled={disabled}
                     name={valueName(i)}
                     value={barcode.value}
-                    placeholder="Enter barcode value"
+                    placeholder={t("shared.forms.barcodeValuePlaceholder")}
                     onChange={(e) => {
                       barcodes[i].value = normalizeBarcodeValue(
                         barcodes[i].type,
@@ -408,11 +412,13 @@ const BarcodesInput = forwardRef<BarcodesInputRef, BarcodesInputProps>(
             ]);
           }}
         >
-          {barcodes.length === 0 ? "Add barcode" : "Add another barcode"}
+          {barcodes.length === 0
+            ? t("shared.forms.addBarcode")
+            : t("shared.forms.addAnotherBarcode")}
         </Button>
         {atBarcodeLimit ? (
           <p id={limitHintId} className="text-sm text-gray-600">
-            An item can have up to {MAX_BARCODES_PER_ITEM} barcodes.
+            {t("shared.forms.barcodeLimit", { max: MAX_BARCODES_PER_ITEM })}
           </p>
         ) : null}
         {listError ? (

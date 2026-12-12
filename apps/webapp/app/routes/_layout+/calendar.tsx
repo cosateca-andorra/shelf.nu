@@ -10,6 +10,7 @@ import luxonPlugin from "@fullcalendar/luxon3";
 import FullCalendar from "@fullcalendar/react";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import { type BookingStatus, type Tag } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
 import { data, Link, useLoaderData } from "react-router";
 import { ClientOnly } from "remix-utils/client-only";
@@ -32,6 +33,7 @@ import { useDateFormatter } from "~/hooks/use-date-formatter";
 import { useDisabled } from "~/hooks/use-disabled";
 import { hasGetAllValue } from "~/hooks/use-model-filters";
 import { useViewportHeight } from "~/hooks/use-viewport-height";
+import { getT } from "~/i18n.server";
 import { getBookingsForCalendar } from "~/modules/booking/service.server";
 import { redirectFromStalePendingApprovalFilter } from "~/modules/booking/stale-pending-filter.server";
 import { getMemberCalendarFeedUrl } from "~/modules/calendar-subscription/service.server";
@@ -62,14 +64,19 @@ import {
   PermissionEntity,
 } from "~/utils/permissions/permission.data";
 import { requirePermission } from "~/utils/roles.server";
-import { bookingsSearchFieldTooltipText } from "./bookings._index";
 
 export function links() {
   return [{ rel: "stylesheet", href: calendarStyles }];
 }
 
+/** The breadcrumb for the calendar page. */
+function CalendarBreadcrumb() {
+  const { t } = useTranslation();
+  return <Link to="/calendar">{t("bookings.calendar.title")}</Link>;
+}
+
 export const handle = {
-  breadcrumb: () => <Link to="/calendar">Calendar</Link>,
+  breadcrumb: () => <CalendarBreadcrumb />,
 };
 
 /** One folded BookingAsset pivot slice on a collapsed availability bar.
@@ -126,6 +133,7 @@ export type CalendarExtendedProps = {
 
 // Loader Function to Return Bookings Data
 export const loader = async ({ request, context }: LoaderFunctionArgs) => {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -141,16 +149,15 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
     if (isPersonalOrg(currentOrganization)) {
       throw new ShelfError({
         cause: null,
-        title: "Not allowed",
-        message:
-          "You cannot use bookings in a personal workspaces. Please create a Team workspace to create bookings.",
+        title: t("bookings.list.notAllowedTitle"),
+        message: t("bookings.list.personalWorkspace"),
         label: "Booking",
         shouldBeCaptured: false,
       });
     }
 
     const header = {
-      title: `Calendar`,
+      title: t("bookings.calendar.title"),
     };
 
     const searchParams = getCurrentSearchParams(request);
@@ -228,8 +235,8 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
       userId,
       calendarFeedUrl,
       searchFieldTooltip: {
-        title: "Search your bookings",
-        text: parseMarkdownToReact(bookingsSearchFieldTooltipText),
+        title: t("bookings.list.searchTooltipTitle"),
+        text: parseMarkdownToReact(t("bookings.list.searchTooltipText")),
       },
     });
   } catch (cause) {
@@ -243,6 +250,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 
 // Calendar Component
 export default function Calendar() {
+  const { t } = useTranslation();
   const { isMd } = useViewportHeight();
   const { prefs } = useDateFormatter();
   // Drive FullCalendar's clock (12h vs 24h) from the user's time-format pref.
@@ -319,8 +327,11 @@ export default function Calendar() {
       <Header hidePageDescription>
         <CreateBookingDialog
           trigger={
-            <Button type="button" aria-label="new booking">
-              New booking
+            <Button
+              type="button"
+              aria-label={t("bookings.list.newBookingAria")}
+            >
+              {t("bookings.calendar.newBooking")}
             </Button>
           }
         />
@@ -352,9 +363,12 @@ export default function Calendar() {
             {isMd ? (
               <ViewButtonGroup
                 views={[
-                  { label: "Month", value: "dayGridMonth" },
-                  { label: "Week", value: "timeGridWeek" },
-                  { label: "Day", value: "timeGridDay" },
+                  {
+                    label: t("bookings.calendar.month"),
+                    value: "dayGridMonth",
+                  },
+                  { label: t("bookings.calendar.week"), value: "timeGridWeek" },
+                  { label: t("bookings.calendar.day"), value: "timeGridDay" },
                 ]}
                 currentView={calendarView}
                 onViewChange={handleViewChange}
@@ -368,7 +382,7 @@ export default function Calendar() {
               className="ml-3"
               onClick={() => setSubscribeOpen(true)}
             >
-              Subscribe
+              {t("bookings.calendar.subscribe")}
             </Button>
           </div>
         </div>

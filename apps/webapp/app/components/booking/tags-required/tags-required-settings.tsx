@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { useZorm } from "react-zorm";
 import z from "zod";
@@ -21,6 +22,7 @@ export function TagsRequiredSettings({
   header: { title: string; subHeading?: string };
   defaultValue: boolean;
 }) {
+  const { t } = useTranslation();
   const fetcher = useFetcher();
   const disabled = useDisabled();
   const zo = useZorm("TagsRequiredForm", TagsRequiredSettingsSchema);
@@ -38,13 +40,8 @@ export function TagsRequiredSettings({
           onChange={(e) => void fetcher.submit(e.currentTarget)}
         >
           <FormRow
-            rowLabel="Require tags for bookings"
-            subHeading={
-              <div>
-                When enabled, users must add at least one tag to their bookings.
-                This helps with categorization and organization of bookings.
-              </div>
-            }
+            rowLabel={t("bookings.settings.tags.label")}
+            subHeading={<div>{t("bookings.settings.tags.help")}</div>}
             className="border-b-0 pb-[10px] pt-0"
           >
             <div className="flex flex-col items-center gap-2">
@@ -52,13 +49,13 @@ export function TagsRequiredSettings({
                 name={zo.fields.tagsRequired()}
                 disabled={disabled}
                 defaultChecked={defaultValue}
-                title="Require tags for bookings"
+                title={t("bookings.settings.tags.label")}
               />
               <label
                 htmlFor={`tagsRequired-${zo.fields.tagsRequired()}`}
                 className=" hidden text-gray-500"
               >
-                Require tags for bookings
+                {t("bookings.settings.tags.label")}
               </label>
             </div>
           </FormRow>

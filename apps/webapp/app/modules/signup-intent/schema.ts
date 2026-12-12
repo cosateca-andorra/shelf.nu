@@ -19,6 +19,7 @@
  * @see {@link file://./../../routes/_welcome+/onboarding.tsx} — consumes it
  * @see {@link file://./../../routes/_welcome+/select-plan.tsx} — reads the plan part back
  */
+import type { TFunction } from "i18next";
 import { z } from "zod";
 
 /** Plans a signup link may ask for. Anything else is ignored. */
@@ -188,16 +189,19 @@ export function planIntentSearchParams(
 export function signupIntentNotice({
   intent,
   freeTrialDays,
+  t,
 }: {
   intent: SignupIntent | null | undefined;
   freeTrialDays: number;
+  /** The translation function from `useTranslation()`. */
+  t: TFunction;
 }): string | null {
   if (!hasTeamPlanIntent(intent)) {
     return null;
   }
   return intent.trial
-    ? `You're starting a Team trial. ${freeTrialDays} days, no credit card.`
-    : "You're signing up for the Team plan.";
+    ? t("auth.join.teamTrial", { days: freeTrialDays })
+    : t("auth.join.teamPlan");
 }
 
 /**

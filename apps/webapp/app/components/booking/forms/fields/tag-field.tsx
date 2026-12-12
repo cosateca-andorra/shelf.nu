@@ -1,8 +1,10 @@
 import type { Tag } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import FormRow from "~/components/forms/form-row";
 import MultiSelect from "~/components/multi-select/multi-select";
 import { tw } from "~/utils/tw";
+import { translateBookingValidation } from "../validation-messages";
 
 type TagFieldProps = {
   className?: string;
@@ -26,14 +28,15 @@ export default function TagField({
     value: tag.id,
   }));
 
+  const { t } = useTranslation();
   return (
     <FormRow
-      rowLabel="Tags"
+      rowLabel={t("bookings.form.tags")}
       className={tw("mobile-styling-only border-b-0 p-0", className)}
     >
       <MultiSelect
         className="w-full"
-        label="Tags"
+        label={t("bookings.form.tags")}
         items={tagsSuggestions}
         defaultSelected={existingTags.map((tag) => ({
           label: tag.name,
@@ -44,7 +47,7 @@ export default function TagField({
         name="tags"
         disabled={disabled}
         required={required}
-        error={error}
+        error={error ? translateBookingValidation(t, error) : error}
       />
     </FormRow>
   );

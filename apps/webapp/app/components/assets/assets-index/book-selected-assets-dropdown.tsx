@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useAtomValue } from "jotai";
 import { ChevronRightIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useHydrated } from "remix-utils/use-hydrated";
 import { selectedBulkItemsAtom } from "~/atoms/list";
 import { BulkUpdateDialogTrigger } from "~/components/bulk-update-dialog/bulk-update-dialog";
@@ -17,6 +18,7 @@ import { useCanTakeAssetsOutOfService } from "~/hooks/use-can-take-assets-out-of
 import { useControlledDropdownMenu } from "~/hooks/use-controlled-dropdown-menu";
 import { useCurrentOrganization } from "~/hooks/use-current-organization";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
+import { translateMessage } from "~/i18n";
 import { isSelectingAllItems } from "~/utils/list";
 import { isPersonalOrg } from "~/utils/organization";
 import {
@@ -30,13 +32,15 @@ import { resolveBookSelectedDisabledReason } from "./book-selected-disabled-reas
 import CreateBookingForSelectedAssetsDialog from "./create-booking-for-selected-assets-dialog";
 
 export default function BookSelectedAssetsDropdown() {
+  const { t } = useTranslation();
   const isHydrated = useHydrated();
 
   if (!isHydrated) {
     return (
       <Button type="button" variant="secondary">
         <span className="flex items-center gap-2">
-          Book <ChevronRightIcon className="chev size-4" />
+          {t("assets.bookSelected.book")}{" "}
+          <ChevronRightIcon className="chev size-4" />
         </span>
       </Button>
     );
@@ -46,6 +50,7 @@ export default function BookSelectedAssetsDropdown() {
 }
 
 function ConditionalActionsDropdown() {
+  const { t } = useTranslation();
   const {
     ref: dropdownRef,
     onOpenChange,
@@ -59,20 +64,24 @@ function ConditionalActionsDropdown() {
   const canPutBack = useCanTakeAssetsOutOfService();
 
   const allSelected = isSelectingAllItems(selectedAssets);
-  const buttonTitle = `Book selection ${
-    !selectedAssets.length
+  const buttonTitle = t("assets.bookSelected.buttonTitle", {
+    suffix: !selectedAssets.length
       ? ""
       : allSelected
-      ? "(All)"
-      : `(${selectedAssets.length})`
-  }`;
+      ? t("assets.bookSelected.all")
+      : `(${selectedAssets.length})`,
+  });
 
   // Disabled under "select all" too: neither action expands it, see
   // `resolveBookSelectedDisabledReason`.
-  const disabledReason = useMemo(
-    () => resolveBookSelectedDisabledReason({ selectedAssets, canPutBack }),
-    [selectedAssets, canPutBack]
-  );
+  const disabledReason = useMemo(() => {
+    const result = resolveBookSelectedDisabledReason({
+      selectedAssets,
+      canPutBack,
+    });
+    // The reasons are English sentences; the catalog translates them.
+    return result ? { reason: translateMessage(t, result.reason) } : false;
+  }, [selectedAssets, canPutBack, t]);
 
   function closeMenu() {
     setOpen(false);
@@ -156,7 +165,7 @@ function ConditionalActionsDropdown() {
               <DropdownMenuItem className="py-1 lg:p-0">
                 <BulkUpdateDialogTrigger
                   type="bookings"
-                  label="Create new booking"
+                  label={t("assets.bookSelected.createNew")}
                   onClick={closeMenu}
                   disabled={disabledReason}
                 />
@@ -172,7 +181,7 @@ function ConditionalActionsDropdown() {
               <DropdownMenuItem className="py-1 lg:p-0">
                 <BulkUpdateDialogTrigger
                   type="booking-exist"
-                  label="Add to existing"
+                  label={t("assets.bookSelected.addToExisting")}
                   onClick={closeMenu}
                   disabled={disabledReason}
                 />

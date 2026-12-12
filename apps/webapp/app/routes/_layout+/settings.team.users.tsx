@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import type { InviteStatuses } from "@prisma/client";
+import { Trans, useTranslation } from "react-i18next";
 import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
@@ -22,6 +23,7 @@ import { Td, Th } from "~/components/table";
 import { SSOUserBadge } from "~/components/user/sso-user-badge";
 import { TeamUsersActionsDropdown } from "~/components/workspace/users-actions-dropdown";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
+import { getT } from "~/i18n.server";
 import type { TeamMembersWithUserOrInvite } from "~/modules/settings/service.server";
 import { getPaginatedAndFilterableSettingUsers } from "~/modules/settings/service.server";
 import type { RouteHandleWithName } from "~/modules/types";
@@ -40,6 +42,7 @@ import { requirePermission } from "~/utils/roles.server";
 import { tw } from "~/utils/tw";
 
 export async function loader({ request, context }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -75,7 +78,7 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
       });
 
     const header: HeaderData = {
-      title: `Settings - ${organization.name}`,
+      title: t("settings.users.headerTitle", { name: organization.name }),
     };
 
     const modelName = {
@@ -94,10 +97,10 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
       modelName,
       hasActiveFilters,
       organization,
-      searchFieldLabel: "Search by name or email",
+      searchFieldLabel: t("settings.users.searchLabel"),
       searchFieldTooltip: {
-        title: "Search team members",
-        text: "Search team members by first name, last name, or email address.",
+        title: t("settings.users.searchTipTitle"),
+        text: t("settings.users.searchTipText"),
       },
     };
   } catch (cause) {
@@ -131,10 +134,15 @@ export async function action({ context, request }: ActionFunctionArgs) {
 
 export const handle = {
   name: "settings.team.users",
-  breadcrumb: () => <Link to="/settings/team">Team</Link>,
+  breadcrumb: () => (
+    <Link to="/settings/team">
+      <Trans i18nKey="settings.team.title" />
+    </Link>
+  ),
 };
 
 export default function UserTeamSetting() {
+  const { t } = useTranslation();
   /**
    * We have 4 cases when we should render index:
    * 1. When we are on the index route
@@ -164,12 +172,14 @@ export default function UserTeamSetting() {
       <ContextualModal />
 
       <p className="mb-6 text-xs text-gray-600">
-        Users by default have a mail registered in shelf and can get reminders,
-        log in or perform other actions. Read more about our{" "}
-        <Link to={ROLES_HELP_URL} target="_blank" className="underline">
-          permissions here
-        </Link>
-        .
+        <Trans
+          i18nKey="settings.users.intro"
+          components={{
+            anchor: (
+              <Link to={ROLES_HELP_URL} target="_blank" className="underline" />
+            ),
+          }}
+        />
       </p>
 
       <ListContentWrapper>
@@ -189,7 +199,9 @@ export default function UserTeamSetting() {
                 <InviteUserDialog
                   trigger={
                     <Button type="button" variant="primary">
-                      <span className="whitespace-nowrap">Invite a user</span>
+                      <span className="whitespace-nowrap">
+                        {t("settings.users.invite")}
+                      </span>
                     </Button>
                   }
                 />
@@ -201,21 +213,21 @@ export default function UserTeamSetting() {
         <List
           className="overflow-x-visible md:overflow-x-auto"
           customEmptyStateContent={{
-            title: "No team members yet",
-            text: "Invite team members to collaborate on asset management within your workspace.",
+            title: t("settings.users.emptyTitle"),
+            text: t("settings.users.emptyText"),
           }}
           ItemComponent={UserRow}
           headerChildren={
             <>
               <Th>
                 <div className="flex items-center gap-1 [&_svg]:size-[15px]">
-                  Custodies{" "}
-                  <InfoTooltip content="Custodies count includes only direct asset custodies and doesn't count any assets assigned via bookings." />
+                  {t("settings.users.custodies")}{" "}
+                  <InfoTooltip content={t("settings.users.custodiesTip")} />
                 </div>
               </Th>
-              <Th>Role</Th>
-              <Th>Status</Th>
-              <Th>Actions</Th>
+              <Th>{t("settings.users.role")}</Th>
+              <Th>{t("settings.users.status")}</Th>
+              <Th>{t("settings.users.actionsHeader")}</Th>
             </>
           }
         />
@@ -271,6 +283,7 @@ function UserRow({ item }: { item: TeamMembersWithUserOrInvite }) {
 }
 
 const InviteStatusBadge = ({ status }: { status: InviteStatuses }) => {
+  const { t } = useTranslation();
   const colorClasses = useMemo(() => {
     switch (status) {
       case "PENDING":
@@ -291,7 +304,9 @@ const InviteStatusBadge = ({ status }: { status: InviteStatuses }) => {
         colorClasses
       )}
     >
-      <span>{status}</span>
+      <span>
+        {t(`settings.users.status${status}`, { defaultValue: status })}
+      </span>
     </span>
   );
 };
@@ -304,7 +319,7 @@ const TeamMemberDetails = ({
   <div className="flex justify-between gap-3 p-4 md:justify-normal md:px-6">
     <div className="flex items-center gap-3">
       <div className="flex size-12 shrink-0 items-center justify-center">
-        <img src={details.img} alt="custodian" className="size-10 rounded" />
+        <img src={details.img} alt="" className="size-10 rounded" />
       </div>
       <div className="min-w-[130px]">
         <span className="word-break mb-1 block font-medium">

@@ -11,11 +11,13 @@
  * @see {@link file://./../../modules/audit/asset-audit-history.server.ts}
  */
 import { auditAssetStatusLabel } from "@shelf/labels";
+import { Trans, useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { AuditAssetStatusBadge } from "~/components/audit/audit-asset-status-badge";
 import { AuditStatusBadge } from "~/components/audit/audit-status-badge";
 import { Button } from "~/components/shared/button";
 import { DateS } from "~/components/shared/date";
+import { translateMessage } from "~/i18n";
 import type { AssetAuditHistoryItem } from "~/modules/audit/asset-audit-history.server";
 
 /**
@@ -38,20 +40,23 @@ function RowWhen({
   item: AuditHistoryListItem;
   section: "recent" | "upcoming";
 }) {
+  const { t } = useTranslation();
   if (section === "recent") {
     return item.completedAt ? (
-      <>
-        Completed <DateS date={item.completedAt} />
-      </>
+      <Trans
+        i18nKey="audits.history.completed"
+        components={{ date: <DateS date={item.completedAt} /> }}
+      />
     ) : null;
   }
-  if (item.status === "ACTIVE") return <>In progress</>;
+  if (item.status === "ACTIVE") return <>{t("audits.history.inProgress")}</>;
   return item.dueDate ? (
-    <>
-      Due <DateS date={item.dueDate} />
-    </>
+    <Trans
+      i18nKey="audits.history.due"
+      components={{ date: <DateS date={item.dueDate} /> }}
+    />
   ) : (
-    <>Scheduled</>
+    <>{t("audits.history.scheduled")}</>
   );
 }
 
@@ -107,10 +112,11 @@ function Section({
   items: AuditHistoryListItem[];
   section: "recent" | "upcoming";
 }) {
+  const { t } = useTranslation();
   return (
     <section className="flex flex-col gap-2">
       <h4 className="text-xs font-medium uppercase tracking-wide text-gray-500">
-        {title}
+        {translateMessage(t, title)}
       </h4>
       <ul className="flex flex-col gap-2">
         {items.map((item) => (
@@ -137,7 +143,7 @@ export function AssetAuditHistoryList({
   assetId,
   recent,
   upcoming,
-  recentTitle = "Recent",
+  recentTitle,
   showViewAll = false,
 }: {
   assetId: string;
@@ -146,6 +152,7 @@ export function AssetAuditHistoryList({
   recentTitle?: string;
   showViewAll?: boolean;
 }) {
+  const { t } = useTranslation();
   if (recent.length === 0 && upcoming.length === 0 && !showViewAll) {
     return null;
   }
@@ -153,17 +160,25 @@ export function AssetAuditHistoryList({
   return (
     <div className="flex flex-col gap-3">
       {recent.length > 0 ? (
-        <Section title={recentTitle} items={recent} section="recent" />
+        <Section
+          title={recentTitle ?? t("audits.history.recent")}
+          items={recent}
+          section="recent"
+        />
       ) : null}
       {recent.length > 0 && upcoming.length > 0 ? (
         <hr className="border-gray-200" />
       ) : null}
       {upcoming.length > 0 ? (
-        <Section title="Upcoming" items={upcoming} section="upcoming" />
+        <Section
+          title={t("audits.history.upcoming")}
+          items={upcoming}
+          section="upcoming"
+        />
       ) : null}
       <div>
         <Button to={`/audits?assetId=${assetId}`} variant="secondary" size="xs">
-          View all audits
+          {t("audits.history.viewAll")}
         </Button>
       </div>
     </div>

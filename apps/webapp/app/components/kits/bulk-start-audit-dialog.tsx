@@ -21,6 +21,7 @@ import {
 import { useAtomValue } from "jotai";
 import { InfoIcon } from "lucide-react";
 import { DateTime } from "luxon";
+import { Trans, useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
@@ -57,7 +58,7 @@ export const KitsBulkStartAuditSchema = BaseAuditSchema.extend({
     return parsed.isValid && parsed > DateTime.now();
   },
   {
-    message: "Due date must be in the future",
+    message: "kits.audit.dueFuture",
     path: ["dueDate"],
   }
 );
@@ -91,22 +92,18 @@ function SelectedKitsSummary({
   kits: ListItemData[];
   search: string | null;
 }) {
-  const plural = count === 1 ? "" : "s";
+  const { t } = useTranslation();
+  const components = { b: <span className="font-medium" /> };
 
   if (allSelected) {
     return (
       <p className="text-sm text-gray-700">
-        Auditing assets in{" "}
-        <span className="font-medium">
-          all {count} kit{plural}
-        </span>
-        {search ? (
-          <>
-            {" "}
-            matching <span className="font-medium">“{search}”</span>
-          </>
-        ) : null}
-        .
+        <Trans
+          i18nKey={search ? "kits.audit.allSearch" : "kits.audit.all"}
+          count={count}
+          values={{ search }}
+          components={components}
+        />
       </p>
     );
   }
@@ -114,11 +111,11 @@ function SelectedKitsSummary({
   return (
     <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-700">
       <span>
-        Auditing assets in{" "}
-        <span className="font-medium">
-          {count} kit{plural}
-        </span>
-        .
+        <Trans
+          i18nKey="kits.audit.some"
+          count={count}
+          components={components}
+        />
       </span>
       <Popover>
         <PopoverTrigger asChild>
@@ -127,7 +124,7 @@ function SelectedKitsSummary({
             variant="link"
             className="h-auto p-0 text-sm font-medium"
           >
-            View list
+            {t("kits.audit.viewList")}
           </Button>
         </PopoverTrigger>
         <PopoverPortal>
@@ -136,7 +133,7 @@ function SelectedKitsSummary({
             className="z-[999999] mt-2 max-h-[300px] w-[260px] overflow-y-auto rounded-md border border-gray-200 bg-white shadow-md"
           >
             <p className="border-b border-gray-100 px-3 py-2 text-xs font-medium text-gray-500">
-              Selected kits ({count})
+              {t("kits.audit.selectedKits", { count })}
             </p>
             <ul className="py-1">
               {kits.map((kit) => {
@@ -152,10 +149,10 @@ function SelectedKitsSummary({
                       className="truncate text-gray-700"
                       title={kit.name ?? undefined}
                     >
-                      {kit.name || "Untitled kit"}
+                      {kit.name || t("kits.audit.untitledKit")}
                     </span>
                     <span className="shrink-0 text-xs tabular-nums text-gray-500">
-                      {assetCount} asset{assetCount === 1 ? "" : "s"}
+                      {t("kits.audit.assets", { count: assetCount })}
                     </span>
                   </li>
                 );
@@ -173,6 +170,7 @@ function SelectedKitsSummary({
  * The audit covers the union of all assets in the selected kits.
  */
 export default function KitsBulkStartAuditDialog() {
+  const { t } = useTranslation();
   const { totalItems } = useLoaderData<IndexResponse>();
   const selectedItems = useAtomValue(selectedBulkItemsAtom);
   const selectedCount = useAtomValue(selectedBulkItemsCountAtom);
@@ -200,8 +198,8 @@ export default function KitsBulkStartAuditDialog() {
       ref={zo.ref}
       type="start-audit"
       className="md:w-[800px]"
-      title="Start an audit"
-      description="Set up an audit for the assets in the kits you selected."
+      title={t("kits.audit.title")}
+      description={t("kits.audit.description")}
       actionUrl="/api/audits/start"
       arrayFieldId="kitIds"
       formClassName="px-0"
@@ -222,10 +220,7 @@ export default function KitsBulkStartAuditDialog() {
                 selected kit(s) at creation time. */}
             <div className="flex items-start gap-2 rounded-md border border-gray-200 bg-gray-50 p-3 text-sm text-gray-600">
               <InfoIcon className="mt-0.5 size-4 shrink-0 text-gray-400" />
-              <p>
-                The audit will include every asset currently in the selected kit
-                {displayCount === 1 ? "" : "s"}.
-              </p>
+              <p>{t("kits.audit.scope", { count: displayCount })}</p>
             </div>
           </div>
           <StartAuditDialogContent

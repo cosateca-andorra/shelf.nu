@@ -29,6 +29,7 @@ import {
   PopoverTrigger,
 } from "@radix-ui/react-popover";
 import { CheckIcon, ChevronDownIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import When from "~/components/when/when";
 import { handleActivationKeyPress } from "~/utils/keyboard";
 import { tw } from "~/utils/tw";
@@ -84,6 +85,9 @@ export function EnumPreferenceSelect<T extends string>({
   id,
   disabled = false,
 }: EnumPreferenceSelectProps<T>) {
+  const { t } = useTranslation();
+  /** Option text is a translation key; plain text passes through unchanged. */
+  const tr = (text: string) => t(text, { defaultValue: text });
   const triggerRef = useRef<HTMLButtonElement>(null);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -117,10 +121,10 @@ export function EnumPreferenceSelect<T extends string>({
         >
           <span className="flex min-w-0 flex-1 flex-col">
             <span className="truncate text-sm font-medium text-gray-900">
-              {selectedOption.label}
+              {tr(selectedOption.label)}
             </span>
             <span className="truncate text-xs text-gray-500">
-              {selectedOption.description}
+              {tr(selectedOption.description)}
             </span>
           </span>
           <ChevronDownIcon className="size-4 shrink-0 text-gray-500" />
@@ -133,7 +137,7 @@ export function EnumPreferenceSelect<T extends string>({
           side="bottom"
           style={{ width: triggerRef?.current?.clientWidth }}
           role="listbox"
-          aria-label={ariaLabel}
+          aria-label={tr(ariaLabel)}
         >
           {options.map((option) => {
             const isSelected = selectedOption.value === option.value;
@@ -151,10 +155,10 @@ export function EnumPreferenceSelect<T extends string>({
               >
                 <div className="flex min-w-0 flex-1 flex-col">
                   <span className="text-sm font-medium text-gray-900">
-                    {option.label}
+                    {tr(option.label)}
                   </span>
                   <span className="text-xs text-gray-500">
-                    {option.description}
+                    {tr(option.description)}
                   </span>
                 </div>
                 <When truthy={isSelected}>

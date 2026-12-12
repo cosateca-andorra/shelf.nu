@@ -19,6 +19,7 @@ import {
   PopoverTrigger,
 } from "@radix-ui/react-popover";
 import { Search } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { CheckIcon, ChevronRight } from "~/components/icons/library";
 import { tw } from "~/utils/tw";
 
@@ -46,9 +47,9 @@ export type SearchableSelectProps = {
   options: ReadonlyArray<SearchableSelectOption>;
   /** Shows the search box. Defaults to true. */
   searchable?: boolean;
-  /** Placeholder of the search box. Defaults to "Search...". */
+  /** Placeholder of the search box. Defaults to the translated "Search...". */
   searchPlaceholder?: string;
-  /** Text shown when the search matches nothing. Defaults to "No results". */
+  /** Text shown when the search matches nothing. Defaults to the translated "No results". */
   emptyMessage?: string;
   /** Error text rendered under the trigger, linked by `aria-describedby`. */
   error?: string;
@@ -115,11 +116,12 @@ export function SearchableSelect({
   defaultValue,
   options,
   searchable = true,
-  searchPlaceholder = "Search...",
-  emptyMessage = "No results",
+  searchPlaceholder,
+  emptyMessage,
   error,
   onChange,
 }: SearchableSelectProps) {
+  const { t } = useTranslation();
   const [{ open, query, activeIndex }, dispatch] = useReducer(
     selectReducer,
     CLOSED_SELECT
@@ -245,7 +247,9 @@ export function SearchableSelect({
                   aria-controls={listId}
                   aria-autocomplete="list"
                   aria-activedescendant={activeOptionId}
-                  placeholder={searchPlaceholder}
+                  placeholder={
+                    searchPlaceholder ?? t("shared.searchableSelect.search")
+                  }
                   className="w-full border-0 px-4 py-2 pl-2 text-[14px] focus:border-0 focus:ring-0"
                   value={query}
                   onChange={(event) =>
@@ -295,7 +299,7 @@ export function SearchableSelect({
               })}
               {visible.length === 0 ? (
                 <div className="px-4 py-2 text-[14px] text-gray-500">
-                  {emptyMessage}
+                  {emptyMessage ?? t("shared.searchableSelect.noResults")}
                 </div>
               ) : null}
             </div>

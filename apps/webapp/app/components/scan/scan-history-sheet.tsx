@@ -10,6 +10,7 @@
  * @see {@link file://./scan-history-state.ts} The page state
  */
 import { useEffect, useReducer, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { Badge } from "~/components/shared/badge";
 import { Button } from "~/components/shared/button";
@@ -23,6 +24,7 @@ import {
   SheetTrigger,
 } from "~/components/shared/sheet";
 import { Spinner } from "~/components/shared/spinner";
+import { translateMessage } from "~/i18n";
 import type {
   ScanHistoryPage,
   ScanHistoryRow,
@@ -35,6 +37,7 @@ import {
   INITIAL_SCAN_HISTORY_STATE,
   scanHistoryReducer,
 } from "./scan-history-state";
+import { translateScanLabel } from "./translate-scan-label";
 
 /** What the endpoint answers: a page, or an error. */
 type ScanHistoryResponse =
@@ -63,6 +66,7 @@ export function ScanHistoryButton({
   target: ScanTarget;
   itemName: string;
 }) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [state, dispatch] = useReducer(
     scanHistoryReducer,
@@ -125,18 +129,18 @@ export function ScanHistoryButton({
           `onOpenChange`, which requests the first page. */}
       <SheetTrigger asChild>
         <Button type="button" variant="secondary" className="w-full">
-          View all scans
+          {t("locations.scanHistory.viewAll")}
         </Button>
       </SheetTrigger>
       <SheetContent className="w-full overflow-y-auto bg-white sm:max-w-md">
         <SheetHeader>
-          <SheetTitle>Scan history</SheetTitle>
+          <SheetTitle>{t("locations.scanHistory.title")}</SheetTitle>
           <SheetDescription>{itemName}</SheetDescription>
         </SheetHeader>
 
         {state.phase === "loaded" && state.rows.length === 0 ? (
           <p className="py-6 text-center text-sm text-gray-600">
-            Not scanned yet
+            {t("locations.scanHistory.empty")}
           </p>
         ) : null}
         {/* Only a list with rows: an empty one is announced as "list, 0
@@ -153,20 +157,22 @@ export function ScanHistoryButton({
           {state.phase === "loading" ? (
             <div role="status">
               <Spinner />
-              <span className="sr-only">Loading</span>
+              <span className="sr-only">
+                {t("locations.scanHistory.loading")}
+              </span>
             </div>
           ) : null}
           {state.phase === "failed" ? (
             <>
               <p role="alert" className="text-sm text-error-600">
-                {state.errorMessage}
+                {translateMessage(t, state.errorMessage ?? "")}
               </p>
               <Button
                 type="button"
                 variant="secondary"
                 onClick={() => requestPage(state.pendingCursor)}
               >
-                Try again
+                {t("locations.scanHistory.retry")}
               </Button>
             </>
           ) : null}
@@ -176,7 +182,7 @@ export function ScanHistoryButton({
               variant="secondary"
               onClick={() => requestPage(state.nextCursor)}
             >
-              Load more
+              {t("locations.scanHistory.loadMore")}
             </Button>
           ) : null}
         </div>
@@ -191,12 +197,13 @@ export function ScanHistoryButton({
  * a lighter label and value block.
  */
 function ScanHistoryItem({ row }: { row: ScanHistoryRow }) {
+  const { t } = useTranslation();
   return (
     <li className="flex flex-col gap-2 py-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="truncate text-sm font-medium text-gray-900">
-            {row.code}
+            {translateScanLabel(t, row.code)}
           </p>
           <p className="text-xs text-gray-500">
             <DateS date={row.scannedAt} includeTime />
@@ -207,19 +214,21 @@ function ScanHistoryItem({ row }: { row: ScanHistoryRow }) {
           textColor={BADGE_COLORS.gray.text}
           withDot={false}
         >
-          {row.source}
+          {translateMessage(t, row.source)}
         </Badge>
       </div>
 
       <dl className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-3 gap-y-1 text-xs">
-        <dt className="text-gray-500">Scanned by</dt>
+        <dt className="text-gray-500">
+          {t("locations.scanHistory.scannedBy")}
+        </dt>
         <dd className="truncate text-gray-700">
           {row.scannedBy}
           {row.scannedByEmail ? (
             <span className="text-gray-500"> · {row.scannedByEmail}</span>
           ) : null}
         </dd>
-        <dt className="text-gray-500">Location</dt>
+        <dt className="text-gray-500">{t("locations.scanHistory.location")}</dt>
         <dd className="text-gray-700">
           {row.coordinates ? (
             <a
@@ -234,10 +243,12 @@ function ScanHistoryItem({ row }: { row: ScanHistoryRow }) {
               {row.coordinates.latitude}, {row.coordinates.longitude}
             </a>
           ) : (
-            <span className="text-gray-400">No location</span>
+            <span className="text-gray-400">
+              {t("locations.scanHistory.noLocation")}
+            </span>
           )}
         </dd>
-        <dt className="text-gray-500">Device</dt>
+        <dt className="text-gray-500">{t("locations.scanHistory.device")}</dt>
         <dd className="truncate text-gray-700">{row.device}</dd>
       </dl>
     </li>

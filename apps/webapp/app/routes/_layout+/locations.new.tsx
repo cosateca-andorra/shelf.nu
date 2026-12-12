@@ -1,4 +1,5 @@
 import { useAtomValue } from "jotai";
+import { useTranslation } from "react-i18next";
 import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
@@ -13,6 +14,7 @@ import {
 } from "~/components/location/form";
 
 import { db } from "~/database/db.server";
+import { getT } from "~/i18n.server";
 import { getLocationsForCreateAndEdit } from "~/modules/asset/service.server";
 import {
   createLocation,
@@ -130,8 +132,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
       })) ?? location;
 
     sendNotification({
-      title: "Location created",
-      message: "Your location has been created successfully",
+      title: getT(request)("locations.new.createdTitle"),
+      message: getT(request)("locations.new.createdMessage"),
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });
@@ -153,11 +155,12 @@ export async function action({ context, request }: ActionFunctionArgs) {
 }
 
 export default function NewLocationPage() {
+  const { t } = useTranslation();
   const title = useAtomValue(dynamicTitleAtom);
 
   return (
     <div className="relative">
-      <Header title={title ? title : "Untitled location"} />
+      <Header title={title ? title : t("locations.new.untitled")} />
       <div>
         <LocationForm />
       </div>

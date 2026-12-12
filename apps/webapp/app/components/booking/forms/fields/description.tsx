@@ -1,5 +1,7 @@
+import { useTranslation } from "react-i18next";
 import FormRow from "~/components/forms/form-row";
 import Input from "~/components/forms/input";
+import { translateBookingValidation } from "../validation-messages";
 
 export function DescriptionField({
   description,
@@ -12,21 +14,22 @@ export function DescriptionField({
   disabled: boolean;
   error?: string;
 }) {
+  const { t } = useTranslation();
   return (
     <FormRow
-      rowLabel="Description"
+      rowLabel={t("bookings.form.description")}
       className="mobile-styling-only h-full border-b-0 p-0"
     >
       <Input
-        label="Description"
+        label={t("bookings.form.description")}
         inputType="textarea"
         hideLabel
         name={fieldName}
         disabled={disabled}
-        error={error}
+        error={error ? translateBookingValidation(t, error) : error}
         className="mobile-styling-only w-full p-0"
         defaultValue={description || undefined}
-        placeholder="Add a description..."
+        placeholder={t("bookings.form.descriptionPlaceholder")}
       />
     </FormRow>
   );

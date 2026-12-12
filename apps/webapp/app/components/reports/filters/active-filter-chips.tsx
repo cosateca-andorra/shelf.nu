@@ -14,6 +14,7 @@
  */
 
 import { X } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "~/components/shared/button";
 import { useSearchParams } from "~/hooks/search-params";
 import type { ActiveReportFilter } from "~/modules/reports/types";
@@ -43,6 +44,7 @@ export function ActiveFilterChips({
   ignoredCount = 0,
   disabled,
 }: Props) {
+  const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
 
   if (filters.length === 0 && ignoredCount === 0) return null;
@@ -51,7 +53,7 @@ export function ActiveFilterChips({
     <div className="flex flex-wrap items-center gap-2">
       {ignoredCount > 0 ? (
         <span className="text-xs text-gray-500" role="status">
-          {ignoredFiltersNotice(ignoredCount)}
+          {t("pages.reports.ignoredFilters", { count: ignoredCount })}
         </span>
       ) : null}
       {filters.map((filter) => (
@@ -92,7 +94,7 @@ export function ActiveFilterChips({
             })
           }
         >
-          Clear all filters
+          {t("pages.reports.clearAllFilters")}
         </Button>
       ) : null}
     </div>

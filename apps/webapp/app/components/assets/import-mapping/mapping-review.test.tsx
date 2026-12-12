@@ -11,8 +11,13 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { createI18n } from "~/i18n";
 import type { ColumnMapping } from "~/modules/import-mapping/types";
 import { MappingReview, describeSummary } from "./mapping-review";
+
+// why: describeSummary takes the translation function the component gets from
+// its hook; an English instance stands in for it.
+const { t } = createI18n("en");
 
 const COLUMNS: ColumnMapping[] = [
   {
@@ -151,17 +156,17 @@ describe("MappingReview", () => {
 
 describe("describeSummary", () => {
   it("names rows and the custom fields that will be created", () => {
-    expect(describeSummary(SUMMARY)).toBe(
+    expect(describeSummary(SUMMARY, t)).toBe(
       '2 assets will be imported. New: custom field "Serial number".'
     );
     expect(
-      describeSummary({ rows: 1, rowsMayDrop: false, newCustomFields: [] })
+      describeSummary({ rows: 1, rowsMayDrop: false, newCustomFields: [] }, t)
     ).toBe("1 asset will be imported.");
   });
 
   it("gives the row count as a ceiling when skipped columns can empty a row", () => {
     expect(
-      describeSummary({ rows: 12, rowsMayDrop: true, newCustomFields: [] })
+      describeSummary({ rows: 12, rowsMayDrop: true, newCustomFields: [] }, t)
     ).toBe(
       "Up to 12 assets will be imported. Rows with values only in skipped columns are left out."
     );

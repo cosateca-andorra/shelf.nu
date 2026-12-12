@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useSyncExternalStore } from "react";
 import type { User } from "@prisma/client";
 import nProgressStyles from "nprogress/nprogress.css?url";
+import { I18nextProvider, useTranslation } from "react-i18next";
 import type {
   LinksFunction,
   LoaderFunctionArgs,
@@ -26,10 +27,13 @@ import { Clarity } from "./components/marketing/clarity";
 import { CloudflareWebAnalytics } from "./components/marketing/cloudflare-web-analytics";
 import { AnimationProvider } from "./components/shared/animation-provider";
 import { Button } from "./components/shared/button";
+import { isLanguageChange } from "./components/shared/language-switcher";
 import { TooltipProvider } from "./components/shared/tooltip";
 import { config } from "./config/shelf.config";
 import { db } from "./database/db.server";
 import { useNprogress } from "./hooks/use-nprogress";
+import { createI18n, DEFAULT_LANGUAGE } from "./i18n";
+import { getLocale } from "./i18n.server";
 import { detectAndPersistFormatPrefs } from "./modules/user/format-prefs.server";
 import fontsStylesheetUrl from "./styles/fonts.css?url";
 import globalStylesheetUrl from "./styles/global.css?url";
@@ -147,6 +151,7 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
 
   return payload({
     env: getBrowserEnv(),
+    locale: getLocale(request),
     maintenanceMode: MAINTENANCE_MODE && !admin,
     requestInfo: {
       hints,
@@ -163,18 +168,20 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
  * we normally opt OUT of per-navigation revalidation to avoid re-querying the
  * user on every client transition.
  *
- * The one exception: when the user SAVES new formatting preferences (the
- * `updateFormatPrefs` intent on the account-details.general action), the
- * snapshot would otherwise stay stale app-wide until a hard reload. For that
- * single mutation we opt back IN so the freshly-saved prefs propagate to every
- * date surface immediately.
+ * Two mutations opt back IN, because their result would otherwise stay stale
+ * app-wide until a hard reload:
+ * - saving formatting preferences (the `updateFormatPrefs` intent on the
+ *   account-details.general action), so every date surface updates;
+ * - picking a language (`SET_LANGUAGE_INTENT` from the language menu), so
+ *   the app re-renders in it.
  *
  * @param args.formData - The submitted form data (present for form
  *   submissions); `undefined` for plain GET navigations.
- * @returns `true` only after the format-prefs save, `false` otherwise.
+ * @returns `true` only after the format-prefs save or a language change,
+ *   `false` otherwise.
  */
 export const shouldRevalidate: ShouldRevalidateFunction = ({ formData }) =>
-  formData?.get("intent") === "updateFormatPrefs";
+  formData?.get("intent") === "updateFormatPrefs" || isLanguageChange(formData);
 
 /**
  * Subscribe/snapshot helpers for reading `navigator.cookieEnabled` via
@@ -198,6 +205,9 @@ export function Layout({ children }: { children: ReactNode }) {
     getCookieEnabledServerSnapshot
   );
 
+  const locale = data?.locale ?? DEFAULT_LANGUAGE;
+  const i18n = useMemo(() => createI18n(locale), [locale]);
+
   // Runs only once hydration has committed, which is what the watchdog in
   // <head> is waiting for.
   useEffect(() => {
@@ -205,7 +215,7 @@ export function Layout({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <html lang="en" className="overflow-hidden">
+    <html lang={locale} className="overflow-hidden">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -250,8 +260,8 @@ export function Layout({ children }: { children: ReactNode }) {
             inline check there flags the browser; hydration is skipped then. */}
         <div id={UNSUPPORTED_BROWSER_SCREEN_ID}>
           <BlockInteractions
-            title="Your browser is out of date"
-            content="Shelf needs a current browser. Please update your browser, or switch to the latest Chrome, Firefox, Edge or Safari."
+            title={i18n.t("shared.gate.browserOutdated.title")}
+            content={i18n.t("shared.gate.browserOutdated.content")}
             icon="x"
           />
         </div>
@@ -261,8 +271,8 @@ export function Layout({ children }: { children: ReactNode }) {
             the watchdog, not React, because React never attached here. */}
         <div id={HYDRATION_FAILED_SCREEN_ID}>
           <BlockInteractions
-            title="Shelf could not finish loading"
-            content="Part of the app did not download. This is usually a brief network problem, or a firewall or proxy blocking files from this site. Reloading normally fixes it."
+            title={i18n.t("shared.gate.loadFailed.title")}
+            content={i18n.t("shared.gate.loadFailed.content")}
             icon="x"
           >
             <Button
@@ -272,15 +282,15 @@ export function Layout({ children }: { children: ReactNode }) {
               className="mt-8"
               {...{ [HYDRATION_RELOAD_ATTRIBUTE]: "" }}
             >
-              Reload
+              {i18n.t("shared.gate.reload")}
             </Button>
           </BlockInteractions>
         </div>
 
         <noscript>
           <BlockInteractions
-            title="JavaScript is disabled"
-            content="This website requires JavaScript to be enabled to function properly. Please enable JavaScript or change browser and try again."
+            title={i18n.t("shared.gate.noJs.title")}
+            content={i18n.t("shared.gate.noJs.content")}
             icon="x"
           />
         </noscript>
@@ -291,11 +301,13 @@ export function Layout({ children }: { children: ReactNode }) {
           // hoisting avoids spinning up a provider per-row for high-frequency
           // chips like AssetCodeBadge. delayDuration matches the previous
           // per-chip default so tooltip timing doesn't change.
-          <TooltipProvider delayDuration={100}>{children}</TooltipProvider>
+          <I18nextProvider i18n={i18n}>
+            <TooltipProvider delayDuration={100}>{children}</TooltipProvider>
+          </I18nextProvider>
         ) : (
           <BlockInteractions
-            title="Cookies are disabled"
-            content="This website requires cookies to be enabled to function properly. Please enable cookies and try again."
+            title={i18n.t("shared.gate.noCookies.title")}
+            content={i18n.t("shared.gate.noCookies.content")}
             icon="x"
           />
         )}
@@ -318,16 +330,15 @@ export function Layout({ children }: { children: ReactNode }) {
 function App() {
   useNprogress();
   const { maintenanceMode } = useLoaderData<typeof loader>();
+  const { t } = useTranslation();
 
   return maintenanceMode ? (
     <BlockInteractions
-      title={"Maintenance is being performed"}
-      content={
-        "Apologies, we’re down for scheduled maintenance. Please try again later."
-      }
+      title={t("shared.gate.maintenance.title")}
+      content={t("shared.gate.maintenance.content")}
       cta={{
         to: "https://www.shelf.nu/blog-categories/updates-maintenance",
-        text: "Learn more",
+        text: t("shared.gate.maintenance.learnMore"),
       }}
       icon="tool"
     />

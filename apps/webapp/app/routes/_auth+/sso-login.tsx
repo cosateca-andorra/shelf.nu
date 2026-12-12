@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
@@ -17,6 +18,8 @@ import { Button } from "~/components/shared/button";
 import { config } from "~/config/shelf.config";
 import { useSearchParams } from "~/hooks/search-params";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
+import { translateMessage } from "~/i18n";
+import { getT } from "~/i18n.server";
 import { startSsoSignIn } from "~/modules/auth/sso-pkce.server";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
 import { getClientIpFromHeaders } from "~/utils/client-ip.server";
@@ -39,7 +42,7 @@ const SSOLoginFormSchema = z.object({
   domain: z
     .string()
     .transform((email) => email.toLowerCase())
-    .refine(isValidDomain, { message: "Please enter a valid domain name" }),
+    .refine(isValidDomain, { message: "validation.domain" }),
   redirectTo: z.string().optional(),
   // "mobile" routes the post-auth redirect to the native-app callback so the
   // companion app can complete SSO login (see startSsoSignIn).
@@ -47,8 +50,9 @@ const SSOLoginFormSchema = z.object({
 });
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
-  const title = "Log in with SSO";
-  const subHeading = "Enter your company's domain to login with SSO.";
+  const t = getT(request);
+  const title = t("auth.sso.title");
+  const subHeading = t("auth.sso.subHeading");
   const { disableSSO } = config;
 
   const url = new URL(request.url);
@@ -66,9 +70,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     if (disableSSO) {
       throw new ShelfError({
         cause: null,
-        title: "SSO is disabled",
-        message:
-          "For more information, please contact your workspace administrator.",
+        title: t("auth.sso.disabledTitle"),
+        message: t("auth.sso.disabled"),
         label: "User onboarding",
         status: 403,
         shouldBeCaptured: false,
@@ -92,9 +95,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     if (isMobile && !validChallenge) {
       throw new ShelfError({
         cause: null,
-        title: "Sign-in not supported",
-        message:
-          "This version of the Shelf app can't sign in with SSO. Please update the app and try again.",
+        title: t("auth.sso.unsupportedTitle"),
+        message: t("auth.sso.unsupported"),
         label: "Auth",
         status: 400,
         shouldBeCaptured: false,
@@ -167,6 +169,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 
 export default function SSOLogin() {
   const zo = useZorm("NewQuestionWizardScreen", SSOLoginFormSchema);
+  const { t } = useTranslation();
   const navigation = useNavigation();
   const disabled = isFormProcessing(navigation.state);
   const data = useActionData<typeof action>();
@@ -188,8 +191,8 @@ export default function SSOLogin() {
             <Input
               ref={domainInputRef}
               data-test-id="domain"
-              label="Company domain"
-              placeholder="yourdomain.com"
+              label={t("auth.sso.domain")}
+              placeholder={t("shared.examples.domain")}
               required
               name={zo.fields.domain()}
               type="text"
@@ -205,12 +208,14 @@ export default function SSOLogin() {
               disabled={disabled}
               width="full"
             >
-              Log In
+              {t("auth.login.submit")}
             </Button>
           </div>
         </Form>
         {data?.error?.message && (
-          <div className="text-sm text-error-500">{data.error.message}</div>
+          <div className="text-sm text-error-500">
+            {translateMessage(t, data.error.message)}
+          </div>
         )}
         {/* Installed as an app (PWA) there is no browser back button, so the
             page links back to password login itself. Hidden for the native
@@ -219,18 +224,18 @@ export default function SSOLogin() {
         {platform === "web" ? (
           <div className="pt-4 text-center">
             <Button variant="link" to="/login">
-              Back to login
+              {t("auth.forgot.backToLogin")}
             </Button>
           </div>
         ) : null}
         <div>
-          Want to enable SSO for your organization?{" "}
+          {t("auth.sso.enable")}{" "}
           <Button
             as="a"
             href="mailto:hello@shelf.nu?subject=SSO request"
             variant="link"
           >
-            Contact us
+            {t("auth.sso.contact")}
           </Button>
         </div>
       </div>

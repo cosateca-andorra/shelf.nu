@@ -14,8 +14,10 @@ import type { Dispatch, KeyboardEvent } from "react";
 import { Fragment, useId, useRef, useState } from "react";
 import { CrossCircledIcon } from "@radix-ui/react-icons";
 import { Reorder, useDragControls } from "framer-motion";
+import { useTranslation } from "react-i18next";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
 import { useKeyboardReorder } from "~/hooks/use-keyboard-reorder";
+import { translateMessage } from "~/i18n";
 import type {
   OptionListAction,
   OptionListState,
@@ -102,9 +104,6 @@ export function resolveOptionEntry(
   return { status: "add", option };
 }
 
-const assetCount = (count: number) =>
-  count === 1 ? "1 asset" : `${count} assets`;
-
 function OptionBuilder({
   state: { rows, merged, beforeSort },
   dispatch,
@@ -112,6 +111,8 @@ function OptionBuilder({
   optionName,
   renameName,
 }: Props) {
+  const { t } = useTranslation();
+  const assetCount = (count: number) => t("shared.forms.assetCount", { count });
   const [entry, setEntry] = useState("");
   const [entryError, setEntryError] = useState("");
   const [pendingRemovalKey, setPendingRemovalKey] = useState<string | null>(
@@ -148,7 +149,7 @@ function OptionBuilder({
       rows.map((row) => row.value)
     );
     if (result.status === "duplicate") {
-      setEntryError("Option already exists");
+      setEntryError(t("shared.forms.optionExists"));
     } else if (result.status === "add") {
       dispatch({ type: "add", key: generateClientId(), value: result.option });
       setEntry("");
@@ -168,9 +169,9 @@ function OptionBuilder({
     <div className="container flex-1 grow rounded border px-6 py-4 text-[14px] text-gray-600">
       <Input
         onChange={({ target }) => setEntry(target.value)}
-        label="New option"
+        label={t("shared.forms.newOption")}
         value={entry}
-        placeholder="Type an option here and press enter"
+        placeholder={t("shared.forms.optionPlaceholder")}
         className="w-full"
         error={entryError}
         hideLabel
@@ -180,7 +181,7 @@ function OptionBuilder({
       {rows.length > 1 ? (
         <div className="mt-3 flex items-center justify-between gap-2">
           <p className="text-xs text-gray-500">
-            Drag a handle, or focus it and press Alt+↑↓, to reorder
+            {t("shared.forms.reorderHint")}
           </p>
           <div className="flex shrink-0 items-center gap-2">
             {beforeSort ? (
@@ -190,7 +191,7 @@ function OptionBuilder({
                 size="xs"
                 onClick={() => dispatch({ type: "undoSort" })}
               >
-                Undo sort
+                {t("shared.forms.undoSort")}
               </Button>
             ) : null}
             <Button
@@ -200,7 +201,7 @@ function OptionBuilder({
               disabled={isSorted}
               onClick={() => dispatch({ type: "sort" })}
             >
-              Sort A-Z
+              {t("shared.forms.sortAz")}
             </Button>
           </div>
         </div>
@@ -210,14 +211,9 @@ function OptionBuilder({
         <div className="mt-3 flex items-start justify-between gap-3 rounded border border-warning-300 bg-warning-25 px-4 py-3 text-warning-700">
           <div>
             <p className="font-medium">
-              {duplicateCount === 1
-                ? "1 option is a duplicate of another"
-                : `${duplicateCount} options are duplicates of others`}
+              {t("shared.forms.duplicates", { count: duplicateCount })}
             </p>
-            <p className="text-xs">
-              They differ only in capital letters or spaces. Merging keeps the
-              first spelling, and their assets move to it when you save.
-            </p>
+            <p className="text-xs">{t("shared.forms.duplicatesHelp")}</p>
           </div>
           <Button
             type="button"
@@ -226,14 +222,13 @@ function OptionBuilder({
             className="shrink-0"
             onClick={() => dispatch({ type: "mergeDuplicates" })}
           >
-            Merge duplicates
+            {t("shared.forms.mergeDuplicates")}
           </Button>
         </div>
       ) : null}
 
       <p id={instructionsId} className="sr-only">
-        Focus a drag handle and press Alt plus arrow up or arrow down to move
-        the option.
+        {t("shared.forms.dragInstructions")}
       </p>
       <div
         role="status"
@@ -248,7 +243,7 @@ function OptionBuilder({
         values={rows}
         onReorder={reorder}
         as="ul"
-        aria-label="Options"
+        aria-label={t("shared.forms.options")}
       >
         {rows.map((row, index) => (
           <OptionListItem
@@ -294,20 +289,20 @@ function OptionBuilder({
           <AlertDialogContent>
             <AlertDialogHeader>
               <AlertDialogTitle>
-                Remove "{pendingRemoval.value}"?
+                {t("shared.forms.removeTitle", { value: pendingRemoval.value })}
               </AlertDialogTitle>
               <AlertDialogDescription>
-                It is used on{" "}
-                {assetCount(usage?.get(pendingRemoval.key)?.assets ?? 0)}. Those
-                assets keep their current value, but it will no longer be one of
-                the choices. To update them as well, rename the option instead.
-                Nothing changes until you save the field.
+                {t("shared.forms.removeHelp", {
+                  assets: assetCount(
+                    usage?.get(pendingRemoval.key)?.assets ?? 0
+                  ),
+                })}
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogCancel asChild>
                 <Button type="button" variant="secondary">
-                  Cancel
+                  {t("shared.dialog.cancel")}
                 </Button>
               </AlertDialogCancel>
               <Button
@@ -318,7 +313,7 @@ function OptionBuilder({
                   setPendingRemovalKey(null);
                 }}
               >
-                Remove option
+                {t("shared.forms.removeOption")}
               </Button>
             </AlertDialogFooter>
           </AlertDialogContent>
@@ -348,10 +343,12 @@ function OptionListItem({
   onRename: (value: string) => void;
   onRemove: () => void;
 }) {
+  const { t } = useTranslation();
   const dragControls = useDragControls();
   const [isEditing, setIsEditing] = useState(false);
   const nameRef = useRef<HTMLButtonElement>(null);
-  const label = row.value.trim() ? row.value : "Empty option";
+  const label = row.value.trim() ? row.value : t("shared.forms.emptyOption");
+  const assetCount = (count: number) => t("shared.forms.assetCount", { count });
 
   function stopEditing(restoreFocus: boolean) {
     setIsEditing(false);
@@ -378,7 +375,7 @@ function OptionListItem({
         {isEditing ? (
           <OptionRenameInput
             initialValue={row.value}
-            label={`Rename ${label}`}
+            label={t("shared.forms.rename", { label })}
             resolve={resolveRename}
             onRename={onRename}
             onDone={stopEditing}
@@ -389,8 +386,8 @@ function OptionListItem({
             type="button"
             onClick={() => setIsEditing(true)}
             className="group flex max-w-full items-center gap-2 rounded text-left text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            aria-label={`Rename ${label}`}
-            title="Click to rename"
+            aria-label={t("shared.forms.rename", { label })}
+            title={t("shared.forms.clickRename")}
           >
             <span
               className={
@@ -404,9 +401,9 @@ function OptionListItem({
         )}
         {usage && usage.assets > 0 ? (
           <p className="text-xs text-gray-500">
-            Used on {assetCount(usage.assets)}
+            {t("shared.forms.usedOn", { assets: assetCount(usage.assets) })}
             {usage.updating > 0
-              ? `. ${usage.updating} will be updated on save`
+              ? t("shared.forms.updatingOnSave", { count: usage.updating })
               : ""}
           </p>
         ) : null}
@@ -416,7 +413,7 @@ function OptionListItem({
         type="button"
         onClick={onRemove}
         className="rounded text-gray-500 hover:text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-        aria-label={`Remove ${label}`}
+        aria-label={t("shared.forms.remove", { label })}
       >
         <CrossCircledIcon className="size-6" />
       </button>
@@ -441,6 +438,7 @@ function OptionRenameInput({
   onRename: (value: string) => void;
   onDone: (restoreFocus: boolean) => void;
 }) {
+  const { t } = useTranslation();
   const inputRef = useAutoFocus<HTMLInputElement>();
   const [draft, setDraft] = useState(initialValue);
   const [error, setError] = useState("");
@@ -452,7 +450,7 @@ function OptionRenameInput({
   function commit(restoreFocus: boolean) {
     const result = resolve(draft);
     if (result.status === "error") {
-      setError(result.message);
+      setError(translateMessage(t, result.message));
       return;
     }
     settled.current = true;

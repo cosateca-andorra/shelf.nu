@@ -1,4 +1,6 @@
 import { DonutChart } from "@tremor/react";
+import type { TFunction } from "i18next";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { ClientOnly } from "remix-utils/client-only";
 import {
@@ -19,10 +21,14 @@ import { Button } from "../shared/button";
  * out-of-service assets nobody holds, while the filter it opens lists every
  * out-of-service asset, so its tooltip says the list can be longer.
  */
-function legendLinkTitle(id: AssetStatusFilterValue, label: string): string {
+function legendLinkTitle(
+  t: TFunction,
+  id: AssetStatusFilterValue,
+  label: string
+): string {
   return id === OUT_OF_SERVICE_STATUS_FILTER
     ? OUT_OF_SERVICE_DRILL_DOWN_TITLE
-    : `View ${label.toLowerCase()} assets`;
+    : t("pages.home.status.viewAssets", { status: label.toLowerCase() });
 }
 
 /**
@@ -32,6 +38,7 @@ function legendLinkTitle(id: AssetStatusFilterValue, label: string): string {
  */
 export default function AssetsByStatusChart() {
   const { assetsByStatus } = useLoaderData<typeof loader>();
+  const { t } = useTranslation();
 
   const { chartData } = assetsByStatus;
   // The legend lists the biggest segment first; sorted on a copy so the
@@ -42,7 +49,7 @@ export default function AssetsByStatusChart() {
     <div className="flex h-full flex-col rounded border border-gray-200 bg-white">
       <div className="flex items-center justify-between border-b px-4 py-3 md:px-6">
         <span className="text-[14px] font-semibold text-gray-900">
-          Assets by status
+          {t("pages.home.status.title")}
         </span>
         <div className="flex items-center gap-2">
           <Button
@@ -50,7 +57,7 @@ export default function AssetsByStatusChart() {
             variant="block-link-gray"
             className="!mt-0 text-xs"
           >
-            View all
+            {t("pages.home.viewAll")}
           </Button>
         </div>
       </div>
@@ -81,7 +88,7 @@ export default function AssetsByStatusChart() {
                         to={buildAssetsFilterHref({ status: id })}
                         variant="inherit"
                         className="hover:no-underline"
-                        title={legendLinkTitle(id, status)}
+                        title={legendLinkTitle(t, id, status)}
                       >
                         <Badge color={color} noBg>
                           <span className="text-gray-600">
@@ -100,10 +107,10 @@ export default function AssetsByStatusChart() {
           </div>
         ) : (
           <DashboardEmptyState
-            text="No assets yet"
-            subText="Add assets to see their status distribution here."
+            text={t("pages.home.noAssetsYet")}
+            subText={t("pages.home.status.emptyText")}
             ctaTo="/assets/new"
-            ctaText="Create an asset"
+            ctaText={t("pages.home.createAsset")}
           />
         )}
       </div>

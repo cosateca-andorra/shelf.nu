@@ -1,7 +1,12 @@
 // Side effect: tests see the same default zod messages the app configures.
 import "~/utils/zod-config";
 import "@testing-library/jest-dom/vitest";
+import { createI18n } from "~/i18n";
 import { server } from "./mocks";
+
+// Registers an English i18next instance as react-i18next's default, so
+// components render their English text without an I18nextProvider.
+createI18n("en");
 
 declare global {
   // Let React know this environment supports act() (Vitest + happy-dom)

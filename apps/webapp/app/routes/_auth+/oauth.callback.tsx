@@ -24,6 +24,7 @@
  */
 import { useEffect, useRef } from "react";
 
+import { Trans, useTranslation } from "react-i18next";
 import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
@@ -37,6 +38,8 @@ import { Spinner } from "~/components/shared/spinner";
 import { config } from "~/config/shelf.config";
 import { useSearchParams } from "~/hooks/search-params";
 import { useDisabled } from "~/hooks/use-disabled";
+import { translateMessage } from "~/i18n";
+import { getT } from "~/i18n.server";
 import { supabaseClient } from "~/integrations/supabase/client";
 import { SsoAccountLinkedNotice } from "~/modules/auth/components/sso-account-linked-notice";
 import { refreshAccessToken } from "~/modules/auth/service.server";
@@ -211,9 +214,8 @@ export async function action({ request, context }: ActionFunctionArgs) {
     if (disableSSO) {
       throw new ShelfError({
         cause: null,
-        title: "SSO is disabled",
-        message:
-          "For more information, please contact your workspace administrator.",
+        title: getT(request)("auth.sso.disabledTitle"),
+        message: getT(request)("auth.sso.disabled"),
         label: "User onboarding",
         status: 403,
         shouldBeCaptured: false,
@@ -294,9 +296,10 @@ export async function action({ request, context }: ActionFunctionArgs) {
   }
 }
 
-export function loader({ context }: LoaderFunctionArgs) {
-  const title = "Signing in via SSO";
-  const subHeading = "Please wait while we connect your account";
+export function loader({ context, request }: LoaderFunctionArgs) {
+  const t = getT(request);
+  const title = t("auth.callback.title");
+  const subHeading = t("auth.callback.subHeading");
 
   if (context.isAuthenticated) {
     return redirect("/");
@@ -317,6 +320,7 @@ export default function LoginCallback() {
   const { data, submit } = fetcher;
   const disabled = useDisabled(fetcher);
   const [searchParams] = useSearchParams();
+  const { t } = useTranslation();
   const redirectTo = searchParams.get("redirectTo") ?? "/";
   const code = searchParams.get("code");
   /** Supabase reports a failed sign-in on the callback URL itself. */
@@ -377,7 +381,11 @@ export default function LoginCallback() {
       : null;
   const confirmEmail =
     data && "confirmAccount" in data ? data.confirmAccount.email : null;
-  const errorMessage = data?.error?.message ?? providerError;
+  // Only the server's own message may be a translation key. `providerError`
+  // comes from the URL, which anyone can craft, so it is shown as written.
+  const errorMessage = data?.error?.message
+    ? translateMessage(t, data.error.message)
+    : providerError;
 
   if (linkedNotice) {
     return (
@@ -393,7 +401,7 @@ export default function LoginCallback() {
         <div>
           <div className="text-sm text-error-500">{errorMessage}</div>
           <Button to="/" className="mt-4">
-            Back to login
+            {t("auth.forgot.backToLogin")}
           </Button>
         </div>
       </div>
@@ -404,12 +412,14 @@ export default function LoginCallback() {
     return (
       <div className="flex flex-col gap-4 text-center">
         <h2 className="text-lg font-semibold text-gray-900">
-          Continue to Shelf?
+          {t("auth.callback.confirmTitle")}
         </h2>
         <p className="text-sm text-gray-600">
-          You are signing in as{" "}
-          <span className="font-semibold text-gray-900">{confirmEmail}</span>.
-          Continue only if this is your account.
+          <Trans
+            i18nKey="auth.callback.signingInAs"
+            values={{ email: confirmEmail }}
+            components={{ b: <span className="font-semibold text-gray-900" /> }}
+          />
         </p>
         <div className="flex flex-col gap-2">
           <Button
@@ -418,10 +428,12 @@ export default function LoginCallback() {
             disabled={disabled}
             onClick={confirmAccount}
           >
-            {disabled ? "Signing in..." : "Continue"}
+            {disabled
+              ? t("auth.callback.signingIn")
+              : t("auth.callback.continue")}
           </Button>
           <Button to="/" variant="secondary" width="full">
-            Cancel
+            {t("auth.callback.cancel")}
           </Button>
         </div>
       </div>

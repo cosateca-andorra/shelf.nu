@@ -31,6 +31,8 @@ import {
   useCsvExport,
   useReportRowHandlers,
 } from "~/components/reports";
+import { translateMessage } from "~/i18n";
+import { getT } from "~/i18n.server";
 import { auditCompletionReport } from "~/modules/reports/audit-completion.server";
 import { canonicalReportFilterSearch } from "~/modules/reports/filter-params";
 import {
@@ -111,6 +113,7 @@ export const handle = {
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
   const authSession = context.getSession();
   const { userId } = authSession;
+  const t = getT(request);
 
   // Read outside the try so the catch can name the report.
   const { reportId } = params;
@@ -366,8 +369,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       reportId,
       // Standard header object for the app's Header component
       header: {
-        title: reportData.report.title,
-        subHeading: reportData.report.description,
+        title: translateMessage(t, reportData.report.title),
+        subHeading: translateMessage(t, reportData.report.description),
       },
       // Filter bar inputs. The paged pick-lists and their totals are spread
       // onto the top level because the shared `DynamicDropdown` reads them

@@ -9,10 +9,12 @@ import {
   Row,
   Text,
 } from "@react-email/components";
+import { Trans } from "react-i18next";
 import colors from "tailwindcss/colors";
 import { CustomEmailFooter } from "~/emails/components/custom-footer";
 import { LogoForEmail } from "~/emails/logo";
 import { styles } from "~/emails/styles";
+import { createI18n, DEFAULT_LANGUAGE } from "~/i18n";
 import { formatDate, type ResolvedFormatPrefs } from "~/utils/date-format";
 import { SERVER_URL } from "~/utils/env";
 import { resolveUserDisplayName } from "~/utils/user";
@@ -153,6 +155,11 @@ function AssetAlertEmailTemplate({
   prefs,
   seriesStatus,
 }: AssetAlertEmailProps) {
+  // The recipient has no stored language, so the email renders in the
+  // default one. A recipient language would be passed to createI18n here.
+  const i18n = createI18n(DEFAULT_LANGUAGE);
+  const { t } = i18n;
+  const bold = <span style={{ fontWeight: "bold" }} />;
   const userName = resolveUserDisplayName(user);
 
   const isEmailExpired = isAssetImageExpired(asset.mainImageExpiration);
@@ -167,7 +174,7 @@ function AssetAlertEmailTemplate({
   return (
     <Html>
       <Head>
-        <title>Asset Reminder Notice</title>
+        <title>{t("assets.reminderEmail.title")}</title>
       </Head>
 
       <Container
@@ -188,11 +195,10 @@ function AssetAlertEmailTemplate({
         </div>
 
         <div style={{ paddingTop: "8px" }}>
-          <Text style={styles.h1}>Asset Reminder Notice</Text>
+          <Text style={styles.h1}>{t("assets.reminderEmail.title")}</Text>
 
           <Text style={{ marginBottom: "20px", ...styles.p }}>
-            Hi {userName}, your asset reminder date has been reached. Please
-            perform the required actions for this alert.
+            {t("assets.reminderEmail.intro", { name: userName })}
           </Text>
 
           <Row
@@ -207,7 +213,7 @@ function AssetAlertEmailTemplate({
               <Column>
                 <img
                   src={asset.mainImage}
-                  alt="asset"
+                  alt={t("assets.reminderEmail.imageAlt")}
                   style={{
                     width: "50px",
                     height: "50px",
@@ -262,26 +268,30 @@ function AssetAlertEmailTemplate({
               marginBottom: "30px",
             }}
           >
-            Open asset page
+            {t("assets.reminderEmail.open")}
           </Button>
 
           {isOwner ? (
             <Text style={{ ...styles.p, marginBottom: "48px" }}>
-              You are receiving this email because the original person was
-              removed from workspace{" "}
-              <span style={{ fontWeight: "bold" }}>{workspaceName}</span>.
+              <Trans
+                i18n={i18n}
+                i18nKey="assets.reminderEmail.ownerNote"
+                values={{ workspace: workspaceName }}
+                components={{ b: bold }}
+              />
             </Text>
           ) : (
             <>
               <Text style={{ ...styles.p, marginBottom: "10px" }}>
-                This email was sent to{" "}
-                <span style={{ fontWeight: "bold" }}>{user.email}</span> because
-                it is part of the Shelf workspace{" "}
-                <span style={{ fontWeight: "bold" }}>{workspaceName}</span>.
+                <Trans
+                  i18n={i18n}
+                  i18nKey="assets.reminderEmail.sentTo"
+                  values={{ email: user.email, workspace: workspaceName }}
+                  components={{ b: bold }}
+                />
               </Text>
               <Text style={{ ...styles.p, marginBottom: "48px" }}>
-                If you think you weren't supposed to have received this email
-                please contact the owner of the workspace.
+                {t("assets.reminderEmail.notMeant")}
               </Text>
             </>
           )}

@@ -1,8 +1,10 @@
 import type { ComponentProps, ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { useLoaderData, useLocation } from "react-router";
 
 import { useSearchParams } from "~/hooks/search-params";
 import { useCanViewArchivedAssets } from "~/hooks/use-can-view-archived-assets";
+import { translateMessage, translateModelName } from "~/i18n";
 import type { SearchableIndexResponse } from "~/modules/types";
 import { NON_FILTER_PARAMS } from "~/utils/filter-params";
 import { tw } from "~/utils/tw";
@@ -40,8 +42,13 @@ export const EmptyState = ({
     hasActiveFilters,
   } = useLoaderData<SearchableIndexResponse>();
   const [searchParams, setSearchParams] = useSearchParams();
+  const { t } = useTranslation();
+  // Compared against English names below, so translated separately.
   const singular = modelName?.singular || modelNameData.singular;
   const plural = modelName?.plural || modelNameData.plural;
+  const singularText = translateModelName(t, singular);
+  const pluralText = translateModelName(t, plural);
+  const words = { singular: singularText, plural: pluralText, search };
 
   // When there's an active search OR filter, always show contextual "no results"
   // messaging — even if customContent is provided. customContent is only
@@ -80,26 +87,26 @@ export const EmptyState = ({
 
   const filteredTexts = hasSearch
     ? {
-        title: `No ${plural} found`,
+        title: t("list.empty.noneFound", words),
         // The server ignores `archived=` for members without the Archived
         // view, so only they are told about it.
         p:
           searchIsArchivedOnly && canViewArchivedAssets
-            ? `No archived ${plural} match "${search}". Active ${plural} are hidden from this view. Pick Active or All from the menu on the list title.`
+            ? t("list.empty.searchArchivedOnly", words)
             : !searchMayBeHidingArchived
-            ? `Your search for "${search}" did not match any ${plural} in the database.`
+            ? t("list.empty.searchNoMatch", words)
             : canViewArchivedAssets
-            ? `No active ${plural} match "${search}". Archived ${plural} are hidden from this view. Pick Archived from the menu on the list title.`
-            : `No active ${plural} match "${search}". Archived ${plural} are hidden from your view. Ask an admin to check.`,
+            ? t("list.empty.searchActiveOnly", words)
+            : t("list.empty.searchActiveOnlyAskAdmin", words),
       }
     : {
-        title: `No ${plural} found`,
-        p: `No ${plural} match the applied filters. Try adjusting or clearing your filters.`,
+        title: t("list.empty.noneFound", words),
+        p: t("list.empty.filtersNoMatch", words),
       };
 
   const zeroDataTexts = {
-    title: `No ${plural} on database`,
-    p: `What are you waiting for? Create your first ${singular} now!`,
+    title: t("list.empty.noneInDatabase", words),
+    p: t("list.empty.createFirst", words),
   };
 
   /** Determine which "clear" button to show */
@@ -116,7 +123,7 @@ export const EmptyState = ({
             setSearchParams(() => new URLSearchParams());
           }}
         >
-          Clear All
+          {t("list.empty.clearAll")}
         </Button>
       );
     }
@@ -134,7 +141,7 @@ export const EmptyState = ({
             });
           }}
         >
-          Clear Search
+          {t("list.empty.clearSearch")}
         </Button>
       );
     }
@@ -156,7 +163,7 @@ export const EmptyState = ({
           });
         }}
       >
-        Clear Filters
+        {t("list.empty.clearFilters")}
       </Button>
     );
   })();
@@ -185,9 +192,13 @@ export const EmptyState = ({
         ) : customContent ? (
           <div>
             <div className="text-text-lg font-semibold text-gray-900">
-              {customContent.title}
+              {translateMessage(t, customContent.title)}
             </div>
-            <div className="text-gray-600">{customContent.text}</div>
+            <div className="text-gray-600">
+              {typeof customContent.text === "string"
+                ? translateMessage(t, customContent.text)
+                : customContent.text}
+            </div>
           </div>
         ) : (
           <div>
@@ -205,12 +216,12 @@ export const EmptyState = ({
               <>
                 <Button
                   to={customContent.newButtonRoute}
-                  aria-label={`new ${singular}`}
+                  aria-label={t("list.empty.newItem", words)}
                   {...(customContent?.buttonProps || undefined)}
                 >
                   {customContent?.newButtonContent
-                    ? customContent.newButtonContent
-                    : `New ${singular}`}
+                    ? translateMessage(t, customContent.newButtonContent)
+                    : t("list.empty.newItem", words)}
                 </Button>
                 {customContent.secondaryButton ? (
                   <Button

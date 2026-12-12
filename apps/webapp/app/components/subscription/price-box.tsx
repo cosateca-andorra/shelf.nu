@@ -1,4 +1,5 @@
 import type { JSX } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { tw } from "~/utils/tw";
 import type { PriceType } from "./prices";
 import {
@@ -16,6 +17,7 @@ import {
 } from "../shared/tooltip";
 
 export const PriceBox = ({ price }: { price: PriceType }) => {
+  const { t } = useTranslation();
   const amount = price.unit_amount ?? null;
 
   const { shelf_tier } = price.product.metadata;
@@ -46,19 +48,24 @@ export const PriceBox = ({ price }: { price: PriceType }) => {
               })}
               {price.recurring ? (
                 <span>
-                  /{price.recurring.interval === "year" ? "yr" : "mo"}
+                  /
+                  {price.recurring.interval === "year"
+                    ? t("settings.subscription.yr")
+                    : t("settings.subscription.mo")}
                 </span>
               ) : null}
             </div>
             <div className="text-xs text-gray-500">
-              {price?.recurring?.interval === "year" && "Billed annually"}
+              {price?.recurring?.interval === "year" &&
+                t("settings.subscription.billedAnnually")}
 
-              {price?.recurring?.interval === "month" && "Billed monthly"}
+              {price?.recurring?.interval === "month" &&
+                t("settings.subscription.billedMonthly")}
 
               {shelf_tier === "tier_2" && (
                 <div className="flex items-center justify-center gap-1">
                   <div className="text-xs font-normal text-gray-500">
-                    per workspace
+                    {t("settings.subscription.perWorkspace")}
                   </div>{" "}
                   <PerWorkspaceTooltip />
                 </div>
@@ -90,12 +97,13 @@ export const PerWorkspaceTooltip = () => (
       </TooltipTrigger>
       <TooltipContent side="bottom">
         <p className="text-xs font-medium text-gray-500">
-          To enable multiple workspaces for your account, <br />
-          please{" "}
-          <CrispButton variant="link" className="!w-auto text-xs">
-            contact sales
-          </CrispButton>
-          .
+          <Trans
+            i18nKey="settings.subscription.perWorkspaceHelp"
+            components={{
+              br: <br />,
+              a: <CrispButton variant="link" className="!w-auto text-xs" />,
+            }}
+          />
         </p>
       </TooltipContent>
     </Tooltip>

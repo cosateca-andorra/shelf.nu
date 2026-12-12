@@ -1,6 +1,7 @@
 import type { ChangeEvent } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DateTime } from "luxon";
+import { useTranslation } from "react-i18next";
 import { useNavigate, useNavigation } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
@@ -13,6 +14,7 @@ import { DateTimePicker } from "~/components/shared/date-time-picker";
 import { Separator } from "~/components/shared/separator";
 import { useDisabled } from "~/hooks/use-disabled";
 import useFetcherWithReset from "~/hooks/use-fetcher-with-reset";
+import { translateMessage } from "~/i18n";
 import { DATE_TIME_FORMAT } from "~/utils/constants";
 import { isFormProcessing } from "~/utils/form";
 import { AUDIT_ANY_PERFORMER_SENTENCE } from "~/utils/permissions/role-audience";
@@ -31,10 +33,10 @@ export type AuditContextType = "location" | "kit" | "user";
  * Zod schema for client-side validation of the start audit from context form.
  */
 const StartAuditFromContextFormSchema = z.object({
-  name: z.string().trim().min(1, "Audit name is required"),
+  name: z.string().trim().min(1, "audits.context.nameRequired"),
   description: z
     .string()
-    .max(1000, "Description must be 1000 characters or fewer")
+    .max(1000, "audits.context.descriptionTooLong")
     .optional(),
   dueDate: z
     .string()
@@ -45,7 +47,7 @@ const StartAuditFromContextFormSchema = z.object({
         const parsed = DateTime.fromFormat(value, DATE_TIME_FORMAT);
         return parsed.isValid && parsed > DateTime.now();
       },
-      { message: "Due date must be in the future" }
+      { message: "audits.context.dueDateFuture" }
     ),
   /** `assignees[i]` JSON blobs from AuditTeamMemberSelector. */
   assignees: z.array(z.string()).max(MAX_LIST_ITEMS).optional(),
@@ -95,6 +97,7 @@ export function StartAuditFromContextDialog({
   onClose,
   showTrigger = true,
 }: StartAuditFromContextDialogProps) {
+  const { t } = useTranslation();
   const [isUncontrolledOpen, setIsUncontrolledOpen] = useState(false);
   const navigate = useNavigate();
   const navigation = useNavigation();
@@ -158,16 +161,17 @@ export function StartAuditFromContextDialog({
 
   // Generate description text based on context type
   const getDescriptionText = () => {
-    const assetText = assetCount === 1 ? "1 asset" : `${assetCount} assets`;
+    const assets = t("audits.context.assets", { count: assetCount });
+    const name = contextName;
     switch (contextType) {
       case "location":
-        return `Start an audit for ${assetText} in "${contextName}".`;
+        return t("audits.context.startLocation", { assets, name });
       case "kit":
-        return `Start an audit for ${assetText} in kit "${contextName}".`;
+        return t("audits.context.startKit", { assets, name });
       case "user":
-        return `Start an audit for ${assetText} in custody of ${contextName}.`;
+        return t("audits.context.startUser", { assets, name });
       default:
-        return `Start an audit for ${assetText}.`;
+        return t("audits.context.start", { assets });
     }
   };
 
@@ -183,7 +187,7 @@ export function StartAuditFromContextDialog({
           onClick={openDialog}
         >
           <span className="flex items-center gap-2">
-            <Icon icon="start-audit" /> Create audit
+            <Icon icon="start-audit" /> {t("audits.context.createAudit")}
           </span>
         </Button>
       ) : null}
@@ -195,7 +199,7 @@ export function StartAuditFromContextDialog({
           onClose={closeDialog}
           title={
             <div className="-mb-3 w-full pb-6">
-              <h3>Create audit</h3>
+              <h3>{t("audits.context.createAudit")}</h3>
               <p className="text-gray-600">{getDescriptionText()}</p>
             </div>
           }
@@ -213,8 +217,8 @@ export function StartAuditFromContextDialog({
               <div className="py-4 pr-6">
                 <Input
                   name={zo.fields.name()}
-                  label="Audit name"
-                  placeholder="Quarterly warehouse audit"
+                  label={t("audits.start.name")}
+                  placeholder={t("audits.start.namePlaceholder")}
                   error={zo.errors.name()?.message}
                   required
                   disabled={isSubmitting}
@@ -224,8 +228,8 @@ export function StartAuditFromContextDialog({
 
                 <Input
                   name={zo.fields.description()}
-                  label="Description"
-                  placeholder="Add context that will help auditors (optional)."
+                  label={t("audits.start.description")}
+                  placeholder={t("audits.start.descriptionPlaceholder")}
                   inputType="textarea"
                   rows={5}
                   maxLength={AUDIT_DESCRIPTION_MAX_LENGTH}
@@ -244,8 +248,12 @@ export function StartAuditFromContextDialog({
                 <DateTimePicker
                   mode="datetime"
                   name={zo.fields.dueDate()}
-                  label="Due date"
-                  error={zo.errors.dueDate()?.message}
+                  label={t("audits.start.dueDate")}
+                  error={
+                    zo.errors.dueDate()?.message
+                      ? translateMessage(t, zo.errors.dueDate()?.message ?? "")
+                      : undefined
+                  }
                   disabled={isSubmitting}
                   className="mt-4"
                 />
@@ -264,7 +272,7 @@ export function StartAuditFromContextDialog({
                         disabled={isSubmitting}
                         className="rounded-sm checked:bg-primary focus-within:ring-primary checked:hover:bg-primary checked:focus:bg-primary"
                       />
-                      <span>Include assets from child locations</span>
+                      <span>{t("audits.context.includeChildren")}</span>
                     </label>
                   </div>
                 )}
@@ -274,11 +282,11 @@ export function StartAuditFromContextDialog({
               <div className="!border-r">
                 <Separator className="md:hidden" />
                 <p className="p-3 pb-0 font-medium">
-                  Select assignees (optional).
+                  {t("audits.start.selectAssignees")}
                 </p>
                 <p className="border-b p-3 ">
-                  {AUDIT_ANY_PERFORMER_SENTENCE} Choosing assignees also lets
-                  those people perform it, including several at different times.
+                  {AUDIT_ANY_PERFORMER_SENTENCE}{" "}
+                  {t("audits.start.assigneesNote")}
                 </p>
                 <AuditTeamMemberSelector disabled={isSubmitting} />
               </div>
@@ -292,10 +300,12 @@ export function StartAuditFromContextDialog({
                 disabled={isSubmitting}
                 onClick={closeDialog}
               >
-                Cancel
+                {t("audits.common.cancel")}
               </Button>
               <Button type="submit" variant="primary" disabled={isSubmitting}>
-                {isSubmitting ? "Creating..." : "Create audit"}
+                {isSubmitting
+                  ? t("audits.context.creating")
+                  : t("audits.context.createAudit")}
               </Button>
             </div>
           </fetcher.Form>

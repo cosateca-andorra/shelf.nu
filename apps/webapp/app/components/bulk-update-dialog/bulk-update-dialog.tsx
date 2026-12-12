@@ -1,6 +1,7 @@
 import { forwardRef, useCallback, useEffect } from "react";
 import type { ElementRef, ReactNode } from "react";
 import { useAtomValue, useSetAtom } from "jotai";
+import { useTranslation } from "react-i18next";
 
 import {
   bulkDialogAtom,
@@ -124,9 +125,10 @@ function BulkUpdateTriggerButton({
 function BulkUpdateDialogTrigger({
   type,
   onClick,
-  label = `Update ${type}`,
+  label,
   disabled,
 }: BulkUpdateDialogTriggerProps) {
+  const { t } = useTranslation();
   const openBulkDialog = useSetAtom(openBulkDialogAtom);
 
   function handleOpenDialog() {
@@ -143,7 +145,12 @@ function BulkUpdateDialogTrigger({
     <BulkUpdateTriggerButton
       disabled={disabled}
       type={type}
-      label={label}
+      label={
+        label ??
+        t("assets.bulk.updateType", {
+          type: t(`assets.bulk.types.${type}`, { defaultValue: type }),
+        })
+      }
       onClick={onClick}
       onOpen={handleOpenDialog}
     />
@@ -244,7 +251,7 @@ const BulkUpdateDialogContent = forwardRef<
     type,
     children,
     onSuccess,
-    title = `Update ${type}`,
+    title,
     description,
     actionUrl,
     arrayFieldId,
@@ -255,8 +262,11 @@ const BulkUpdateDialogContent = forwardRef<
   },
   ref
 ) {
+  const { t } = useTranslation();
   const fetcher = useFetcherWithReset<any>();
   const disabled = isFormProcessing(fetcher.state);
+  /** The type as a noun phrase in the current language, for the default copy. */
+  const typeLabel = t(`assets.bulk.types.${type}`, { defaultValue: type });
 
   const [searchParams] = useSearchParams();
 
@@ -344,14 +354,19 @@ const BulkUpdateDialogContent = forwardRef<
             ) : null}
             <div className={tw("mb-5", type === "cancel" && "mt-5")}>
               <h4>
-                {typeof title === "function" ? title(contentProps) : title}
+                {typeof title === "function"
+                  ? title(contentProps)
+                  : title ?? t("assets.bulk.updateType", { type: typeLabel })}
               </h4>
               <p>
                 {description
                   ? typeof description === "function"
                     ? description(contentProps)
                     : description
-                  : `Adjust the ${type} of selected (${totalItemsSelected}) assets.`}
+                  : t("assets.bulk.defaultDescription", {
+                      type: typeLabel,
+                      count: totalItemsSelected,
+                    })}
               </p>
             </div>
           </div>

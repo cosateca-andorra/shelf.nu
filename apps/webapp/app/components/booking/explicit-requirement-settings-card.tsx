@@ -21,6 +21,7 @@
  * @see {@link file://./../../routes/_layout+/settings.bookings.tsx} - the action
  *   that persists both cards and refuses non-owners
  */
+import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { useRevisionOnRefusedSave } from "~/hooks/use-revision-on-refused-save";
 import { useRoleAccess } from "~/hooks/use-role-access";
@@ -66,6 +67,7 @@ export function ExplicitRequirementSettingsCard({
   intent: "updateExplicitCheckin" | "updateExplicitCheckout";
   switches: ExplicitRequirementSwitch[];
 }) {
+  const { t } = useTranslation();
   const fetcher = useFetcher();
   const { ownsWorkspace: isOwner } = useRoleAccess();
   // Keyed on the form: a refused save remounts the switches from their
@@ -130,7 +132,7 @@ export function ExplicitRequirementSettingsCard({
           })}
           {!isOwner && (
             <p className="text-sm text-gray-500">
-              Only the workspace owner can change this setting.
+              {t("bookings.settings.explicit.ownerOnly")}
             </p>
           )}
           <input type="hidden" value={intent} name="intent" />
