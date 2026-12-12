@@ -8,6 +8,7 @@ import {
   type UserBusinessIntel,
   type Prisma,
 } from "@prisma/client";
+import { Trans, useTranslation } from "react-i18next";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { data, useLoaderData, Link, useFetcher } from "react-router";
 
@@ -484,6 +485,7 @@ function UserFieldValue({
   user: LoaderUser;
   premiumIsEnabled: boolean;
 }): ReactNode {
+  const { t } = useTranslation();
   switch (fieldKey) {
     case "tierId":
       return <TierUpdateForm tierId={user.tierId} />;
@@ -493,7 +495,7 @@ function UserFieldValue({
         <Form className="inline-block" method="POST">
           <input type="hidden" name="intent" value="createCustomerId" />
           <Button type="submit" variant="link" size="sm">
-            Create customer ID
+            {t("adminTools.user.createCustomerId")}
           </Button>
         </Form>
       ) : (
@@ -570,6 +572,7 @@ export default function Area51UserPage() {
     prices,
     premiumIsEnabled,
   } = useLoaderData<typeof loader>();
+  const { t } = useTranslation();
   const hasCustomTier =
     user?.tierId === "custom" && user?.customTierLimit !== null;
 
@@ -579,7 +582,7 @@ export default function Area51UserPage() {
     <div>
       <div>
         <div className="flex justify-between">
-          <h1>User: {user?.email}</h1>
+          <h1>{t("adminTools.user.heading", { email: user?.email })}</h1>
           <DeleteUser email={user.email} />
         </div>
         <div className="flex gap-4">
@@ -604,7 +607,9 @@ export default function Area51UserPage() {
             </ul>
             {user.businessIntel ? (
               <div className="mt-6">
-                <h4 className="font-semibold">Business intel</h4>
+                <h4 className="font-semibold">
+                  {t("adminTools.user.businessIntel")}
+                </h4>
                 <ul className="mt-2 space-y-1">
                   {Object.entries(user.businessIntel).map(([key, value]) => (
                     <li key={key}>
@@ -630,9 +635,9 @@ export default function Area51UserPage() {
             <SsoUsersByDomainTable ssoUsersByDomain={ssoUsersByDomain} />
           </div>
           <div>
-            <h3>User subscriptions</h3>
+            <h3>{t("adminTools.user.subscriptions")}</h3>
             {!hasSubscription ? (
-              <div>No subscription found</div>
+              <div>{t("adminTools.user.noSubscription")}</div>
             ) : (
               <SubscriptionsOverview
                 customer={customer}
@@ -655,22 +660,22 @@ export default function Area51UserPage() {
           <thead>
             <tr>
               <th className="border-b p-4 text-left text-gray-600 md:px-6">
-                Name
+                {t("adminTools.user.orgColumns.name")}
               </th>
               <th className="border-b p-4 text-left text-gray-600 md:px-6">
-                Type
+                {t("adminTools.user.orgColumns.type")}
               </th>
               <th className="border-b p-4 text-left text-gray-600 md:px-6">
-                Created at
+                {t("adminTools.user.orgColumns.createdAt")}
               </th>
               <th className="border-b p-4 text-left text-gray-600 md:px-6">
-                Is Owner
+                {t("adminTools.user.orgColumns.isOwner")}
               </th>
               <th className="border-b p-4 text-left text-gray-600 md:px-6">
-                SSO
+                {t("adminTools.user.orgColumns.sso")}
               </th>
               <th className="border-b p-4 text-left text-gray-600 md:px-6">
-                Workspace disabled
+                {t("adminTools.user.orgColumns.workspaceDisabled")}
               </th>
             </tr>
           </thead>
@@ -689,9 +694,21 @@ export default function Area51UserPage() {
                 <Td>
                   <DateS date={org.createdAt} />
                 </Td>
-                <Td>{org.userId === user.id ? "yes" : "no"}</Td>
-                <Td>{org.enabledSso ? "yes" : "no"}</Td>
-                <Td>{org.workspaceDisabled ? "yes" : "no"}</Td>
+                <Td>
+                  {org.userId === user.id
+                    ? t("adminTools.user.yes")
+                    : t("adminTools.user.no")}
+                </Td>
+                <Td>
+                  {org.enabledSso
+                    ? t("adminTools.user.yes")
+                    : t("adminTools.user.no")}
+                </Td>
+                <Td>
+                  {org.workspaceDisabled
+                    ? t("adminTools.user.yes")
+                    : t("adminTools.user.no")}
+                </Td>
               </Tr>
             ))}
           </tbody>
@@ -733,10 +750,13 @@ function LinkSubscriptionsToWorkspace({
   subscriptions: LinkableSubscription[];
   workspaces: { id: string; name: string }[];
 }) {
+  const { t } = useTranslation();
   if (subscriptions.length === 0 || workspaces.length === 0) return null;
   return (
     <div className="mt-6">
-      <h4 className="font-semibold">Link subscriptions to workspaces</h4>
+      <h4 className="font-semibold">
+        {t("adminTools.user.linkSubscriptions")}
+      </h4>
       <ul className="mt-2 space-y-3">
         {subscriptions.map((subscription) => (
           <LinkSubscriptionRow
@@ -763,6 +783,7 @@ function LinkSubscriptionRow({
   subscription: LinkableSubscription;
   workspaces: { id: string; name: string }[];
 }) {
+  const { t } = useTranslation();
   const fetcher = useFetcher<DataOrErrorResponse>();
   const disabled = useDisabled(fetcher);
   const current = subscription.metadata?.organizationId ?? "";
@@ -797,7 +818,7 @@ function LinkSubscriptionRow({
           aria-describedby={errorMessage ? `${selectId}-error` : undefined}
         >
           <option value="" disabled>
-            Pick a workspace
+            {t("adminTools.user.pickWorkspace")}
           </option>
           {workspaces.map((workspace) => (
             <option key={workspace.id} value={workspace.id}>
@@ -806,7 +827,11 @@ function LinkSubscriptionRow({
           ))}
         </select>
         <Button type="submit" variant="secondary" size="sm" disabled={disabled}>
-          {disabled ? "Linking..." : current ? "Move" : "Link"}
+          {disabled
+            ? t("adminTools.user.linking")
+            : current
+            ? t("adminTools.user.move")
+            : t("adminTools.user.link")}
         </Button>
       </fetcher.Form>
       {errorMessage ? (
@@ -884,6 +909,7 @@ function BooleanToggleForm({
   fieldName: string;
   fieldValue: boolean;
 }) {
+  const { t } = useTranslation();
   const fetcher = useFetcher();
   const disabled = useDisabled(fetcher);
   return (
@@ -904,8 +930,8 @@ function BooleanToggleForm({
         defaultValue={String(fieldValue)}
         name="fieldValue"
       >
-        <option value="true">true</option>
-        <option value="false">false</option>
+        <option value="true">{t("adminTools.user.true")}</option>
+        <option value="false">{t("adminTools.user.false")}</option>
       </select>
       {disabled && <Spinner />}
     </fetcher.Form>
@@ -917,18 +943,19 @@ function CustomTierDetailsForm({
 }: {
   customTierLimit: Pick<CustomTierLimit, "maxOrganizations" | "isEnterprise">;
 }) {
+  const { t } = useTranslation();
   return (
     <div>
-      <h4>Custom tier details</h4>
+      <h4>{t("adminTools.user.customTier.title")}</h4>
       <p>
-        NOTE: We have more fields but for custom tier for now, the only relevant
-        one is number of workspaces so I only added this to form so we can ship
-        faster. Fields that are not added are: <b>canImportAssets</b>,
-        <b>canExportAssets</b>, <b>maxCustomFields</b>
+        <Trans
+          i18nKey="adminTools.user.customTier.note"
+          components={{ b: <b /> }}
+        />
       </p>
       <Form method="post">
         <FormRow
-          rowLabel="Is Enterprise?"
+          rowLabel={t("adminTools.user.customTier.isEnterprise")}
           className="block border-b-0 pb-0 [&>div]:lg:basis-auto"
         >
           <div className="flex items-center gap-3">
@@ -940,15 +967,13 @@ function CustomTierDetailsForm({
         </FormRow>
 
         <FormRow
-          rowLabel={"Max workspaces (organizations)"}
+          rowLabel={t("adminTools.user.customTier.maxWorkspaces")}
           className="block border-b-0 pb-0 [&>div]:lg:basis-auto"
-          subHeading={
-            "How many workspaces should this user be allowed to create/own? Keep in mind that the user always has 1 Personal workspace so you need to do the desired number + 1."
-          }
+          subHeading={t("adminTools.user.customTier.maxWorkspacesHelp")}
           required
         >
           <Input
-            label="Max workspaces (organizations)"
+            label={t("adminTools.user.customTier.maxWorkspaces")}
             name="maxOrganizations"
             type="number"
             min={1}
@@ -961,7 +986,7 @@ function CustomTierDetailsForm({
         </FormRow>
 
         <Button type="submit" name="intent" value="updateCustomTierDetails">
-          Save
+          {t("adminTools.user.customTier.save")}
         </Button>
       </Form>
     </div>
@@ -974,6 +999,7 @@ interface SsoUsersByDomainTableProps {
 const SsoUsersByDomainTable = ({
   ssoUsersByDomain,
 }: SsoUsersByDomainTableProps) => {
+  const { t } = useTranslation();
   // Convert object to array and sort by domain name for consistent display
   const sortedDomains = Object.entries(ssoUsersByDomain).sort(
     ([domainA], [domainB]) => domainA.localeCompare(domainB)
@@ -982,7 +1008,7 @@ const SsoUsersByDomainTable = ({
   if (sortedDomains.length === 0) {
     return (
       <div className="p-4 text-center text-gray-500">
-        No SSO users found in workspaces owned by this user.
+        {t("adminTools.user.sso.empty")}
       </div>
     );
   }
@@ -991,14 +1017,16 @@ const SsoUsersByDomainTable = ({
 
   return (
     <div className="flex flex-col bg-gray-200 p-4">
-      <h4>SSO user count</h4>
+      <h4>{t("adminTools.user.sso.title")}</h4>
 
       <div className="">
         <table className="w-full border">
           <thead className="bg-gray-50">
             <Tr>
-              <Th className="">Domain</Th>
-              <Th className="whitespace-nowrap">SSO Users</Th>
+              <Th className="">{t("adminTools.user.sso.domain")}</Th>
+              <Th className="whitespace-nowrap">
+                {t("adminTools.user.sso.users")}
+              </Th>
             </Tr>
           </thead>
           <tbody className="divide-y divide-gray-200">
@@ -1012,7 +1040,7 @@ const SsoUsersByDomainTable = ({
           <tfoot className="border-t-2 border-gray-200 bg-gray-50">
             <Tr>
               <Td className="px-4 py-3 text-sm font-semibold text-gray-800">
-                Total
+                {t("adminTools.user.sso.total")}
               </Td>
               <Td className="px-4 py-3 text-right font-mono text-sm font-semibold text-gray-800">
                 {totalUsers.toLocaleString()}

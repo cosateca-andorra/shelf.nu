@@ -1,5 +1,6 @@
 /* eslint-disable no-console */
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { data, Form, useActionData, useLoaderData } from "react-router";
 import { useZorm } from "react-zorm";
@@ -580,6 +581,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
 }
 
 export default function MoveLocationImages() {
+  const { t } = useTranslation();
   const { numberOfLocationWithImages } = useLoaderData<typeof loader>();
   const actionData = useActionData<typeof action>();
   const disabled = useDisabled();
@@ -589,16 +591,17 @@ export default function MoveLocationImages() {
 
   return (
     <div className="rounded-md border bg-white p-4">
-      <h2 className="mb-1">Move location images</h2>
-      <p className="mb-4">
-        Move the location images from the database to Supabase Storage and
-        update the image URLs for each location accordingly.
+      <h2 className="mb-1">{t("adminTools.moveLocationImages.title")}</h2>
+      <p className="mb-4">{t("adminTools.moveLocationImages.description")}</p>
+      <p>
+        {t("adminTools.moveLocationImages.total", {
+          count: numberOfLocationWithImages,
+        })}
       </p>
-      <p>Total locations with images: {numberOfLocationWithImages}</p>
 
       <Form method="POST" className="mt-4" ref={zo.ref}>
         <Input
-          label={"Number of locations to move:"}
+          label={t("adminTools.moveLocationImages.countLabel")}
           type="number"
           name="count"
           value={count}
@@ -617,8 +620,7 @@ export default function MoveLocationImages() {
               className="rounded border-gray-300"
             />
             <span className="text-sm">
-              Fix corrupted JPEG, PNG and WebP images (converts WebP → JPEG,
-              fixes format mismatches)
+              {t("adminTools.moveLocationImages.fixLabel")}
             </span>
           </label>
         </div>
@@ -628,7 +630,9 @@ export default function MoveLocationImages() {
             type="submit"
             disabled={numberOfLocationWithImages === 0 || disabled}
           >
-            Move {count} location images {shouldFix && "(with fixing)"}
+            {shouldFix
+              ? t("adminTools.moveLocationImages.submitWithFixing", { count })
+              : t("adminTools.moveLocationImages.submit", { count })}
           </Button>
         </div>
       </Form>
@@ -636,11 +640,19 @@ export default function MoveLocationImages() {
       {/* Show migration results organized by type */}
       {actionData && (
         <div className="mt-6 rounded-md border bg-gray-50 p-4">
-          <h3 className="mb-2 font-semibold">Migration Results:</h3>
+          <h3 className="mb-2 font-semibold">
+            {t("adminTools.moveLocationImages.resultsTitle")}
+          </h3>
           <pre className="whitespace-pre-wrap text-sm">
-            {`✅ Successfully moved: ${actionData.moved} images
-${actionData.fixed ? `🔧 Fixed and moved: ${actionData.fixed} images` : ""}
-❌ Skipped due to issues: ${actionData.skipped} images
+            {`${t("adminTools.moveLocationImages.moved", {
+              count: actionData.moved,
+            })}
+${
+  actionData.fixed
+    ? t("adminTools.moveLocationImages.fixed", { count: actionData.fixed })
+    : ""
+}
+${t("adminTools.moveLocationImages.skipped", { count: actionData.skipped })}
 
 ${
   actionData.resultsByType
@@ -653,7 +665,7 @@ ${(items as string[])
   .join("\n")}`
         )
         .join("\n\n")
-    : "No detailed breakdown available."
+    : t("adminTools.moveLocationImages.noBreakdown")
 }`}
           </pre>
         </div>

@@ -1,5 +1,6 @@
 import { UpdateStatus } from "@prisma/client";
 import type { OrganizationRoles } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import { Form } from "~/components/custom-form";
 import Input from "~/components/forms/input";
 import { MarkdownEditor } from "~/components/markdown/markdown-editor";
@@ -40,6 +41,7 @@ export function UpdateForm({
   // zone the action parses the submitted value in — so an existing publishDate
   // shows the correct wall-clock and round-trips back to the same instant even
   // when the admin's browser zone differs from their preference.
+  const { t } = useTranslation();
   const { timeZone } = useFormatPrefs();
   const defaultPublishDate = toIsoDateTimeToUserTimezone(
     publishDate ?? new Date(),
@@ -52,10 +54,10 @@ export function UpdateForm({
   return (
     <Form method="post" className="flex flex-col gap-6">
       <Input
-        label="Title"
+        label={t("adminTools.updateForm.title")}
         name="title"
         defaultValue={title}
-        placeholder="Enter update title"
+        placeholder={t("adminTools.updateForm.titlePlaceholder")}
         required
       />
 
@@ -64,14 +66,14 @@ export function UpdateForm({
           className="mb-[6px] block text-sm font-medium text-gray-700"
           htmlFor="update-content-editor"
         >
-          Content
+          {t("adminTools.updateForm.content")}
         </label>
         <MarkdownEditor
           id="update-content-editor"
           defaultValue={content}
-          label="content"
+          label={t("adminTools.updateForm.contentLabel")}
           name="content"
-          placeholder="Enter update content in Markdown format..."
+          placeholder={t("adminTools.updateForm.contentPlaceholder")}
           rows={6}
           className="rounded-b-none"
           required
@@ -79,23 +81,23 @@ export function UpdateForm({
       </div>
 
       <Input
-        label="URL (optional)"
+        label={t("adminTools.updateForm.url")}
         name="url"
         type="url"
         defaultValue={url || ""}
-        placeholder="https://example.com (leave empty for updates without links)"
+        placeholder={t("adminTools.updateForm.urlPlaceholder")}
       />
 
       <div>
         <Input
-          label="Featured Image URL (optional)"
+          label={t("adminTools.updateForm.imageUrl")}
           name="imageUrl"
           type="url"
           defaultValue={imageUrl || ""}
-          placeholder="https://example.com/image.jpg (external image URL)"
+          placeholder={t("adminTools.updateForm.imageUrlPlaceholder")}
         />
         <p className="mt-1 text-xs text-gray-500">
-          Add a featured image to make your update more visual
+          {t("adminTools.updateForm.imageUrlHelp")}
         </p>
       </div>
 
@@ -104,7 +106,7 @@ export function UpdateForm({
           className="mb-[6px] block text-sm font-medium text-gray-700"
           htmlFor="publishDate"
         >
-          Publish Date & Time
+          {t("adminTools.updateForm.publishDate")}
         </label>
         <DateTimePicker
           mode="datetime"
@@ -116,7 +118,7 @@ export function UpdateForm({
 
       <fieldset>
         <legend className="mb-3 block text-sm font-medium text-gray-700">
-          Target Roles
+          {t("adminTools.updateForm.targetRoles")}
         </legend>
         <div className="space-y-2">
           {ROLES_BY_RANK.map((role) => (
@@ -131,7 +133,7 @@ export function UpdateForm({
             </label>
           ))}
           <p className="text-xs text-gray-500">
-            Leave all unchecked to make the update visible to all users
+            {t("adminTools.updateForm.targetRolesHelp")}
           </p>
         </div>
       </fieldset>
@@ -141,7 +143,7 @@ export function UpdateForm({
           className="mb-3 block text-sm font-medium text-gray-700"
           htmlFor="status"
         >
-          Status
+          {t("adminTools.updateForm.status")}
         </label>
         <div className="flex items-center gap-3">
           <label className="flex items-center gap-2">
@@ -152,7 +154,7 @@ export function UpdateForm({
               defaultChecked={status === UpdateStatus.DRAFT}
               className="rounded"
             />
-            <span className="text-sm">Draft</span>
+            <span className="text-sm">{t("adminTools.updateForm.draft")}</span>
           </label>
           <label className="flex items-center gap-2">
             <input
@@ -162,20 +164,24 @@ export function UpdateForm({
               defaultChecked={status === UpdateStatus.PUBLISHED}
               className="rounded"
             />
-            <span className="text-sm">Published</span>
+            <span className="text-sm">
+              {t("adminTools.updateForm.published")}
+            </span>
           </label>
         </div>
         <p className="mt-1 text-xs text-gray-500">
-          Draft updates are not visible to users until published
+          {t("adminTools.updateForm.statusHelp")}
         </p>
       </div>
 
       <div className="flex gap-3">
         <Button type="submit" variant="primary" disabled={disabled}>
-          {isEdit ? "Update" : "Create Update"}
+          {isEdit
+            ? t("adminTools.updateForm.update")
+            : t("adminTools.updateForm.create")}
         </Button>
         <Button to=".." variant="secondary" disabled={disabled}>
-          Cancel
+          {t("adminTools.updateForm.cancel")}
         </Button>
       </div>
     </Form>

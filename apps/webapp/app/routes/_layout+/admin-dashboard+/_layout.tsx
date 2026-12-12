@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { LoaderFunctionArgs } from "react-router";
 import { data, Link, Outlet } from "react-router";
 import { ErrorContent } from "~/components/errors";
@@ -25,8 +26,14 @@ export async function loader({ context }: LoaderFunctionArgs) {
 export const meta = () => [{ title: appendToMetaTitle("Admin dashboard") }];
 
 export const handle = {
-  breadcrumb: () => <Link to="/admin-dashboard">Admin dashboard</Link>,
+  breadcrumb: () => <AdminDashboardBreadcrumb />,
 };
+
+/** Breadcrumb link to the admin dashboard, translated for the current user. */
+function AdminDashboardBreadcrumb() {
+  const { t } = useTranslation();
+  return <Link to="/admin-dashboard">{t("adminTools.dashboardTitle")}</Link>;
+}
 
 const items = [
   {

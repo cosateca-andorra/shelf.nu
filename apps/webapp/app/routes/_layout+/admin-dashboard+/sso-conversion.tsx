@@ -40,6 +40,7 @@
  * @see {@link file://./../../../modules/user/service.server.ts} reconcileSsoGroupMembership
  */
 import { useState } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { data, useFetcher, useLoaderData } from "react-router";
 import { z } from "zod";
@@ -474,6 +475,7 @@ export default function SsoConversionPage() {
     linkedWorkspaces,
     ssoLoginRequired,
   } = useLoaderData<typeof loader>();
+  const { t } = useTranslation();
   const mappedWorkspaces = linkedWorkspaces.filter((w) => w.hasGroupMappings);
   // Mirrors the server's own selection in convertAllEligibleOnDomain, which is
   // what actually decides; this count only labels the button.
@@ -484,15 +486,11 @@ export default function SsoConversionPage() {
   return (
     <div className="flex flex-col gap-4 p-4">
       <div>
-        <h1 className="text-xl font-semibold">Convert accounts to SSO</h1>
+        <h1 className="text-xl font-semibold">
+          {t("admin.ssoConversion.title")}
+        </h1>
         <p className="text-sm text-gray-600">
-          Enter an email domain to list its Shelf accounts. Converted accounts
-          sign in only via SSO and keep all of their data. Owners of the
-          workspace that uses SSO for the domain can keep password login:
-          Convert all skips them, but each one can still be converted on its
-          own. Owning any other workspace does not exempt an account. SSO
-          accounts can be reverted to standard login when that would let them
-          sign in with a password.
+          {t("admin.ssoConversion.intro")}
         </p>
       </div>
 
@@ -500,27 +498,30 @@ export default function SsoConversionPage() {
           refreshed or shared. */}
       <Form method="get" className="flex items-end gap-2">
         <Input
-          label="Email domain"
+          label={t("admin.ssoConversion.domainLabel")}
           name="domain"
           defaultValue={domain}
-          placeholder="acme.com"
+          placeholder={t("admin.ssoConversion.domainPlaceholder")}
           className="w-64"
           autoComplete="off"
         />
-        <Button type="submit">Search</Button>
+        <Button type="submit">{t("admin.ssoConversion.search")}</Button>
       </Form>
 
       {domain && !isConfiguredForSSO ? (
         <p className="text-sm text-error-500" role="alert">
-          Domain <strong>{domain}</strong> has no SSO provider configured. Set
-          up the provider for this domain before converting accounts.
+          <Trans
+            i18nKey="admin.ssoConversion.noProvider"
+            values={{ domain }}
+            components={{ b: <strong /> }}
+          />
         </p>
       ) : null}
 
       {domain && isConfiguredForSSO ? (
         <div className="flex flex-col gap-2">
           <h2 className="text-sm font-semibold text-gray-900">
-            Workspaces linked to {domain}
+            {t("admin.ssoConversion.linkedWorkspaces", { domain })}
           </h2>
           {linkedWorkspaces.length > 0 ? (
             <ul className="flex flex-col gap-2 text-sm text-gray-700">
@@ -534,8 +535,7 @@ export default function SsoConversionPage() {
             </ul>
           ) : (
             <p className="text-sm text-gray-600">
-              No workspace claims this domain. Existing memberships stay as they
-              are.
+              {t("admin.ssoConversion.noLinkedWorkspace")}
             </p>
           )}
 
@@ -544,10 +544,7 @@ export default function SsoConversionPage() {
               role="status"
               className="rounded border border-warning-300 bg-warning-25 p-4 text-sm text-warning-700"
             >
-              SSO login is not enforced for {domain}: no linked workspace has
-              SSO enabled with Require SSO login on, so unconverted users can
-              still sign in with a password. It is enforced once a workspace
-              with SSO enabled claims the domain and keeps the switch on.
+              {t("admin.ssoConversion.notEnforced", { domain })}
             </p>
           ) : null}
 
@@ -561,25 +558,19 @@ export default function SsoConversionPage() {
             >
               <div>
                 <p className="font-semibold">
-                  Check group mappings before converting
+                  {t("admin.ssoConversion.checkMappings")}
                 </p>
                 <p>
-                  {mappedWorkspaces.map((w) => w.name).join(", ")}{" "}
-                  {mappedWorkspaces.length === 1 ? "maps" : "map"} IdP groups to
-                  roles. At a converted user's first SSO login, their access to{" "}
-                  {mappedWorkspaces.length === 1
-                    ? "that workspace"
-                    : "those workspaces"}{" "}
-                  is re-derived from their IdP groups. A user whose groups map
-                  to no role loses access there; the workspace owner keeps the
-                  Owner role and access either way.
+                  {t("admin.ssoConversion.mappingsWarning", {
+                    count: mappedWorkspaces.length,
+                    names: mappedWorkspaces.map((w) => w.name).join(", "),
+                  })}
                 </p>
               </div>
             </div>
           ) : linkedWorkspaces.length > 0 ? (
             <p className="text-sm text-gray-600">
-              None of these workspaces map IdP groups to roles, so converted
-              users keep their existing memberships.
+              {t("admin.ssoConversion.noMappings")}
             </p>
           ) : null}
         </div>
@@ -595,11 +586,11 @@ export default function SsoConversionPage() {
           <Table>
             <thead>
               <Tr>
-                <Th>Email</Th>
-                <Th>Name</Th>
-                <Th>Status</Th>
+                <Th>{t("auth.fields.emailShort")}</Th>
+                <Th>{t("pages.shared.name")}</Th>
+                <Th>{t("settings.users.status")}</Th>
                 <Th>
-                  <span className="sr-only">Actions</span>
+                  <span className="sr-only">{t("pages.shared.actions")}</span>
                 </Th>
               </Tr>
             </thead>
@@ -617,7 +608,9 @@ export default function SsoConversionPage() {
           </Table>
         </>
       ) : domain && isConfiguredForSSO ? (
-        <p className="text-sm text-gray-600">No accounts found for {domain}.</p>
+        <p className="text-sm text-gray-600">
+          {t("admin.ssoConversion.noAccounts", { domain })}
+        </p>
       ) : null}
     </div>
   );
@@ -643,6 +636,7 @@ function LinkedWorkspaceRow({
   workspace: LinkedWorkspace;
   domain: string;
 }) {
+  const { t } = useTranslation();
   const fetcher = useFetcher<typeof action>();
   const submitting = useDisabled(fetcher);
   const pending = fetcher.formData?.get("requireSsoLogin");
@@ -658,17 +652,20 @@ function LinkedWorkspaceRow({
     <li className="flex flex-col gap-1 rounded border border-gray-200 p-3">
       <div className="flex items-center justify-between gap-3">
         <span>
-          <span className="font-medium text-gray-900">{workspace.name}</span>
+          <span className="font-medium text-gray-900">{workspace.name}</span>{" "}
           {workspace.hasGroupMappings
-            ? " (group mappings set)"
-            : " (no group mappings)"}
+            ? t("admin.ssoConversion.mappingsSet")
+            : t("admin.ssoConversion.noMappingsSet")}
           {workspace.enabledSso ? null : (
-            <span className="text-warning-700"> (SSO not enabled)</span>
+            <span className="text-warning-700">
+              {" "}
+              {t("admin.ssoConversion.ssoNotEnabled")}
+            </span>
           )}
         </span>
         <span className="flex items-center gap-2">
           <label htmlFor={switchId} className="text-sm text-gray-700">
-            Require SSO login
+            {t("admin.org.sso.requireLogin")}
           </label>
           <Switch
             id={switchId}
@@ -691,8 +688,8 @@ function LinkedWorkspaceRow({
       </div>
       <span id={descriptionId} className="text-xs text-gray-600">
         {checked
-          ? "On: unconverted users on this domain must sign in with SSO, except owners of this workspace."
-          : "Off: this workspace does not make unconverted users sign in with SSO. Turn it on after Convert all."}
+          ? t("admin.ssoConversion.requireOn")
+          : t("admin.ssoConversion.requireOff")}
       </span>
       {fetcherError ? (
         <span className="text-xs text-error-500" role="alert">
@@ -725,6 +722,7 @@ function ConvertAllControl({
   eligibleCount: number;
   isConfiguredForSSO: boolean;
 }) {
+  const { t } = useTranslation();
   const fetcher = useFetcher<typeof action>();
   const submitting = useDisabled(fetcher);
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -749,28 +747,30 @@ function ConvertAllControl({
               }
             >
               {submitting
-                ? "Converting..."
-                : `Convert all eligible (${eligibleCount})`}
+                ? t("admin.ssoConversion.converting")
+                : t("admin.ssoConversion.convertAllEligible", {
+                    count: eligibleCount,
+                  })}
             </Button>
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
               <AlertDialogTitle>
-                Convert {pluralizeAccounts(eligibleCount)} on {domain} to SSO?
+                {t("admin.ssoConversion.convertAllTitle", {
+                  count: eligibleCount,
+                  domain,
+                })}
               </AlertDialogTitle>
               <AlertDialogDescription>
-                {eligibleCount === 1 ? "This account" : "These accounts"} will
-                lose password login and be signed out of every session. From
-                then on they can only sign in through the domain's SSO provider,
-                and they keep their data and user id. Owners of the workspace
-                that uses SSO for this domain are skipped and keep their
-                password login.
+                {t("admin.ssoConversion.convertAllDescription", {
+                  count: eligibleCount,
+                })}
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogCancel asChild>
                 <Button type="button" variant="secondary" disabled={submitting}>
-                  Cancel
+                  {t("pages.shared.cancel")}
                 </Button>
               </AlertDialogCancel>
               <fetcher.Form
@@ -780,7 +780,7 @@ function ConvertAllControl({
                 <input type="hidden" name="intent" value="convert-all" />
                 <input type="hidden" name="domain" value={domain} />
                 <Button type="submit" disabled={submitting}>
-                  Convert all
+                  {t("admin.ssoConversion.convertAll")}
                 </Button>
               </fetcher.Form>
             </AlertDialogFooter>
@@ -807,10 +807,13 @@ function ConvertAllControl({
  * @param props.summary - the result of {@link convertAllEligibleOnDomain}
  */
 function ConvertAllSummary({ summary }: { summary: SsoConvertAllResult }) {
+  const { t } = useTranslation();
   return (
     <div role="status" className="flex flex-col gap-1 text-sm text-gray-700">
       <p className="font-semibold text-gray-900">
-        Converted {pluralizeAccounts(summary.converted)}.
+        {t("admin.ssoConversion.summaryConverted", {
+          count: summary.converted,
+        })}
       </p>
       {summary.needsExtraSignIn > 0 ? (
         <p className="text-warning-700">
@@ -819,14 +822,17 @@ function ConvertAllSummary({ summary }: { summary: SsoConvertAllResult }) {
       ) : null}
       {summary.skippedOwners > 0 ? (
         <p>
-          Skipped {pluralizeAccounts(summary.skippedOwners)} that now own the
-          workspace that uses SSO: they keep password login.
+          {t("admin.ssoConversion.summarySkipped", {
+            count: summary.skippedOwners,
+          })}
         </p>
       ) : null}
       {summary.failed.length > 0 ? (
         <div className="text-error-500">
           <p className="font-semibold">
-            {pluralizeAccounts(summary.failed.length)} could not be converted:
+            {t("admin.ssoConversion.summaryFailed", {
+              count: summary.failed.length,
+            })}
           </p>
           <ul className="list-inside list-disc">
             {summary.failed.map((failure) => (
@@ -869,17 +875,18 @@ function CandidateRow({
   /** Whether the domain currently requires SSO login (see the page). */
   ssoLoginRequired: boolean;
 }) {
+  const { t } = useTranslation();
   const fetcher = useFetcher<typeof action>();
   const submitting = useDisabled(fetcher);
   const [confirmOpen, setConfirmOpen] = useState(false);
 
   const status = candidate.alreadySso
     ? candidate.ownsSsoWorkspace
-      ? "Already SSO (workspace owner)"
-      : "Already SSO"
+      ? t("admin.ssoConversion.status.alreadySsoOwner")
+      : t("admin.ssoConversion.status.alreadySso")
     : candidate.ownsSsoWorkspace
-    ? "Workspace owner, can keep password login"
-    : "Eligible";
+    ? t("admin.ssoConversion.status.owner")
+    : t("admin.ssoConversion.status.eligible");
 
   const fetcherError = fetcher.data?.error ?? null;
   const resultText =
@@ -901,8 +908,7 @@ function CandidateRow({
           <span>{status}</span>
           {!candidate.alreadySso && candidate.hasEarlierSsoLogin ? (
             <span className="max-w-xs text-xs text-warning-700">
-              Tried SSO before conversion: their first SSO sign-in will ask them
-              to sign in once more.
+              {t("admin.ssoConversion.triedSsoBefore")}
             </span>
           ) : null}
           {fetcherError ? (
@@ -935,18 +941,22 @@ function CandidateRow({
                 size="sm"
                 disabled={!isConfiguredForSSO || submitting}
               >
-                {submitting ? "Converting..." : "Convert"}
+                {submitting
+                  ? t("admin.ssoConversion.converting")
+                  : t("admin.ssoConversion.convert")}
               </Button>
             </AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>
                 <AlertDialogTitle>
-                  Convert {candidate.email} to SSO?
+                  {t("admin.ssoConversion.convertOneTitle", {
+                    email: candidate.email,
+                  })}
                 </AlertDialogTitle>
                 <AlertDialogDescription>
                   {candidate.ownsSsoWorkspace
-                    ? "This account owns the workspace that uses SSO for this domain and could keep password login. After conversion it can only sign in via SSO, and it is signed out of every session. If the identity provider becomes unavailable, Shelf support can revert it to standard login. The account keeps its data and user id."
-                    : "This removes the account's password and signs it out of every session. From then on it can only sign in through the domain's SSO provider. The account keeps its data and user id."}
+                    ? t("admin.ssoConversion.convertOneOwnerDescription")
+                    : t("admin.ssoConversion.convertOneDescription")}
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
@@ -956,7 +966,7 @@ function CandidateRow({
                     variant="secondary"
                     disabled={submitting}
                   >
-                    Cancel
+                    {t("pages.shared.cancel")}
                   </Button>
                 </AlertDialogCancel>
                 <fetcher.Form
@@ -970,7 +980,7 @@ function CandidateRow({
                     value={candidate.id}
                   />
                   <Button type="submit" disabled={submitting}>
-                    Convert to SSO
+                    {t("admin.ssoConversion.convertToSso")}
                   </Button>
                 </fetcher.Form>
               </AlertDialogFooter>
@@ -1015,6 +1025,7 @@ function RevertAction({
   confirmOpen: boolean;
   setConfirmOpen: (open: boolean) => void;
 }) {
+  const { t } = useTranslation();
   const blocked = ssoLoginRequired && !candidate.ownsSsoWorkspace;
   const reasonId = `revert-reason-${candidate.id}`;
 
@@ -1029,32 +1040,31 @@ function RevertAction({
             disabled={blocked || submitting}
             aria-describedby={blocked ? reasonId : undefined}
           >
-            {submitting ? "Reverting..." : "Revert to standard"}
+            {submitting
+              ? t("admin.ssoConversion.reverting")
+              : t("admin.ssoConversion.revertToStandard")}
           </Button>
         </AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              Revert {candidate.email} to standard login?
+              {t("admin.ssoConversion.revertTitle", { email: candidate.email })}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              This removes the account's SSO login and signs it out of every
-              session. The account has no password afterwards: the user sets one
-              with Forgot password on the login page. The account keeps its data
-              and user id.
+              {t("admin.ssoConversion.revertDescription")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel asChild>
               <Button type="button" variant="secondary" disabled={submitting}>
-                Cancel
+                {t("pages.shared.cancel")}
               </Button>
             </AlertDialogCancel>
             <fetcher.Form method="post" onSubmit={() => setConfirmOpen(false)}>
               <input type="hidden" name="intent" value="revert" />
               <input type="hidden" name="targetUserId" value={candidate.id} />
               <Button type="submit" variant="danger" disabled={submitting}>
-                Revert to standard
+                {t("admin.ssoConversion.revertToStandard")}
               </Button>
             </fetcher.Form>
           </AlertDialogFooter>
@@ -1062,9 +1072,7 @@ function RevertAction({
       </AlertDialog>
       {blocked ? (
         <span id={reasonId} className="max-w-xs text-xs text-gray-600">
-          While {domain} requires SSO login, only owners of its SSO workspace
-          can be reverted. Switch &quot;Require SSO login&quot; off first, or
-          this account still could not sign in with a password.
+          {t("admin.ssoConversion.revertBlocked", { domain })}
         </span>
       ) : null}
     </div>

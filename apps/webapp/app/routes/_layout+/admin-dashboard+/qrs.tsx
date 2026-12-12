@@ -1,4 +1,5 @@
 import type { PrintBatch, Prisma } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
@@ -116,10 +117,11 @@ export async function action({ context, request }: ActionFunctionArgs) {
 }
 
 export default function Area51() {
+  const { t } = useTranslation();
   const { totalItems, batches } = useLoaderData<typeof loader>();
   return (
     <div>
-      <h1>Admin dashboard</h1>
+      <h1>{t("adminTools.dashboardTitle")}</h1>
       <div className="mt-8 flex flex-1 flex-col md:mx-0 md:gap-2">
         <div className="flex gap-2">
           <GenerateBatchQr />
@@ -129,7 +131,9 @@ export default function Area51() {
         <Filters
           slots={{
             "left-of-search": <BatchFilter batches={batches} />,
-            "right-of-search": <div>Total codes: {totalItems}</div>,
+            "right-of-search": (
+              <div>{t("adminTools.qrs.totalCodes", { count: totalItems })}</div>
+            ),
           }}
         />
         <List
@@ -137,16 +141,18 @@ export default function Area51() {
           hideFirstHeaderColumn
           headerChildren={
             <>
-              <Th>QR id</Th>
-              <Th>Asset</Th>
-              <Th>Kit</Th>
-              <Th>Organization ID</Th>
-              <Th>User ID</Th>
+              <Th>{t("adminTools.qrs.qrId")}</Th>
+              <Th>{t("adminTools.qrs.asset")}</Th>
+              <Th>{t("adminTools.qrs.kit")}</Th>
+              <Th>{t("adminTools.qrs.organizationId")}</Th>
+              <Th>{t("adminTools.qrs.userId")}</Th>
               <Th>
-                <span title="Only available for batched codes">Printed</span>
+                <span title={t("adminTools.qrs.printedHint")}>
+                  {t("adminTools.qrs.printed")}
+                </span>
               </Th>
-              <Th>Batch</Th>
-              <Th>Created at</Th>
+              <Th>{t("adminTools.qrs.batch")}</Th>
+              <Th>{t("adminTools.qrs.createdAt")}</Th>
             </>
           }
         />
@@ -269,6 +275,7 @@ function BatchFilter({
 }: {
   batches: Pick<PrintBatch, "id" | "name" | "printed">[];
 }) {
+  const { t } = useTranslation();
   const navigation = useNavigation();
   const disabled = isFormProcessing(navigation.state);
   const [searchParams, setSearchParams] = useSearchParams();
@@ -295,7 +302,7 @@ function BatchFilter({
         disabled={disabled}
       >
         <SelectTrigger className="mt-2 px-3.5 py-2 text-left text-base text-gray-500 md:mt-0 md:max-w-fit">
-          <SelectValue placeholder={`Filter by batch number`} />
+          <SelectValue placeholder={t("adminTools.qrs.filterByBatch")} />
         </SelectTrigger>
         <SelectContent
           position="popper"
@@ -312,7 +319,12 @@ function BatchFilter({
                     className="rounded-none border-b border-gray-200 px-6 py-4 pr-[5px]"
                   >
                     <span className="mr-4 block text-[14px] lowercase text-gray-700 first-letter:uppercase">
-                      {typeof b === "string" ? b : b.name}
+                      {/* "ALL" and "No batch" are filter values; only their label is translated */}
+                      {typeof b === "string"
+                        ? b === "ALL"
+                          ? t("adminTools.qrs.allBatches")
+                          : t("adminTools.qrs.noBatch")
+                        : b.name}
                     </span>
                   </SelectItem>
                 )

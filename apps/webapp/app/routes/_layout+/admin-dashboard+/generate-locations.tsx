@@ -1,5 +1,6 @@
 import { parseFormData } from "@remix-run/form-data-parser";
 import { useAtom } from "jotai";
+import { useTranslation } from "react-i18next";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { data, Form } from "react-router";
 import { useZorm } from "react-zorm";
@@ -125,17 +126,15 @@ export async function action({ context, request }: ActionFunctionArgs) {
 }
 
 export default function GenerateLocations() {
+  const { t } = useTranslation();
   const zo = useZorm("GenerateLocations", GenerateLocationSchema);
   const disabled = useDisabled();
   const [, validateFile] = useAtom(defaultValidateFileAtom);
 
   return (
     <div className="rounded-md border bg-white p-4">
-      <h2>Generate locations</h2>
-      <p className="mb-4">
-        Generate locations for the given number of locations. This is useful for
-        testing purposes.
-      </p>
+      <h2>{t("adminTools.generateLocations.title")}</h2>
+      <p className="mb-4">{t("adminTools.generateLocations.description")}</p>
 
       <Form
         method="POST"
@@ -145,19 +144,19 @@ export default function GenerateLocations() {
       >
         <Input
           className="mb-4"
-          label="Number of location"
+          label={t("adminTools.generateLocations.count")}
           type="number"
           min={1}
           max={500}
           required
-          placeholder="Enter the number of locations you want to create"
+          placeholder={t("adminTools.generateLocations.countPlaceholder")}
           name={zo.fields.numberOfLocations()}
           error={zo.errors.numberOfLocations()?.message}
         />
 
         <Input
           className="mb-4"
-          label="Image"
+          label={t("adminTools.generateLocations.image")}
           type="file"
           required
           name={zo.fields.image()}
@@ -167,7 +166,7 @@ export default function GenerateLocations() {
         />
 
         <Button type="submit" disabled={disabled}>
-          Create
+          {t("adminTools.generateLocations.create")}
         </Button>
       </Form>
     </div>

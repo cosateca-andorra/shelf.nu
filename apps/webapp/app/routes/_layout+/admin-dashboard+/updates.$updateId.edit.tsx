@@ -1,5 +1,6 @@
 import { UpdateStatus } from "@prisma/client";
 import { DateTime } from "luxon";
+import { useTranslation } from "react-i18next";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { data, redirect, useLoaderData } from "react-router";
 import { z } from "zod";
@@ -106,11 +107,14 @@ export const action = async ({
 };
 
 export default function EditUpdate() {
+  const { t } = useTranslation();
   const { update } = useLoaderData<typeof loader>();
 
   return (
     <Card>
-      <h3 className="mb-6 text-lg font-semibold">Edit Update</h3>
+      <h3 className="mb-6 text-lg font-semibold">
+        {t("adminTools.updates.editTitle")}
+      </h3>
       <UpdateForm
         id={update.id}
         title={update.title}

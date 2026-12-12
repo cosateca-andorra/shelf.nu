@@ -1,0 +1,132 @@
+{
+  "admin": {
+    "common": {
+      "createdAt": "Created At",
+      "notAvailable": "N/A"
+    },
+    "members": {
+      "title": "Members",
+      "total": "{{count}} total members"
+    },
+    "qrCodes": {
+      "title": "QR Codes",
+      "total": "{{total}} total codes ({{unlinked}} unlinked)",
+      "generateUnlinked": "Generate Unlinked QR codes",
+      "printUnlinked": "Print unlinked codes",
+      "printLinked": "Print linked codes",
+      "idColumn": "QR code id"
+    },
+    "rlsTest": {
+      "title": "🔒 Supabase Security Test",
+      "intro": "Testing anonymous access to 'User' table...",
+      "testing": "Testing...",
+      "run": "Run Security Test",
+      "result": "Result:",
+      "clickToTest": "Click button to test",
+      "understanding": "Understanding the Results:",
+      "secure": "<b>✅ Secure:</b> Errors like \"permission denied\", \"JWT expired\", or \"insufficient privilege\"",
+      "likelySecure": "<b>🤔 Likely Secure:</b> No error but 0 records returned (RLS probably working)",
+      "insecure": "<b>🚨 Insecure:</b> Actual data returned without authentication",
+      "nextSteps": "Next Steps if you see 0 records:",
+      "stepDashboard": "Check your Supabase dashboard - is RLS enabled on the User table?",
+      "stepVerify": "Verify records exist by querying as an authenticated user",
+      "stepCount": "If count shows records exist but SELECT returns 0, RLS is working! ✅"
+    },
+    "org": {
+      "owner": "Owner: {{name}} - {{email}}",
+      "details": "Organization details",
+      "importContent": "Import content",
+      "sso": {
+        "enableTitle": "Enable SSO",
+        "enableDescription": "Enable or disable SSO functionality for a workspace",
+        "toggle": "Toggle SSO",
+        "detailsTitle": "SSO details",
+        "detailsDescription": "This workspace has SSO enabled so you can see your SSO settings.",
+        "domain": "SSO Domain",
+        "domainHelp": "The domain that this workspace is linked to. If you want it changed, please contact support.",
+        "adminGroupId": "Administrator role group id",
+        "managerGroupId": "Manager role group id",
+        "selfServiceGroupId": "Self service role group id",
+        "baseUserGroupId": "Base user role group id",
+        "groupHelp": "Place the Id of the group that should be mapped to the <b>{{role}}</b> role. Accepts one or more group IDs, separated by commas. Leave blank if the role is not mapped.",
+        "roles": {
+          "admin": "Administrator",
+          "manager": "Manager",
+          "selfService": "Self service",
+          "base": "Base"
+        },
+        "requireLogin": "Require SSO login",
+        "requireLoginDescription": "When on, everyone on this workspace's SSO domain must sign in with SSO, except the workspace owner until converted. Turn off only while setting up and testing SSO.",
+        "toggleRequireLogin": "Toggle Require SSO login"
+      },
+      "barcodes": {
+        "title": "Enable/Disable Barcodes",
+        "description": "Enable or disable barcode functionality for this workspace",
+        "enable": "Enable Barcodes",
+        "toggle": "Toggle Barcodes"
+      },
+      "audits": {
+        "title": "Enable/Disable Audits",
+        "description": "Enable or disable audit functionality for this workspace",
+        "enable": "Enable Audits",
+        "toggle": "Toggle Audits"
+      },
+      "workspace": {
+        "title": "Enable/Disabled Workspace",
+        "disabled": "Disabled Workspace",
+        "toggle": "Disabled workspace"
+      }
+    },
+    "ssoConversion": {
+      "title": "Convert accounts to SSO",
+      "intro": "Enter an email domain to list its Shelf accounts. Converted accounts sign in only via SSO and keep all of their data. Owners of the workspace that uses SSO for the domain can keep password login: Convert all skips them, but each one can still be converted on its own. Owning any other workspace does not exempt an account. SSO accounts can be reverted to standard login when that would let them sign in with a password.",
+      "domainLabel": "Email domain",
+      "domainPlaceholder": "acme.com",
+      "search": "Search",
+      "noProvider": "Domain <b>{{domain}}</b> has no SSO provider configured. Set up the provider for this domain before converting accounts.",
+      "linkedWorkspaces": "Workspaces linked to {{domain}}",
+      "noLinkedWorkspace": "No workspace claims this domain. Existing memberships stay as they are.",
+      "notEnforced": "SSO login is not enforced for {{domain}}: no linked workspace has SSO enabled with Require SSO login on, so unconverted users can still sign in with a password. It is enforced once a workspace with SSO enabled claims the domain and keeps the switch on.",
+      "checkMappings": "Check group mappings before converting",
+      "mappingsWarning_one": "{{names}} maps IdP groups to roles. At a converted user's first SSO login, their access to that workspace is re-derived from their IdP groups. A user whose groups map to no role loses access there; the workspace owner keeps the Owner role and access either way.",
+      "mappingsWarning_other": "{{names}} map IdP groups to roles. At a converted user's first SSO login, their access to those workspaces is re-derived from their IdP groups. A user whose groups map to no role loses access there; the workspace owner keeps the Owner role and access either way.",
+      "noMappings": "None of these workspaces map IdP groups to roles, so converted users keep their existing memberships.",
+      "noAccounts": "No accounts found for {{domain}}.",
+      "mappingsSet": "(group mappings set)",
+      "noMappingsSet": "(no group mappings)",
+      "ssoNotEnabled": "(SSO not enabled)",
+      "requireOn": "On: unconverted users on this domain must sign in with SSO, except owners of this workspace.",
+      "requireOff": "Off: this workspace does not make unconverted users sign in with SSO. Turn it on after Convert all.",
+      "converting": "Converting...",
+      "convertAllEligible": "Convert all eligible ({{count}})",
+      "convertAllTitle_one": "Convert {{count}} account on {{domain}} to SSO?",
+      "convertAllTitle_other": "Convert {{count}} accounts on {{domain}} to SSO?",
+      "convertAllDescription_one": "This account will lose password login and be signed out of every session. From then on they can only sign in through the domain's SSO provider, and they keep their data and user id. Owners of the workspace that uses SSO for this domain are skipped and keep their password login.",
+      "convertAllDescription_other": "These accounts will lose password login and be signed out of every session. From then on they can only sign in through the domain's SSO provider, and they keep their data and user id. Owners of the workspace that uses SSO for this domain are skipped and keep their password login.",
+      "convertAll": "Convert all",
+      "summaryConverted_one": "Converted {{count}} account.",
+      "summaryConverted_other": "Converted {{count}} accounts.",
+      "summarySkipped_one": "Skipped {{count}} account that now own the workspace that uses SSO: they keep password login.",
+      "summarySkipped_other": "Skipped {{count}} accounts that now own the workspace that uses SSO: they keep password login.",
+      "summaryFailed_one": "{{count}} account could not be converted:",
+      "summaryFailed_other": "{{count}} accounts could not be converted:",
+      "status": {
+        "alreadySsoOwner": "Already SSO (workspace owner)",
+        "alreadySso": "Already SSO",
+        "owner": "Workspace owner, can keep password login",
+        "eligible": "Eligible"
+      },
+      "triedSsoBefore": "Tried SSO before conversion: their first SSO sign-in will ask them to sign in once more.",
+      "convert": "Convert",
+      "convertOneTitle": "Convert {{email}} to SSO?",
+      "convertOneOwnerDescription": "This account owns the workspace that uses SSO for this domain and could keep password login. After conversion it can only sign in via SSO, and it is signed out of every session. If the identity provider becomes unavailable, Shelf support can revert it to standard login. The account keeps its data and user id.",
+      "convertOneDescription": "This removes the account's password and signs it out of every session. From then on it can only sign in through the domain's SSO provider. The account keeps its data and user id.",
+      "convertToSso": "Convert to SSO",
+      "reverting": "Reverting...",
+      "revertToStandard": "Revert to standard",
+      "revertTitle": "Revert {{email}} to standard login?",
+      "revertDescription": "This removes the account's SSO login and signs it out of every session. The account has no password afterwards: the user sets one with Forgot password on the login page. The account keeps its data and user id.",
+      "revertBlocked": "While {{domain}} requires SSO login, only owners of its SSO workspace can be reverted. Switch \"Require SSO login\" off first, or this account still could not sign in with a password."
+    }
+  }
+}

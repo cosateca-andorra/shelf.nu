@@ -13,6 +13,8 @@
  *
  * @see {@link file://./../i18n.ts} where these resources are loaded
  */
+import caAdminTools from "./ca/admin-tools.json";
+import caAdmin from "./ca/admin.json";
 import caAssets from "./ca/assets.json";
 import caAudits from "./ca/audits.json";
 import caAuth from "./ca/auth.json";
@@ -32,6 +34,8 @@ import caPages from "./ca/pages.json";
 import caScanner from "./ca/scanner.json";
 import caSettings from "./ca/settings.json";
 import caShared from "./ca/shared.json";
+import enAdminTools from "./en/admin-tools.json";
+import enAdmin from "./en/admin.json";
 import enAssets from "./en/assets.json";
 import enAudits from "./en/audits.json";
 import enAuth from "./en/auth.json";
@@ -63,6 +67,8 @@ export const resources = {
       ...enPages,
       ...enAudits,
       ...enScanner,
+      ...enAdmin,
+      ...enAdminTools,
     },
   },
   ca: {
@@ -80,6 +86,8 @@ export const resources = {
       ...caPages,
       ...caAudits,
       ...caScanner,
+      ...caAdmin,
+      ...caAdminTools,
     },
     messages: {
       ...caMessagesCommon,
