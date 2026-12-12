@@ -63,8 +63,6 @@ import {
   getSelectedOrganization,
   setSelectedOrganizationIdCookie,
 } from "~/modules/organization/context.server";
-import { announcementRole } from "~/modules/update/audience";
-import { getUnreadCountForUser } from "~/modules/update/service.server";
 import { getUserByID } from "~/modules/user/service.server";
 import { getWorkingHoursForOrganization } from "~/modules/working-hours/service.server";
 import styles from "~/styles/layout/index.css?url";
@@ -237,7 +235,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
 
     const isAdmin = user?.roles.some((role) => role.name === Roles["ADMIN"]);
 
-    // Get current user's organization role for updates filtering
+    // The current user's roles in the selected organization.
     const currentOrganizationUserRoles = user?.userOrganizations.find(
       (userOrg) => userOrg.organization.id === organizationId
     )?.roles;
@@ -276,8 +274,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       workspace: currentOrganization,
     });
 
-    // Run booking settings, working hours, and unread count in parallel —
-    // all only depend on organizationId/userId which are available now.
+    // Run booking settings, working hours, the import and the approval count
+    // in parallel: all only depend on organizationId/userId which are available now.
     // A failure here (e.g. the AssetImport table not migrated yet) must not
     // take every page down: log it and show no import.
     const activeAssetImportPromise: Promise<
@@ -317,20 +315,11 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     const [
       bookingSettings,
       workingHours,
-      unreadUpdatesCount,
       activeAssetImport,
       pendingApprovalCount,
     ] = await Promise.all([
       bookingSettingsPromise,
       getWorkingHoursForOrganization(currentOrganization.id),
-      (() => {
-        // Same audience rule as the updates page (announcementRole), so the
-        // badge counts exactly what the list shows.
-        const userRole = announcementRole(currentOrganizationUserRoles);
-        return userRole
-          ? getUnreadCountForUser({ userId: authSession.userId, userRole })
-          : Promise.resolve(0);
-      })(),
       // The import in flight (or just finished for the starter), shown by
       // the floating card and the assets index notice.
       activeAssetImportPromise,
@@ -365,7 +354,6 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
         isAdmin,
         canUseBookings: canUseBookings(currentOrganization),
         canUseAudits: canUseAudits(currentOrganization),
-        unreadUpdatesCount,
         // Explicit annotation keeps the loader's inferred type small.
         activeAssetImport: activeAssetImport as
           | AssetImportStatusPayload

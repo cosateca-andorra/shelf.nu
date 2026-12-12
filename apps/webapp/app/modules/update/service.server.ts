@@ -79,47 +79,6 @@ export function getUpdatesForUser({
 }
 
 /**
- * Get unread count for a user
- */
-export function getUnreadCountForUser({
-  userId,
-  userRole,
-}: {
-  userId: string;
-  userRole: OrganizationRoles;
-}): Promise<number> {
-  return db.update.count({
-    where: {
-      status: UpdateStatus.PUBLISHED,
-      publishDate: {
-        lte: new Date(),
-      },
-      OR: [
-        // Updates with no role targeting (visible to all)
-        {
-          targetRoles: {
-            isEmpty: true,
-          },
-        },
-        // Updates that target the user's role
-        {
-          targetRoles: {
-            has: userRole,
-          },
-        },
-      ],
-      NOT: {
-        userReads: {
-          some: {
-            userId,
-          },
-        },
-      },
-    },
-  });
-}
-
-/**
  * Mark an update as read by a user and increment view count
  */
 export async function markUpdateAsRead({

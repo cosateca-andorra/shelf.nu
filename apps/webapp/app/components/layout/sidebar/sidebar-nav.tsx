@@ -12,7 +12,6 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "./sidebar";
-import UpdatesNavItem from "./updates-nav-item";
 
 type SidebarNavProps = {
   className?: string;
@@ -87,12 +86,7 @@ function NavItemRenderer({
     }
 
     case "button": {
-      // Special handling for Updates button
-      if (navItem.id === "updates") {
-        return <UpdatesNavItem />;
-      }
-
-      // Special handling for Feedback button
+      // The Feedback button opens its own modal.
       if (navItem.id === "feedback") {
         return <FeedbackNavItem />;
       }
