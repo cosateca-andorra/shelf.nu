@@ -214,6 +214,82 @@
     "scan": {
       "notFoundTitle": "No s'ha trobat el kit!",
       "notFound": "El kit al qual intentes accedir no existeix o no tens permís per accedir-hi."
+    },
+    "dialog": {
+      "cancel": "Cancel·la",
+      "confirm": "Confirma",
+      "close": "Tanca",
+      "remove": "Treu",
+      "selectTeamMember": "Selecciona un membre de l'equip",
+      "teamMembers": "Membres de l'equip",
+      "takeCustodyTitle": "Pren la custòdia del kit",
+      "assignCustodyTitle": "Assigna la custòdia del kit",
+      "custodyDescription": "Estàs a punt d'assignar la custòdia a {{target}}.",
+      "custodyDescriptionAvailable": "Aquests kits estan disponibles. Estàs a punt d'assignar la custòdia a {{target}}.",
+      "yourself": "tu mateix",
+      "teamMember": "un dels membres de l'equip",
+      "deleteTitle_one": "Elimina {{count}} kit",
+      "deleteTitle_other": "Elimina {{count}} kits",
+      "deleteDescription_one": "Això elimina definitivament {{count}} kit. Els seus actius es queden a l'espai de treball i mantenen la ubicació, però surten de les reserves en esborrany i reservades en què era el kit. Es lliura la custòdia del kit i es desvincula el seu codi QR. Aquesta acció no es pot desfer.",
+      "deleteDescription_other": "Això elimina definitivament {{count}} kits. Els seus actius es queden a l'espai de treball i mantenen la ubicació, però surten de les reserves en esborrany i reservades en què eren els kits. Es lliura la custòdia dels kits i es desvinculen els seus codis QR. Aquesta acció no es pot desfer.",
+      "locationNoticeLabel": "Avís d'actualització d'ubicació:",
+      "locationNoticeText": "Si canvies la ubicació dels kits, també s'actualitzarà automàticament la ubicació de tots els actius d'aquests kits.",
+      "pleaseSelectLocation": "Selecciona una ubicació",
+      "releaseTitle": "Allibera la custòdia dels kits",
+      "releaseDescription": "Segur que vols alliberar la custòdia de tots els kits seleccionats?"
+    },
+    "removal": {
+      "reservedLabel": "Avís de reserva reservada:",
+      "reservedOne_one": "Si treus aquest actiu del kit, també el treus de {{count}} reserva en estat Reservada: {{names}}. Encara no s'ha lliurat res, així que aquesta reserva segueix el contingut del kit.",
+      "reservedOne_other": "Si treus aquest actiu del kit, també el treus de {{count}} reserves en estat Reservada: {{names}}. Encara no s'ha lliurat res, així que aquestes reserves segueixen el contingut del kit.",
+      "reservedMany_one": "Si treus aquests {{assets}} actius del kit, també els treus de {{count}} reserva en estat Reservada: {{names}}. Encara no s'ha lliurat res, així que aquesta reserva segueix el contingut del kit.",
+      "reservedMany_other": "Si treus aquests {{assets}} actius del kit, també els treus de {{count}} reserves en estat Reservada: {{names}}. Encara no s'ha lliurat res, així que aquestes reserves segueixen el contingut del kit.",
+      "inProgressLabel": "Avís de reserva en curs:",
+      "inProgressOne_one": "Aquest actiu és en {{count}} reserva que ja està en curs: {{names}}. Continua en aquesta reserva, marcat com a tret del kit, de manera que es conserva el registre del que es va reservar.",
+      "inProgressOne_other": "Aquest actiu és en {{count}} reserves que ja estan en curs: {{names}}. Continua en aquestes reserves, marcat com a tret del kit, de manera que es conserva el registre del que es va reservar.",
+      "inProgressMany_one": "Aquests {{assets}} actius són en {{count}} reserva que ja està en curs: {{names}}. Continuen en aquesta reserva, marcats com a trets del kit, de manera que es conserva el registre del que es va reservar.",
+      "inProgressMany_other": "Aquests {{assets}} actius són en {{count}} reserves que ja estan en curs: {{names}}. Continuen en aquestes reserves, marcats com a trets del kit, de manera que es conserva el registre del que es va reservar."
+    },
+    "move": {
+      "label": "Avís de canvi de kit:",
+      "item": "{{title}} (de {{kit}})",
+      "single": "Un actiu només pot ser en un kit. Aquest actiu surt del seu kit actual: {{moves}}. També surt de les reserves en esborrany o reservades en què és aquell kit, i passa a les reserves en què és aquest kit.",
+      "manyOneKit": "Un actiu només pot ser en un kit. Aquests {{count}} actius surten del seu kit actual: {{moves}}. També surten de les reserves en esborrany o reservades en què és aquell kit, i passen a les reserves en què és aquest kit.",
+      "manyKits": "Un actiu només pot ser en un kit. Aquests {{count}} actius surten dels seus kits actuals: {{moves}}. També surten de les reserves en esborrany o reservades en què són aquells kits, i passen a les reserves en què és aquest kit."
+    },
+    "audit": {
+      "dueFuture": "La data límit ha de ser futura",
+      "all_one": "Auditant els actius de <b>l'únic kit</b>.",
+      "all_other": "Auditant els actius de <b>tots els {{count}} kits</b>.",
+      "allSearch_one": "Auditant els actius de <b>l'únic kit</b> que coincideix amb <b>«{{search}}»</b>.",
+      "allSearch_other": "Auditant els actius de <b>tots els {{count}} kits</b> que coincideixen amb <b>«{{search}}»</b>.",
+      "some_one": "Auditant els actius d'<b>{{count}} kit</b>.",
+      "some_other": "Auditant els actius de <b>{{count}} kits</b>.",
+      "viewList": "Mostra la llista",
+      "selectedKits": "Kits seleccionats ({{count}})",
+      "untitledKit": "Kit sense títol",
+      "assets_one": "{{count}} actiu",
+      "assets_other": "{{count}} actius",
+      "title": "Inicia una auditoria",
+      "description": "Configura una auditoria per als actius dels kits seleccionats.",
+      "scope_one": "L'auditoria inclourà tots els actius que hi ha ara al kit seleccionat.",
+      "scope_other": "L'auditoria inclourà tots els actius que hi ha ara als kits seleccionats."
+    },
+    "image": {
+      "count": "1 imatge",
+      "edit": "Edita les imatges"
+    },
+    "selector": {
+      "placeholder": "Selecciona un kit",
+      "loading": "Carregant...",
+      "search": "Cerca kits...",
+      "noneFound": "No s'ha trobat cap kit",
+      "noneAvailable": "No hi ha cap kit disponible",
+      "loadingKits": "Carregant kits..."
+    },
+    "removeAsset": {
+      "title": "Treu «{{name}}» del kit",
+      "description": "Segur que vols treure aquest actiu del kit? L'actiu perdrà qualsevol estat heretat del kit."
     }
   }
 }

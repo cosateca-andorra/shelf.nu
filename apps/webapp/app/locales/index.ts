@@ -23,6 +23,7 @@ import caList from "./ca/list.json";
 import caLocations from "./ca/locations.json";
 import caMessagesBookings from "./ca/messages/bookings.json";
 import caMessagesCommon from "./ca/messages/common.json";
+import caMessagesKitsAudits from "./ca/messages/kits-audits.json";
 import caNav from "./ca/nav.json";
 import caPages from "./ca/pages.json";
 import caScanner from "./ca/scanner.json";
@@ -77,6 +78,10 @@ export const resources = {
       ...caAudits,
       ...caScanner,
     },
-    messages: { ...caMessagesCommon, ...caMessagesBookings },
+    messages: {
+      ...caMessagesCommon,
+      ...caMessagesBookings,
+      ...caMessagesKitsAudits,
+    },
   },
 };

@@ -214,6 +214,82 @@
     "scan": {
       "notFoundTitle": "Kit not found!",
       "notFound": "The kit you are trying to access does not exists or you do not have permission to asset it."
+    },
+    "dialog": {
+      "cancel": "Cancel",
+      "confirm": "Confirm",
+      "close": "Close",
+      "remove": "Remove",
+      "selectTeamMember": "Select a team member",
+      "teamMembers": "Team members",
+      "takeCustodyTitle": "Take custody of kit",
+      "assignCustodyTitle": "Assign custody of kit",
+      "custodyDescription": "You're about to assign custody to {{target}}.",
+      "custodyDescriptionAvailable": "These kits are currently available. You're about to assign custody to {{target}}.",
+      "yourself": "yourself",
+      "teamMember": "one of your team members",
+      "deleteTitle_one": "Delete {{count}} kit",
+      "deleteTitle_other": "Delete {{count}} kits",
+      "deleteDescription_one": "This permanently deletes {{count}} kit. Their assets stay in your workspace and keep their location, but leave the draft and reserved bookings the kits were on. Kit custody is released and kit QR codes are unlinked. This cannot be undone.",
+      "deleteDescription_other": "This permanently deletes {{count}} kits. Their assets stay in your workspace and keep their location, but leave the draft and reserved bookings the kits were on. Kit custody is released and kit QR codes are unlinked. This cannot be undone.",
+      "locationNoticeLabel": "Location Update Notice:",
+      "locationNoticeText": "Changing kit locations will also automatically update the location of all assets within those kits.",
+      "pleaseSelectLocation": "Please select a location",
+      "releaseTitle": "Release custody over kits",
+      "releaseDescription": "Are you sure you want to release custody of all selected kits?"
+    },
+    "removal": {
+      "reservedLabel": "Reserved booking notice:",
+      "reservedOne_one": "Removing this asset from the kit also removes it from {{count}} reserved booking: {{names}}. Nothing has been checked out yet, so that booking follows the kit's contents.",
+      "reservedOne_other": "Removing this asset from the kit also removes it from {{count}} reserved bookings: {{names}}. Nothing has been checked out yet, so those bookings follow the kit's contents.",
+      "reservedMany_one": "Removing these {{assets}} assets from the kit also removes them from {{count}} reserved booking: {{names}}. Nothing has been checked out yet, so that booking follows the kit's contents.",
+      "reservedMany_other": "Removing these {{assets}} assets from the kit also removes them from {{count}} reserved bookings: {{names}}. Nothing has been checked out yet, so those bookings follow the kit's contents.",
+      "inProgressLabel": "In-progress booking notice:",
+      "inProgressOne_one": "This asset is on {{count}} booking already in progress: {{names}}. It stays on that booking, marked as removed from the kit, so the record of what was booked is preserved.",
+      "inProgressOne_other": "This asset is on {{count}} bookings already in progress: {{names}}. It stays on those bookings, marked as removed from the kit, so the record of what was booked is preserved.",
+      "inProgressMany_one": "These {{assets}} assets are on {{count}} booking already in progress: {{names}}. They stay on that booking, marked as removed from the kit, so the record of what was booked is preserved.",
+      "inProgressMany_other": "These {{assets}} assets are on {{count}} bookings already in progress: {{names}}. They stay on those bookings, marked as removed from the kit, so the record of what was booked is preserved."
+    },
+    "move": {
+      "label": "Kit move notice:",
+      "item": "{{title}} (from {{kit}})",
+      "single": "An asset can only be in one kit. This asset leaves its current kit: {{moves}}. It also comes off any draft or reserved bookings that kit is on, and joins the bookings this kit is on.",
+      "manyOneKit": "An asset can only be in one kit. These {{count}} assets leave their current kit: {{moves}}. They also come off any draft or reserved bookings that kit is on, and join the bookings this kit is on.",
+      "manyKits": "An asset can only be in one kit. These {{count}} assets leave their current kits: {{moves}}. They also come off any draft or reserved bookings those kits are on, and join the bookings this kit is on."
+    },
+    "audit": {
+      "dueFuture": "Due date must be in the future",
+      "all_one": "Auditing assets in <b>all {{count}} kit</b>.",
+      "all_other": "Auditing assets in <b>all {{count}} kits</b>.",
+      "allSearch_one": "Auditing assets in <b>all {{count}} kit</b> matching <b>“{{search}}”</b>.",
+      "allSearch_other": "Auditing assets in <b>all {{count}} kits</b> matching <b>“{{search}}”</b>.",
+      "some_one": "Auditing assets in <b>{{count}} kit</b>.",
+      "some_other": "Auditing assets in <b>{{count}} kits</b>.",
+      "viewList": "View list",
+      "selectedKits": "Selected kits ({{count}})",
+      "untitledKit": "Untitled kit",
+      "assets_one": "{{count}} asset",
+      "assets_other": "{{count}} assets",
+      "title": "Start an audit",
+      "description": "Set up an audit for the assets in the kits you selected.",
+      "scope_one": "The audit will include every asset currently in the selected kit.",
+      "scope_other": "The audit will include every asset currently in the selected kits."
+    },
+    "image": {
+      "count": "1 image(s)",
+      "edit": "Edit image(s)"
+    },
+    "selector": {
+      "placeholder": "Select a kit",
+      "loading": "Loading...",
+      "search": "Search kits...",
+      "noneFound": "No kits found",
+      "noneAvailable": "No kits available",
+      "loadingKits": "Loading kits..."
+    },
+    "removeAsset": {
+      "title": "Remove \"{{name}}\" from kit",
+      "description": "Are you sure you want to remove this asset from the kit? Asset will lose any status that is inherited by the kit."
     }
   }
 }
