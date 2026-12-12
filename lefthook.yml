@@ -51,7 +51,11 @@ pre-commit:
     typecheck:
       priority: 4
       glob: "apps/webapp/**/*.{ts,tsx}"
-      run: "cd apps/webapp && npx react-router typegen && npx tsc -b"
+      # Only the staged files and what they import. The full check runs in
+      # `pnpm webapp:validate` and CI.
+      run: >
+        (cd apps/webapp && npx react-router typegen)
+        && node scripts/typecheck-staged.mjs {staged_files}
       skip:
         - merge
         - rebase
