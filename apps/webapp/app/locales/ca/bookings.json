@@ -340,7 +340,13 @@
       "nameRequired": "El nom és obligatori",
       "custodianRequired": "Selecciona un custodi",
       "tagRequired": "Cal almenys una etiqueta",
-      "cancellationReasonLength": "El motiu de la cancel·lació ha de tenir 500 caràcters o menys"
+      "cancellationReasonLength": "El motiu de la cancel·lació ha de tenir 500 caràcters o menys",
+      "timeBetween": "L'hora ha d'estar entre les {{open}} i les {{close}}",
+      "startNotice_one": "La data d'inici ha de ser d'aquí a {{count}} hora com a mínim",
+      "startNotice_other": "La data d'inici ha de ser d'aquí a {{count}} hores com a mínim",
+      "maxDuration": "La durada de la reserva no pot superar les {{count}} hores",
+      "dateClosed": "Aquesta data està tancada",
+      "dateClosedReason": "Aquesta data està tancada ({{reason}})"
     },
     "status": {
       "DRAFT": "Esborrany",
@@ -779,6 +785,63 @@
       "pendingText": "Aquesta reserva reserva {{booked}} unitats, però només {{physical}} són físicament a l'estant ara mateix. La resta estan lliurades en altres reserves. Es preveu que tornin abans que comenci aquesta reserva, així que encara no cal fer res.",
       "kitOosOne": "{{names}} està fora de servei. El kit no es pot afegir a una reserva, reservar ni lliurar fins que es torni a posar en servei o es tregui del kit.",
       "kitOosMany": "{{names}} estan fora de servei. El kit no es pot afegir a una reserva, reservar ni lliurar fins que es tornin a posar en servei o es treguin del kit."
+    },
+    "lifecycle": {
+      "checkoutProgress": "Progrés del lliurament",
+      "checkinProgress": "Progrés del retorn",
+      "kitsOne": "Els kits compten com un element.",
+      "kitsIndividual": "Tots els actius dels kits es compten individualment.",
+      "partial": "Parcial vol dir que un actiu amb quantitat té algunes unitats lliurades, però no totes.",
+      "summary": "{{booked}} reservats, {{partial}} parcials, {{out}} lliurats, {{returned}} retornats, d'un total de {{total}}",
+      "legendBooked": "Reservats",
+      "legendPartial": "Parcials",
+      "legendFullyOut": "Lliurats del tot",
+      "legendReturned": "Retornats"
+    },
+    "process": {
+      "submitTitle": "Envia la sol·licitud",
+      "submitText": "Omple tota la informació obligatòria i selecciona els actius que necessites. Fes clic a «Sol·licita la reserva» per enviar la sol·licitud.",
+      "reviewTitle": "Revisió",
+      "reviewText": "La teva reserva es mostrarà com a reservada, però un administrador o un gestor pot decidir tornar-la a esborrany o cancel·lar-la en qualsevol moment si hi ha conflictes amb altres reserves.",
+      "reviewApprovalText": "La teva reserva és una sol·licitud fins que un administrador o un gestor l'aprova. Rebràs un correu quan s'aprovi o quan es torni a esborrany per fer-hi canvis. Ningú no la pot lliurar abans de l'aprovació.",
+      "checkoutTitle": "Lliurament",
+      "checkoutText": "El dia d'inici de la reserva, un administrador o un gestor lliurarà l'equip en nom teu. Seràs responsable de l'equip durant el període de la reserva.",
+      "checkinTitle": "Retorn",
+      "checkinText": "Al final del període de la reserva, retorna l'equip a l'administrador o gestor que farà el retorn.",
+      "how": "Com funcionen les reserves",
+      "title": "Procés de reserva",
+      "intro": "Els usuaris base fan reserves que es poden cancel·lar en qualsevol moment si hi ha conflictes amb altres reserves.",
+      "introApproval": "Els usuaris base fan reserves que requereixen aprovació i que es poden cancel·lar en qualsevol moment si hi ha conflictes amb altres reserves.",
+      "introTail": "Els administradors i els gestors s'encarreguen del lliurament i el retorn de l'equip.",
+      "notes": "Notes importants",
+      "note1": "L'equip s'ha de retornar en les mateixes condicions en què es va lliurar.",
+      "note2": "Si has de canviar la data de fi de la reserva, contacta amb un administrador o un gestor abans de la data de fi.",
+      "note3": "Els administradors i els gestors tenen l'última paraula sobre l'aprovació de reserves segons la disponibilitat de l'equip i les prioritats."
+    },
+    "includeChild": "Inclou els actius de les ubicacions filles",
+    "notifications": {
+      "manage": "Gestiona les notificacions",
+      "text": "Tria qui rep les notificacions per correu d'aquesta reserva.",
+      "recipients": "Destinataris de les notificacions",
+      "addRecipients": "Afegeix destinataris de les notificacions...",
+      "usersSelected_one": "{{count}} usuari seleccionat",
+      "usersSelected_other": "{{count}} usuaris seleccionats",
+      "whoNotified": "Qui serà notificat",
+      "reasonCustodian": "custodi: sempre notificat",
+      "reasonCreator": "creador: configuració de l'espai de treball",
+      "reasonAlways": "sempre notificat: configuració de l'espai de treball",
+      "reasonRecipient": "afegit a aquesta reserva",
+      "removeName": "Treu {{name}}",
+      "moreNotified": "+ {{count}} més ({{audience}}) seran notificats en reservar",
+      "workspaceNotified": "+ Els rols de l'espai de treball següents seran notificats en reservar: {{audience}}"
+    },
+    "notes": {
+      "exportCsv": "Exporta l'activitat en CSV",
+      "noNotesAlt": "Il·lustració de cap nota",
+      "noNotes": "Cap nota",
+      "noNotesText": "La reserva `{{name}}` no té cap nota <br/> adjunta.",
+      "confirmDelete": "Segur que vols eliminar aquesta nota?",
+      "deleteText": "Aquesta acció no es pot desfer. Eliminarà la nota de manera permanent dels nostres servidors."
     }
   }
 }

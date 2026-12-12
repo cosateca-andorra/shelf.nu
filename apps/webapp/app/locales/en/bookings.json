@@ -340,7 +340,13 @@
       "nameRequired": "Name is required",
       "custodianRequired": "Please select a custodian",
       "tagRequired": "At least one tag is required",
-      "cancellationReasonLength": "Cancellation reason must be 500 characters or less"
+      "cancellationReasonLength": "Cancellation reason must be 500 characters or less",
+      "timeBetween": "Time must be between {{open}} and {{close}}",
+      "startNotice_one": "Start date must be at least {{count}} hour from now",
+      "startNotice_other": "Start date must be at least {{count}} hours from now",
+      "maxDuration": "Booking duration cannot exceed {{count}} hours",
+      "dateClosed": "This date is closed",
+      "dateClosedReason": "This date is closed ({{reason}})"
     },
     "status": {
       "DRAFT": "DRAFT",
@@ -779,6 +785,63 @@
       "pendingText": "This booking reserves {{booked}} units, but only {{physical}} are physically on the shelf right now. The rest are checked out on other bookings. They're expected back before this booking starts, so no action is needed yet.",
       "kitOosOne": "{{names}} is out of service. The kit can't be added to a booking, reserved or checked out until it is put back in service or removed from the kit.",
       "kitOosMany": "{{names}} are out of service. The kit can't be added to a booking, reserved or checked out until they are put back in service or removed from the kit."
+    },
+    "lifecycle": {
+      "checkoutProgress": "Check-out progress",
+      "checkinProgress": "Check-in progress",
+      "kitsOne": "Kits count as one item.",
+      "kitsIndividual": "All assets inside kits are counted individually.",
+      "partial": "Partial means a quantity-tracked asset has some, but not all, units out.",
+      "summary": "{{booked}} booked, {{partial}} partial, {{out}} checked out, {{returned}} returned, out of {{total}}",
+      "legendBooked": "Booked",
+      "legendPartial": "Partial",
+      "legendFullyOut": "Fully out",
+      "legendReturned": "Returned"
+    },
+    "process": {
+      "submitTitle": "Submit Request",
+      "submitText": "Fill in all required information and select the assets you need. Click \"Request reservation\" to submit your request.",
+      "reviewTitle": "Review",
+      "reviewText": "Your booking will be shown as reserved, however an administrator or manager can choose to revert it back to draft or cancel it at any point, if there are any conflicts with other bookings.",
+      "reviewApprovalText": "Your booking is a request until an administrator or manager approves it. You will receive an email when it is approved, or when it is sent back to draft for changes. It cannot be checked out before approval, by anyone.",
+      "checkoutTitle": "Check-Out",
+      "checkoutText": "On the start date of your booking, an administrator or manager will check out the equipment on your behalf. You'll be responsible for the equipment during your booking period.",
+      "checkinTitle": "Check-In",
+      "checkinText": "At the end of your booking period, return the equipment to the administrator or manager who will perform the check in action.",
+      "how": "How bookings work",
+      "title": "Booking Process",
+      "intro": "Base users reserve bookings that can be cancelled at any time if there are conflicts with other bookings.",
+      "introApproval": "Base users reserve bookings that require approval and can be cancelled at any time if there are conflicts with other bookings.",
+      "introTail": "Administrators and managers handle equipment check-out and check-in.",
+      "notes": "Important Notes",
+      "note1": "Equipment must be returned in the same condition it was checked out.",
+      "note2": "If you need to change the end date of your booking, contact an administrator or manager before your booking end date.",
+      "note3": "Administrators and managers have final say on booking approvals based on equipment availability and priorities."
+    },
+    "includeChild": "Include assets from child locations",
+    "notifications": {
+      "manage": "Manage notifications",
+      "text": "Choose who receives email notifications for this booking.",
+      "recipients": "Notification recipients",
+      "addRecipients": "Add notification recipients...",
+      "usersSelected_one": "{{count}} user selected",
+      "usersSelected_other": "{{count}} users selected",
+      "whoNotified": "Who will be notified",
+      "reasonCustodian": "custodian: always notified",
+      "reasonCreator": "creator: workspace setting",
+      "reasonAlways": "always notified: workspace setting",
+      "reasonRecipient": "added to this booking",
+      "removeName": "Remove {{name}}",
+      "moreNotified": "+ {{count}} more ({{audience}}) will be notified on reservation",
+      "workspaceNotified": "+ Workspace {{audience}} will be notified on reservation"
+    },
+    "notes": {
+      "exportCsv": "Export activity CSV",
+      "noNotesAlt": "Graphic for no notes",
+      "noNotes": "No Notes",
+      "noNotesText": "Your booking `{{name}}` has no notes <br/> attached to it.",
+      "confirmDelete": "Are you sure you want to delete this note?",
+      "deleteText": "This action cannot be undone. This will permanently remove this note from our servers."
     }
   }
 }
