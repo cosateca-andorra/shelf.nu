@@ -172,7 +172,7 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
  * app-wide until a hard reload:
  * - saving formatting preferences (the `updateFormatPrefs` intent on the
  *   account-details.general action), so every date surface updates;
- * - picking a language (`SET_LANGUAGE_INTENT` from the language switcher), so
+ * - picking a language (`SET_LANGUAGE_INTENT` from the language menu), so
  *   the app re-renders in it.
  *
  * @param args.formData - The submitted form data (present for form

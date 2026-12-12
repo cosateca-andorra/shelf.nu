@@ -279,7 +279,7 @@ const DropdownMenuRadioItem = React.forwardRef<
     >
       <span className="absolute left-2 flex size-3.5 items-center justify-center">
         <DropdownMenuPrimitive.ItemIndicator>
-          <div className="size-2 fill-current" />
+          <CheckIcon className="size-3.5" aria-hidden />
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}

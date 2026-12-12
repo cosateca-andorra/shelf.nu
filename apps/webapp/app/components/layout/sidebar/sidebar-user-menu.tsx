@@ -11,7 +11,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "~/components/shared/dropdown";
-import { LanguageSwitcherItems } from "~/components/shared/language-switcher";
+import { LanguageMenu } from "~/components/shared/language-switcher";
 import ProfilePicture from "~/components/user/profile-picture";
 import type { loader } from "~/routes/_layout+/_layout";
 import {
@@ -110,7 +110,7 @@ export default function SidebarUserMenu() {
                 {t("nav.userMenu.subscriptions")}
               </NavLink>
             </DropdownMenuItem>
-            <LanguageSwitcherItems className="cursor-pointer gap-2 border-b border-gray-200 p-2" />
+            <LanguageMenu className="cursor-pointer gap-2 rounded-none border-b border-gray-200 p-2" />
             <DropdownMenuItem
               className="mt-1 cursor-pointer gap-2 border-b border-gray-200 p-2"
               onSelect={logOut}
