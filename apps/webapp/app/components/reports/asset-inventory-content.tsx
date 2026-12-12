@@ -20,6 +20,7 @@ import {
   type AssetDisplayStateKey,
 } from "@shelf/labels";
 import type { ColumnDef } from "@tanstack/react-table";
+import { useTranslation } from "react-i18next";
 
 import { ReportEmptyState } from "~/components/reports/report-empty-state";
 import {
@@ -153,6 +154,7 @@ export function AssetInventoryContent({
   totalRows,
   onRowClick,
 }: Props) {
+  const { t } = useTranslation();
   const currentOrganization = useCurrentOrganization();
   const { locale } = useHints();
 
@@ -187,7 +189,7 @@ export function AssetInventoryContent({
             </div>
             <div className="flex flex-col">
               <span className="text-sm font-medium text-gray-700">
-                Total Assets
+                {t("pages.reports.totalAssets")}
               </span>
             </div>
           </div>
@@ -195,7 +197,9 @@ export function AssetInventoryContent({
           {/* Supporting stats */}
           <div className="flex flex-wrap gap-x-6 gap-y-3 border-t border-gray-100 pt-3 md:border-l md:border-t-0 md:pl-6 md:pt-0">
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500">Total Value</span>
+              <span className="text-xs text-gray-500">
+                {t("pages.reports.totalValue")}
+              </span>
               <span className="text-lg font-medium text-gray-900">
                 {totalValue > 0
                   ? formatCurrency({
@@ -207,13 +211,17 @@ export function AssetInventoryContent({
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500">Not in use</span>
+              <span className="text-xs text-gray-500">
+                {t("pages.reports.notInUse")}
+              </span>
               <span className="text-lg font-medium text-gray-900">
                 {availableCount}
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500">Assigned</span>
+              <span className="text-xs text-gray-500">
+                {t("pages.reports.assigned")}
+              </span>
               <span className="text-lg font-medium text-gray-900">
                 {inCustodyCount}
               </span>
@@ -233,7 +241,9 @@ export function AssetInventoryContent({
       {/* Data table */}
       <div className="overflow-hidden rounded border border-gray-200 bg-white">
         <div className="flex items-center gap-2 border-b border-gray-100 px-4 py-3 md:px-6">
-          <h3 className="text-sm font-semibold text-gray-900">Assets</h3>
+          <h3 className="text-sm font-semibold text-gray-900">
+            {t("pages.reports.assets")}
+          </h3>
           <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
             {totalRows}
           </span>
@@ -245,8 +255,8 @@ export function AssetInventoryContent({
           emptyContent={
             <ReportEmptyState
               reason="no_data"
-              title="No assets"
-              description="Your inventory is empty."
+              title={t("pages.reports.noAssets")}
+              description={t("pages.reports.inventoryEmpty")}
             />
           }
         />

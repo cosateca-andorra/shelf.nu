@@ -16,11 +16,13 @@
 
 import { useState } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
+import { useTranslation } from "react-i18next";
 
 import { ReportEmptyState } from "~/components/reports/report-empty-state";
 import {
   AssetCell,
   DateCell,
+  ReportText,
   ReportTable,
 } from "~/components/reports/report-table";
 import type {
@@ -148,7 +150,7 @@ const ASSET_ACTIVITY_COLUMNS: ColumnDef<AssetActivityRow>[] = [
             colors[type] || "bg-gray-100 text-gray-700"
           )}
         >
-          {labels[type] || type}
+          {labels[type] ? <ReportText text={labels[type]} /> : type}
         </span>
       );
     },
@@ -162,7 +164,11 @@ const ASSET_ACTIVITY_COLUMNS: ColumnDef<AssetActivityRow>[] = [
     accessorKey: "performedBy",
     header: "Changed by",
     cell: ({ row }) =>
-      row.original.performedBy || <span className="text-gray-400">System</span>,
+      row.original.performedBy || (
+        <span className="text-gray-400">
+          <ReportText text="System" />
+        </span>
+      ),
   },
   {
     accessorKey: "occurredAt",
@@ -195,6 +201,7 @@ export function AssetActivityContent({
   totalRows,
   onRowClick,
 }: Props) {
+  const { t } = useTranslation();
   // Stable reference is guaranteed by `ASSET_ACTIVITY_COLUMNS` living at
   // module scope (see its JSDoc for why that matters).
   const columns = ASSET_ACTIVITY_COLUMNS;
@@ -223,7 +230,7 @@ export function AssetActivityContent({
             </div>
             <div className="flex flex-col">
               <span className="text-sm font-medium text-gray-700">
-                Total Activities
+                {t("pages.reports.totalActivities")}
               </span>
             </div>
           </div>
@@ -231,19 +238,25 @@ export function AssetActivityContent({
           {/* Supporting stats */}
           <div className="flex gap-6 border-t border-gray-100 pt-3 md:border-l md:border-t-0 md:pl-6 md:pt-0">
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500">Assignments</span>
+              <span className="text-xs text-gray-500">
+                {t("pages.reports.assignments")}
+              </span>
               <span className="text-lg font-medium text-gray-900">
                 {custodyChanges}
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500">Check-ins/outs</span>
+              <span className="text-xs text-gray-500">
+                {t("pages.reports.checkInOuts")}
+              </span>
               <span className="text-lg font-medium text-gray-900">
                 {bookingActivities}
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500">Most Active Asset</span>
+              <span className="text-xs text-gray-500">
+                {t("pages.reports.mostActiveAsset")}
+              </span>
               <span
                 className="max-w-[120px] truncate text-lg font-medium text-gray-900"
                 title={mostActiveAsset}
@@ -258,31 +271,31 @@ export function AssetActivityContent({
         <div className="border-t border-gray-100 bg-gray-50 px-4 py-3 md:px-6">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span className="text-xs font-medium text-gray-700">
-              Activity types:
+              {t("pages.reports.activityTypes")}
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">
-              Asset created
+              {t("pages.reports.legend.created")}
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-700">
-              Updated / Moved
+              {t("pages.reports.legend.updated")}
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-violet-100 px-2 py-0.5 text-xs font-medium text-violet-700">
-              Custody changed
+              {t("pages.reports.legend.custody")}
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-orange-100 px-2 py-0.5 text-xs font-medium text-orange-700">
-              Checked out
+              {t("pages.reports.legend.checkedOut")}
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">
-              Checked in
+              {t("pages.reports.legend.checkedIn")}
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-700">
-              Archived / Reinstated
+              {t("pages.reports.legend.archived")}
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700">
-              Out of service
+              {t("pages.reports.legend.outOfService")}
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">
-              Back in service
+              {t("pages.reports.legend.backInService")}
             </span>
           </div>
         </div>
@@ -292,7 +305,7 @@ export function AssetActivityContent({
       <div className="overflow-hidden rounded border border-gray-200 bg-white">
         <div className="flex items-center gap-2 border-b border-gray-100 px-4 py-3 md:px-6">
           <h3 className="text-sm font-semibold text-gray-900">
-            Recent Activity
+            {t("pages.reports.recentActivity")}
           </h3>
           <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
             {totalRows}
@@ -305,8 +318,8 @@ export function AssetActivityContent({
           emptyContent={
             <ReportEmptyState
               reason="no_data"
-              title="No activity"
-              description="No asset activity recorded in this timeframe."
+              title={t("pages.reports.noActivity")}
+              description={t("pages.reports.noActivityDesc")}
             />
           }
         />

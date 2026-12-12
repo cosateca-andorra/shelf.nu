@@ -23,11 +23,13 @@
 
 import { useCallback, useState } from "react";
 import { DateTime } from "luxon";
+import { useTranslation } from "react-i18next";
 
 import { DateRangePicker } from "~/components/shared/date-range-picker";
 import type { DateRangeValue } from "~/components/shared/date-range-picker";
 import { useSearchParams } from "~/hooks/search-params";
 import { useDateFormatter } from "~/hooks/use-date-formatter";
+import { translateMessage } from "~/i18n";
 import {
   resolveTimeframe,
   toZonedBoundaryISO,
@@ -103,6 +105,7 @@ export function TimeframePicker({
   disabled = false,
   className,
 }: TimeframePickerProps) {
+  const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const { prefs } = useDateFormatter();
 
@@ -196,8 +199,12 @@ export function TimeframePicker({
             )}
             aria-pressed={value.preset === preset.id}
           >
-            <span className="hidden sm:inline">{preset.label}</span>
-            <span className="sm:hidden">{preset.shortLabel}</span>
+            <span className="hidden sm:inline">
+              {translateMessage(t, preset.label)}
+            </span>
+            <span className="sm:hidden">
+              {translateMessage(t, preset.shortLabel)}
+            </span>
           </button>
         ))}
       </div>
@@ -208,7 +215,7 @@ export function TimeframePicker({
         value={customRange}
         onChange={handleCustomChange}
         disabled={disabled}
-        placeholder="Custom range"
+        placeholder={t("pages.reports.customRange")}
         className="w-full min-w-0 text-sm sm:w-[260px]"
       />
     </div>

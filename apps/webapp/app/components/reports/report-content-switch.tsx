@@ -13,6 +13,7 @@
  * @see {@link file://./../../routes/_layout+/reports.$reportId.tsx}
  */
 
+import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router";
 import type {
   AssetActivityRow,
@@ -98,6 +99,7 @@ export function ReportContentSwitch({
   hasActiveFilters = false,
 }: Props) {
   const { search } = useLocation();
+  const { t } = useTranslation();
 
   // Distribution is the one report with no row table — it's purely
   // donut-driven, so `hasData` is meaningless there. Always render it
@@ -122,10 +124,12 @@ export function ReportContentSwitch({
       <div className="rounded border border-gray-200 bg-white">
         <ReportEmptyState
           reason="no_results"
-          title="No results on this page"
-          description={`This page is past the end of the ${totalRows.toLocaleString()} matching results.`}
+          title={t("pages.reports.noResultsPage")}
+          description={t("pages.reports.pastEnd", {
+            count: totalRows.toLocaleString(),
+          })}
           ctaTo={`?${firstPage.toString()}`}
-          ctaLabel="Go to page 1"
+          ctaLabel={t("pages.reports.goToPage1")}
         />
       </div>
     );
@@ -277,8 +281,8 @@ export function ReportContentSwitch({
       return (
         <ReportEmptyState
           reason="error"
-          title="Report not implemented"
-          description="This report type is not yet supported."
+          title={t("pages.reports.notImplemented")}
+          description={t("pages.reports.notSupported")}
         />
       );
   }

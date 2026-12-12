@@ -18,6 +18,7 @@ import {
   PopoverPortal,
   PopoverTrigger,
 } from "@radix-ui/react-popover";
+import { useTranslation } from "react-i18next";
 import { ChevronRight } from "~/components/icons/library";
 import { useSearchParams } from "~/hooks/search-params";
 import { REPORT_FILTER_PARAM } from "~/modules/reports/filter-params";
@@ -32,6 +33,7 @@ type Props = {
 
 /** Renders the status trigger and its checkbox list. */
 export function StatusFilterDropdown({ options, disabled }: Props) {
+  const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const [open, setOpen] = useState(false);
 
@@ -54,7 +56,7 @@ export function StatusFilterDropdown({ options, disabled }: Props) {
           disabled={disabled}
           className="inline-flex items-center gap-1 rounded border border-gray-200 bg-white px-2.5 py-1.5 text-sm text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          Status
+          {t("pages.reports.status")}
           {selected.length > 0 ? (
             <span className="flex size-5 items-center justify-center rounded-full bg-primary-50 text-xs font-medium text-primary-700">
               {selected.length}
@@ -69,7 +71,7 @@ export function StatusFilterDropdown({ options, disabled }: Props) {
           className="z-[100] mt-1 min-w-[200px] rounded-md border border-gray-200 bg-white p-0 shadow-lg"
         >
           <div className="border-b border-gray-200 px-3 py-2 text-xs font-semibold text-gray-700">
-            Filter by status
+            {t("pages.reports.filterByStatus")}
           </div>
           <div className="py-1">
             {options.map((option) => {

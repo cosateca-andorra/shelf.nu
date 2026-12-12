@@ -15,14 +15,31 @@
  */
 
 import type { ColumnDef } from "@tanstack/react-table";
+import { Trans, useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 import KitImage from "~/components/kits/kit-image";
 import { ReportEmptyState } from "~/components/reports/report-empty-state";
 import { KitCell, ReportTable } from "~/components/reports/report-table";
 import { InfoTooltip } from "~/components/shared/info-tooltip";
+import { translateMessage } from "~/i18n";
 import type { ReportKpi, TopBookedKitRow } from "~/modules/reports/types";
 import { tw } from "~/utils/tw";
+
+/** Pill linking to the bookings list of one row; its title is translated. */
+function BookingsLink({ to, count }: { to: string; count: number }) {
+  const { t } = useTranslation();
+  return (
+    <Link
+      to={to}
+      onClick={(e) => e.stopPropagation()}
+      className="inline-flex items-center gap-1 rounded-full bg-blue-100 px-2 py-0.5 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-200"
+      title={t("pages.reports.viewBookingsKit")}
+    >
+      {count}
+    </Link>
+  );
+}
 
 // why: defined at module scope so the function identity is stable across
 // renders. TanStack's flexRender treats a different `header` function ref as a
@@ -31,16 +48,18 @@ import { tw } from "~/utils/tw";
 // setTrigger(...) loops during navigation transitions ("Maximum update depth
 // exceeded"). See top-booked-assets-content.tsx for the original failure mode.
 function AvgDurationHeader() {
+  const { t } = useTranslation();
   return (
     <span className="flex items-center gap-1">
-      Avg Duration
+      {t("pages.reports.avgDuration")}
       <InfoTooltip
         iconClassName="size-3.5"
         content={
           <p>
-            <strong>Average booking duration</strong> — How long this kit is
-            typically kept per booking. Calculated as total days booked ÷ number
-            of bookings.
+            <Trans
+              i18nKey="pages.reports.avgDurationHelpKit"
+              components={{ b: <strong /> }}
+            />
           </p>
         }
       />
@@ -70,14 +89,10 @@ const TOP_BOOKED_KITS_COLUMNS: ColumnDef<TopBookedKitRow>[] = [
     accessorKey: "bookingCount",
     header: "Bookings",
     cell: ({ row }) => (
-      <Link
+      <BookingsLink
         to={`/kits/${row.original.kitId}/bookings`}
-        onClick={(e) => e.stopPropagation()}
-        className="inline-flex items-center gap-1 rounded-full bg-blue-100 px-2 py-0.5 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-200"
-        title="View all bookings for this kit"
-      >
-        {row.original.bookingCount}
-      </Link>
+        count={row.original.bookingCount}
+      />
     ),
   },
   {
@@ -171,6 +186,7 @@ export function TopBookedKitsContent({
   topBookedKit,
   onRowClick,
 }: Props) {
+  const { t } = useTranslation();
   // Stable reference is guaranteed by `TOP_BOOKED_KITS_COLUMNS` living at
   // module scope (see its JSDoc for why that matters).
   const columns = TOP_BOOKED_KITS_COLUMNS;
@@ -201,10 +217,10 @@ export function TopBookedKitsContent({
             </div>
             <div className="flex flex-col">
               <span className="text-sm font-medium text-gray-700">
-                Total Bookings
+                {t("pages.reports.totalBookings")}
               </span>
               <span className="text-xs text-gray-500">
-                {uniqueKitsBooked} kits booked
+                {t("pages.reports.kitsBooked", { count: uniqueKitsBooked })}
               </span>
             </div>
           </div>
@@ -212,7 +228,9 @@ export function TopBookedKitsContent({
           {/* Supporting stats */}
           <div className="flex gap-6 border-t border-gray-100 pt-3 md:border-l md:border-t-0 md:pl-6 md:pt-0">
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500">Avg per Kit</span>
+              <span className="text-xs text-gray-500">
+                {t("pages.reports.avgPerKit")}
+              </span>
               <span className="text-lg font-medium text-gray-900">
                 {avgBookingsPerKit.toFixed(1)}
               </span>
@@ -221,7 +239,9 @@ export function TopBookedKitsContent({
             {/* Most booked kit with image */}
             {topKit && (
               <div className="flex flex-col">
-                <span className="text-xs text-gray-500">Most Booked</span>
+                <span className="text-xs text-gray-500">
+                  {t("pages.reports.mostBooked")}
+                </span>
                 <Link
                   to={`/kits/${topKit.kitId}`}
                   className="group -mx-1.5 mt-0.5 flex items-center gap-2 rounded-md px-1.5 py-1 transition-colors hover:bg-gray-50"
@@ -231,7 +251,7 @@ export function TopBookedKitsContent({
                       kitId: topKit.kitId,
                       image: topKit.image,
                       imageExpiration: topKit.imageExpiration,
-                      alt: `Image of ${topKit.kitName}`,
+                      alt: t("pages.reports.imageOf", { name: topKit.kitName }),
                     }}
                     className="size-8 rounded object-cover ring-1 ring-gray-200"
                   />
@@ -243,8 +263,9 @@ export function TopBookedKitsContent({
                       {topKit.kitName}
                     </span>
                     <span className="text-xs text-gray-500">
-                      {topKit.bookingCount} booking
-                      {topKit.bookingCount !== 1 ? "s" : ""} · #1 most booked
+                      {t("pages.reports.topBooking", {
+                        count: topKit.bookingCount,
+                      })}
                     </span>
                   </div>
                 </Link>
@@ -257,20 +278,21 @@ export function TopBookedKitsContent({
         <div className="border-t border-gray-100 bg-gray-50/50 px-4 py-2 md:px-6">
           <p className="text-xs text-gray-500">
             <span className="font-medium text-gray-600">
-              Understanding this report:
+              {t("pages.reports.understanding")}
             </span>{" "}
-            Shows which kits are booked most frequently during{" "}
-            <span className="font-medium">
-              {(timeframeLabel || "the selected period").toLowerCase()}
-            </span>
-            . A kit counts once per booking it appears in (kits are booked as a
-            whole unit). <span className="italic">Total Days</span> = cumulative
-            booking days. <span className="italic">Avg Duration</span> = typical
-            booking length per checkout. Category and location reflect each
-            kit&apos;s current settings. Counts confirmed bookings in the period
-            (reserved through completed, plus archived) and excludes drafts and
-            cancellations, so this can differ from a kit&apos;s all-time
-            bookings list.
+            <Trans
+              i18nKey="pages.reports.kitsReportHelp"
+              values={{
+                period: translateMessage(
+                  t,
+                  timeframeLabel || "the selected period"
+                ).toLowerCase(),
+              }}
+              components={{
+                b: <span className="font-medium" />,
+                i: <span className="italic" />,
+              }}
+            />
           </p>
         </div>
       </div>
@@ -279,7 +301,9 @@ export function TopBookedKitsContent({
           and scrolls internally when row count exceeds the visible area. */}
       <div className="overflow-hidden rounded border border-gray-200 bg-white">
         <div className="flex items-center gap-2 border-b border-gray-100 px-4 py-3 md:px-6">
-          <h3 className="text-sm font-semibold text-gray-900">Top Kits</h3>
+          <h3 className="text-sm font-semibold text-gray-900">
+            {t("pages.reports.topKits")}
+          </h3>
           <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
             {totalRows}
           </span>
@@ -291,8 +315,8 @@ export function TopBookedKitsContent({
           emptyContent={
             <ReportEmptyState
               reason="no_data"
-              title="No booking data"
-              description="No kits have been booked within the selected timeframe."
+              title={t("pages.reports.noBookingData")}
+              description={t("pages.reports.noKitsBooked")}
             />
           }
         />

@@ -8,7 +8,9 @@
  * @see {@link file://../../components/dashboard/empty-state.tsx}
  */
 
+import { useTranslation } from "react-i18next";
 import { Button } from "~/components/shared/button";
+import { translateMessage } from "~/i18n";
 import { tw } from "~/utils/tw";
 
 export type ReportEmptyReason = "no_data" | "no_results" | "error";
@@ -66,6 +68,7 @@ export function ReportEmptyState({
   onClearFilters,
   className,
 }: ReportEmptyStateProps) {
+  const { t } = useTranslation();
   const content = CONTENT[reason];
 
   return (
@@ -86,11 +89,13 @@ export function ReportEmptyState({
       <div className="flex flex-col gap-2">
         {/* Title */}
         <div className="text-lg font-semibold text-gray-900">
-          {title || content.title}
+          {translateMessage(t, title || content.title)}
         </div>
 
         {/* Description */}
-        <p className="text-gray-600">{description || content.description}</p>
+        <p className="text-gray-600">
+          {translateMessage(t, description || content.description)}
+        </p>
       </div>
 
       {/* Actions */}
@@ -98,12 +103,12 @@ export function ReportEmptyState({
         <div className="flex items-center gap-3">
           {ctaTo && (
             <Button to={ctaTo} variant="primary">
-              {ctaLabel || "Get started"}
+              {translateMessage(t, ctaLabel || "Get started")}
             </Button>
           )}
           {onClearFilters && (
             <Button type="button" variant="secondary" onClick={onClearFilters}>
-              Clear filters
+              {t("pages.reports.clearFilters")}
             </Button>
           )}
         </div>
