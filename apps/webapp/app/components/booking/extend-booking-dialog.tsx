@@ -246,7 +246,7 @@ export default function ExtendBookingDialog({
                   zo.errors.endDate()?.message
                 }
                 className="mb-4 w-full"
-                placeholder="Booking"
+                placeholder={t("bookings.form.datePlaceholder")}
               />
 
               <When truthy={!!rejectedError}>

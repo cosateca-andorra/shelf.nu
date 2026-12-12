@@ -968,7 +968,9 @@ export default function AddKitsToBooking() {
        */}
       {activeTab === "kits" ? (
         <Filters
-          slots={{ "right-of-search": <AvailabilitySelect label="kits" /> }}
+          slots={{
+            "right-of-search": <AvailabilitySelect label={activeTab} />,
+          }}
           innerWrapperClassName="justify-between"
           className="justify-between !border-t-0 border-b px-6 md:flex"
         />

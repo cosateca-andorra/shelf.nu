@@ -74,7 +74,7 @@ export function DatesFields({
           // keep showing the previously-rendered booking's start date until a
           // full page refresh. A controlled `value` reflects the update.
           value={startDate}
-          placeholder="Booking"
+          placeholder={t("bookings.form.datePlaceholder")}
           required
           onChange={(wire) => {
             // `wire` is the emitted wire string in DATE_TIME_FORMAT
@@ -151,7 +151,7 @@ export function DatesFields({
               : endDateError
           }
           className="w-full"
-          placeholder="Booking"
+          placeholder={t("bookings.form.datePlaceholder")}
           required
           value={endDate}
           onChange={(wire) => {
