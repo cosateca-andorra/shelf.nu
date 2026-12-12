@@ -111,6 +111,113 @@
       "cancel": "Cancel",
       "addAnother": "Add another",
       "addAnotherHint": "Save the location and add a new one"
+    },
+    "dialog": {
+      "cancel": "Cancel",
+      "confirm": "Confirm",
+      "close": "Close",
+      "remove": "Remove",
+      "delete": "Delete",
+      "actions": "Actions",
+      "actionsTrigger": "Actions Trigger",
+      "createAudit": "Create audit",
+      "removeAssets": "Remove assets",
+      "removeKits": "Remove kits",
+      "removeAssetsTitle": "Remove selected assets ({{count}})",
+      "removeKitsTitle": "Remove selected kits ({{count}})",
+      "removeAssetsText": "Are you sure you want to remove {{count}} selected asset(s) from this location?",
+      "removeKitsText": "Are you sure you want to remove {{count}} selected kit(s) from this location? All assets within the kits will also be removed.",
+      "selectAsset": "Please select at least one asset.",
+      "selectKit": "Please select at least one kit.",
+      "deleteTitle_one": "Delete {{count}} location",
+      "deleteTitle_other": "Delete {{count}} locations",
+      "deleteDescription_one": "This permanently deletes {{count}} location with its notes and images. Assets and kits stored there are left without a location, and child locations move to the top level. This cannot be undone.",
+      "deleteDescription_other": "This permanently deletes {{count}} locations with their notes and images. Assets and kits stored there are left without a location, and child locations move to the top level. This cannot be undone."
+    },
+    "audit": {
+      "dueFuture": "Due date must be in the future",
+      "all_one": "Auditing assets in <b>all {{count}} location</b>.",
+      "all_other": "Auditing assets in <b>all {{count}} locations</b>.",
+      "allSearch_one": "Auditing assets in <b>all {{count}} location</b> matching <b>“{{search}}”</b>.",
+      "allSearch_other": "Auditing assets in <b>all {{count}} locations</b> matching <b>“{{search}}”</b>.",
+      "some_one": "Auditing assets in <b>{{count}} location</b>.",
+      "some_other": "Auditing assets in <b>{{count}} locations</b>.",
+      "viewList": "View list",
+      "selected": "Selected locations ({{count}})",
+      "untitled": "Untitled location",
+      "assets_one": "{{count}} asset",
+      "assets_other": "{{count}} assets",
+      "title": "Start an audit",
+      "description": "Set up an audit for the assets in the locations you selected.",
+      "scope_one": "The audit will include every asset directly assigned to the selected location. Assets in sub-locations aren't included.",
+      "scope_other": "The audit will include every asset directly assigned to the selected locations. Assets in sub-locations aren't included."
+    },
+    "hierarchy": {
+      "loading": "Loading hierarchy…",
+      "current": "Current location",
+      "parents": "Parent chain",
+      "children": "Child locations",
+      "noChildren": "No child locations."
+    },
+    "descriptionTitle": "Location description",
+    "image": {
+      "main": "Main image",
+      "alt": "Location image"
+    },
+    "select": {
+      "create": "Create new location"
+    },
+    "map": {
+      "marker": "Map marker"
+    },
+    "notes": {
+      "delete": "Delete",
+      "deleteTitle": "Delete note",
+      "deleteText": "Are you sure you want to delete this note? This action cannot be undone.",
+      "exportCsv": "Export activity CSV",
+      "emptyAlt": "Graphic for no notes",
+      "emptyTitle": "No Notes",
+      "emptyText": "Your location <b>{{name}}</b> has no notes<br />attached to it."
+    },
+    "removeAsset": {
+      "title": "Remove \"{{name}}\" from location",
+      "text": "Are you sure you want to remove this asset from the location?"
+    },
+    "removeKit": {
+      "text": "Are you sure you want to remove this kit from the location? All assets within the kit will also be removed from this location."
+    },
+    "scanCard": {
+      "dateTime": "Date/Time",
+      "coordinates": "Coordinates",
+      "fromScan": "From the scan on",
+      "device": "Device",
+      "unknownDevice": "Unknown device",
+      "browser": "Browser",
+      "os": "OS",
+      "unknown": "Unknown",
+      "scannedBy": "Scanned By",
+      "source": "Source",
+      "sourceTitle": "Source of location data",
+      "sourceIntro": "The location data can be generated in 2 different ways:",
+      "sourceManual": "<b>1. Manual GPS update:</b> User manually updated the location data.",
+      "sourceScan": "<b>2. Scan:</b> User scanned the QR code, a barcode or the SAM ID of the asset.",
+      "googleMaps": "See in Google Maps",
+      "waitingTitle": "Waiting for first QR code scan",
+      "waitingText": "Scan your asset’s QR code with a phone, grant location permissions. Wait a few seconds and see the first scan location on a map!",
+      "mapUnavailableTitle": "Unable to generate map",
+      "mapUnavailableText": "Scanner did not grant location permissions. You can see other data related to the last scan below."
+    },
+    "scanHistory": {
+      "viewAll": "View all scans",
+      "title": "Scan history",
+      "empty": "Not scanned yet",
+      "loading": "Loading",
+      "retry": "Try again",
+      "loadMore": "Load more",
+      "scannedBy": "Scanned by",
+      "location": "Location",
+      "noLocation": "No location",
+      "device": "Device"
     }
   }
 }

@@ -111,6 +111,113 @@
       "cancel": "Cancel·la",
       "addAnother": "Afegeix-ne una altra",
       "addAnotherHint": "Desa la ubicació i afegeix-ne una de nova"
+    },
+    "dialog": {
+      "cancel": "Cancel·la",
+      "confirm": "Confirma",
+      "close": "Tanca",
+      "remove": "Treu",
+      "delete": "Elimina",
+      "actions": "Accions",
+      "actionsTrigger": "Obre les accions",
+      "createAudit": "Crea una auditoria",
+      "removeAssets": "Treu actius",
+      "removeKits": "Treu kits",
+      "removeAssetsTitle": "Treu els actius seleccionats ({{count}})",
+      "removeKitsTitle": "Treu els kits seleccionats ({{count}})",
+      "removeAssetsText": "Segur que vols treure d'aquesta ubicació els {{count}} actius seleccionats?",
+      "removeKitsText": "Segur que vols treure d'aquesta ubicació els {{count}} kits seleccionats? Tots els actius dels kits també se'n trauran.",
+      "selectAsset": "Selecciona almenys un actiu.",
+      "selectKit": "Selecciona almenys un kit.",
+      "deleteTitle_one": "Elimina {{count}} ubicació",
+      "deleteTitle_other": "Elimina {{count}} ubicacions",
+      "deleteDescription_one": "Això elimina definitivament {{count}} ubicació amb les notes i les imatges. Els actius i els kits que hi ha queden sense ubicació, i les ubicacions filles passen al nivell superior. Aquesta acció no es pot desfer.",
+      "deleteDescription_other": "Això elimina definitivament {{count}} ubicacions amb les notes i les imatges. Els actius i els kits que hi ha queden sense ubicació, i les ubicacions filles passen al nivell superior. Aquesta acció no es pot desfer."
+    },
+    "audit": {
+      "dueFuture": "La data límit ha de ser futura",
+      "all_one": "Auditant els actius de <b>l'única ubicació</b>.",
+      "all_other": "Auditant els actius de <b>totes les {{count}} ubicacions</b>.",
+      "allSearch_one": "Auditant els actius de <b>l'única ubicació</b> que coincideix amb <b>«{{search}}»</b>.",
+      "allSearch_other": "Auditant els actius de <b>totes les {{count}} ubicacions</b> que coincideixen amb <b>«{{search}}»</b>.",
+      "some_one": "Auditant els actius d'<b>{{count}} ubicació</b>.",
+      "some_other": "Auditant els actius de <b>{{count}} ubicacions</b>.",
+      "viewList": "Mostra la llista",
+      "selected": "Ubicacions seleccionades ({{count}})",
+      "untitled": "Ubicació sense títol",
+      "assets_one": "{{count}} actiu",
+      "assets_other": "{{count}} actius",
+      "title": "Inicia una auditoria",
+      "description": "Configura una auditoria per als actius de les ubicacions seleccionades.",
+      "scope_one": "L'auditoria inclourà tots els actius assignats directament a la ubicació seleccionada. Els actius de les sububicacions no s'hi inclouen.",
+      "scope_other": "L'auditoria inclourà tots els actius assignats directament a les ubicacions seleccionades. Els actius de les sububicacions no s'hi inclouen."
+    },
+    "hierarchy": {
+      "loading": "Carregant la jerarquia…",
+      "current": "Ubicació actual",
+      "parents": "Ubicacions superiors",
+      "children": "Ubicacions filles",
+      "noChildren": "No hi ha ubicacions filles."
+    },
+    "descriptionTitle": "Descripció de la ubicació",
+    "image": {
+      "main": "Imatge principal",
+      "alt": "Imatge de la ubicació"
+    },
+    "select": {
+      "create": "Crea una ubicació nova"
+    },
+    "map": {
+      "marker": "Marcador del mapa"
+    },
+    "notes": {
+      "delete": "Elimina",
+      "deleteTitle": "Elimina la nota",
+      "deleteText": "Segur que vols eliminar aquesta nota? Aquesta acció no es pot desfer.",
+      "exportCsv": "Exporta l'activitat en CSV",
+      "emptyAlt": "Il·lustració de cap nota",
+      "emptyTitle": "Cap nota",
+      "emptyText": "La teva ubicació <b>{{name}}</b> no té cap nota<br />associada."
+    },
+    "removeAsset": {
+      "title": "Treu «{{name}}» de la ubicació",
+      "text": "Segur que vols treure aquest actiu de la ubicació?"
+    },
+    "removeKit": {
+      "text": "Segur que vols treure aquest kit de la ubicació? Tots els actius del kit també se'n trauran."
+    },
+    "scanCard": {
+      "dateTime": "Data i hora",
+      "coordinates": "Coordenades",
+      "fromScan": "De l'escaneig del",
+      "device": "Dispositiu",
+      "unknownDevice": "Dispositiu desconegut",
+      "browser": "Navegador",
+      "os": "Sistema operatiu",
+      "unknown": "Desconegut",
+      "scannedBy": "Escanejat per",
+      "source": "Origen",
+      "sourceTitle": "Origen de les dades d'ubicació",
+      "sourceIntro": "Les dades d'ubicació es poden generar de 2 maneres:",
+      "sourceManual": "<b>1. Actualització manual del GPS:</b> l'usuari ha actualitzat manualment les dades d'ubicació.",
+      "sourceScan": "<b>2. Escaneig:</b> l'usuari ha escanejat el codi QR, un codi de barres o l'ID SAM de l'actiu.",
+      "googleMaps": "Mostra a Google Maps",
+      "waitingTitle": "Esperant el primer escaneig del codi QR",
+      "waitingText": "Escaneja el codi QR de l'actiu amb un telèfon i concedeix els permisos d'ubicació. Espera uns segons i veuràs la ubicació del primer escaneig en un mapa!",
+      "mapUnavailableTitle": "No s'ha pogut generar el mapa",
+      "mapUnavailableText": "L'escàner no ha concedit els permisos d'ubicació. Pots veure la resta de dades de l'últim escaneig a sota."
+    },
+    "scanHistory": {
+      "viewAll": "Mostra tots els escanejos",
+      "title": "Historial d'escanejos",
+      "empty": "Encara no s'ha escanejat",
+      "loading": "Carregant",
+      "retry": "Torna-ho a provar",
+      "loadMore": "Carrega'n més",
+      "scannedBy": "Escanejat per",
+      "location": "Ubicació",
+      "noLocation": "Sense ubicació",
+      "device": "Dispositiu"
     }
   }
 }

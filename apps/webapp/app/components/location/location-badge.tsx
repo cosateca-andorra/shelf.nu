@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Location } from "@prisma/client";
 import { ListTree } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import useApiQuery from "~/hooks/use-api-query";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
 import type { LocationTreePayload } from "~/routes/api+/locations.$locationId.tree";
@@ -32,6 +33,7 @@ type LocationBadgeProps = {
 };
 
 export function LocationBadge({ location, className }: LocationBadgeProps) {
+  const { t } = useTranslation();
   const [shouldFetch, setShouldFetch] = useState(false);
 
   useEffect(() => {
@@ -90,7 +92,11 @@ export function LocationBadge({ location, className }: LocationBadgeProps) {
     }
 
     if (isLoading || !data || !data.location) {
-      return <p className="text-sm text-gray-500">Loading hierarchy…</p>;
+      return (
+        <p className="text-sm text-gray-500">
+          {t("locations.hierarchy.loading")}
+        </p>
+      );
     }
 
     const { location: currentLocation, ancestors, descendants } = data;
@@ -101,7 +107,9 @@ export function LocationBadge({ location, className }: LocationBadgeProps) {
     return (
       <div className="space-y-3 text-sm">
         <div>
-          <p className="font-semibold text-gray-500">Current location</p>
+          <p className="font-semibold text-gray-500">
+            {t("locations.hierarchy.current")}
+          </p>
           <Button
             to={`/locations/${currentLocation.id}`}
             variant="block-link"
@@ -113,7 +121,9 @@ export function LocationBadge({ location, className }: LocationBadgeProps) {
 
         {hasAncestors ? (
           <div>
-            <p className="font-semibold text-gray-500">Parent chain</p>
+            <p className="font-semibold text-gray-500">
+              {t("locations.hierarchy.parents")}
+            </p>
             <div className="mt-2">
               <LocationTree
                 nodes={buildParentChainTree(ancestors, currentLocation)}
@@ -124,13 +134,17 @@ export function LocationBadge({ location, className }: LocationBadgeProps) {
         ) : null}
 
         <div>
-          <p className="font-semibold text-gray-500">Child locations</p>
+          <p className="font-semibold text-gray-500">
+            {t("locations.hierarchy.children")}
+          </p>
           {hasChildren ? (
             <div className="mt-2">
               <LocationTree nodes={descendants} />
             </div>
           ) : (
-            <p className="mt-2 text-sm text-gray-600">No child locations.</p>
+            <p className="mt-2 text-sm text-gray-600">
+              {t("locations.hierarchy.noChildren")}
+            </p>
           )}
         </div>
       </div>
