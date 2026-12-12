@@ -2,11 +2,13 @@ import type React from "react";
 import { useReducer } from "react";
 import type { Currency } from "@prisma/client";
 import { CheckIcon, UserIcon, UsersIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useNavigation } from "react-router";
 import { Form } from "~/components/custom-form";
 import type { PriceWithProduct } from "~/components/subscription/prices";
 import { AUDIT_ADDON, BARCODE_ADDON } from "~/config/addon-copy";
 import { config } from "~/config/shelf.config";
+import { translateMessage, withParams } from "~/i18n";
 import { formatCurrency } from "~/utils/currency";
 import { isFormProcessing } from "~/utils/form";
 import { tw } from "~/utils/tw";
@@ -108,22 +110,23 @@ const PLAN_DETAILS: Record<
   }
 > = {
   personal: {
-    title: "Personal",
-    description:
-      "For one person. You won't be able to invite teammates or use bookings. Includes 3 custom fields and branded QR labels.",
-    chip: "Free",
-    helper: "Personal workspaces are free and ready to use immediately.",
+    title: "pages.welcome.personal",
+    description: "pages.welcome.personalDescription",
+    chip: "pages.welcome.free",
+    helper: "pages.welcome.personalHelper",
     analytics: "cta-start-personal",
-    ctaLabel: "Start using Shelf",
+    ctaLabel: "pages.welcome.startUsing",
     href: "/assets",
   },
   team: {
-    title: "Team",
-    description: `Invite teammates, assign custody, and manage bookings together. Includes a ${config.freeTrialDays}-day free trial. No credit card required.`,
-    chip: `${config.freeTrialDays}-day trial`,
-    badge: "Recommended",
+    title: "pages.welcome.team",
+    description: withParams("pages.welcome.teamDescription", {
+      days: config.freeTrialDays,
+    }),
+    chip: withParams("pages.welcome.dayTrial", { days: config.freeTrialDays }),
+    badge: "pages.welcome.recommended",
     analytics: "cta-next-team",
-    ctaLabel: "Next: Select a plan",
+    ctaLabel: "pages.welcome.nextSelect",
     href: "/select-plan",
   },
 };
@@ -162,6 +165,7 @@ export function ChoosePurpose({
     auditBillingInterval,
     barcodeBillingInterval,
   } = state;
+  const { t } = useTranslation();
   const navigation = useNavigation();
   const disabled = isFormProcessing(navigation.state) || !selectedPlan;
 
@@ -187,13 +191,18 @@ export function ChoosePurpose({
 
   // Determine CTA label based on plan and addon selection
   const selectedAddons = [
-    wantsAudits && "Audit",
-    wantsBarcodes && "Barcode",
+    wantsAudits && t("pages.welcome.audit"),
+    wantsBarcodes && t("pages.welcome.barcode"),
   ].filter(Boolean);
   const ctaLabel =
     selectedPlan === "personal" && wantsAnyAddon
-      ? `Start with ${selectedAddons.join(" & ")} trial`
-      : selectedDetails?.ctaLabel ?? "Start using Shelf";
+      ? t("pages.welcome.startWithTrial", {
+          addons: selectedAddons.join(" & "),
+        })
+      : translateMessage(
+          t,
+          selectedDetails?.ctaLabel ?? "pages.welcome.startUsing"
+        );
 
   // Determine href for team flow (pass addon params)
   const teamParams = new URLSearchParams();
@@ -216,19 +225,17 @@ export function ChoosePurpose({
         <ShelfSymbolLogo className="mb-4 size-8" />
         <div className="mb-4 max-w-2xl text-center">
           <h3 className="text-2xl font-semibold text-gray-900">
-            How would you like to get started with Shelf?
+            {t("pages.welcome.getStarted")}
           </h3>
           <p className="mt-3 text-base text-gray-600">
-            Your choice determines which features we prepare for you. You can
-            upgrade to Team later from your workspace settings.
+            {t("pages.welcome.choiceHelp")}
           </p>
           <p className="mt-4 rounded-lg bg-gray-50 px-4 py-3 text-sm text-gray-600">
-            If your organization already uses Shelf, you don't need to create a
-            new workspace — look for your email invite or sign in instead.
+            {t("pages.welcome.alreadyUses")}
           </p>
         </div>
         <h4 className=" w-full text-left  font-semibold text-gray-700">
-          Select a plan
+          {t("pages.welcome.selectPlan")}
         </h4>
         <div className="grid w-full grid-cols-2 gap-4">
           {(Object.keys(PLAN_DETAILS) as Array<SignupPlan>).map((planKey) => {
@@ -254,15 +261,14 @@ export function ChoosePurpose({
         </div>
         {PLAN_DETAILS.personal.helper ? (
           <p className="mt-1 w-full text-sm text-gray-500">
-            {PLAN_DETAILS.personal.helper}
+            {translateMessage(t, PLAN_DETAILS.personal.helper)}
           </p>
         ) : null}
 
         {teamIntent && selectedPlan === "personal" ? (
           <div className="mt-3 flex w-full flex-col gap-2 rounded-lg border border-orange-200 bg-orange-50 p-3 text-left sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-orange-800">
-              You told us your team has {teamIntent.teamSize}. Personal
-              workspaces are for one person and can't invite anyone.
+              {t("pages.welcome.teamIntent", { size: teamIntent.teamSize })}
             </p>
             <Button
               type="button"
@@ -271,7 +277,7 @@ export function ChoosePurpose({
               className="whitespace-nowrap"
               onClick={() => dispatch({ type: "select_plan", plan: "team" })}
             >
-              Switch to Team
+              {t("pages.welcome.switchTeam")}
             </Button>
           </div>
         ) : null}
@@ -279,12 +285,12 @@ export function ChoosePurpose({
         {showAddonsSection ? (
           <>
             <h4 className="mt-6 w-full text-left font-semibold text-gray-700">
-              Choose optional add-ons
+              {t("pages.welcome.chooseAddons")}
             </h4>
             {showAuditOption ? (
               <AddonToggle
-                label={AUDIT_ADDON.label}
-                description={AUDIT_ADDON.description}
+                label={translateMessage(t, AUDIT_ADDON.label)}
+                description={translateMessage(t, AUDIT_ADDON.description)}
                 selected={wantsAudits}
                 onToggle={() => dispatch({ type: "toggle_audits" })}
                 prices={auditPrices}
@@ -297,8 +303,8 @@ export function ChoosePurpose({
             ) : null}
             {showBarcodeOption ? (
               <AddonToggle
-                label={BARCODE_ADDON.label}
-                description={BARCODE_ADDON.description}
+                label={translateMessage(t, BARCODE_ADDON.label)}
+                description={translateMessage(t, BARCODE_ADDON.description)}
                 selected={wantsBarcodes}
                 onToggle={() => dispatch({ type: "toggle_barcodes" })}
                 prices={barcodePrices}
@@ -373,6 +379,7 @@ function AddonToggle({
   onBillingIntervalChange: (interval: AuditBillingInterval) => void;
   showBillingToggle: boolean;
 }) {
+  const { t } = useTranslation();
   return (
     <div className="mt-2 w-full">
       <Card
@@ -404,7 +411,9 @@ function AddonToggle({
           <div className="flex-1">
             <div className="flex items-center gap-2">
               <h4 className="text-base font-semibold text-gray-900">{label}</h4>
-              <Tag className="bg-primary-50 text-primary-700">7-day trial</Tag>
+              <Tag className="bg-primary-50 text-primary-700">
+                {t("pages.welcome.sevenDay")}
+              </Tag>
             </div>
             <p className="mt-1 text-sm text-gray-600">{description}</p>
           </div>
@@ -432,6 +441,7 @@ function AddonBillingCards({
   billingInterval: AuditBillingInterval;
   onBillingIntervalChange: (interval: AuditBillingInterval) => void;
 }) {
+  const { t } = useTranslation();
   const { month: monthlyPrice, year: yearlyPrice } = prices;
 
   const yearlyDiscount =
@@ -464,14 +474,20 @@ function AddonBillingCards({
               billingInterval === "month" ? "text-primary-600" : "text-gray-500"
             )}
           >
-            Monthly
+            {t("pages.welcome.monthly")}
           </p>
           <p className="text-2xl font-semibold">
             {fmtPrice(monthlyPrice.unit_amount || 0, monthlyPrice.currency)}
-            <span className="text-sm font-normal text-gray-500">/mo</span>
+            <span className="text-sm font-normal text-gray-500">
+              {t("pages.welcome.perMonth")}
+            </span>
           </p>
-          <p className="text-xs text-gray-500">Billed monthly</p>
-          <p className="mt-1 text-xs text-gray-500">per workspace</p>
+          <p className="text-xs text-gray-500">
+            {t("pages.welcome.billedMonthly")}
+          </p>
+          <p className="mt-1 text-xs text-gray-500">
+            {t("pages.welcome.perWorkspace")}
+          </p>
         </button>
       )}
       {yearlyPrice && (
@@ -487,7 +503,7 @@ function AddonBillingCards({
         >
           {yearlyDiscount != null && yearlyDiscount > 0 && (
             <span className="absolute -top-2.5 rounded-full bg-primary-500 px-2 py-0.5 text-[10px] font-semibold text-white">
-              Save {yearlyDiscount}%
+              {t("pages.welcome.save", { percent: yearlyDiscount })}
             </span>
           )}
           <p
@@ -496,20 +512,24 @@ function AddonBillingCards({
               billingInterval === "year" ? "text-primary-600" : "text-gray-500"
             )}
           >
-            Yearly
+            {t("pages.welcome.yearly")}
           </p>
           <p className="text-2xl font-semibold">
             {fmtPrice(
               Math.round((yearlyPrice.unit_amount || 0) / 12),
               yearlyPrice.currency
             )}
-            <span className="text-sm font-normal text-gray-500">/mo</span>
+            <span className="text-sm font-normal text-gray-500">
+              {t("pages.welcome.perMonth")}
+            </span>
           </p>
           <p className="text-xs text-gray-500">
-            Billed annually{" "}
+            {t("pages.welcome.billedAnnually")}{" "}
             {fmtPrice(yearlyPrice.unit_amount || 0, yearlyPrice.currency)}
           </p>
-          <p className="mt-1 text-xs text-gray-500">per workspace</p>
+          <p className="mt-1 text-xs text-gray-500">
+            {t("pages.welcome.perWorkspace")}
+          </p>
         </button>
       )}
     </div>
@@ -535,6 +555,7 @@ function PlanCard({
   badgeLabel?: string;
   icon: React.ReactNode;
 }) {
+  const { t } = useTranslation();
   return (
     <Card
       className={tw(
@@ -554,15 +575,21 @@ function PlanCard({
         <div className="absolute right-1.5 top-1.5">
           {badgeLabel ? (
             <Tag className={tw("w-max", " bg-orange-100 text-orange-700")}>
-              {badgeLabel}
+              {translateMessage(t, badgeLabel)}
             </Tag>
           ) : null}
         </div>
         <div>
           {icon}
-          <h4 className="mt-3 text-lg font-semibold text-gray-900">{title}</h4>
-          <p className="mt-2 text-sm text-gray-600">{description}</p>
-          <GrayBadge className="mt-4">{chipLabel}</GrayBadge>
+          <h4 className="mt-3 text-lg font-semibold text-gray-900">
+            {translateMessage(t, title)}
+          </h4>
+          <p className="mt-2 text-sm text-gray-600">
+            {translateMessage(t, description)}
+          </p>
+          <GrayBadge className="mt-4">
+            {translateMessage(t, chipLabel)}
+          </GrayBadge>
         </div>
       </button>
     </Card>
