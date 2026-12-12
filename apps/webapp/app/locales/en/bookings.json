@@ -1031,7 +1031,23 @@
       "totalValueText": "The value of everything on the PDF.",
       "signatureLines": "Signature lines",
       "signatureLinesText": "Lines for the custodian and the person handing out, each with a date.",
-      "save": "Save template"
+      "save": "Save template",
+      "noneSlot": "None",
+      "fieldPrintsUnder": "{{type}}, prints under the asset",
+      "fieldInactive": "{{hint}}, inactive",
+      "groupByOptions": {
+        "none": "No grouping",
+        "category": "Category"
+      },
+      "sortByOptions": {
+        "status": "Same as the booking page (status by default)",
+        "name": "Name (A to Z, kits kept together)"
+      },
+      "errors": {
+        "nameTooLong": "Name can be at most {{n}} characters",
+        "tooManyFields": "A template prints at most {{n}} custom fields",
+        "nameTaken": "A template called \"{{name}}\" already exists. Pick another name."
+      }
     }
   }
 }

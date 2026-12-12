@@ -1031,7 +1031,23 @@
       "totalValueText": "El valor de tot el que surt al PDF.",
       "signatureLines": "Línies de signatura",
       "signatureLinesText": "Línies per al custodi i per a qui fa el lliurament, cadascuna amb la data.",
-      "save": "Desa la plantilla"
+      "save": "Desa la plantilla",
+      "noneSlot": "Cap",
+      "fieldPrintsUnder": "{{type}}, s'imprimeix sota l'actiu",
+      "fieldInactive": "{{hint}}, inactiu",
+      "groupByOptions": {
+        "none": "Sense agrupar",
+        "category": "Categoria"
+      },
+      "sortByOptions": {
+        "status": "Igual que a la pàgina de la reserva (per estat, per defecte)",
+        "name": "Nom (de la A a la Z, amb els kits junts)"
+      },
+      "errors": {
+        "nameTooLong": "El nom pot tenir com a màxim {{n}} caràcters",
+        "tooManyFields": "Una plantilla imprimeix com a màxim {{n}} camps personalitzats",
+        "nameTaken": "Ja existeix una plantilla anomenada «{{name}}». Tria un altre nom."
+      }
     }
   }
 }

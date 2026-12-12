@@ -79,5 +79,16 @@
   "The booking now ends on the new end date, but its check-in reminder could not be scheduled, so it will not turn overdue on its own. Change the end date again to retry.": "La reserva ara acaba a la data de fi nova, però no s'ha pogut programar el recordatori de retorn, així que no passarà a endarrerida per si sola. Torna a canviar la data de fi per reintentar-ho.",
   "Pick another end date": "Tria una altra data de fi",
   "No bookings selected": "No hi ha cap reserva seleccionada",
-  "The new end date is not valid.": "La data de fi nova no és vàlida."
+  "The new end date is not valid.": "La data de fi nova no és vàlida.",
+  "Something went wrong while loading the PDF templates.": "S'ha produït un error en carregar les plantilles PDF.",
+  "Something went wrong while loading the custom fields.": "S'ha produït un error en carregar els camps personalitzats.",
+  "This template does not exist in your workspace. It may have been deleted. Pick another template.": "Aquesta plantilla no existeix al teu espai de treball. Potser s'ha eliminat. Tria una altra plantilla.",
+  "This template does not exist in your workspace.": "Aquesta plantilla no existeix al teu espai de treball.",
+  "Something went wrong while adding the template.": "S'ha produït un error en afegir la plantilla.",
+  "Something went wrong while duplicating the template.": "S'ha produït un error en duplicar la plantilla.",
+  "One of the chosen custom fields was deleted. Reload the page and pick again.": "Un dels camps personalitzats triats s'ha eliminat. Torna a carregar la pàgina i tria de nou.",
+  "One of the chosen custom fields is inactive. Reload the page and pick again.": "Un dels camps personalitzats triats està inactiu. Torna a carregar la pàgina i tria de nou.",
+  "Something went wrong while saving the template.": "S'ha produït un error en desar la plantilla.",
+  "Something went wrong while changing the default template.": "S'ha produït un error en canviar la plantilla per defecte.",
+  "A workspace always keeps at least one template. Add another template before you delete this one.": "Un espai de treball sempre conserva almenys una plantilla. Afegeix-ne una altra abans d'eliminar aquesta."
 }

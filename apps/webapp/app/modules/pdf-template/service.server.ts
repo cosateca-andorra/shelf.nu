@@ -21,6 +21,7 @@ import { PdfTemplateKind } from "@prisma/client";
 import type { ITXClientDenyList } from "@prisma/client/runtime/library";
 import type { ExtendedPrismaClient } from "~/database/db.server";
 import { db } from "~/database/db.server";
+import { withParams } from "~/i18n";
 import { isLikeShelfError, ShelfError } from "~/utils/error";
 import { assertCustomFieldsBelongToOrg } from "~/utils/org-validation.server";
 import type { BookingTemplateConfig } from "./config";
@@ -238,7 +239,7 @@ function rethrowNameTaken(cause: unknown, name: string): never {
     throw new ShelfError({
       cause,
       title: "Name already used",
-      message: `A template called "${name}" already exists. Pick another name.`,
+      message: withParams("bookings.pdfTemplates.errors.nameTaken", { name }),
       label,
       status: 400,
       shouldBeCaptured: false,
@@ -457,7 +458,9 @@ async function assertPrintableCustomFields(
     throw new ShelfError({
       cause: null,
       title: "Too many custom fields",
-      message: `A template prints at most ${MAX_TEMPLATE_CUSTOM_FIELDS} custom fields.`,
+      message: withParams("bookings.pdfTemplates.errors.tooManyFields", {
+        n: MAX_TEMPLATE_CUSTOM_FIELDS,
+      }),
       label,
       status: 400,
       shouldBeCaptured: false,

@@ -7,6 +7,7 @@ import { useFetcher } from "react-router";
 import { useReactToPrint } from "react-to-print";
 import { Button } from "~/components/shared/button";
 import { Image } from "~/components/shared/image";
+import { translateMessage } from "~/i18n";
 
 import { PDF_CODE_COLUMN_PERCENT } from "~/modules/barcode/pdf-code-image";
 import type { PdfDbResult } from "~/modules/booking/pdf-helpers";
@@ -291,7 +292,9 @@ export const BookingOverviewPDF = ({
                   role="alert"
                   className="flex h-full flex-col items-center justify-center gap-3 text-center"
                 >
-                  <p className="text-gray-700">{failure?.message}</p>
+                  <p className="text-gray-700">
+                    {translateMessage(t, failure?.message ?? "")}
+                  </p>
                   <Button
                     type="button"
                     variant="secondary"

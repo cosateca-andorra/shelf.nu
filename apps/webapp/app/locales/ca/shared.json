@@ -494,6 +494,10 @@
       "firstName": "Marta",
       "lastName": "Puig",
       "company": "La Meva Empresa SL"
+    },
+    "searchableSelect": {
+      "search": "Cerca...",
+      "noResults": "Cap resultat"
     }
   }
 }

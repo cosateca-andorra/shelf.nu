@@ -17,10 +17,12 @@
  */
 import { useEffect, useState } from "react";
 import type { CustomFieldType } from "@prisma/client";
+import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { useDisabled } from "~/hooks/use-disabled";
 import { useFetcherOutcomeSinceOpen } from "~/hooks/use-fetcher-error-since-open";
+import { translateMessage } from "~/i18n";
 import type { BookingTemplateConfig } from "~/modules/pdf-template/config";
 import {
   MAX_TEMPLATE_CUSTOM_FIELDS,
@@ -141,7 +143,7 @@ function TemplateRow({
   const [confirmDelete, setConfirmDelete] = useState(false);
   const error =
     fetcher.state === "idle" && fetcher.data?.error
-      ? fetcher.data.error.message
+      ? translateMessage(t, fetcher.data.error.message)
       : null;
 
   const submit = (intent: string) =>
@@ -359,19 +361,23 @@ function TemplateSwitch({
  *
  * @param customFields - Every custom field of the workspace
  * @param value - The field id currently in the slot, or {@link EMPTY_SLOT}
+ * @param t - The translation function for the reader's language
  * @returns The options to hand to the slot's select
  */
 export function customFieldSlotOptions(
   customFields: TemplateCustomField[],
-  value: string
+  value: string,
+  t: TFunction
 ): SearchableSelectOption[] {
   /** Type name, plus where the field prints when it is not a column. */
-  const hintFor = (field: TemplateCustomField) =>
-    `${FIELD_TYPE_NAME[field.type]}${
-      printsAsColumn(field.type) ? "" : ", prints under the asset"
-    }`;
+  const hintFor = (field: TemplateCustomField) => {
+    const type = translateMessage(t, FIELD_TYPE_NAME[field.type]);
+    return printsAsColumn(field.type)
+      ? type
+      : t("bookings.pdfTemplates.fieldPrintsUnder", { type });
+  };
   const options: SearchableSelectOption[] = [
-    { value: EMPTY_SLOT, label: "None" },
+    { value: EMPTY_SLOT, label: t("bookings.pdfTemplates.noneSlot") },
     ...customFields
       .filter((field) => field.active)
       .map((field) => ({
@@ -385,7 +391,7 @@ export function customFieldSlotOptions(
     options.push({
       value: saved.id,
       label: saved.name,
-      hint: `${hintFor(saved)}, inactive`,
+      hint: t("bookings.pdfTemplates.fieldInactive", { hint: hintFor(saved) }),
       hiddenFromList: true,
     });
   }
@@ -422,7 +428,7 @@ function EditTemplateDialog({
 
   /** Options of one slot: "None" and the active fields, plus the slot's saved field if inactive. */
   const optionsForSlot = (value: string) =>
-    customFieldSlotOptions(customFields, value);
+    customFieldSlotOptions(customFields, value, t);
   const slots = Array.from(
     { length: MAX_TEMPLATE_CUSTOM_FIELDS },
     (_, i) => config.customFieldIds[i] ?? EMPTY_SLOT
@@ -453,7 +459,11 @@ function EditTemplateDialog({
             defaultValue={template.name}
             maxLength={MAX_TEMPLATE_NAME_LENGTH}
             required
-            error={validationErrors?.name?.message}
+            error={
+              validationErrors?.name?.message
+                ? translateMessage(t, validationErrors.name.message)
+                : undefined
+            }
           />
 
           <fieldset>
@@ -468,7 +478,7 @@ function EditTemplateDialog({
                 key={column.key}
                 id={`${idPrefix}-column-${column.key}`}
                 name={`columns.${column.key}`}
-                label={column.label}
+                label={t(`bookings.pdf.columns.${column.key}`)}
                 defaultChecked={config.columns[column.key]}
               />
             ))}
@@ -504,7 +514,7 @@ function EditTemplateDialog({
             )}
             {validationErrors?.customFieldIds?.message ? (
               <p className="text-sm text-error-500" role="alert">
-                {validationErrors.customFieldIds.message}
+                {translateMessage(t, validationErrors.customFieldIds.message)}
               </p>
             ) : null}
           </fieldset>
@@ -523,14 +533,22 @@ function EditTemplateDialog({
               name="groupBy"
               label={t("bookings.pdfTemplates.groupBy")}
               defaultValue={config.groupBy}
-              options={TEMPLATE_GROUP_BY_OPTIONS}
+              options={TEMPLATE_GROUP_BY_OPTIONS.map((option) => ({
+                value: option.value,
+                label: t(
+                  `bookings.pdfTemplates.groupByOptions.${option.value}`
+                ),
+              }))}
               searchable={false}
             />
             <SearchableSelect
               name="sortBy"
               label={t("bookings.pdfTemplates.sortBy")}
               defaultValue={config.sortBy}
-              options={TEMPLATE_SORT_BY_OPTIONS}
+              options={TEMPLATE_SORT_BY_OPTIONS.map((option) => ({
+                value: option.value,
+                label: t(`bookings.pdfTemplates.sortByOptions.${option.value}`),
+              }))}
               searchable={false}
             />
           </fieldset>
@@ -563,7 +581,7 @@ function EditTemplateDialog({
 
           {outcome.status === "rejected" && outcome.message ? (
             <p className="text-sm text-error-500" role="alert">
-              {outcome.message}
+              {translateMessage(t, outcome.message)}
             </p>
           ) : null}
 
