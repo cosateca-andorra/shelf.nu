@@ -7,6 +7,7 @@
  * @see {@link file://./mapping-review.tsx}
  */
 import type { CustomFieldType } from "@prisma/client";
+import { useTranslation } from "react-i18next";
 import {
   Select,
   SelectContent,
@@ -14,6 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "~/components/forms/select";
+import { translateMessage } from "~/i18n";
 import type { ColumnTarget } from "~/modules/import-mapping/types";
 import {
   MAX_CUSTOM_FIELD_NAME_LENGTH,
@@ -44,6 +46,7 @@ export function CustomFieldTarget({
   onChange: (target: CustomFieldTargetValue) => void;
   existingType?: CustomFieldType;
 }) {
+  const { t } = useTranslation();
   const nameCheck = customFieldNameSchema.safeParse(value.name);
   const nameError = nameCheck.success
     ? undefined
@@ -56,7 +59,7 @@ export function CustomFieldTarget({
           htmlFor={`${id}-name`}
           className="mb-1 block text-xs font-medium text-gray-600"
         >
-          Custom field name
+          {t("assets.mapping.cfName")}
         </label>
         <input
           id={`${id}-name`}
@@ -73,7 +76,7 @@ export function CustomFieldTarget({
         />
         {nameError ? (
           <p id={`${id}-name-error`} className="mt-1 text-xs text-error-600">
-            {nameError}
+            {translateMessage(t, nameError)}
           </p>
         ) : null}
       </div>
@@ -82,7 +85,7 @@ export function CustomFieldTarget({
           htmlFor={`${id}-type`}
           className="mb-1 block text-xs font-medium text-gray-600"
         >
-          Field type
+          {t("assets.mapping.fieldType")}
         </label>
         <Select
           value={existingType ?? value.type}
@@ -97,14 +100,14 @@ export function CustomFieldTarget({
           <SelectContent className="z-[999999]">
             {Object.entries(FIELD_TYPE_NAME).map(([type, label]) => (
               <SelectItem key={type} value={type}>
-                {label}
+                {translateMessage(t, label)}
               </SelectItem>
             ))}
           </SelectContent>
         </Select>
         {existingType ? (
           <p className="mt-1 text-xs text-gray-500">
-            Uses your existing field's type
+            {t("assets.mapping.existingType")}
           </p>
         ) : null}
       </div>

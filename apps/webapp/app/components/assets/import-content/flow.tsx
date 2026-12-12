@@ -30,6 +30,7 @@
  */
 import type { ChangeEvent } from "react";
 import { useEffect, useMemo, useReducer, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { useDisabled } from "~/hooks/use-disabled";
 import useFetcherWithReset from "~/hooks/use-fetcher-with-reset";
 import type { ContentImportPreview } from "~/modules/asset-import/types";
@@ -196,6 +197,7 @@ type ContentImportFlowProps = {
 export function ContentImportFlow({
   uploadBlocked = false,
 }: ContentImportFlowProps) {
+  const { t } = useTranslation();
   const { canUseBarcodes } = useBarcodePermissions();
   const formRef = useRef<HTMLFormElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -348,7 +350,7 @@ export function ContentImportFlow({
           ref={fileInputRef}
           type="file"
           name="file"
-          label="Select a csv file"
+          label={t("assets.importFlow.selectCsv")}
           required
           onChange={handleFileSelect}
           accept=".csv"
@@ -367,17 +369,21 @@ export function ContentImportFlow({
           className="my-4"
           disabled={!selectedFile || isAnalyzing || uploadBlocked}
         >
-          {isAnalyzing ? "Reading your file..." : "Continue"}
+          {isAnalyzing
+            ? t("assets.importFlow.reading")
+            : t("assets.importFlow.continue")}
         </Button>
       </analyzeFetcher.Form>
 
       {stage === "map" && analysis && summary ? (
         <section aria-labelledby="mapping-review-title" className="mt-4">
-          <h4 id="mapping-review-title">Check how your columns map</h4>
+          <h4 id="mapping-review-title">{t("assets.importFlow.checkMap")}</h4>
           <p className="text-[14px] text-gray-600">
-            {selectedFile ? <b>{selectedFile.name}</b> : "Your file"}: each
-            column goes to the Shelf field on its right. Change any that look
-            wrong, or set them to Skip.
+            {t("assets.importFlow.mapIntro", {
+              file: selectedFile
+                ? selectedFile.name
+                : t("assets.importFlow.yourFile"),
+            })}
           </p>
 
           <MappingReview
@@ -406,8 +412,7 @@ export function ContentImportFlow({
 
           {duplicateRows.size > 0 ? (
             <p role="alert" className="mt-2 text-[14px] text-error-600">
-              Two or more columns go to the same Shelf field. Fix the rows
-              marked above to continue.
+              {t("assets.importFlow.duplicate")}
             </p>
           ) : null}
 
@@ -424,7 +429,7 @@ export function ContentImportFlow({
               className="my-4"
               onClick={handleBackToUpload}
             >
-              Back
+              {t("assets.importFlow.back")}
             </Button>
             <Button
               type="button"
@@ -439,7 +444,9 @@ export function ContentImportFlow({
                 uploadBlocked
               }
             >
-              {isPreviewLoading ? "Checking file..." : "Preview import"}
+              {isPreviewLoading
+                ? t("assets.importFlow.checking")
+                : t("assets.importFlow.preview")}
             </Button>
           </div>
         </section>

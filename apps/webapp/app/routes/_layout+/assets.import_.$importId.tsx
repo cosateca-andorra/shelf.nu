@@ -17,6 +17,7 @@ import { data, Link, useLoaderData } from "react-router";
 import { z } from "zod";
 import { ImportProgress } from "~/components/assets/import-content/import-progress";
 import Header from "~/components/layout/header";
+import { getT } from "~/i18n.server";
 import {
   getAssetImportDetails,
   resumeAssetImport,
@@ -43,6 +44,7 @@ export const loader = async ({
   request,
   params,
 }: LoaderFunctionArgs) => {
+  const t = getT(request);
   const { userId } = context.getSession();
 
   try {
@@ -61,7 +63,7 @@ export const loader = async ({
     });
 
     return payload({
-      header: { title: "Import progress" },
+      header: { title: t("assets.importPage.progressTitle") },
       import: importDetails,
     });
   } catch (cause) {

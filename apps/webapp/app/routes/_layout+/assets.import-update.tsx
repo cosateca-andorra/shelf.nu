@@ -15,6 +15,7 @@ import { data, Link } from "react-router";
 import { z } from "zod";
 import { ImportUpdateContent } from "~/components/assets/bulk-update";
 import Header from "~/components/layout/header";
+import { getT } from "~/i18n.server";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
 import { checkExhaustiveSwitch } from "~/utils/check-exhaustive-switch";
 import { csvDataFromRequest } from "~/utils/csv.server";
@@ -126,6 +127,7 @@ export const action = async ({ context, request }: ActionFunctionArgs) => {
 };
 
 export const loader = async ({ context, request }: LoaderFunctionArgs) => {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -141,7 +143,7 @@ export const loader = async ({ context, request }: LoaderFunctionArgs) => {
 
     return payload({
       header: {
-        title: "Update existing assets",
+        title: t("assets.bulkUpdatePage.title"),
       },
     });
   } catch (cause) {

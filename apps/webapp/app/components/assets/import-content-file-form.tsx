@@ -8,6 +8,7 @@
  */
 import type { ChangeEvent } from "react";
 import { useRef, useState } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
 import { useDisabled } from "~/hooks/use-disabled";
 import useFetcherWithReset from "~/hooks/use-fetcher-with-reset";
@@ -35,6 +36,7 @@ import When from "../when/when";
  * @param intent - The form intent value sent to the action
  */
 export const FileForm = ({ intent }: { intent: string }) => {
+  const { t } = useTranslation();
   // Widened to `string` so toUpperCase() doesn't need a cast.
   // The "I AGREE" check happens at submit time.
   const [agreed, setAgreed] = useState("");
@@ -75,7 +77,7 @@ export const FileForm = ({ intent }: { intent: string }) => {
       <Input
         type="file"
         name="file"
-        label="Select a csv file"
+        label={t("assets.importFlow.selectCsv")}
         required
         onChange={handleFileSelect}
         accept=".csv"
@@ -95,27 +97,29 @@ export const FileForm = ({ intent }: { intent: string }) => {
         <AlertDialogTrigger asChild>
           <Button
             type="button"
-            title={"Confirm asset import"}
+            title={t("assets.importFlow.confirmTitle")}
             disabled={!selectedFile}
             className="my-4"
           >
-            Confirm asset import
+            {t("assets.importFlow.confirmTitle")}
           </Button>
         </AlertDialogTrigger>
         <AlertDialogContent className="max-w-[600px]">
           <AlertDialogHeader>
-            <AlertDialogTitle>Confirm asset import</AlertDialogTitle>
+            <AlertDialogTitle>
+              {t("assets.importFlow.confirmTitle")}
+            </AlertDialogTitle>
             {!isSuccessful ? (
               <>
                 <AlertDialogDescription>
-                  You need to type: <b>"I AGREE"</b> in the field below to
-                  accept the import. By doing this you agree that you have read
-                  the requirements and you understand the limitations and
-                  consequences of using this feature.
+                  <Trans
+                    i18nKey="assets.importFlow.agreeText"
+                    components={{ b: <b /> }}
+                  />
                 </AlertDialogDescription>
                 <Input
                   type="text"
-                  label={"Confirmation"}
+                  label={t("assets.importShared.confirmation")}
                   ref={agreeInputRef}
                   name="agree"
                   value={agreed}
@@ -141,8 +145,8 @@ export const FileForm = ({ intent }: { intent: string }) => {
 
           <When truthy={isSuccessful}>
             <div>
-              <b className="text-green-500">Success!</b>
-              <p>Your assets have been imported.</p>
+              <b className="text-green-500">{t("assets.importFlow.success")}</b>
+              <p>{t("assets.importFlow.imported2")}</p>
             </div>
           </When>
 
@@ -151,18 +155,18 @@ export const FileForm = ({ intent }: { intent: string }) => {
               <div className="flex gap-2">
                 <AlertDialogCancel asChild>
                   <Button type="button" variant="secondary" width="full">
-                    Close
+                    {t("assets.importFlow.close")}
                   </Button>
                 </AlertDialogCancel>
                 <Button to="/assets" width="full" className="whitespace-nowrap">
-                  View new assets
+                  {t("assets.importFlow.viewNew")}
                 </Button>
               </div>
             ) : (
               <>
                 <AlertDialogCancel asChild>
                   <Button type="button" variant="secondary">
-                    Cancel
+                    {t("assets.cancel")}
                   </Button>
                 </AlertDialogCancel>
                 <Button
@@ -173,7 +177,9 @@ export const FileForm = ({ intent }: { intent: string }) => {
                   }}
                   disabled={disabled}
                 >
-                  {isSubmitting ? "Importing..." : "Import"}
+                  {isSubmitting
+                    ? t("assets.importFlow.importing2")
+                    : t("assets.importFlow.import")}
                 </Button>
               </>
             )}
