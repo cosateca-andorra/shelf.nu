@@ -14,7 +14,9 @@
  */
 
 import type { ReactNode } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { Button } from "~/components/shared/button";
+import { translateMessage } from "~/i18n";
 import { ScanItemGroup } from "./scan-item-group";
 
 // Generic blocker configuration type
@@ -52,6 +54,29 @@ type ActiveBlocker = { blocker: BlockerConfig; originalIndex: number };
 export type BlockersVariant = "card" | "note";
 
 /**
+ * Builds a blocker's `message` renderer from a plural translation key.
+ *
+ * The key's `_one` / `_other` entries take `{{count}}` and may wrap the
+ * subject in `<b>`, which renders as bold text.
+ *
+ * @param i18nKey - Key under `scanner.blk`, without the plural suffix
+ * @returns A `message` function for {@link BlockerConfig}
+ */
+export function blockerText(i18nKey: string): (count: number) => ReactNode {
+  function message(count: number) {
+    return <BlockerText i18nKey={i18nKey} count={count} />;
+  }
+  return message;
+}
+
+/** Renders one plural blocker sentence, bolding what the key wraps in `<b>`. */
+function BlockerText({ i18nKey, count }: { i18nKey: string; count: number }) {
+  return (
+    <Trans i18nKey={i18nKey} count={count} components={{ b: <strong /> }} />
+  );
+}
+
+/**
  * The "Needs attention" card: one row per active blocker, "Resolve all" in the
  * header. Module-level so its identity is stable: the drawers create their
  * blockers during render, and a component defined there would remount (and
@@ -66,9 +91,10 @@ function BlockersCard({
   total: number;
   onResolveAll: () => void;
 }) {
+  const { t } = useTranslation();
   return (
     <ScanItemGroup
-      label="Needs attention"
+      label={t("scanner.blk.needsAttention")}
       count={total}
       tone="attention"
       openWhenCountGrows
@@ -79,9 +105,9 @@ function BlockersCard({
           size="xs"
           className="whitespace-nowrap text-[12px] leading-3"
           onClick={onResolveAll}
-          title="Removes all conflicting items from the list"
+          title={t("scanner.blk.resolveAllTitle")}
         >
-          Resolve all ({total})
+          {t("scanner.blk.resolveAll", { count: total })}
         </Button>
       }
     >
@@ -101,16 +127,26 @@ function BlockersCard({
               className="inline text-[12px] font-normal text-gray-700 underline"
               onClick={blocker.onResolve}
             >
-              Remove from list
+              {t("scanner.blk.removeFromList")}
             </Button>
             {blocker.description ? (
-              <p className="text-[11px] text-gray-500">{blocker.description}</p>
+              <p className="text-[11px] text-gray-500">
+                {typeof blocker.description === "string"
+                  ? translateMessage(t, blocker.description)
+                  : blocker.description}
+              </p>
             ) : null}
           </td>
         </tr>
       ))}
     </ScanItemGroup>
   );
+}
+
+/** The footer note: how many issues to resolve before the action can run. */
+function BlockersNote({ total }: { total: number }) {
+  const { t } = useTranslation();
+  return <>{t("scanner.blk.resolveNote", { count: total })}</>;
 }
 
 /**
@@ -149,7 +185,7 @@ export function createBlockers({ blockerConfigs }: CreateBlockersArgs) {
     if (variant === "note") {
       return (
         <p className="px-3 pt-2 text-[12px] text-warning-700">
-          Resolve {total} {total === 1 ? "issue" : "issues"} above to continue.
+          <BlockersNote total={total} />
         </p>
       );
     }

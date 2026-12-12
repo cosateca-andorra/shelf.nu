@@ -827,7 +827,7 @@ function ScannedAssetRowBody({
               withDot={false}
               className="max-w-full"
             >
-              Already on this booking — remove this scan
+              Already on this booking: remove this scan
             </Badge>
           ) : (
             <Badge

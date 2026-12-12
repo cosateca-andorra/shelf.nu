@@ -1117,7 +1117,7 @@ export function AssetRow({ asset }: { asset: AssetFromQr }) {
       badgeText: "Checked out without scan",
       tooltipTitle: "Marked out without scanning",
       tooltipContent:
-        "This quantity-tracked asset was added via the Check out without scanning button — no QR scan required.",
+        "This quantity-tracked asset was added via the Check out without scanning button, no QR scan required.",
       priority: 50,
       className: "bg-indigo-50 border-indigo-200 text-indigo-700",
     },

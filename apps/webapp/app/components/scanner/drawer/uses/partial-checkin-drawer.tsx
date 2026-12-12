@@ -84,7 +84,7 @@ import {
   kitLabelPresets,
   assetLabelPresets,
 } from "../availability-label-factory";
-import { createBlockers } from "../blockers-factory";
+import { blockerText, createBlockers } from "../blockers-factory";
 import ConfigurableDrawer from "../configurable-drawer";
 import { DefaultLoadingState, GenericItemRow, Tr } from "../generic-item-row";
 import { ScanItemGroup } from "../scan-item-group";
@@ -836,37 +836,20 @@ export default function PartialCheckinDrawer({
     {
       condition: assetsNotInBookingIds.length > 0,
       count: assetsNotInBookingIds.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s are" : " is"}`}</strong> not
-          part of this booking.
-        </>
-      ),
+      message: blockerText("scanner.blk.assetNotInBooking"),
       onResolve: () => removeAssetsFromList(assetsNotInBookingIds),
     },
     {
       condition: alreadyCheckedInAssets.length > 0,
       count: alreadyCheckedInAssets.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s have" : " has"}`}</strong>{" "}
-          already been checked in for this booking.
-        </>
-      ),
+      message: blockerText("scanner.blk.assetCheckedInForBooking"),
       description: "These assets cannot be checked in again",
       onResolve: () => removeItemsFromList(qrIdsOfAlreadyCheckedInAssets),
     },
     {
       condition: neverCheckedOutAssetIds.length > 0,
       count: neverCheckedOutAssetIds.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${
-            count > 1 ? "s haven't" : " hasn't"
-          }`}</strong>{" "}
-          been checked out yet and can't be checked in.
-        </>
-      ),
+      message: blockerText("scanner.blk.assetNeverOut"),
       description:
         "Only assets that were checked out can be checked back in. Check these out first.",
       onResolve: () => removeItemsFromList(qrIdsOfNeverCheckedOutAssets),
@@ -874,77 +857,43 @@ export default function PartialCheckinDrawer({
     {
       condition: alreadyCheckedInKits.length > 0,
       count: alreadyCheckedInKits.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} kit${count > 1 ? "s have" : " has"}`}</strong>{" "}
-          already been checked in for this booking.
-        </>
-      ),
+      message: blockerText("scanner.blk.kitCheckedInForBooking"),
       description: "All assets from these kits have already been checked in",
       onResolve: () => removeItemsFromList(qrIdsOfAlreadyCheckedInKits),
     },
     {
       condition: redundantAssetIds.length > 0,
       count: redundantAssetIds.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s are" : " is"}`}</strong>{" "}
-          already covered by scanned kit QR codes.
-        </>
-      ),
+      message: blockerText("scanner.blk.redundantKitAssets"),
       description: "Kit QR codes include all kit assets automatically",
       onResolve: () => removeItemsFromList(qrIdsOfRedundantAssets),
     },
     {
       condition: kitsNotInBooking.length > 0,
       count: kitsNotInBooking.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} kit${count > 1 ? "s are" : " is"} `}</strong> not
-          part of this booking.
-        </>
-      ),
+      message: blockerText("scanner.blk.kitNotInBooking"),
       onResolve: () => removeItemsFromList(qrIdsOfKitsNotInBooking),
     },
     {
       condition: errors.length > 0,
       count: errors.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} QR code${count > 1 ? "s" : ""}`}</strong>{" "}
-          {count > 1 ? "are" : "is"} invalid.
-        </>
-      ),
+      message: blockerText("scanner.blk.invalidCodes"),
       onResolve: () => removeItemsFromList(errors.map(([qrId]) => qrId)),
     },
     {
       condition: zeroDispositionQtyIds.length > 0,
       count: zeroDispositionQtyIds.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} quantity-tracked asset${
-            count > 1 ? "s have" : " has"
-          }`}</strong>{" "}
-          no quantity entered.
-        </>
-      ),
+      message: blockerText("scanner.blk.qtyNoQuantity"),
       description:
-        "Enter a returned / consumed / lost / damaged quantity — remove the scan, or click Check in on the pending row.",
+        "Enter a returned / consumed / lost / damaged quantity, remove the scan, or click Check in on the pending row.",
       onResolve: () => removeItemsFromList(qrIdsOfZeroDispositionQty),
     },
     {
       condition: overReturnQtyIds.length > 0,
       count: overReturnQtyIds.length,
-      message: (count: number) => (
-        <>
-          <strong>{`${count} quantity-tracked asset${
-            count > 1 ? "s exceed" : " exceeds"
-          }`}</strong>{" "}
-          the remaining quantity on this booking.
-        </>
-      ),
+      message: blockerText("scanner.blk.qtyExceeds"),
       description:
-        "Reduce the entered values to match what's remaining — or remove the scan.",
+        "Reduce the entered values to match what's remaining, or remove the scan.",
       onResolve: () => removeItemsFromList(qrIdsOfOverReturnQty),
     },
   ];
@@ -1951,7 +1900,7 @@ export function AssetRow({ asset }: { asset: AssetFromQr }) {
       badgeText: "Checked in without scan",
       tooltipTitle: "Marked in without scanning",
       tooltipContent:
-        "This quantity-tracked asset was added via the Check in without scanning button — no QR scan required.",
+        "This quantity-tracked asset was added via the Check in without scanning button, no QR scan required.",
       priority: 50,
       className: "bg-indigo-50 border-indigo-200 text-indigo-700",
     },

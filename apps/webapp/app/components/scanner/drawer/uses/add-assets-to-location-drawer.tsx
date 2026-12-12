@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Prisma } from "@prisma/client";
 import { useAtomValue, useSetAtom } from "jotai";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { z } from "zod";
 import {
@@ -73,6 +74,7 @@ export default function AddAssetsKitsToLocationDrawer({
   isLoading?: boolean;
   defaultExpanded?: boolean;
 }) {
+  const { t } = useTranslation();
   const { location } = useLoaderData<LoaderData>();
   // Get the scanned items from jotai
   const items = useAtomValue(scannedItemsAtom);
@@ -180,7 +182,7 @@ export default function AddAssetsKitsToLocationDrawer({
       }}
       items={items}
       onClearItems={clearList}
-      title="Items scanned"
+      title={t("scanner.uses.itemsScanned")}
       isLoading={isLoading}
       renderItem={renderItemRow}
       Blockers={Blockers}
@@ -207,6 +209,7 @@ export function AssetRow({
     assetLocations: { asset: { id: string } }[];
   };
 }) {
+  const { t } = useTranslation();
   const primaryLocation = getPrimaryLocation(asset);
 
   // Use a combination of standard presets and custom configurations
@@ -230,7 +233,7 @@ export function AssetRow({
       tooltipTitle: "Asset is part of another location",
       tooltipContent: (
         <>
-          This asset is currently part of another kit
+          {t("scanner.uses.locAssetPartOther")}
           {primaryLocation ? (
             <>
               :{" "}
@@ -245,8 +248,7 @@ export function AssetRow({
               <br />
             </>
           ) : undefined}
-          You will still be able to add this asset to replace it's current
-          location.
+          {t("scanner.uses.locAssetReplace")}
         </>
       ),
       priority: 70,
@@ -275,12 +277,16 @@ export function AssetRow({
           {asset.title}
           {qtyTracked ? (
             <span className="ml-2 text-xs font-normal text-gray-500">
-              · {totalQty} {asset.unitOfMeasure || "units"}
+              · {totalQty}{" "}
+              {asset.unitOfMeasure || t("scanner.uses.assign.units")}
               {/* Surface the strict-available pool when smaller than
                   the total — mirrors the manage-assets picker. */}
               {pickerMeta && pickerMeta.maxAllowed < totalQty ? (
                 <span className="ml-1 text-warning-700">
-                  · {pickerMeta.maxAllowed} available
+                  ·{" "}
+                  {t("scanner.uses.availableUnits", {
+                    count: pickerMeta.maxAllowed,
+                  })}
                 </span>
               ) : null}
             </span>
@@ -295,7 +301,7 @@ export function AssetRow({
               "text-xs text-gray-700"
             )}
           >
-            asset
+            {t("scanner.uses.asset")}
           </span>
           <AssetAvailabilityLabels />
         </div>
@@ -305,7 +311,7 @@ export function AssetRow({
         <ScannedAssetQuantityInput
           assetId={asset.id}
           max={maxAllowed}
-          unit={asset.unitOfMeasure || "units"}
+          unit={asset.unitOfMeasure || t("scanner.uses.assign.units")}
         />
       ) : null}
     </div>
@@ -326,6 +332,7 @@ export function KitRow({
     "id" | "kits"
   >;
 }) {
+  const { t } = useTranslation();
   // Use a combination of standard presets and custom configurations
   const availabilityConfigs = [
     // Custom preset for "already in this kit"
@@ -342,7 +349,7 @@ export function KitRow({
       tooltipTitle: "Kit is part of another location",
       tooltipContent: (
         <>
-          This kit is currently part of another location
+          {t("scanner.uses.locKitPartOther")}
           {kit?.location ? (
             <>
               :{" "}
@@ -357,8 +364,7 @@ export function KitRow({
               <br />
             </>
           ) : undefined}
-          You will still be able to add this kit to replace it's current
-          location.
+          {t("scanner.uses.locKitReplace")}
         </>
       ),
       priority: 70,
@@ -376,7 +382,7 @@ export function KitRow({
       <p className="word-break whitespace-break-spaces font-medium">
         {kit.name}{" "}
         <span className="text-[12px] font-normal text-gray-700">
-          ({kit._count.assetKits} assets)
+          {t("scanner.uses.assetsCount", { count: kit._count.assetKits })}
         </span>
       </p>
 
@@ -388,7 +394,7 @@ export function KitRow({
             "text-xs text-gray-700"
           )}
         >
-          kit
+          {t("scanner.uses.kit")}
         </span>
         <KitAvailabilityLabels />
       </div>

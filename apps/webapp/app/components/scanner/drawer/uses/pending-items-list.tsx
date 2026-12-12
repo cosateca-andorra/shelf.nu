@@ -309,7 +309,7 @@ function PendingKitQtyChild({
             variant="secondary"
             size="xs"
             onClick={onQuickAction}
-            title="Skip scan — enter disposition inline below."
+            title="Skip scan: enter disposition inline below."
             className="w-full sm:w-auto sm:shrink-0"
           >
             {copy.quickActionButton}
@@ -452,7 +452,7 @@ function renderPendingQtyAsset(
             variant="secondary"
             size="xs"
             onClick={onQuickAction}
-            title="Skip scan — enter disposition inline below."
+            title="Skip scan: enter disposition inline below."
             className="w-full sm:w-auto sm:shrink-0"
           >
             {copy.quickActionButton}

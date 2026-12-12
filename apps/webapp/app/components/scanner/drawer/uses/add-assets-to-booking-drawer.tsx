@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import { AssetStatus, AssetType, KitStatus } from "@prisma/client";
 import { useAtomValue, useSetAtom } from "jotai";
 import { PackageIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 import { z } from "zod";
 import {
@@ -84,7 +85,7 @@ export const addScannedAssetsToBookingSchema = z
     kitSlices: z.string().optional().default("[]"),
   })
   .refine((data) => data.assetIds.length > 0, {
-    message: "At least one asset or kit must be selected",
+    message: "scanner.uses.selectAtLeastOne",
     path: ["assetIds"],
   });
 
@@ -102,6 +103,7 @@ export default function AddAssetsToBookingDrawer({
   isLoading?: boolean;
   defaultExpanded?: boolean;
 }) {
+  const { t } = useTranslation();
   const { booking } = useLoaderData<typeof loader>();
 
   // Get the scanned items from jotai
@@ -376,7 +378,7 @@ export default function AddAssetsToBookingDrawer({
       }}
       items={items}
       onClearItems={clearList}
-      title="Items scanned"
+      title={t("scanner.uses.itemsScanned")}
       isLoading={isLoading}
       renderItem={renderItemRow}
       Blockers={Blockers}
@@ -448,6 +450,7 @@ function AssignReservationHeader({
  * same as the placeholder row Check Out shows for the same unit.
  */
 function PendingModelRowItem({ assetModelName }: { assetModelName: string }) {
+  const { t } = useTranslation();
   return (
     <li className="flex items-center gap-2 border-b border-gray-200 pb-2">
       <div
@@ -465,7 +468,7 @@ function PendingModelRowItem({ assetModelName }: { assetModelName: string }) {
           textColor={BADGE_COLORS.gray.text}
           withDot={false}
         >
-          Pending
+          {t("scanner.drawer.pending")}
         </Badge>
       </div>
     </li>
@@ -547,6 +550,7 @@ export function AssetRow({
   /** What this scan means for the booking's model reservations. */
   reservation?: RowReservation | null;
 }) {
+  const { t } = useTranslation();
   const { booking } = useLoaderData<typeof loader>();
   // Whether the booking is in a checked-out state and the asset is checked out.
   // INDIVIDUAL only — a QUANTITY_TRACKED row reads CHECKED_OUT while free stock
@@ -597,7 +601,9 @@ export function AssetRow({
       condition: shownReservation?.kind === "claimed",
       badgeText:
         shownReservation?.kind === "claimed" && shownReservation.modelName
-          ? `Already here, now counts toward ${shownReservation.modelName}`
+          ? t("scanner.uses.alreadyHereCounts", {
+              model: shownReservation.modelName,
+            })
           : "Already here, now counts",
       tooltipTitle: "Counts toward a reserved unit",
       tooltipContent:
@@ -609,7 +615,9 @@ export function AssetRow({
       condition: shownReservation?.kind === "matched",
       badgeText:
         shownReservation?.kind === "matched"
-          ? `Counts toward ${shownReservation.modelName}`
+          ? t("scanner.uses.countsToward", {
+              model: shownReservation.modelName,
+            })
           : "",
       tooltipTitle: "Fills a reserved unit",
       tooltipContent:
@@ -621,7 +629,9 @@ export function AssetRow({
       condition: shownReservation?.kind === "overReserved",
       badgeText:
         shownReservation?.kind === "overReserved"
-          ? `Extra: every ${shownReservation.modelName} unit is already filled`
+          ? t("scanner.uses.extraFilled", {
+              model: shownReservation.modelName,
+            })
           : "",
       tooltipTitle: "Over the reserved count",
       tooltipContent:
@@ -679,10 +689,11 @@ export function AssetRow({
           {asset.title}
           {qtyTracked ? (
             <span className="ml-2 text-xs font-normal text-gray-500">
-              · {totalQty} {asset.unitOfMeasure || "units"}
+              · {totalQty}{" "}
+              {asset.unitOfMeasure || t("scanner.uses.assign.units")}
               {maxAllowed < totalQty ? (
                 <span className="ml-1 text-warning-700">
-                  · {maxAllowed} available
+                  · {t("scanner.uses.availableUnits", { count: maxAllowed })}
                 </span>
               ) : null}
             </span>
@@ -702,7 +713,7 @@ export function AssetRow({
               "text-xs text-gray-700"
             )}
           >
-            asset
+            {t("scanner.uses.asset")}
           </span>
           <AssetAvailabilityLabels />
         </div>
@@ -712,7 +723,7 @@ export function AssetRow({
         <ScannedAssetQuantityInput
           assetId={asset.id}
           max={maxAllowed}
-          unit={asset.unitOfMeasure || "units"}
+          unit={asset.unitOfMeasure || t("scanner.uses.assign.units")}
         />
       ) : null}
     </div>
@@ -720,6 +731,7 @@ export function AssetRow({
 }
 
 export function KitRow({ kit }: { kit: KitFromQr }) {
+  const { t } = useTranslation();
   const { booking } = useLoaderData<typeof loader>();
 
   // Check if booking is in checked-out state and kit is checked out
@@ -757,7 +769,7 @@ export function KitRow({ kit }: { kit: KitFromQr }) {
       <p className="word-break whitespace-break-spaces font-medium">
         {kit.name}{" "}
         <span className="text-[12px] font-normal text-gray-700">
-          ({kit._count.assetKits} assets)
+          {t("scanner.uses.assetsCount", { count: kit._count.assetKits })}
         </span>
       </p>
 
@@ -769,7 +781,7 @@ export function KitRow({ kit }: { kit: KitFromQr }) {
             "text-xs text-gray-700"
           )}
         >
-          kit
+          {t("scanner.uses.kit")}
         </span>
         <KitAvailabilityLabels />
       </div>
