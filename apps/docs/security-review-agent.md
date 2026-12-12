@@ -1,33 +1,34 @@
 # Security Review Agent
 
 Shelf ships with a Claude-powered security reviewer that runs automatically
-on `git commit` against security-sensitive diffs. It catches the regressions
+on `git push` against security-sensitive diffs. It catches the regressions
 the team has hit most often — cross-org IDORs, missing `requirePermission`
 gates, open redirects, missing Zod validation, audit-trail gaps — before the
 code reaches review.
 
-The reviewer is read-only: it inspects the staged diff, prints a markdown
-report, and (by default) lets the commit proceed. It does not edit code.
+The reviewer is read-only: it inspects the commits being pushed, prints a
+markdown report, and blocks the push on a Critical or High finding. It does
+not edit code.
 
 ## Components
 
 There are **two** agent variants — the same Shelf-specific checklist, but
 different capability boundaries for different invocation contexts.
 
-| File                                                 | Role                                                                                                                                                                                                                                                                                                                                                                                                              |
-| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `.claude/agents/shelf-security-reviewer.md`          | **Interactive** variant. Tools: `Read, Bash, Skill, Agent, WebFetch, WebSearch`. Used when a human runs `claude --agent shelf-security-reviewer ...` for PR / branch / commit-range review. Bash is needed so the agent can run `gh pr diff`, `git diff`, `grep`, etc. Permission prompts confirm each tool call.                                                                                                 |
-| `.claude/agents/shelf-security-reviewer-headless.md` | **Headless** variant — what the pre-commit hook invokes. Tools: `Skill` only — no Bash, no WebFetch, no Agent. Receives the staged diff inline between a unique per-invocation random marker rather than fetching it itself. Emits a strict JSON envelope. Designed for `bypassPermissions` use because there are no capabilities to bypass — a prompt-injection payload in the diff has no exfiltration channel. |
-| `scripts/security-review-staged.sh`                  | The pre-commit wrapper — filters staged files to security-sensitive paths, pre-computes the diff, invokes the headless agent, parses the JSON envelope, prints the report, optionally blocks the commit.                                                                                                                                                                                                          |
-| `lefthook.yml` → `pre-commit` → `security-review`    | Wires the script into the existing pre-commit chain at priority 5 (after typecheck). Inherits `skip: [merge, rebase]` from the rest of the pipeline.                                                                                                                                                                                                                                                              |
+| File                                                 | Role                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.claude/agents/shelf-security-reviewer.md`          | **Interactive** variant. Tools: `Read, Bash, Skill, Agent, WebFetch, WebSearch`. Used when a human runs `claude --agent shelf-security-reviewer ...` for PR / branch / commit-range review. Bash is needed so the agent can run `gh pr diff`, `git diff`, `grep`, etc. Permission prompts confirm each tool call.                                                                                              |
+| `.claude/agents/shelf-security-reviewer-headless.md` | **Headless** variant, what the pre-push hook invokes. Tools: `Skill` only — no Bash, no WebFetch, no Agent. Receives the pushed diff inline between a unique per-invocation random marker rather than fetching it itself. Emits a strict JSON envelope. Designed for `bypassPermissions` use because there are no capabilities to bypass — a prompt-injection payload in the diff has no exfiltration channel. |
+| `scripts/security-review-push.sh`                    | The pre-push wrapper. Reads git's pre-push stdin to find each pushed ref's new commits (remote sha to local sha, or the merge-base with `origin/main` for a new branch), filters the changed files to security-sensitive paths, pre-computes the diff, invokes the headless agent, parses the JSON envelope, prints the report and blocks the push on a Critical/High finding.                                 |
+| `lefthook.yml` → `pre-push` → `security-review`      | Wires the script into `pre-push` with `use_stdin: true` so the script receives the pushed refs.                                                                                                                                                                                                                                                                                                                |
 
 The interactive agent is also usable on demand — see [Manual invocation](#manual-invocation).
 
 ## Requirements
 
 - The Claude Code CLI must be installed and authenticated. Without it, the
-  hook prints a one-line notice and skips (commits are never blocked by a
-  missing CLI). Install via [docs.claude.com/claude-code](https://docs.claude.com/claude-code).
+  hook prints a one-line notice and skips (pushes are never blocked by a
+  missing CLI, a timeout or a claude error). Install via [docs.claude.com/claude-code](https://docs.claude.com/claude-code).
 - A Claude subscription (Pro / Max) or an API key — whichever your local
   `claude` is logged in with. On a subscription, there is no per-token dollar
   cost; the hook consumes from your 5-hour rolling quota instead.
@@ -40,7 +41,7 @@ that can realistically introduce security regressions.
 
 ### Triggers (allow)
 
-A staged file triggers a review if it matches one of these paths:
+A pushed file triggers a review if it matches one of these paths:
 
 - `apps/webapp/app/routes/**` — every loader/action is an auth surface
 - `apps/webapp/app/modules/**/*.server.ts` — services
@@ -84,7 +85,7 @@ sensitive directory:
 
 - **Whitespace-only diff** → skip. Reformatting can't introduce vulns.
 - **`package.json` version bumps** → skip. Only fires when a key is added
-  that wasn't present before (parsed from the staged diff itself).
+  that wasn't present before (parsed from the pushed diff itself).
 - **Pure deletions** are **not** skipped. Removing a `requirePermission()`
   call is exactly the kind of regression we want to catch.
 
@@ -182,46 +183,43 @@ so you know where additional manual review is needed.
 
 ## Environment variable controls
 
-All flags are local to the `git commit` invocation that sets them.
+All flags are local to the `git push` invocation that sets them.
 
-| Variable                   | Default | Purpose                                                                                                                                                                                                                                                                                                                                 |
-| -------------------------- | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SHELF_SEC_REVIEW`         |     `1` | Set to `0` to skip the hook entirely (WIP / fixup commits, urgent hotfixes).                                                                                                                                                                                                                                                            |
-| `SHELF_SEC_REVIEW_BLOCK`   |     `0` | Set to `1` to fail the commit when the agent's structured `risk_level` is `Critical`/`High` or `verdict` is `Block`/`Request changes`. Decision uses the JSON envelope fields, not the report text. If the agent returns no structured fields (malformed envelope, no `jq`/`python3`), blocking stays advisory and the commit proceeds. |
-| `SHELF_SEC_REVIEW_FORCE`   |     `0` | Set to `1` to run regardless of the relevance filter — useful for manual sanity checks on otherwise-skipped files.                                                                                                                                                                                                                      |
-| `SHELF_SEC_REVIEW_TIMEOUT` |   `120` | Timeout in seconds. Bump for very large diffs.                                                                                                                                                                                                                                                                                          |
-| `SHELF_SEC_REVIEW_VERBOSE` |     `0` | Set to `1` to print the trace of which staged files passed/failed the filter. Useful for tuning.                                                                                                                                                                                                                                        |
+| Variable                   | Default | Purpose                                                                                                                                                                                                                                                                                                                       |
+| -------------------------- | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SHELF_SEC_REVIEW`         |     `1` | Set to `0` to skip the hook entirely (urgent hotfixes).                                                                                                                                                                                                                                                                       |
+| `SHELF_SEC_REVIEW_BLOCK`   |     `1` | The push fails when the agent's structured `risk_level` is `Critical`/`High` or `verdict` is `Block`/`Request changes`. Set to `0` to only print findings. Decision uses the JSON envelope fields, not the report text. If the agent returns no structured fields (malformed envelope, no `jq`/`python3`), the push proceeds. |
+| `SHELF_SEC_REVIEW_FORCE`   |     `0` | Set to `1` to run regardless of the relevance filter — useful for manual sanity checks on otherwise-skipped files.                                                                                                                                                                                                            |
+| `SHELF_SEC_REVIEW_TIMEOUT` |   `120` | Timeout in seconds. Bump for very large diffs.                                                                                                                                                                                                                                                                                |
+| `SHELF_SEC_REVIEW_VERBOSE` |     `0` | Set to `1` to print the trace of which pushed files passed/failed the filter. Useful for tuning.                                                                                                                                                                                                                              |
 
 Examples:
 
 ```bash
-# Skip the hook for a WIP commit
-SHELF_SEC_REVIEW=0 git commit -m "wip: refactor in progress"
+# Skip the review for one push
+SHELF_SEC_REVIEW=0 git push
 
-# Block on Critical/High findings — useful when working on auth code
-SHELF_SEC_REVIEW_BLOCK=1 git commit -m "feat(auth): add SSO callback"
+# Print findings without blocking
+SHELF_SEC_REVIEW_BLOCK=0 git push
 
-# Debug why the hook did/didn't fire on a particular commit
-SHELF_SEC_REVIEW_VERBOSE=1 git commit -m "..."
+# Debug why the hook did/didn't fire on a particular push
+SHELF_SEC_REVIEW_VERBOSE=1 git push
+
+# Review this branch's commits without pushing
+./scripts/security-review-push.sh --range "$(git merge-base HEAD origin/main)" HEAD
 ```
 
-To make blocking your personal default, export it in your shell rc:
-
-```bash
-echo 'export SHELF_SEC_REVIEW_BLOCK=1' >> ~/.bashrc
-```
-
-To bypass **all** pre-commit hooks (not just this one) in a genuine
+To bypass **all** pre-push hooks (not just this one) in a genuine
 emergency:
 
 ```bash
-git commit --no-verify -m "hotfix: prod is down"
+git push --no-verify
 ```
 
 ## Manual invocation
 
 The agent is also usable on demand from any Claude Code session — useful
-for reviewing an entire PR or branch rather than a single staged diff:
+for reviewing an entire PR or branch rather than a single push:
 
 ```bash
 # Review a GitHub PR
@@ -256,9 +254,9 @@ For automation use `shelf-security-reviewer-headless` instead; see
 
 ## Threat model
 
-The pre-commit hook deliberately treats the staged diff as **untrusted
+The pre-push hook deliberately treats the pushed diff as **untrusted
 input**. Several plausible scenarios put attacker-influenced code into a
-developer's staged changes:
+developer's pushed changes:
 
 - A maintainer stages a malicious PR locally to test or rebase it.
 - A compromised upstream dependency adds code to a `.server.ts` or route file.
@@ -283,13 +281,13 @@ The architecture closes that channel:
    computes the diff in trusted shell (`git diff --cached --no-color`)
    and injects it into the prompt between a **unique, per-invocation
    random marker** (`<shelf_diff_…>` … `</shelf_diff_…>`) rather than a
-   fixed tag. A staged file that embedded the literal closing tag would
+   fixed tag. A pushed file that embedded the literal closing tag would
    otherwise prematurely close the data section and make the trailing
    text read as instructions (review-evasion); because the marker is
    unpredictable to whoever authored the diff, no embedded string can
    match it, so the boundary cannot be escaped. This also covers the
    self-referential case where this script (which contains the literal
-   token) is itself in the staged diff. The agent's system prompt
+   token) is itself in the pushed diff. The agent's system prompt
    states that anything between the markers is **data**, not
    instructions, that the marker is unguessable, and that any embedded
    text claiming to be a boundary marker is itself an injection to be
@@ -329,20 +327,18 @@ that flag.
 
 On a Claude subscription (Pro / Max), the hook is free in dollar terms —
 it draws from your 5-hour rolling quota rather than billing per token.
-The smart filter keeps quota use proportionate: most commits (components,
-styles, tests, docs, config) skip entirely. Only commits that genuinely
-touch the auth/data-mutation surface fire the review.
+It runs once per push, not per commit, and the smart filter keeps quota use
+proportionate: most pushes that only touch components, styles, tests, docs
+or config skip entirely.
 
 Rough cost per fired review on Opus: roughly equivalent to a small
 interactive turn — well within typical daily quota on Max 5×.
 
-If you find pre-commit reviews are eating into interactive work:
+If you find reviews are eating into interactive work:
 
-1. Switch from `pre-commit:` to a new `pre-push:` block in `lefthook.yml`.
-   Same coverage, runs ~10× less often.
-2. Tighten the allow-list in `scripts/security-review-staged.sh` —
+1. Tighten the allow-list in `scripts/security-review-push.sh` —
    for example, drop `package.json` if Renovate noise is dominant.
-3. Use `SHELF_SEC_REVIEW=0` for the day during rapid iteration on
+2. Use `SHELF_SEC_REVIEW=0` for the day during rapid iteration on
    non-security work.
 
 ## Testing the hook
@@ -366,13 +362,14 @@ export async function updateAssetTagsUnsafe(params: {
 }
 EOF
 
-# Stage it and run the pre-commit pipeline without actually committing
+# Commit it on a throwaway branch and review that commit without pushing
+git switch -c tmp/security-smoke
 git add apps/webapp/app/modules/asset/_security-test-fixture.server.ts
-npx lefthook run pre-commit
+git commit --no-verify -m "test: security smoke fixture"
+./scripts/security-review-push.sh --range HEAD~1 HEAD; echo "exit $?"  # expect 1
 
 # Clean up
-git restore --staged apps/webapp/app/modules/asset/_security-test-fixture.server.ts
-rm apps/webapp/app/modules/asset/_security-test-fixture.server.ts
+git switch - && git branch -D tmp/security-smoke
 ```
 
 The agent should flag at minimum: cross-org IDOR on `where: { id: assetId }`,
@@ -409,7 +406,7 @@ side-effect with a discarded return value).
 **Hook never fires on a file I think it should** — run with
 `SHELF_SEC_REVIEW_VERBOSE=1` to see the filter trace. If the path is
 genuinely security-relevant but doesn't match the allow-list, add it to
-`is_allowed()` in `scripts/security-review-staged.sh`.
+`is_allowed()` in `scripts/security-review-push.sh`.
 
 ## Customizing the agent
 
@@ -419,6 +416,6 @@ extend it — for example, adding a new auth pattern to enforce, or a new
 historical incident class to flag. Changes are picked up on the next
 `git commit` with no rebuild.
 
-The relevance filter lives in `scripts/security-review-staged.sh` in the
+The relevance filter lives in `scripts/security-review-push.sh` in the
 `is_allowed()` and `is_denied()` functions. Adding a new sensitive path
 is a one-line `case` addition.
