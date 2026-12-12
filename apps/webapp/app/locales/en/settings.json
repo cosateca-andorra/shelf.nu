@@ -846,6 +846,48 @@
       "startTeam": "Start a Team workspace",
       "upgradePersonal": "Upgrade your personal workspace",
       "personalHelp": "More features for the workspace only you use. Your access in {{name}} stays the same."
+    },
+    "accountSubscription": {
+      "title": "Subscriptions",
+      "subTitle": "The plans and add-ons you pay for.",
+      "usingEnterprise": "You’re currently using the <b>ENTERPRISE</b> version of Shelf.<br/>That means you have a custom plan. To get more information about your plan, please <a>contact support</a>.",
+      "usingCustom": "You’re currently using the <b>CUSTOM</b> plan of Shelf.<br/>To get more information about your plan, please <a>contact support</a>.",
+      "billedToYou": "Billed to you",
+      "manage": "Manage subscriptions",
+      "noSubs": "You don't pay for any subscriptions yet.",
+      "choosePlan": "Choose a plan",
+      "unavailable": "Purchases are unavailable",
+      "noWorkspacePlan": "You have no workspace plan",
+      "upgradeHelp": "Upgrade to a workspace plan to unlock the full potential of Shelf alongside your add-ons.",
+      "viewPlans": "View workspace plans",
+      "unpaidTitle": "Unpaid invoice/s",
+      "unpaidHelp": "We were unable to process your latest payment. If payment is not resolved, your subscription will be fully canceled. Any existing pricing, discounts, or legacy plans tied to your subscription cannot be recovered after cancellation — you would need to purchase a new subscription at current rates.",
+      "invoiceNumber": "Invoice {{number}}",
+      "due": "Due",
+      "viewInvoice": "View invoice",
+      "updatePayment": "Please update your payment method through the",
+      "customerPortal": "customer portal"
+    },
+    "userAdmin": {
+      "sequentialTitle": "Sequential Asset IDs",
+      "sequentialWait": "This may take a moment depending on the number of assets...",
+      "tryAgain": "Try Again",
+      "deleteUser": "Delete user",
+      "deleteTitle": "Are you sure you want to delete this user?",
+      "deleteIntro": "This closes the account for good and cannot be reverted:",
+      "deleteSignIn": "They can no longer sign in. Their name shows as \"Deleted User\", and their contact details and profile picture are removed.",
+      "deleteRecords": "In workspaces where they are a member, their assets, bookings, locations and other records move to the workspace owner, and their access is removed.",
+      "deleteOwned": "Workspaces they own are not deleted.",
+      "confirm": "Confirm",
+      "delete": "Delete",
+      "deleteNote": "Delete note",
+      "deleteNoteHelp": "Are you sure you want to delete this note? This action cannot be undone.",
+      "noNotesAlt": "Graphic for no notes",
+      "noNotes": "No Notes",
+      "noNotesBody": "This user has no admin notes<br/>in this workspace.",
+      "ssoUser": "SSO user",
+      "ssoHelp": "This user is using Single Sign-On (SSO) to log in to Shelf. Their access is managed by an external identity provider. On every login attempt, their permissions and access will be revalidated. If you want to remove them immediately, use the revoke access user action in Shelf. You will still need to remove them from the IDP to make this complete.",
+      "noteActions": "Note actions"
     }
   }
 }

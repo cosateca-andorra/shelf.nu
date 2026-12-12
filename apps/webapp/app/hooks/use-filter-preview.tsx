@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router";
 
 import { useDateFormatter } from "~/hooks/use-date-formatter";
@@ -32,6 +33,7 @@ export function useFilterPreview(options?: {
 
   // Resolved user format prefs — passed to formatFilterSummary so date filter
   // chips render in the user's configured order instead of hardcoded en-US.
+  const { t } = useTranslation();
   const { prefs } = useDateFormatter();
 
   // Generate lookup data from loader
@@ -114,7 +116,7 @@ export function useFilterPreview(options?: {
     if (!options.query) {
       return (
         <div className="text-sm text-gray-700">
-          No active filters or sorting
+          {t("shared.filterPreview.none")}
         </div>
       );
     }
@@ -124,7 +126,7 @@ export function useFilterPreview(options?: {
       options.columns,
       "text-sm text-gray-700"
     );
-  }, [options?.query, options?.columns, formatSummaryComponent]);
+  }, [options?.query, options?.columns, formatSummaryComponent, t]);
 
   /**
    * Function to format a filter preview for list items.

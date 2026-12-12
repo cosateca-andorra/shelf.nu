@@ -475,6 +475,9 @@
       "label": "Link name",
       "hint": "Shown everywhere this link appears in your workspace.",
       "remove": "Remove name"
+    },
+    "filterPreview": {
+      "none": "No active filters or sorting"
     }
   }
 }

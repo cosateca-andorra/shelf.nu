@@ -735,6 +735,20 @@
       "effective": "/mes de tarifa efectiva",
       "back": "Enrere",
       "monthlyLower": "mensual"
+    },
+    "notFound": {
+      "title": "Pàgina no trobada",
+      "body": "No hem trobat la pàgina que cercaves."
+    },
+    "camera": {
+      "waiting": "Esperant el permís per accedir a les càmeres.",
+      "denied": "S'han denegat els permisos. Cal que permetis que Shelf faci servir la càmera del dispositiu per escanejar codis QR.",
+      "requestAgain": "Torna a demanar els permisos",
+      "notFound": "No s'ha trobat cap dispositiu multimèdia. Assegura't que tens una càmera connectada al dispositiu."
+    },
+    "layout": {
+      "activating": "Activant l'espai de treball...",
+      "scanQr": "Escaneja un codi QR"
     }
   }
 }

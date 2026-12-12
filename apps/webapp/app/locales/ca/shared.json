@@ -475,6 +475,9 @@
       "label": "Nom de l'enllaç",
       "hint": "Es mostra a tot arreu on apareix aquest enllaç a l'espai de treball.",
       "remove": "Elimina el nom"
+    },
+    "filterPreview": {
+      "none": "Cap filtre ni ordenació activa"
     }
   }
 }
