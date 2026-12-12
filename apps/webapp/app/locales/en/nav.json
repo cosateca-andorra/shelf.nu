@@ -1,49 +1,47 @@
 {
-  "nav": {
-    "adminDashboard": "Admin Dashboard",
-    "assetManagement": "Asset management",
-    "home": "Home",
-    "assets": "Assets",
-    "kits": "Kits",
-    "categories": "Categories",
-    "tags": "Tags",
-    "locations": "Locations",
-    "audits": "Audits",
-    "bookings": "Bookings",
-    "viewBookings": "View Bookings",
-    "calendar": "Calendar",
-    "reminders": "Reminders",
-    "issues": "Issues",
-    "reports": "Reports",
-    "organization": "Organization",
-    "team": "Team",
-    "users": "Users",
-    "pendingInvites": "Pending invites",
-    "nrm": "Non-registered members",
-    "workspaceSettings": "Workspace settings",
-    "general": "General",
-    "customFields": "Custom fields",
-    "assetModels": "Asset models",
-    "assetLabels": "Asset labels",
-    "qrScanner": "QR Scanner",
-    "updates": "Updates",
-    "feedback": "Questions/Feedback",
-    "toggleSidebar": "Toggle Sidebar",
-    "bookingsDisabled": {
-      "title": "Disabled",
-      "premium": "Booking is a premium feature only available for Team workspaces.",
-      "switchWorkspace": "Please switch to your team workspace to access this feature."
-    },
-    "inviteDisabled": "Inviting users is available on Team workspaces",
-    "userMenu": {
-      "profile": "My Profile",
-      "accountSettings": "Account settings",
-      "subscriptions": "Subscriptions",
-      "logOut": "Log Out"
-    },
-    "workspaceMenu": {
-      "manage": "Manage workspaces",
-      "invite": "Invite your team"
-    }
+  "adminDashboard": "Admin Dashboard",
+  "assetManagement": "Asset management",
+  "home": "Home",
+  "assets": "Assets",
+  "kits": "Kits",
+  "categories": "Categories",
+  "tags": "Tags",
+  "locations": "Locations",
+  "audits": "Audits",
+  "bookings": "Bookings",
+  "viewBookings": "View Bookings",
+  "calendar": "Calendar",
+  "reminders": "Reminders",
+  "issues": "Issues",
+  "reports": "Reports",
+  "organization": "Organization",
+  "team": "Team",
+  "users": "Users",
+  "pendingInvites": "Pending invites",
+  "nrm": "Non-registered members",
+  "workspaceSettings": "Workspace settings",
+  "general": "General",
+  "customFields": "Custom fields",
+  "assetModels": "Asset models",
+  "assetLabels": "Asset labels",
+  "qrScanner": "QR Scanner",
+  "updates": "Updates",
+  "feedback": "Questions/Feedback",
+  "toggleSidebar": "Toggle Sidebar",
+  "bookingsDisabled": {
+    "title": "Disabled",
+    "premium": "Booking is a premium feature only available for Team workspaces.",
+    "switchWorkspace": "Please switch to your team workspace to access this feature."
+  },
+  "inviteDisabled": "Inviting users is available on Team workspaces",
+  "userMenu": {
+    "profile": "My Profile",
+    "accountSettings": "Account settings",
+    "subscriptions": "Subscriptions",
+    "logOut": "Log Out"
+  },
+  "workspaceMenu": {
+    "manage": "Manage workspaces",
+    "invite": "Invite your team"
   }
 }

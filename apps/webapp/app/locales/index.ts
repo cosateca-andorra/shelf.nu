@@ -14,42 +14,10 @@
  * @see {@link file://./../i18n.ts} where these resources are loaded
  */
 import ca from "./ca";
-import enAdminTools from "./en/admin-tools.json";
-import enAdmin from "./en/admin.json";
-import enAssets from "./en/assets.json";
-import enAudits from "./en/audits.json";
-import enAuth from "./en/auth.json";
-import enBookings from "./en/bookings.json";
-import enCommon from "./en/common.json";
-import enKits from "./en/kits.json";
-import enList from "./en/list.json";
-import enLocations from "./en/locations.json";
-import enNav from "./en/nav.json";
-import enPages from "./en/pages.json";
-import enScanner from "./en/scanner.json";
-import enSettings from "./en/settings.json";
-import enShared from "./en/shared.json";
+import en from "./en";
 
 /** All translations, keyed by language, in i18next's resource shape. */
 export const resources = {
-  en: {
-    translation: {
-      ...enCommon,
-      ...enNav,
-      ...enList,
-      ...enAuth,
-      ...enShared,
-      ...enAssets,
-      ...enBookings,
-      ...enSettings,
-      ...enKits,
-      ...enLocations,
-      ...enPages,
-      ...enAudits,
-      ...enScanner,
-      ...enAdmin,
-      ...enAdminTools,
-    },
-  },
   ca,
+  en,
 };

@@ -1,503 +1,501 @@
 {
-  "shared": {
-    "gate": {
-      "browserOutdated": {
-        "title": "Your browser is out of date",
-        "content": "Shelf needs a current browser. Please update your browser, or switch to the latest Chrome, Firefox, Edge or Safari."
-      },
-      "loadFailed": {
-        "title": "Shelf could not finish loading",
-        "content": "Part of the app did not download. This is usually a brief network problem, or a firewall or proxy blocking files from this site. Reloading normally fixes it."
-      },
-      "reload": "Reload",
-      "noJs": {
-        "title": "JavaScript is disabled",
-        "content": "This website requires JavaScript to be enabled to function properly. Please enable JavaScript or change browser and try again."
-      },
-      "noCookies": {
-        "title": "Cookies are disabled",
-        "content": "This website requires cookies to be enabled to function properly. Please enable cookies and try again."
-      },
-      "maintenance": {
-        "title": "Maintenance is being performed",
-        "content": "Apologies, we’re down for scheduled maintenance. Please try again later.",
-        "learnMore": "Learn more"
-      }
+  "gate": {
+    "browserOutdated": {
+      "title": "Your browser is out of date",
+      "content": "Shelf needs a current browser. Please update your browser, or switch to the latest Chrome, Firefox, Edge or Safari."
     },
-    "errors": {
-      "defaultTitle": "Oops, something went wrong",
-      "defaultMessage": "There was an unexpected error. Please refresh to try again. If the issues persists, please contact support.",
-      "traceId": "(Trace id: {{id}})",
-      "errorId": "(Error ID: {{id}})",
-      "backHome": "Back to home",
-      "reload": "Reload page",
-      "report": "Report this issue",
-      "notFoundTitle": "Not found",
-      "notFoundMessage": "The page or item you're looking for doesn't exist.",
-      "rateLimitTitle": "Too many requests",
-      "rateLimitMessage": "You're doing that a bit too quickly. Please wait a moment, then refresh the page.",
-      "otherWorkspace": {
-        "title": "<cap>{{model}}</cap> belongs to another workspace.",
-        "body": "The {{model}} you are trying to view belongs to a different workspace you are part of. Would you like to switch to workspace <b>\"{{workspace}}\"</b> to view the {{model}}?",
-        "switch": "Switch workspace",
-        "memberTitle": "<cap>Team Member</cap> belongs to another workspace(s).",
-        "memberBody": "The team member you are trying to view belongs to one/some of your different workspace you are part of. Would you like to switch to workspace to view the team member?",
-        "selectPlaceholder": "Select workspace to switch"
-      }
+    "loadFailed": {
+      "title": "Shelf could not finish loading",
+      "content": "Part of the app did not download. This is usually a brief network problem, or a firewall or proxy blocking files from this site. Reloading normally fixes it."
     },
-    "reload": {
-      "button": "Reload",
-      "unsavedHint": "Save your changes first. Reloading discards them."
+    "reload": "Reload",
+    "noJs": {
+      "title": "JavaScript is disabled",
+      "content": "This website requires JavaScript to be enabled to function properly. Please enable JavaScript or change browser and try again."
     },
-    "characterCount": {
-      "over": "Over the {{max}} character limit"
+    "noCookies": {
+      "title": "Cookies are disabled",
+      "content": "This website requires cookies to be enabled to function properly. Please enable cookies and try again."
     },
-    "disabledReason": {
-      "defaultTitle": "Action disabled"
-    },
-    "copyLink": {
-      "idle": "Copy link to this section",
-      "copied": "Link copied",
-      "failed": "Couldn't copy. The link is in the address bar.",
-      "ariaLabel": "Copy link to {{section}}"
-    },
-    "emptyValue": {
-      "noData": "No data"
-    },
-    "time": {
-      "openUnspecified": "Open (times not specified)"
-    },
-    "importErrors": {
-      "row": "Row",
-      "check": "Check",
-      "problem": "Problem",
-      "file": "File",
-      "showingFirst": "Showing the first {{shown}} of {{total}} problems. Fix these and upload again to see the rest."
-    },
-    "reorder": {
-      "ariaLabel": "Reorder {{label}}",
-      "title": "Drag to reorder or use Alt+Arrow keys",
-      "hint": "Drag or Alt + ↑ / ↓ to reorder"
-    },
-    "typeToConfirm": {
-      "instruction": "To confirm, type <b>{{target}}</b> below.",
-      "label": "Confirmation"
-    },
-    "toast": {
-      "close": "Close notification"
-    },
-    "sheet": {
-      "close": "Close"
-    },
-    "inlineEdit": {
-      "save": "Save",
-      "saving": "Saving...",
-      "cancel": "Cancel",
-      "edit": "Edit {{label}}"
-    },
-    "dropzone": {
-      "clickToUpload": "Click to upload",
-      "orDrag": "or drag and drop",
-      "formats": "PNG, JPG, JPEG, or WebP (max. {{size}})"
-    },
-    "dialog": {
-      "close": "Close dialog",
-      "cancel": "Cancel"
-    },
-    "skipLinks": {
-      "label": "Skip links",
-      "main": "Skip to main content",
-      "nav": "Skip to navigation"
-    },
-    "newVersion": {
-      "title": "New version available",
-      "hint": "Reload to get the latest version of Shelf."
-    },
-    "palette": {
-      "openLabel": "Open command palette",
-      "quickFind": "Quick find",
-      "quickFindEllipsis": "Quick find...",
-      "placeholder": "Search assets, audits, kits, bookings, locations, team members...",
-      "searching": "Searching...",
-      "error": "Something went wrong",
-      "noResults": "No results found",
-      "groups": {
-        "assets": "Assets",
-        "audits": "Audits",
-        "kits": "Kits",
-        "bookings": "Bookings",
-        "locations": "Locations",
-        "team": "Team Members",
-        "navigation": "Navigation",
-        "actions": "Quick actions"
-      },
-      "footerPersonal": "Search across all assets, audits, kits, and locations",
-      "footerTeam": "Search across all assets, audits, kits, bookings, locations, and team members",
-      "tips": "<b>Keyboard tips:</b> ↑↓ to navigate • ↵ to select • esc to close",
-      "nav": {
-        "assets": {
-          "label": "Assets",
-          "description": "Browse and manage all assets"
-        },
-        "kits": {
-          "label": "Kits",
-          "description": "Browse and manage asset kits"
-        },
-        "bookings": {
-          "label": "Bookings",
-          "description": "View upcoming and past bookings"
-        },
-        "audits": {
-          "label": "Audits",
-          "description": "View and manage inventory audits"
-        },
-        "team": {
-          "label": "Team",
-          "description": "Manage team members and roles"
-        },
-        "settings": {
-          "label": "Settings",
-          "description": "Adjust organization preferences"
-        },
-        "home": {
-          "label": "Home",
-          "description": "See analytics and key metrics"
-        }
-      },
-      "action": {
-        "createAsset": {
-          "label": "Create asset",
-          "description": "Add a new asset to your inventory"
-        },
-        "createKit": {
-          "label": "Create kit",
-          "description": "Bundle assets into a new kit"
-        },
-        "createBooking": {
-          "label": "Create booking",
-          "description": "Reserve assets for a new booking"
-        },
-        "inviteUser": {
-          "label": "Invite user",
-          "description": "Send an invite to a teammate"
-        }
-      },
-      "assetCount_one": "{{count}} assets",
-      "assetCount_other": "{{count}} assets"
-    },
-    "validation": {
-      "required": "Required",
-      "invalid": "Invalid value",
-      "exactChars": "Must be exactly {{n}} characters",
-      "minChars": "Must be at least {{n}} characters",
-      "maxChars": "Must be at most {{n}} characters",
-      "selectOne": "Select at least one",
-      "selectAtLeast": "Select at least {{n}}",
-      "dateTooEarly": "Date is too early",
-      "dateTooLate": "Date is too late",
-      "fileTooSmall": "File is too small",
-      "fileTooLarge": "File is too large",
-      "greaterThan": "Must be greater than {{value}}",
-      "atLeast": "Must be at least {{value}}",
-      "lessThan": "Must be less than {{value}}",
-      "atMost": "Must be at most {{value}}",
-      "tooManyItems": "Too many items. The limit is {{n}}.",
-      "wholeNumber": "Must be a whole number",
-      "number": "Must be a number",
-      "validDate": "Must be a valid date",
-      "email": "Please enter a valid email",
-      "url": "Please enter a valid URL",
-      "dateInput": "Please enter a valid date",
-      "time": "Please enter a valid time",
-      "format": "Invalid format",
-      "multipleOf": "Must be a multiple of {{value}}",
-      "option": "Please select a valid option"
-    },
-    "feedback": {
-      "type": {
-        "issue": "Issue",
-        "idea": "Idea",
-        "legend": "Type"
-      },
-      "screenshot": {
-        "label": "Screenshot <opt>(optional)</opt>",
-        "previewAlt": "Screenshot preview",
-        "remove": "Remove screenshot",
-        "attach": "Attach a screenshot",
-        "upload": "Upload screenshot",
-        "tooLarge": "File size exceeds the {{max}}MB limit"
-      },
-      "titleReport": "Report this issue",
-      "titleShare": "Share feedback",
-      "subtitleReport": "Tell us what happened. The technical details are included automatically.",
-      "subtitleShare": "What would you like to share?",
-      "thanks": "Thank you!",
-      "submitted": "Your feedback has been submitted.",
-      "errorDetailsTrace": "The error details (trace id {{id}}) are attached to your report automatically.",
-      "errorDetailsEvent": "The error details (error id {{id}}) are attached to your report automatically.",
-      "errorDetails": "The error details are attached to your report automatically.",
-      "message": "Message",
-      "placeholderError": "What were you trying to do when this error happened?",
-      "placeholderIssue": "Tell us about the issue you're experiencing...",
-      "placeholderIdea": "Share your idea for improving Shelf...",
-      "autoIncluded": "Your current page and browser details are included automatically to help us debug.",
-      "chat": "Chat with us",
-      "sending": "Sending...",
-      "send": "Send feedback"
-    },
-    "importCard": {
-      "complete": "Import complete",
-      "stopped": "Import stopped",
-      "importing": "Importing assets",
-      "imported_one": "{{formatted}} asset imported",
-      "imported_other": "{{formatted}} assets imported",
-      "stoppedDefault": "The import stopped.",
-      "section": "Asset import progress",
-      "expand": "Expand import progress",
-      "collapse": "Collapse import progress",
-      "close": "Close import progress",
-      "warnings_one": "{{formatted}} warning",
-      "warnings_other": "{{formatted}} warnings",
-      "progressLabel": "Import progress",
-      "processed": "{{done}} of {{total}}",
-      "view": "View progress"
-    },
-    "notes": {
-      "tooLong": "Note must be {{max}} characters or fewer",
-      "contentRequired": "Content is required",
-      "placeholder": "Leave a note",
-      "submit": "Create note",
-      "cancel": "Cancel",
-      "editorLabel": "note"
-    },
-    "unsavedBar": {
-      "saving": "Saving...",
-      "title": "Unsaved changes",
-      "discard": "Discard",
-      "save": "Save",
-      "leave": "Leave page",
-      "stay": "Stay",
-      "body": "You have changes that are not saved. Leave this page and lose them?"
-    },
-    "unsavedAlert": {
-      "title": "Unsaved changes",
-      "cancel": "No, discard changes",
-      "confirm": "Yes, confirm change"
-    },
-    "dynamic": {
-      "filter": "Filter",
-      "clearFilter": "Clear filter",
-      "clearSelection": "Clear selection",
-      "search": "Search {{model}}",
-      "searchLabel": "Search {{label}}",
-      "select": "Select {{model}}",
-      "selectAll": "Select all",
-      "showAll": "Show all",
-      "showing": "Showing {{shown}} out of {{total}}, type to search for more",
-      "done": "Done",
-      "noMatch": "No matching results",
-      "noMatchBody": "Your search “{{search}}” did not match any {{model}}."
-    },
-    "editor": {
-      "hint": "{{label}} supports Markdown and Markdoc. Use / to access commands.",
-      "slashMenu": "Slash command menu",
-      "inline": "Inline formatting",
-      "toolbar": "Editor formatting toolbar",
-      "bold": "Bold",
-      "italic": "Italic",
-      "link": "Link",
-      "undo": "Undo",
-      "redo": "Redo",
-      "bulleted": "Bulleted list",
-      "numbered": "Numbered list",
-      "quote": "Quote",
-      "divider": "Divider",
-      "textStyle": "Text style",
-      "paragraph": "Paragraph",
-      "heading1": "Heading 1",
-      "heading2": "Heading 2",
-      "heading3": "Heading 3",
-      "heading4": "Heading 4",
-      "bulletList": "Bullet list",
-      "editLink": "Edit link",
-      "linkHelp": "Enter the URL for the selected text.",
-      "url": "URL",
-      "apply": "Apply",
-      "editRaw": "Edit raw Markdoc block",
-      "rawHelp": "Unsupported Markdoc content is preserved as raw blocks. Updating the source will replace the block contents.",
-      "saveRaw": "Save raw block",
-      "commands": {
-        "paragraph": {
-          "label": "Paragraph",
-          "description": "Normal text"
-        },
-        "heading1": {
-          "label": "Heading 1",
-          "description": "Large section heading"
-        },
-        "heading2": {
-          "label": "Heading 2",
-          "description": "Medium section heading"
-        },
-        "heading3": {
-          "label": "Heading 3",
-          "description": "Small section heading"
-        },
-        "heading4": {
-          "label": "Heading 4",
-          "description": "Tiny section heading"
-        },
-        "bullet_list": {
-          "label": "Bulleted list",
-          "description": "Create a simple bullet list"
-        },
-        "ordered_list": {
-          "label": "Numbered list",
-          "description": "Create a numbered list"
-        },
-        "blockquote": {
-          "label": "Quote",
-          "description": "Highlight supporting text"
-        },
-        "horizontal_rule": {
-          "label": "Divider",
-          "description": "Insert a horizontal divider"
-        }
-      },
-      "urlPlaceholder": "https://example.com"
-    },
-    "forms": {
-      "selectOption": "Select an option",
-      "other": "Other",
-      "chooseColor": "Choose a color",
-      "color": "Color",
-      "randomColor": "Generate random color",
-      "category": "Category",
-      "selectCategory": "Select Category",
-      "createCategory": "Create new category",
-      "addCategory": "Add another category",
-      "preview": "Preview",
-      "untitled": "Untitled",
-      "badgeTint": "Badges use a light tint of your color with darker text, so the name stays readable. Your exact color is still saved.",
-      "barcodes": "Barcodes",
-      "selectBarcodeType": "Select barcode type",
-      "barcodeValue": "Barcode Value",
-      "barcodeValuePlaceholder": "Enter barcode value",
-      "addBarcode": "Add barcode",
-      "addAnotherBarcode": "Add another barcode",
-      "barcodeLimit": "An item can have up to {{max}} barcodes.",
-      "assetCount_one": "{{count}} asset",
-      "assetCount_other": "{{count}} assets",
-      "optionExists": "Option already exists",
-      "newOption": "New option",
-      "optionPlaceholder": "Type an option here and press enter",
-      "reorderHint": "Drag a handle, or focus it and press Alt+↑↓, to reorder",
-      "undoSort": "Undo sort",
-      "sortAz": "Sort A-Z",
-      "duplicates_one": "{{count}} option is a duplicate of another",
-      "duplicates_other": "{{count}} options are duplicates of others",
-      "duplicatesHelp": "They differ only in capital letters or spaces. Merging keeps the first spelling, and their assets move to it when you save.",
-      "mergeDuplicates": "Merge duplicates",
-      "dragInstructions": "Focus a drag handle and press Alt plus arrow up or arrow down to move the option.",
-      "options": "Options",
-      "removeTitle": "Remove \"{{value}}\"?",
-      "removeHelp": "It is used on {{assets}}. Those assets keep their current value, but it will no longer be one of the choices. To update them as well, rename the option instead. Nothing changes until you save the field.",
-      "removeOption": "Remove option",
-      "emptyOption": "Empty option",
-      "rename": "Rename {{label}}",
-      "clickRename": "Click to rename",
-      "usedOn": "Used on {{assets}}",
-      "updatingOnSave": ". {{count}} will be updated on save",
-      "remove": "Remove {{label}}"
-    },
-    "image": {
-      "failed": "Failed to load",
-      "retryTitle": "Retry loading image",
-      "retry": "Retry",
-      "previous": "Previous",
-      "next": "Next",
-      "edit": "Edit image(s)"
-    },
-    "inlineCreate": {
-      "loadFailed": "The form could not be loaded. Reload the page and try again."
-    },
-    "notice": {
-      "title": "Install Shelf for Mobile",
-      "body": "Always available access to shelf, with all features you have on desktop.",
-      "tutorial": "Written Tutorial",
-      "toggleSidebar": "Toggle Sidebar",
-      "imageAlt": "Carlos support shelf.nu"
-    },
-    "list": {
-      "name": "Name",
-      "sortedBy": "Sorted by: {{option}}"
-    },
-    "datePicker": {
-      "example": "e.g. {{date}}",
-      "date": "Date",
-      "openCalendar": "Open calendar",
-      "selectTime": "Select time",
-      "clear": "Clear"
-    },
-    "returned": "Returned",
-    "markdown": {
-      "assets_one": "{{count}} asset",
-      "assets_other": "{{count}} assets",
-      "kits_one": "{{count}} kit",
-      "kits_other": "{{count}} kits",
-      "loadingAssets": "Loading assets...",
-      "assetsFailed": "Failed to load asset details",
-      "noAssets": "No assets found",
-      "loadingKits": "Loading kits...",
-      "kitBadge": "KIT",
-      "kitsFailed": "Failed to load kit details",
-      "noKits": "No kits found",
-      "loadingImages_one": "Loading {{count}} image...",
-      "loadingImages_other": "Loading {{count}} images...",
-      "noImages": "No images attached",
-      "auditImage": "Audit image",
-      "imageDeleted": "Image deleted",
-      "deleted": "Deleted",
-      "fullDescription": "Full Description:",
-      "previousDescription": "Previous Description:",
-      "newDescription": "New Description:",
-      "to": "to",
-      "descriptionUpdated": "Description updated",
-      "kitAssets_one": "{{count}} assets",
-      "kitAssets_other": "{{count}} assets"
-    },
-    "upgrade": {
-      "prefix": "Please consider",
-      "link": "upgrading",
-      "suffix": "your subscription to access this feature."
-    },
-    "link": {
-      "name": "Name this link",
-      "label": "Link name",
-      "hint": "Shown everywhere this link appears in your workspace.",
-      "remove": "Remove name"
-    },
-    "filterPreview": {
-      "none": "No active filters or sorting"
-    },
-    "logo": {
-      "shelf": "Shelf Logo",
-      "generic": "logo"
-    },
-    "examples": {
-      "email": "zaans@huisje.com",
-      "domain": "yourdomain.com",
-      "street": "123 Main Street",
-      "city": "San Francisco",
-      "state": "California",
-      "country": "United States",
-      "firstName": "Zaans",
-      "lastName": "Huisje",
-      "company": "Shelf Inc."
-    },
-    "searchableSelect": {
-      "search": "Search...",
-      "noResults": "No results"
+    "maintenance": {
+      "title": "Maintenance is being performed",
+      "content": "Apologies, we’re down for scheduled maintenance. Please try again later.",
+      "learnMore": "Learn more"
     }
+  },
+  "errors": {
+    "defaultTitle": "Oops, something went wrong",
+    "defaultMessage": "There was an unexpected error. Please refresh to try again. If the issues persists, please contact support.",
+    "traceId": "(Trace id: {{id}})",
+    "errorId": "(Error ID: {{id}})",
+    "backHome": "Back to home",
+    "reload": "Reload page",
+    "report": "Report this issue",
+    "notFoundTitle": "Not found",
+    "notFoundMessage": "The page or item you're looking for doesn't exist.",
+    "rateLimitTitle": "Too many requests",
+    "rateLimitMessage": "You're doing that a bit too quickly. Please wait a moment, then refresh the page.",
+    "otherWorkspace": {
+      "title": "<cap>{{model}}</cap> belongs to another workspace.",
+      "body": "The {{model}} you are trying to view belongs to a different workspace you are part of. Would you like to switch to workspace <b>\"{{workspace}}\"</b> to view the {{model}}?",
+      "switch": "Switch workspace",
+      "memberTitle": "<cap>Team Member</cap> belongs to another workspace(s).",
+      "memberBody": "The team member you are trying to view belongs to one/some of your different workspace you are part of. Would you like to switch to workspace to view the team member?",
+      "selectPlaceholder": "Select workspace to switch"
+    }
+  },
+  "reload": {
+    "button": "Reload",
+    "unsavedHint": "Save your changes first. Reloading discards them."
+  },
+  "characterCount": {
+    "over": "Over the {{max}} character limit"
+  },
+  "disabledReason": {
+    "defaultTitle": "Action disabled"
+  },
+  "copyLink": {
+    "idle": "Copy link to this section",
+    "copied": "Link copied",
+    "failed": "Couldn't copy. The link is in the address bar.",
+    "ariaLabel": "Copy link to {{section}}"
+  },
+  "emptyValue": {
+    "noData": "No data"
+  },
+  "time": {
+    "openUnspecified": "Open (times not specified)"
+  },
+  "importErrors": {
+    "row": "Row",
+    "check": "Check",
+    "problem": "Problem",
+    "file": "File",
+    "showingFirst": "Showing the first {{shown}} of {{total}} problems. Fix these and upload again to see the rest."
+  },
+  "reorder": {
+    "ariaLabel": "Reorder {{label}}",
+    "title": "Drag to reorder or use Alt+Arrow keys",
+    "hint": "Drag or Alt + ↑ / ↓ to reorder"
+  },
+  "typeToConfirm": {
+    "instruction": "To confirm, type <b>{{target}}</b> below.",
+    "label": "Confirmation"
+  },
+  "toast": {
+    "close": "Close notification"
+  },
+  "sheet": {
+    "close": "Close"
+  },
+  "inlineEdit": {
+    "save": "Save",
+    "saving": "Saving...",
+    "cancel": "Cancel",
+    "edit": "Edit {{label}}"
+  },
+  "dropzone": {
+    "clickToUpload": "Click to upload",
+    "orDrag": "or drag and drop",
+    "formats": "PNG, JPG, JPEG, or WebP (max. {{size}})"
+  },
+  "dialog": {
+    "close": "Close dialog",
+    "cancel": "Cancel"
+  },
+  "skipLinks": {
+    "label": "Skip links",
+    "main": "Skip to main content",
+    "nav": "Skip to navigation"
+  },
+  "newVersion": {
+    "title": "New version available",
+    "hint": "Reload to get the latest version of Shelf."
+  },
+  "palette": {
+    "openLabel": "Open command palette",
+    "quickFind": "Quick find",
+    "quickFindEllipsis": "Quick find...",
+    "placeholder": "Search assets, audits, kits, bookings, locations, team members...",
+    "searching": "Searching...",
+    "error": "Something went wrong",
+    "noResults": "No results found",
+    "groups": {
+      "assets": "Assets",
+      "audits": "Audits",
+      "kits": "Kits",
+      "bookings": "Bookings",
+      "locations": "Locations",
+      "team": "Team Members",
+      "navigation": "Navigation",
+      "actions": "Quick actions"
+    },
+    "footerPersonal": "Search across all assets, audits, kits, and locations",
+    "footerTeam": "Search across all assets, audits, kits, bookings, locations, and team members",
+    "tips": "<b>Keyboard tips:</b> ↑↓ to navigate • ↵ to select • esc to close",
+    "nav": {
+      "assets": {
+        "label": "Assets",
+        "description": "Browse and manage all assets"
+      },
+      "kits": {
+        "label": "Kits",
+        "description": "Browse and manage asset kits"
+      },
+      "bookings": {
+        "label": "Bookings",
+        "description": "View upcoming and past bookings"
+      },
+      "audits": {
+        "label": "Audits",
+        "description": "View and manage inventory audits"
+      },
+      "team": {
+        "label": "Team",
+        "description": "Manage team members and roles"
+      },
+      "settings": {
+        "label": "Settings",
+        "description": "Adjust organization preferences"
+      },
+      "home": {
+        "label": "Home",
+        "description": "See analytics and key metrics"
+      }
+    },
+    "action": {
+      "createAsset": {
+        "label": "Create asset",
+        "description": "Add a new asset to your inventory"
+      },
+      "createKit": {
+        "label": "Create kit",
+        "description": "Bundle assets into a new kit"
+      },
+      "createBooking": {
+        "label": "Create booking",
+        "description": "Reserve assets for a new booking"
+      },
+      "inviteUser": {
+        "label": "Invite user",
+        "description": "Send an invite to a teammate"
+      }
+    },
+    "assetCount_one": "{{count}} assets",
+    "assetCount_other": "{{count}} assets"
+  },
+  "validation": {
+    "required": "Required",
+    "invalid": "Invalid value",
+    "exactChars": "Must be exactly {{n}} characters",
+    "minChars": "Must be at least {{n}} characters",
+    "maxChars": "Must be at most {{n}} characters",
+    "selectOne": "Select at least one",
+    "selectAtLeast": "Select at least {{n}}",
+    "dateTooEarly": "Date is too early",
+    "dateTooLate": "Date is too late",
+    "fileTooSmall": "File is too small",
+    "fileTooLarge": "File is too large",
+    "greaterThan": "Must be greater than {{value}}",
+    "atLeast": "Must be at least {{value}}",
+    "lessThan": "Must be less than {{value}}",
+    "atMost": "Must be at most {{value}}",
+    "tooManyItems": "Too many items. The limit is {{n}}.",
+    "wholeNumber": "Must be a whole number",
+    "number": "Must be a number",
+    "validDate": "Must be a valid date",
+    "email": "Please enter a valid email",
+    "url": "Please enter a valid URL",
+    "dateInput": "Please enter a valid date",
+    "time": "Please enter a valid time",
+    "format": "Invalid format",
+    "multipleOf": "Must be a multiple of {{value}}",
+    "option": "Please select a valid option"
+  },
+  "feedback": {
+    "type": {
+      "issue": "Issue",
+      "idea": "Idea",
+      "legend": "Type"
+    },
+    "screenshot": {
+      "label": "Screenshot <opt>(optional)</opt>",
+      "previewAlt": "Screenshot preview",
+      "remove": "Remove screenshot",
+      "attach": "Attach a screenshot",
+      "upload": "Upload screenshot",
+      "tooLarge": "File size exceeds the {{max}}MB limit"
+    },
+    "titleReport": "Report this issue",
+    "titleShare": "Share feedback",
+    "subtitleReport": "Tell us what happened. The technical details are included automatically.",
+    "subtitleShare": "What would you like to share?",
+    "thanks": "Thank you!",
+    "submitted": "Your feedback has been submitted.",
+    "errorDetailsTrace": "The error details (trace id {{id}}) are attached to your report automatically.",
+    "errorDetailsEvent": "The error details (error id {{id}}) are attached to your report automatically.",
+    "errorDetails": "The error details are attached to your report automatically.",
+    "message": "Message",
+    "placeholderError": "What were you trying to do when this error happened?",
+    "placeholderIssue": "Tell us about the issue you're experiencing...",
+    "placeholderIdea": "Share your idea for improving Shelf...",
+    "autoIncluded": "Your current page and browser details are included automatically to help us debug.",
+    "chat": "Chat with us",
+    "sending": "Sending...",
+    "send": "Send feedback"
+  },
+  "importCard": {
+    "complete": "Import complete",
+    "stopped": "Import stopped",
+    "importing": "Importing assets",
+    "imported_one": "{{formatted}} asset imported",
+    "imported_other": "{{formatted}} assets imported",
+    "stoppedDefault": "The import stopped.",
+    "section": "Asset import progress",
+    "expand": "Expand import progress",
+    "collapse": "Collapse import progress",
+    "close": "Close import progress",
+    "warnings_one": "{{formatted}} warning",
+    "warnings_other": "{{formatted}} warnings",
+    "progressLabel": "Import progress",
+    "processed": "{{done}} of {{total}}",
+    "view": "View progress"
+  },
+  "notes": {
+    "tooLong": "Note must be {{max}} characters or fewer",
+    "contentRequired": "Content is required",
+    "placeholder": "Leave a note",
+    "submit": "Create note",
+    "cancel": "Cancel",
+    "editorLabel": "note"
+  },
+  "unsavedBar": {
+    "saving": "Saving...",
+    "title": "Unsaved changes",
+    "discard": "Discard",
+    "save": "Save",
+    "leave": "Leave page",
+    "stay": "Stay",
+    "body": "You have changes that are not saved. Leave this page and lose them?"
+  },
+  "unsavedAlert": {
+    "title": "Unsaved changes",
+    "cancel": "No, discard changes",
+    "confirm": "Yes, confirm change"
+  },
+  "dynamic": {
+    "filter": "Filter",
+    "clearFilter": "Clear filter",
+    "clearSelection": "Clear selection",
+    "search": "Search {{model}}",
+    "searchLabel": "Search {{label}}",
+    "select": "Select {{model}}",
+    "selectAll": "Select all",
+    "showAll": "Show all",
+    "showing": "Showing {{shown}} out of {{total}}, type to search for more",
+    "done": "Done",
+    "noMatch": "No matching results",
+    "noMatchBody": "Your search “{{search}}” did not match any {{model}}."
+  },
+  "editor": {
+    "hint": "{{label}} supports Markdown and Markdoc. Use / to access commands.",
+    "slashMenu": "Slash command menu",
+    "inline": "Inline formatting",
+    "toolbar": "Editor formatting toolbar",
+    "bold": "Bold",
+    "italic": "Italic",
+    "link": "Link",
+    "undo": "Undo",
+    "redo": "Redo",
+    "bulleted": "Bulleted list",
+    "numbered": "Numbered list",
+    "quote": "Quote",
+    "divider": "Divider",
+    "textStyle": "Text style",
+    "paragraph": "Paragraph",
+    "heading1": "Heading 1",
+    "heading2": "Heading 2",
+    "heading3": "Heading 3",
+    "heading4": "Heading 4",
+    "bulletList": "Bullet list",
+    "editLink": "Edit link",
+    "linkHelp": "Enter the URL for the selected text.",
+    "url": "URL",
+    "apply": "Apply",
+    "editRaw": "Edit raw Markdoc block",
+    "rawHelp": "Unsupported Markdoc content is preserved as raw blocks. Updating the source will replace the block contents.",
+    "saveRaw": "Save raw block",
+    "commands": {
+      "paragraph": {
+        "label": "Paragraph",
+        "description": "Normal text"
+      },
+      "heading1": {
+        "label": "Heading 1",
+        "description": "Large section heading"
+      },
+      "heading2": {
+        "label": "Heading 2",
+        "description": "Medium section heading"
+      },
+      "heading3": {
+        "label": "Heading 3",
+        "description": "Small section heading"
+      },
+      "heading4": {
+        "label": "Heading 4",
+        "description": "Tiny section heading"
+      },
+      "bullet_list": {
+        "label": "Bulleted list",
+        "description": "Create a simple bullet list"
+      },
+      "ordered_list": {
+        "label": "Numbered list",
+        "description": "Create a numbered list"
+      },
+      "blockquote": {
+        "label": "Quote",
+        "description": "Highlight supporting text"
+      },
+      "horizontal_rule": {
+        "label": "Divider",
+        "description": "Insert a horizontal divider"
+      }
+    },
+    "urlPlaceholder": "https://example.com"
+  },
+  "forms": {
+    "selectOption": "Select an option",
+    "other": "Other",
+    "chooseColor": "Choose a color",
+    "color": "Color",
+    "randomColor": "Generate random color",
+    "category": "Category",
+    "selectCategory": "Select Category",
+    "createCategory": "Create new category",
+    "addCategory": "Add another category",
+    "preview": "Preview",
+    "untitled": "Untitled",
+    "badgeTint": "Badges use a light tint of your color with darker text, so the name stays readable. Your exact color is still saved.",
+    "barcodes": "Barcodes",
+    "selectBarcodeType": "Select barcode type",
+    "barcodeValue": "Barcode Value",
+    "barcodeValuePlaceholder": "Enter barcode value",
+    "addBarcode": "Add barcode",
+    "addAnotherBarcode": "Add another barcode",
+    "barcodeLimit": "An item can have up to {{max}} barcodes.",
+    "assetCount_one": "{{count}} asset",
+    "assetCount_other": "{{count}} assets",
+    "optionExists": "Option already exists",
+    "newOption": "New option",
+    "optionPlaceholder": "Type an option here and press enter",
+    "reorderHint": "Drag a handle, or focus it and press Alt+↑↓, to reorder",
+    "undoSort": "Undo sort",
+    "sortAz": "Sort A-Z",
+    "duplicates_one": "{{count}} option is a duplicate of another",
+    "duplicates_other": "{{count}} options are duplicates of others",
+    "duplicatesHelp": "They differ only in capital letters or spaces. Merging keeps the first spelling, and their assets move to it when you save.",
+    "mergeDuplicates": "Merge duplicates",
+    "dragInstructions": "Focus a drag handle and press Alt plus arrow up or arrow down to move the option.",
+    "options": "Options",
+    "removeTitle": "Remove \"{{value}}\"?",
+    "removeHelp": "It is used on {{assets}}. Those assets keep their current value, but it will no longer be one of the choices. To update them as well, rename the option instead. Nothing changes until you save the field.",
+    "removeOption": "Remove option",
+    "emptyOption": "Empty option",
+    "rename": "Rename {{label}}",
+    "clickRename": "Click to rename",
+    "usedOn": "Used on {{assets}}",
+    "updatingOnSave": ". {{count}} will be updated on save",
+    "remove": "Remove {{label}}"
+  },
+  "image": {
+    "failed": "Failed to load",
+    "retryTitle": "Retry loading image",
+    "retry": "Retry",
+    "previous": "Previous",
+    "next": "Next",
+    "edit": "Edit image(s)"
+  },
+  "inlineCreate": {
+    "loadFailed": "The form could not be loaded. Reload the page and try again."
+  },
+  "notice": {
+    "title": "Install Shelf for Mobile",
+    "body": "Always available access to shelf, with all features you have on desktop.",
+    "tutorial": "Written Tutorial",
+    "toggleSidebar": "Toggle Sidebar",
+    "imageAlt": "Carlos support shelf.nu"
+  },
+  "list": {
+    "name": "Name",
+    "sortedBy": "Sorted by: {{option}}"
+  },
+  "datePicker": {
+    "example": "e.g. {{date}}",
+    "date": "Date",
+    "openCalendar": "Open calendar",
+    "selectTime": "Select time",
+    "clear": "Clear"
+  },
+  "returned": "Returned",
+  "markdown": {
+    "assets_one": "{{count}} asset",
+    "assets_other": "{{count}} assets",
+    "kits_one": "{{count}} kit",
+    "kits_other": "{{count}} kits",
+    "loadingAssets": "Loading assets...",
+    "assetsFailed": "Failed to load asset details",
+    "noAssets": "No assets found",
+    "loadingKits": "Loading kits...",
+    "kitBadge": "KIT",
+    "kitsFailed": "Failed to load kit details",
+    "noKits": "No kits found",
+    "loadingImages_one": "Loading {{count}} image...",
+    "loadingImages_other": "Loading {{count}} images...",
+    "noImages": "No images attached",
+    "auditImage": "Audit image",
+    "imageDeleted": "Image deleted",
+    "deleted": "Deleted",
+    "fullDescription": "Full Description:",
+    "previousDescription": "Previous Description:",
+    "newDescription": "New Description:",
+    "to": "to",
+    "descriptionUpdated": "Description updated",
+    "kitAssets_one": "{{count}} assets",
+    "kitAssets_other": "{{count}} assets"
+  },
+  "upgrade": {
+    "prefix": "Please consider",
+    "link": "upgrading",
+    "suffix": "your subscription to access this feature."
+  },
+  "link": {
+    "name": "Name this link",
+    "label": "Link name",
+    "hint": "Shown everywhere this link appears in your workspace.",
+    "remove": "Remove name"
+  },
+  "filterPreview": {
+    "none": "No active filters or sorting"
+  },
+  "logo": {
+    "shelf": "Shelf Logo",
+    "generic": "logo"
+  },
+  "examples": {
+    "email": "zaans@huisje.com",
+    "domain": "yourdomain.com",
+    "street": "123 Main Street",
+    "city": "San Francisco",
+    "state": "California",
+    "country": "United States",
+    "firstName": "Zaans",
+    "lastName": "Huisje",
+    "company": "Shelf Inc."
+  },
+  "searchableSelect": {
+    "search": "Search...",
+    "noResults": "No results"
   }
 }
