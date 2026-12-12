@@ -21,6 +21,7 @@
 import { useRef, useState } from "react";
 import { AssetType } from "@prisma/client";
 import { archivedAssetsLeftOut, modelReservationsReduced } from "@shelf/labels";
+import { Trans, useTranslation } from "react-i18next";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import {
   data,
@@ -42,6 +43,7 @@ import { useDisabled } from "~/hooks/use-disabled";
 import { useFormatPrefs } from "~/hooks/use-format-prefs";
 import { useRoleAccess } from "~/hooks/use-role-access";
 import { useWorkingHours } from "~/hooks/use-working-hours";
+import { translateMessage } from "~/i18n";
 import {
   computeBookingKitDrift,
   duplicateBooking,
@@ -268,6 +270,7 @@ export default function DuplicateBooking() {
   const { workingHours } = workingHoursData;
   const bookingSettings = useBookingSettings();
 
+  const { t } = useTranslation();
   const roleAccess = useRoleAccess();
 
   // Prefill with the next valid working slot — NOT the source booking's dates,
@@ -311,18 +314,19 @@ export default function DuplicateBooking() {
 
   return (
     <div>
-      <h3 className="mb-2">Duplicate Booking: {booking.name}</h3>
+      <h3 className="mb-2">
+        {t("bookings.duplicate.title", { name: booking.name })}
+      </h3>
 
       <div className="mb-4 text-sm text-gray-500">
         <p className="mb-2">
-          You're about to duplicate the booking{" "}
-          <strong className="text-black">{booking.name}</strong>.
+          <Trans
+            i18nKey="bookings.duplicate.intro"
+            values={{ name: booking.name }}
+            components={{ b: <strong className="text-black" /> }}
+          />
         </p>
-        <p>
-          All current booking details will be copied. Choose the start and end
-          dates for the new booking below — you can review and edit everything
-          else later.
-        </p>
+        <p>{t("bookings.duplicate.text")}</p>
       </div>
 
       {hasDrift && (
@@ -331,8 +335,7 @@ export default function DuplicateBooking() {
               info-box treatment so the modal feels consistent with other
               acknowledge-and-confirm surfaces. */}
           <p className="mb-3 rounded border border-warning-200 bg-warning-50 p-2 text-xs text-warning-800">
-            Kit changes since the original booking — these will be applied to
-            the duplicate. The original booking is unchanged.
+            {t("bookings.duplicate.kitChanges")}
           </p>
 
           <div className="space-y-3">
@@ -348,7 +351,7 @@ export default function DuplicateBooking() {
                 {kit.added.length > 0 && (
                   <div className="mb-2">
                     <p className="text-xs font-medium text-gray-500">
-                      Added since the original
+                      {t("bookings.duplicate.added")}
                     </p>
                     <ul className="mt-1 space-y-1">
                       {kit.added.map((item) => (
@@ -372,7 +375,7 @@ export default function DuplicateBooking() {
                 {kit.removed.length > 0 && (
                   <div>
                     <p className="text-xs font-medium text-gray-500">
-                      Removed since the original
+                      {t("bookings.duplicate.removed")}
                     </p>
                     <ul className="mt-1 space-y-1">
                       {kit.removed.map((item) => (
@@ -424,7 +427,9 @@ export default function DuplicateBooking() {
           // role="alert" so non-field server errors are announced to screen
           // readers when the dialog re-renders after a failed submit.
           <div role="alert" className="mb-4 rounded-md bg-red-50 p-4">
-            <p className="text-sm text-red-500">{actionData.error.message}</p>
+            <p className="text-sm text-red-500">
+              {translateMessage(t, actionData.error.message)}
+            </p>
           </div>
         )}
 
@@ -435,11 +440,11 @@ export default function DuplicateBooking() {
             disabled={disabled}
             to=".."
           >
-            Cancel
+            {t("bookings.menu.cancel")}
           </Button>
 
           <Button type="submit" className="flex-1" disabled={disabled}>
-            Confirm
+            {t("bookings.duplicate.confirm")}
           </Button>
         </div>
       </Form>

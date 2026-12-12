@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { BookingStatus, KitStatus, type Prisma } from "@prisma/client";
 import { archivedAssetsLeftOut } from "@shelf/labels";
 import { useAtomValue, useSetAtom } from "jotai";
+import { useTranslation } from "react-i18next";
 import type {
   LinksFunction,
   LoaderFunctionArgs,
@@ -49,6 +50,7 @@ import UnsavedChangesAlert from "~/components/unsaved-changes-alert";
 import { db } from "~/database/db.server";
 import { useSearchParams } from "~/hooks/search-params";
 import { useCurrentOrganization } from "~/hooks/use-current-organization";
+import { getT } from "~/i18n.server";
 import { LOCATION_WITH_HIERARCHY } from "~/modules/asset/fields";
 import { isQuantityTracked } from "~/modules/asset/utils";
 import { resolveDisplayCode } from "~/modules/barcode/display";
@@ -161,6 +163,7 @@ export type KitForBooking = Prisma.KitGetPayload<{
 }>;
 
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
+  const t = getT(request);
   const authSession = context.getSession();
   const { userId } = authSession;
   const { bookingId } = getParams(params, z.object({ bookingId: z.string() }), {
@@ -355,13 +358,13 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
 
     return payload({
       header: {
-        title: `Manage kits for '${booking?.name}'`,
-        subHeading: "Fill up the booking with the kits of your choice",
+        title: t("bookings.manage.kitsTitle", { name: booking?.name }),
+        subHeading: t("bookings.manage.kitsSub"),
       },
       searchFieldLabel: "Search kits",
       searchFieldTooltip: {
-        title: "Search your kit database",
-        text: "Search kits based on name or description",
+        title: t("bookings.manage.searchKitsTitle"),
+        text: t("bookings.manage.searchKitsText"),
       },
       showSidebar: true,
       noScroll: true,
@@ -784,6 +787,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
 }
 
 export default function AddKitsToBooking() {
+  const { t } = useTranslation();
   const [isAlertOpen, setIsAlertOpen] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -919,7 +923,7 @@ export default function AddKitsToBooking() {
       <div className="border-b px-6 py-2">
         <TabsList className="w-full">
           <TabsTrigger className="flex-1 gap-x-2" value="assets">
-            Assets{" "}
+            {t("bookings.manage.tabAssets")}{" "}
             {totalAssetsSelected > 0 ? (
               <GrayBadge className="size-[20px] border border-primary-200 bg-primary-50 text-[10px] leading-[10px] text-primary-700">
                 {totalAssetsSelected}
@@ -927,7 +931,7 @@ export default function AddKitsToBooking() {
             ) : null}
           </TabsTrigger>
           <TabsTrigger className="flex-1 gap-x-2" value="kits">
-            Kits
+            {t("bookings.manage.tabKits")}
             {selectedBulkItemsCount > 0 ? (
               <GrayBadge className="size-[20px] border border-primary-200 bg-primary-50 text-[10px] leading-[10px] text-primary-700">
                 {selectedBulkItemsCount}
@@ -938,13 +942,15 @@ export default function AddKitsToBooking() {
             <TabsTrigger
               className="flex-1 gap-x-2"
               value="models"
-              aria-label={`Models tab${
+              aria-label={
                 totalModelRequestUnits > 0
-                  ? ` (${totalModelRequestUnits} reserved)`
-                  : ""
-              }`}
+                  ? t("bookings.manage.tabModelsAriaRes", {
+                      count: totalModelRequestUnits,
+                    })
+                  : t("bookings.manage.tabModelsAria")
+              }
             >
-              Models
+              {t("bookings.manage.tabModels")}
               {totalModelRequestUnits > 0 ? (
                 <GrayBadge className="size-[20px] border border-primary-200 bg-primary-50 text-[10px] leading-[10px] text-primary-700">
                   {totalModelRequestUnits}
@@ -985,10 +991,10 @@ export default function AddKitsToBooking() {
           }}
           emptyStateClassName="py-10"
           customEmptyStateContent={{
-            title: "You haven't created any kits yet.",
-            text: "What are you waiting for? Create your first kit now!",
+            title: t("bookings.manage.noKitsTitle"),
+            text: t("bookings.manage.noKitsText"),
             newButtonRoute: "/kits/new",
-            newButtonContent: "New kit",
+            newButtonContent: t("bookings.manage.newKit"),
           }}
           hideFirstHeaderColumn
           bulkActions={<> </>}
@@ -996,9 +1002,9 @@ export default function AddKitsToBooking() {
           headerChildren={
             <>
               <Th></Th>
-              <Th>Description</Th>
-              <Th>Location</Th>
-              <Th>Assets</Th>
+              <Th>{t("bookings.manage.colDescription")}</Th>
+              <Th>{t("bookings.manage.colLocation")}</Th>
+              <Th>{t("bookings.manage.colAssets")}</Th>
             </>
           }
         />
@@ -1038,12 +1044,14 @@ export default function AddKitsToBooking() {
       >
         {activeTab === "kits" ? (
           <div className="flex flex-col justify-center gap-1">
-            {selectedBulkItems.length} kits selected
+            {t("bookings.manage.kitsSelected", {
+              count: selectedBulkItems.length,
+            })}
           </div>
         ) : null}
         <div className="flex gap-3">
           <Button variant="secondary" to={".."}>
-            Close
+            {t("bookings.manage.close")}
           </Button>
           <Form method="post" ref={formRef}>
             {/* We create inputs for both the removed and selected assets, so we can compare and easily add/remove */}
@@ -1076,7 +1084,7 @@ export default function AddKitsToBooking() {
                 value="addKits"
                 disabled={isSearching}
               >
-                Confirm
+                {t("bookings.manage.confirm")}
               </Button>
             ) : null}
           </Form>
@@ -1093,8 +1101,7 @@ export default function AddKitsToBooking() {
           void submit(formRef.current);
         }}
       >
-        You have added some kits to the booking but haven't saved it yet. Do you
-        want to confirm adding those kits?
+        {t("bookings.manage.unsavedKits")}
       </UnsavedChangesAlert>
     </Tabs>
   );
