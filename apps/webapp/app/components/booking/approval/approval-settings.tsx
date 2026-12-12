@@ -10,6 +10,7 @@
  *
  * @see {@link file://./../../../routes/_layout+/settings.bookings.tsx}
  */
+import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { useZorm } from "react-zorm";
 import z from "zod";
@@ -51,6 +52,7 @@ export function ApprovalSettings({
     requireApprovalForSelfService: boolean;
   };
 }) {
+  const { t } = useTranslation();
   const fetcher = useFetcher();
   const disabled = useDisabled(fetcher);
 
@@ -76,17 +78,8 @@ export function ApprovalSettings({
           onChange={(e) => void fetcher.submit(e.currentTarget)}
         >
           <FormRow
-            rowLabel="Base users request bookings"
-            subHeading={
-              <div>
-                A Base user never checks out themself: an administrator or
-                manager hands the gear over. Off, their reservation is final at
-                once. On, it is a request that shows as "Pending approval" until
-                an administrator or manager approves it with the Approve button;
-                then it can be checked out. The requested items are held either
-                way.
-              </div>
-            }
+            rowLabel={t("bookings.settings.approval.baseLabel")}
+            subHeading={<div>{t("bookings.settings.approval.baseHelp")}</div>}
             className="pt-0"
           >
             <div className="flex flex-col items-center gap-2">
@@ -95,25 +88,16 @@ export function ApprovalSettings({
                 name={baseField}
                 disabled={disabled}
                 defaultChecked={defaultValues.requireApprovalForBase}
-                title="Base users request bookings"
+                title={t("bookings.settings.approval.baseLabel")}
               />
               <label htmlFor={baseFieldId} className="sr-only text-gray-500">
-                Base users request bookings
+                {t("bookings.settings.approval.baseLabel")}
               </label>
             </div>
           </FormRow>
           <FormRow
-            rowLabel="Self service users request bookings"
-            subHeading={
-              <div>
-                Self service users check gear out and back in themselves. Off,
-                their reservation is final at once. On, an administrator or
-                manager must approve it first; after that they still check out
-                on their own. Switching this off makes new reservations final;
-                requests already waiting stay pending while either switch is on,
-                so approve them, or switch both off to release them.
-              </div>
-            }
+            rowLabel={t("bookings.settings.approval.selfLabel")}
+            subHeading={<div>{t("bookings.settings.approval.selfHelp")}</div>}
             className="border-b-0 pb-[10px]"
           >
             <div className="flex flex-col items-center gap-2">
@@ -122,13 +106,13 @@ export function ApprovalSettings({
                 name={selfServiceField}
                 disabled={disabled}
                 defaultChecked={defaultValues.requireApprovalForSelfService}
-                title="Self service users request bookings"
+                title={t("bookings.settings.approval.selfLabel")}
               />
               <label
                 htmlFor={selfServiceFieldId}
                 className="sr-only text-gray-500"
               >
-                Self service users request bookings
+                {t("bookings.settings.approval.selfLabel")}
               </label>
             </div>
           </FormRow>

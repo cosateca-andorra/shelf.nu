@@ -47,6 +47,7 @@ import {
   PopoverPortal,
   PopoverTrigger,
 } from "@radix-ui/react-popover";
+import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { useHydrated } from "remix-utils/use-hydrated";
 import { TrashIcon, VerticalDotsIcon } from "~/components/icons/library";
@@ -108,19 +109,22 @@ type TriggerButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 };
 
 const TriggerButton = forwardRef<HTMLButtonElement, TriggerButtonProps>(
-  ({ fullWidth, className, ...props }, ref) => (
-    <button
-      ref={ref}
-      type="button"
-      aria-label="Actions Trigger"
-      {...props}
-      className={tw("asset-actions", fullWidth ? "w-full" : "", className)}
-    >
-      <span className="flex size-6 items-center justify-center gap-2 text-center">
-        <VerticalDotsIcon />
-      </span>
-    </button>
-  )
+  ({ fullWidth, className, ...props }, ref) => {
+    const { t } = useTranslation();
+    return (
+      <button
+        ref={ref}
+        type="button"
+        aria-label={t("bookings.rows.actionsTrigger")}
+        {...props}
+        className={tw("asset-actions", fullWidth ? "w-full" : "", className)}
+      >
+        <span className="flex size-6 items-center justify-center gap-2 text-center">
+          <VerticalDotsIcon />
+        </span>
+      </button>
+    );
+  }
 );
 TriggerButton.displayName = "ModelRequestRowActionsTrigger";
 
@@ -132,6 +136,7 @@ const ConditionalActionsDropdown = ({
   manageAssetsUrl,
   fullWidth,
 }: Props) => {
+  const { t } = useTranslation();
   // `skipDefault: true` — no auto-open-on-QR-scan behaviour for this row.
   const {
     ref: popoverContentRef,
@@ -202,7 +207,7 @@ const ConditionalActionsDropdown = ({
                       width="full"
                       onClick={handleMenuClose}
                     >
-                      Assign from list
+                      {t("bookings.models.assignFromList")}
                     </Button>
                   </div>
 
@@ -215,7 +220,7 @@ const ConditionalActionsDropdown = ({
                       width="full"
                       onClick={handleMenuClose}
                     >
-                      Scan to assign
+                      {t("bookings.assets.scanToAssign")}
                     </Button>
                   </div>
                 </>
@@ -234,7 +239,7 @@ const ConditionalActionsDropdown = ({
                       handleMenuClose();
                     }}
                   >
-                    Adjust quantity
+                    {t("bookings.rows.adjustQuantity")}
                   </Button>
                 </div>
               ) : null}
@@ -252,7 +257,7 @@ const ConditionalActionsDropdown = ({
                         className="justify-start px-4 py-3 text-gray-700 hover:bg-slate-100 hover:text-gray-700"
                         width="full"
                       >
-                        Remove
+                        {t("bookings.rows.remove")}
                       </Button>
                     }
                     onRequestClose={handleMenuClose}
@@ -269,7 +274,7 @@ const ConditionalActionsDropdown = ({
                   width="full"
                   onClick={handleMenuClose}
                 >
-                  Close
+                  {t("bookings.menu.close")}
                 </Button>
               </div>
             </div>
@@ -363,6 +368,7 @@ function RemoveReservation({
     key: `booking-model-request-remove-${request.assetModelId}`,
   });
   const disabled = useDisabled(fetcher);
+  const { t } = useTranslation();
 
   return (
     <AlertDialog>
@@ -376,19 +382,19 @@ function RemoveReservation({
             </span>
           </div>
           <AlertDialogTitle>
-            Remove reservation for "{request.assetModel.name}"
+            {t("bookings.models.removeTitle", {
+              name: request.assetModel.name,
+            })}
           </AlertDialogTitle>
           <AlertDialogDescription>
-            This cancels the {request.quantity}-unit model-level reservation.
-            The booking stays in place — you can add a new reservation or
-            specific assets afterwards.
+            {t("bookings.models.removeText", { count: request.quantity })}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <div className="flex justify-center gap-2">
             <AlertDialogCancel asChild>
               <Button type="button" variant="secondary" disabled={disabled}>
-                Cancel
+                {t("bookings.menu.cancel")}
               </Button>
             </AlertDialogCancel>
 
@@ -403,7 +409,7 @@ function RemoveReservation({
                 value={request.assetModelId}
               />
               <Button type="submit" disabled={disabled}>
-                Remove
+                {t("bookings.rows.remove")}
               </Button>
             </fetcher.Form>
           </div>

@@ -31,11 +31,13 @@
  */
 import type { ReactNode } from "react";
 import { useState } from "react";
+import type { TFunction } from "i18next";
 import {
   ChevronLeft as ChevronLeftIcon,
   ChevronRight as ChevronRightIcon,
   Package as PackageIcon,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "~/components/shared/button";
 import { BADGE_COLORS } from "~/utils/badge-colors";
 import {
@@ -127,20 +129,22 @@ type BookingModelReservationsSectionProps = {
  *   assign"`.
  */
 function describeOutstanding(
+  t: TFunction,
   request: SectionModelRequest,
   canAssign: boolean
 ): string {
   const remaining = Math.max(0, request.quantity - request.fulfilledQuantity);
 
   // The noun agrees with the TOTAL, not the remainder, or it reads
-  // "1 of 2 unit".
-  const units = request.quantity === 1 ? "unit" : "units";
-
-  // Past tense once nothing can be assigned — "still to assign" on a
+  // "1 of 2 unit"; the plural form is picked from `count: quantity`.
+  // Past tense once nothing can be assigned: "still to assign" on a
   // cancelled booking states work that will never happen.
-  return canAssign
-    ? `${remaining} of ${request.quantity} ${units} still to assign`
-    : `${remaining} of ${request.quantity} ${units} never assigned`;
+  return t(
+    canAssign
+      ? "bookings.models.stillToAssign"
+      : "bookings.models.neverAssigned",
+    { remaining, count: request.quantity }
+  );
 }
 
 /**
@@ -166,6 +170,7 @@ export function BookingModelReservationsSection({
   shortfalls,
   className,
 }: BookingModelReservationsSectionProps) {
+  const { t } = useTranslation();
   const [page, setPage] = useState(1);
 
   const outstanding = getOutstandingModelRequests(modelRequests);
@@ -200,21 +205,29 @@ export function BookingModelReservationsSection({
       <div className="flex items-start justify-between gap-3 border-b border-gray-200 p-4 md:px-6">
         <div>
           <h5 className="text-left text-text-sm font-semibold text-gray-900">
-            Unassigned model reservations
+            {t("bookings.models.unassignedTitle")}
           </h5>
           {/* Same `"X of Y units"` shape the rows use, so the header is checkable
             against them by eye: the rows' first numbers sum to X and their
             second numbers sum to Y. Stating both stops a reader having to
             guess whether a lone number means promised or remaining. */}
           <p className="text-sm text-gray-600">
-            {units} of {reserved} {reserved === 1 ? "unit" : "units"}{" "}
-            {canAssign ? "still to assign" : "never assigned"}, across{" "}
-            {outstanding.length} {outstanding.length === 1 ? "model" : "models"}
+            {t(
+              canAssign
+                ? "bookings.models.summaryStill"
+                : "bookings.models.summaryNever",
+              {
+                units,
+                count: reserved,
+                models: t("bookings.models.count", {
+                  count: outstanding.length,
+                }),
+              }
+            )}
           </p>
           {shortfallByModelId.size > 0 ? (
             <p className="mt-1 text-sm font-medium text-error-600">
-              Not enough units are free for this booking&apos;s dates. Reduce
-              the reservation to what can be assigned.
+              {t("bookings.models.notEnough")}
             </p>
           ) : null}
         </div>
@@ -253,7 +266,7 @@ export function BookingModelReservationsSection({
                           : BADGE_COLORS.gray.text,
                       }}
                     >
-                      {describeOutstanding(request, canAssign)}
+                      {describeOutstanding(t, request, canAssign)}
                     </span>
                     <ShortfallChip
                       shortfall={shortfallByModelId.get(request.assetModelId)}
@@ -277,8 +290,11 @@ export function BookingModelReservationsSection({
       {isPaged ? (
         <div className="flex items-center justify-between gap-3 border-t border-gray-200 p-4 md:px-6">
           <p className="text-sm text-gray-600">
-            Showing {firstIndex + 1}-{firstIndex + visible.length} of{" "}
-            {outstanding.length} models
+            {t("bookings.models.showing", {
+              from: firstIndex + 1,
+              to: firstIndex + visible.length,
+              count: outstanding.length,
+            })}
           </p>
 
           <div className="flex items-center gap-2">
@@ -286,7 +302,7 @@ export function BookingModelReservationsSection({
               type="button"
               variant="secondary"
               size="sm"
-              aria-label="Go to previous page"
+              aria-label={t("bookings.models.previousPage")}
               disabled={currentPage === 1}
               onClick={() => setPage(currentPage - 1)}
             >
@@ -301,7 +317,7 @@ export function BookingModelReservationsSection({
               type="button"
               variant="secondary"
               size="sm"
-              aria-label="Go to next page"
+              aria-label={t("bookings.models.nextPage")}
               disabled={currentPage === totalPages}
               onClick={() => setPage(currentPage + 1)}
             >
@@ -323,6 +339,7 @@ function ShortfallChip({
 }: {
   shortfall: { available: number; short: number } | undefined;
 }) {
+  const { t } = useTranslation();
   if (!shortfall) return null;
   return (
     <span
@@ -333,8 +350,11 @@ function ShortfallChip({
       }}
     >
       {shortfall.available > 0
-        ? `${shortfall.short} short: only ${shortfall.available} free`
-        : `${shortfall.short} short: none free`}
+        ? t("bookings.models.shortSome", {
+            short: shortfall.short,
+            available: shortfall.available,
+          })
+        : t("bookings.models.shortNone", { short: shortfall.short })}
     </span>
   );
 }

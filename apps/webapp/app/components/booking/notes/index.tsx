@@ -1,3 +1,4 @@
+import { Trans, useTranslation } from "react-i18next";
 import { useFetcher, useLoaderData } from "react-router";
 import type { NoteWithUser } from "~/components/assets/notes/note";
 import { Note } from "~/components/assets/notes/note";
@@ -10,6 +11,7 @@ import { BookingActionsDropdown } from "./actions-dropdown";
 import { NewBookingNote } from "./new";
 
 export const BookingNotes = () => {
+  const { t } = useTranslation();
   const { booking, linkTitles } = useLoaderData<typeof loader>();
 
   /* Using user data here for the BookingNote component generated for frontend only as per the optimistic UI approach */
@@ -54,7 +56,7 @@ export const BookingNotes = () => {
           download
           reloadDocument
         >
-          Export activity CSV
+          {t("bookings.notes.exportCsv")}
         </Button>
       ) : null}
       <NewBookingNote fetcher={fetcher} />
@@ -86,13 +88,16 @@ export const BookingNotes = () => {
           <div className="flex flex-col items-center justify-center p-[16px] text-center md:p-[50px]">
             <img
               src="/static/images/no-notes.svg"
-              alt="Graphic for no notes"
+              alt={t("bookings.notes.noNotesAlt")}
               className="mb-6 w-[172px]"
             />
-            <h4>No Notes</h4>
+            <h4>{t("bookings.notes.noNotes")}</h4>
             <p>
-              Your booking `{booking?.name}` has no notes <br />
-              attached to it.
+              <Trans
+                i18nKey="bookings.notes.noNotesText"
+                values={{ name: booking?.name }}
+                components={{ br: <br /> }}
+              />
             </p>
           </div>
         </div>

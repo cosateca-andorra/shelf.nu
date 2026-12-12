@@ -31,6 +31,7 @@
 
 import type { ChangeEvent } from "react";
 import { useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import { useZorm } from "react-zorm";
 import { CategoryBadge } from "~/components/assets/category-badge";
@@ -48,6 +49,7 @@ import { Badge } from "~/components/shared/badge";
 import { Button } from "~/components/shared/button";
 import { Td, Th, Tr } from "~/components/table";
 import { useDisabled } from "~/hooks/use-disabled";
+import { translateMessage } from "~/i18n";
 import { UpsertModelRequestSchema } from "~/routes/api+/bookings.$bookingId.model-requests";
 import type { loader as modelTabLoader } from "~/routes/api+/bookings.$bookingId.model-tab";
 import { BADGE_COLORS } from "~/utils/badge-colors";
@@ -207,6 +209,7 @@ export function ManageModelRequests({
   bookingId,
   ...initialPage
 }: ManageModelRequestsProps) {
+  const { t } = useTranslation();
   const [query, dispatch] = useReducer(modelTabQueryReducer, INITIAL_QUERY);
   const pageFetcher = useFetcher<typeof modelTabLoader>({
     key: `booking-model-tab-${bookingId}`,
@@ -265,23 +268,25 @@ export function ManageModelRequests({
       <div className="min-h-0 flex-1 overflow-auto">
         {page.assetModels.length === 0 ? (
           <div className="px-6 py-10 text-center">
-            <p className="font-medium text-gray-900">No models found</p>
+            <p className="font-medium text-gray-900">
+              {t("bookings.modelTab.noModels")}
+            </p>
             <p className="text-sm text-gray-500">
               {query.search
-                ? `No models match "${query.search}". Try a different search.`
-                : "There are no models on this page."}
-              {query.showEmpty
-                ? null
-                : ' Models without assets are hidden; choose "All models" to list them.'}
+                ? t("bookings.modelTab.noMatch", { search: query.search })
+                : t("bookings.modelTab.noneOnPage")}
+              {query.showEmpty ? null : t("bookings.modelTab.hiddenEmpty")}
             </p>
           </div>
         ) : (
           <table className="w-full table-auto border-collapse">
             <thead>
               <tr>
-                <Th>Name</Th>
-                <Th className="whitespace-nowrap">Default category</Th>
-                <Th>Reservation</Th>
+                <Th>{t("bookings.modelTab.name")}</Th>
+                <Th className="whitespace-nowrap">
+                  {t("bookings.modelTab.defaultCategory")}
+                </Th>
+                <Th>{t("bookings.modelTab.reservation")}</Th>
               </tr>
             </thead>
             <tbody>
@@ -321,6 +326,7 @@ function ModelSearchField({
   /** True while a page is loading, so the field shows it is busy. */
   isLoading: boolean;
 }) {
+  const { t } = useTranslation();
   const [text, setText] = useState("");
   /** Pending debounce timer, or `null` when nothing is scheduled. */
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -369,9 +375,9 @@ function ModelSearchField({
       <Input
         type="text"
         name={MODEL_TAB_SEARCH_PARAM}
-        label="Search models"
-        aria-label="Search models"
-        placeholder="Search models"
+        label={t("bookings.modelTab.search")}
+        aria-label={t("bookings.modelTab.search")}
+        placeholder={t("bookings.modelTab.search")}
         value={text}
         hideLabel
         className="w-full"
@@ -384,8 +390,8 @@ function ModelSearchField({
           icon={isBusy ? "spinner" : "x"}
           variant="tertiary"
           disabled={isBusy}
-          aria-label="Clear model search"
-          title="Clear search"
+          aria-label={t("bookings.modelTab.clearSearchAria")}
+          title={t("bookings.modelTab.clearSearch")}
           className="absolute right-3.5 top-1/2 !w-auto -translate-y-1/2 cursor-pointer border-0 p-0 text-gray-400 hover:text-gray-700"
           onClick={clearSearch}
         />
@@ -408,6 +414,7 @@ function ModelsWithAssetsSelect({
   /** Called with the new choice. */
   onChange: (showEmpty: boolean) => void;
 }) {
+  const { t } = useTranslation();
   return (
     <Select
       name={MODEL_TAB_SHOW_EMPTY_PARAM}
@@ -416,9 +423,9 @@ function ModelsWithAssetsSelect({
     >
       <SelectTrigger
         className="text-left text-base text-gray-500 md:mt-0 md:max-w-fit"
-        aria-label="Which models to show"
+        aria-label={t("bookings.modelTab.whichToShow")}
       >
-        <SelectValue placeholder="Which models to show" />
+        <SelectValue placeholder={t("bookings.modelTab.whichToShow")} />
       </SelectTrigger>
       <SelectContent
         className="w-full min-w-[250px] p-0"
@@ -431,13 +438,17 @@ function ModelsWithAssetsSelect({
             value="with"
             className="rounded-none border-b border-gray-200 px-6 py-4 pr-[5px]"
           >
-            <span className="mr-4 block text-gray-700">Models with assets</span>
+            <span className="mr-4 block text-gray-700">
+              {t("bookings.modelTab.withAssets")}
+            </span>
           </SelectItem>
           <SelectItem
             value="all"
             className="rounded-none border-b border-gray-200 px-6 py-4 pr-[5px]"
           >
-            <span className="mr-4 block text-gray-700">All models</span>
+            <span className="mr-4 block text-gray-700">
+              {t("bookings.modelTab.allModels")}
+            </span>
           </SelectItem>
         </div>
       </SelectContent>
@@ -462,12 +473,13 @@ function ModelPagination({
   /** Called with the page to load. */
   onPage: (page: number) => void;
 }) {
+  const { t } = useTranslation();
   const totalPages = Math.max(1, Math.ceil(matchedAssetModels / modelsPerPage));
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 border-t px-6 py-3">
       <p className="text-sm text-gray-500">
-        {matchedAssetModels} {matchedAssetModels === 1 ? "model" : "models"}
+        {t("bookings.models.count", { count: matchedAssetModels })}
       </p>
       {totalPages > 1 ? (
         <div className="inline-flex items-center rounded border border-gray-300">
@@ -478,14 +490,18 @@ function ModelPagination({
             onClick={() => onPage(modelsPage - 1)}
             disabled={modelsPage <= 1}
             className="h-8 w-10 rotate-180 rounded-none border-0 bg-transparent px-3 py-[4px] hover:bg-transparent"
-            aria-label="Previous page of models"
+            aria-label={t("bookings.modelTab.previousPage")}
           >
             <ChevronRight />
           </Button>
           <span className="whitespace-nowrap border-x border-gray-300 px-2.5 py-[4px] text-[14px] font-medium text-gray-500">
-            Page{" "}
-            <span className="font-semibold text-gray-700">{modelsPage}</span> of{" "}
-            <span className="font-semibold text-gray-700">{totalPages}</span>
+            <Trans
+              i18nKey="bookings.modelTab.pageOf"
+              values={{ page: modelsPage, total: totalPages }}
+              components={{
+                b: <span className="font-semibold text-gray-700" />,
+              }}
+            />
           </span>
           <Button
             type="button"
@@ -494,7 +510,7 @@ function ModelPagination({
             onClick={() => onPage(modelsPage + 1)}
             disabled={modelsPage >= totalPages}
             className="h-8 w-10 rounded-none border-0 bg-transparent px-3 py-[4px] hover:bg-transparent"
-            aria-label="Next page of models"
+            aria-label={t("bookings.modelTab.nextPage")}
           >
             <ChevronRight />
           </Button>
@@ -518,6 +534,7 @@ function ModelRow({
   /** This booking's reservation of the model, when it has one. */
   request?: ManageModelRequestsRequest;
 }) {
+  const { t } = useTranslation();
   const isFulfilled = request?.fulfilledAt != null;
 
   return (
@@ -544,7 +561,7 @@ function ModelRow({
                   textColor={BADGE_COLORS.green.text}
                   withDot={false}
                 >
-                  Fulfilled
+                  {t("bookings.modelTab.fulfilled")}
                 </Badge>
               ) : (
                 <ModelAvailabilityBadge model={model} request={request} />
@@ -555,9 +572,11 @@ function ModelRow({
                   textColor={BADGE_COLORS.blue.text}
                   withDot={false}
                 >
-                  {request.quantity} reserved
+                  {t("bookings.modelTab.reserved", { count: request.quantity })}
                   {request.fulfilledQuantity > 0
-                    ? ` · ${request.fulfilledQuantity} assigned`
+                    ? t("bookings.modelTab.assignedSuffix", {
+                        count: request.fulfilledQuantity,
+                      })
                     : ""}
                 </Badge>
               ) : null}
@@ -581,7 +600,10 @@ function ModelRow({
       <Td className="max-w-none whitespace-normal">
         {isFulfilled && request ? (
           <span className="text-sm text-gray-500">
-            {request.fulfilledQuantity} of {request.quantity} assigned
+            {t("bookings.modelTab.assignedOf", {
+              assigned: request.fulfilledQuantity,
+              count: request.quantity,
+            })}
           </span>
         ) : request ? (
           <ReservationControls
@@ -613,6 +635,7 @@ function ModelAvailabilityBadge({
   /** This booking's reservation of the model, when it has one. */
   request?: ManageModelRequestsRequest;
 }) {
+  const { t } = useTranslation();
   if (model.total === 0) {
     return (
       <Badge
@@ -620,7 +643,7 @@ function ModelAvailabilityBadge({
         textColor={BADGE_COLORS.gray.text}
         withDot={false}
       >
-        No assets yet
+        {t("bookings.modelTab.noAssetsYet")}
       </Badge>
     );
   }
@@ -630,8 +653,11 @@ function ModelAvailabilityBadge({
   return (
     <Badge color={tone.bg} textColor={tone.text} withDot={false}>
       {request
-        ? `${more} more available`
-        : `${more} of ${model.total} available`}
+        ? t("bookings.modelTab.moreAvailable", { count: more })
+        : t("bookings.modelTab.availableOf", {
+            count: more,
+            total: model.total,
+          })}
     </Badge>
   );
 }
@@ -647,6 +673,7 @@ function OverReservedBadge({
   model: ManageModelRequestsModel;
   request: ManageModelRequestsRequest;
 }) {
+  const { t } = useTranslation();
   // What this booking's reservation can be. Clamped for display, since a
   // negative unit count is not a sentence.
   const unitsLeft = Math.max(
@@ -655,11 +682,11 @@ function OverReservedBadge({
   );
   return (
     <AvailabilityBadge
-      badgeText="Over-reserved"
-      tooltipTitle="Model over-reserved"
-      tooltipContent={`Only ${unitsLeft} unit${
-        unitsLeft === 1 ? "" : "s"
-      } available for this window. Someone else may have reserved more after you. Reduce the quantity or remove the reservation to resolve.`}
+      badgeText={t("bookings.modelTab.overReserved")}
+      tooltipTitle={t("bookings.modelTab.overReservedTitle")}
+      tooltipContent={t("bookings.modelTab.overReservedText", {
+        count: unitsLeft,
+      })}
     />
   );
 }
@@ -712,6 +739,7 @@ function AddControls({
   const fetcher = useFetcher({
     key: `booking-model-request-add-${model.id}`,
   });
+  const { t } = useTranslation();
   const disabled = useDisabled(fetcher);
   const [quantityInput, setQuantityInput] = useState("1");
   // The quantity last sent. A refusal is about that number, so it stops
@@ -734,11 +762,14 @@ function AddControls({
           ctx.addIssue({
             code: "custom",
             path: ["quantity"],
-            message: `Only ${available} of ${total} available in this window. Reduce the quantity to continue.`,
+            message: t("bookings.modelTab.onlyAvailableWindow", {
+              available,
+              total,
+            }),
           });
         }
       }),
-    [available, total]
+    [available, total, t]
   );
   const zo = useZorm(`AddModelRequest-${model.id}`, clientSchema);
 
@@ -787,7 +818,7 @@ function AddControls({
           value={quantityInput}
           onChange={(e) => setQuantityInput(e.target.value)}
           className={quantityInputClassName(!!quantityError)}
-          aria-label={`Quantity of ${model.name} to reserve`}
+          aria-label={t("bookings.modelTab.quantityOf", { name: model.name })}
           aria-invalid={quantityError ? true : undefined}
           aria-describedby={
             message ? `model-request-message-${model.id}` : undefined
@@ -798,9 +829,11 @@ function AddControls({
           type="submit"
           variant="secondary"
           disabled={disabled || noneAvailable || !liveParse.success}
-          aria-label={`Reserve ${model.name}`}
+          aria-label={t("bookings.modelTab.reserve", { name: model.name })}
         >
-          {disabled ? "Adding..." : "Add"}
+          {disabled
+            ? t("bookings.modelTab.adding")
+            : t("bookings.modelTab.add")}
         </Button>
       </fetcher.Form>
       {message ? (
@@ -809,7 +842,7 @@ function AddControls({
           className="text-xs text-error-600"
           role="alert"
         >
-          {message}
+          {translateMessage(t, message)}
         </p>
       ) : null}
     </div>
@@ -838,6 +871,7 @@ function ReservationControls({
   const removeFetcher = useFetcher({
     key: `booking-model-request-remove-${request.assetModelId}`,
   });
+  const { t } = useTranslation();
   const isUpdating = useDisabled(updateFetcher);
   const isRemoving = useDisabled(removeFetcher);
   const disabled = isUpdating || isRemoving;
@@ -933,7 +967,9 @@ function ReservationControls({
             value={quantityInput}
             onChange={(e) => setQuantityInput(e.target.value)}
             className={quantityInputClassName(!!quantityError)}
-            aria-label={`New quantity for ${request.assetModelName}`}
+            aria-label={t("bookings.modelTab.newQuantity", {
+              name: request.assetModelName,
+            })}
             aria-invalid={quantityError ? true : undefined}
             aria-describedby={
               message
@@ -946,9 +982,13 @@ function ReservationControls({
             type="submit"
             variant="secondary"
             disabled={disabled || !isDirty || !liveParse.success}
-            aria-label={`Update reservation for ${request.assetModelName}`}
+            aria-label={t("bookings.modelTab.updateReservation", {
+              name: request.assetModelName,
+            })}
           >
-            {isUpdating ? "Saving..." : "Update"}
+            {isUpdating
+              ? t("bookings.modelTab.saving")
+              : t("bookings.modelTab.update")}
           </Button>
         </updateFetcher.Form>
 
@@ -968,9 +1008,13 @@ function ReservationControls({
               type="submit"
               variant="secondary"
               disabled={disabled}
-              aria-label={`Remove reservation for ${request.assetModelName}`}
+              aria-label={t("bookings.modelTab.removeReservation", {
+                name: request.assetModelName,
+              })}
             >
-              {isRemoving ? "Removing..." : "Remove"}
+              {isRemoving
+                ? t("bookings.modelTab.removing")
+                : t("bookings.rows.remove")}
             </Button>
           </removeFetcher.Form>
         ) : null}
@@ -981,7 +1025,7 @@ function ReservationControls({
           className="text-xs text-error-600"
           role="alert"
         >
-          {message}
+          {translateMessage(t, message)}
         </p>
       ) : null}
     </div>

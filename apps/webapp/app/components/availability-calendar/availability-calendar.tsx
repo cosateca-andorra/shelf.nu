@@ -189,7 +189,7 @@ export default function AvailabilityCalendar({
                       <p>
                         {items.length} {items.length > 1 ? plural : singular}{" "}
                         <span className="text-gray-400">
-                          out of {totalItems}
+                          {t("bookings.calendar.outOf", { total: totalItems })}
                         </span>
                       </p>
                     ) : (
@@ -260,11 +260,14 @@ export default function AvailabilityCalendar({
 }
 
 function CalendarLoadingFallback() {
+  const { t } = useTranslation();
   return (
     <div className="absolute inset-0 z-10 flex justify-center bg-white/90">
       <div className="flex flex-col items-center gap-4 pt-[300px]">
         <Spinner className="size-8" />
-        <p className="text-sm text-gray-600">Loading calendar...</p>
+        <p className="text-sm text-gray-600">
+          {t("bookings.calendar.loading")}
+        </p>
       </div>
     </div>
   );

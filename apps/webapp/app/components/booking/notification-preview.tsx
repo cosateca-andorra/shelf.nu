@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { RESERVATION_AUDIENCE } from "~/utils/permissions/role-audience";
 
 /** A single recipient entry for the notification preview. */
@@ -23,10 +24,10 @@ type NotificationPreviewProps = {
  * recipient name in the preview list.
  */
 const reasonLabels: Record<string, string> = {
-  custodian: "custodian — always notified",
-  creator: "creator — workspace setting",
-  always_notify: "always notified — workspace setting",
-  booking_recipient: "added to this booking",
+  custodian: "bookings.notifications.reasonCustodian",
+  creator: "bookings.notifications.reasonCreator",
+  always_notify: "bookings.notifications.reasonAlways",
+  booking_recipient: "bookings.notifications.reasonRecipient",
 };
 
 /**
@@ -47,6 +48,7 @@ export function NotificationPreview({
   notifyAdminsOnNewBooking,
   onRemoveRecipient,
 }: NotificationPreviewProps) {
+  const { t } = useTranslation();
   if (recipients.length === 0 && adminCount === 0) {
     return null;
   }
@@ -54,7 +56,7 @@ export function NotificationPreview({
   return (
     <div className="mt-3 rounded border border-gray-200 bg-gray-50 p-3">
       <p className="mb-2 text-[14px] font-medium text-gray-700">
-        Who will be notified
+        {t("bookings.notifications.whoNotified")}
       </p>
       <ul className="space-y-1">
         {recipients.map((r) => (
@@ -65,7 +67,8 @@ export function NotificationPreview({
             <span>
               <span className="font-medium text-gray-700">{r.name}</span>
               <span className="ml-1 text-gray-400">
-                — {reasonLabels[r.reason] || r.reason}
+                -{" "}
+                {reasonLabels[r.reason] ? t(reasonLabels[r.reason]) : r.reason}
               </span>
             </span>
             {(r.reason === "booking_recipient" ||
@@ -76,7 +79,9 @@ export function NotificationPreview({
                 type="button"
                 className="ml-2 inline-flex size-4 shrink-0 items-center justify-center rounded-full text-gray-400 hover:bg-gray-200 hover:text-gray-600"
                 onClick={() => onRemoveRecipient(r.id!)}
-                aria-label={`Remove ${r.name}`}
+                aria-label={t("bookings.notifications.removeName", {
+                  name: r.name,
+                })}
               >
                 <svg
                   className="size-3"
@@ -95,8 +100,13 @@ export function NotificationPreview({
       {notifyAdminsOnNewBooking ? (
         <p className="mt-1 text-[13px] text-gray-500">
           {adminCount > 0
-            ? `+ ${adminCount} more (${RESERVATION_AUDIENCE}) will be notified on reservation`
-            : `+ Workspace ${RESERVATION_AUDIENCE} will be notified on reservation`}
+            ? t("bookings.notifications.moreNotified", {
+                count: adminCount,
+                audience: RESERVATION_AUDIENCE,
+              })
+            : t("bookings.notifications.workspaceNotified", {
+                audience: RESERVATION_AUDIENCE,
+              })}
         </p>
       ) : null}
     </div>

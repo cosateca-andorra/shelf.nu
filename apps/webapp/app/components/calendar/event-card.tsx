@@ -54,6 +54,17 @@ function KitGlyph({ sliceCount }: { sliceCount: number }) {
   );
 }
 
+/** Bar prefix of a returned booking: when it came back, in the user's language. */
+function ReturnedPrefix({ returnedAt }: { returnedAt: Date | string }) {
+  const { t } = useTranslation();
+  return (
+    <span data-testid="event-card-returned-prefix">
+      {t("bookings.calendar.returned")}{" "}
+      <DateS date={returnedAt} options={{ timeStyle: "short" }} />
+    </span>
+  );
+}
+
 export default function renderEventCard({ event }: EventCardProps) {
   const viewType = event._context.calendarApi.view.type;
   const booking = event.extendedProps as CalendarExtendedProps;
@@ -243,13 +254,7 @@ export default function renderEventCard({ event }: EventCardProps) {
             {/* The bar must read without hovering: a returned asset shows
                 when it came back instead of when the booking started. */}
             {booking.returnedAt ? (
-              <span data-testid="event-card-returned-prefix">
-                Returned{" "}
-                <DateS
-                  date={booking.returnedAt}
-                  options={{ timeStyle: "short" }}
-                />
-              </span>
+              <ReturnedPrefix returnedAt={booking.returnedAt} />
             ) : (
               <DateS date={booking.start} options={{ timeStyle: "short" }} />
             )}{" "}
