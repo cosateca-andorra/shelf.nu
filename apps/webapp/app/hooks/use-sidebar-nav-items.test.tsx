@@ -23,7 +23,6 @@ vi.mock("react-router", async () => {
       isAdmin: false,
       canUseBookings: true,
       subscription: null,
-      unreadUpdatesCount: 0,
     })),
   };
 });
@@ -147,7 +146,6 @@ describe("useSidebarNavItems pending approval badge", () => {
       isAdmin: false,
       canUseBookings: true,
       subscription: null,
-      unreadUpdatesCount: 0,
       pendingApprovalCount,
     });
     const bookings = renderHook(() =>

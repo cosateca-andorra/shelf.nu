@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { useMemo } from "react";
 import {
   AlarmClockIcon,
-  BellIcon,
   BoxesIcon,
   CalendarRangeIcon,
   ChartLineIcon,
@@ -14,7 +13,6 @@ import {
   MessageSquareWarningIcon,
   Package,
   PackageOpenIcon,
-  QrCodeIcon,
   ScanBarcodeIcon,
   SettingsIcon,
   TagsIcon,
@@ -44,7 +42,6 @@ type BaseNavItem = {
   disabled?: boolean | { reason: ReactNode };
   badge?: {
     show: boolean;
-    variant?: "unread";
     /** A number to show next to the title, e.g. requests waiting for a decision. */
     count?: number;
   };
@@ -68,7 +65,7 @@ type LabelNavItem = Omit<BaseNavItem, "Icon"> & {
 type ButtonNavItem = BaseNavItem & {
   type: "button";
   /** Stable identity: `title` is translated, so the sidebar matches on this. */
-  id: "updates" | "feedback";
+  id: "feedback";
   onClick: () => void;
 };
 
@@ -87,13 +84,8 @@ export type NavItem =
  * @returns The top and bottom menu items, hidden entries already removed
  */
 export function useSidebarNavItems() {
-  const {
-    isAdmin,
-    canUseBookings,
-    subscription,
-    unreadUpdatesCount,
-    pendingApprovalCount,
-  } = useLoaderData<typeof loader>();
+  const { isAdmin, canUseBookings, subscription, pendingApprovalCount } =
+    useLoaderData<typeof loader>();
   const { t } = useTranslation();
   const roles = useOrganizationRoles();
   const currentOrganization = useCurrentOrganization();
@@ -318,29 +310,9 @@ export function useSidebarNavItems() {
   const bottomMenuItems: NavItem[] = [
     {
       type: "child",
-      title: t("nav.assetLabels"),
-      to: `https://store.shelf.nu/?ref=shelf_webapp_sidebar`,
-      Icon: QrCodeIcon,
-      target: "_blank",
-    },
-    {
-      type: "child",
       title: t("nav.qrScanner"),
       to: "/scanner",
       Icon: ScanBarcodeIcon,
-    },
-    {
-      type: "button",
-      id: "updates",
-      title: t("nav.updates"),
-      Icon: BellIcon,
-      badge: {
-        show: (unreadUpdatesCount || 0) > 0,
-        variant: "unread" as const,
-      },
-      onClick: () => {
-        // This will be handled by the sidebar component with popover
-      },
     },
     {
       type: "button",

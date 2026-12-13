@@ -125,16 +125,13 @@ vi.mock("~/modules/team-member/service.server", async (importOriginal) => ({
 // why: the layout loader reads the signed-in user row from the database.
 vi.mock("~/modules/user/service.server", () => ({ getUserByID: vi.fn() }));
 
-// why: booking settings, working hours, unread updates and the running import
+// why: booking settings, working hours and the running import
 // are database reads the layout passes through unchanged.
 vi.mock("~/modules/booking-settings/service.server", () => ({
   getBookingSettingsForOrganization: vi.fn(async () => null),
 }));
 vi.mock("~/modules/working-hours/service.server", () => ({
   getWorkingHoursForOrganization: vi.fn(async () => null),
-}));
-vi.mock("~/modules/update/service.server", () => ({
-  getUnreadCountForUser: vi.fn(async () => 0),
 }));
 vi.mock("~/modules/asset-import/service.server", () => ({
   getActiveAssetImport: vi.fn(async () => null),

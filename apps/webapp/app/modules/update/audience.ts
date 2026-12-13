@@ -2,11 +2,9 @@
  * Announcement audience: which role an in-app update ("announcement") targets
  * for a member, and how the Shelf-staff form's role checkboxes are read.
  *
- * The layout's unread badge and the updates page both resolve the member's
- * role through `announcementRole`, so a member never sees a count for updates
- * the list does not show.
+ * The updates page resolves the member's role through `announcementRole`.
  *
- * @see {@link file://./service.server.ts} getUpdatesForUser, getUnreadCountForUser
+ * @see {@link file://./service.server.ts} getUpdatesForUser
  * @see {@link file://../../components/update/update-form.tsx}
  */
 import type { OrganizationRole } from "~/utils/permissions/role-access";
